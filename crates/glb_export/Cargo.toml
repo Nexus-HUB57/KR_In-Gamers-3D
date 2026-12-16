@@ -1,0 +1,27 @@
+[package]
+name = "glb_export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Serializador/desserializador glTF 2.0 (.glb) com cadeia LOD0..LOD3 (vertex clustering), otimização de cache de vértices (meshopt) e round-trip bit a bit."
+
+[dependencies]
+dag_core.workspace = true
+serde_json.workspace = true
+meshopt = { version = "0.7", optional = true }
+
+[features]
+default = ["meshopt"]
+meshopt = ["dep:meshopt"]
+
+[dev-dependencies]
+gltf = "1.4"
+
+[[bin]]
+name = "smoke"
+path = "src/bin/smoke.rs"
+
+[[bin]]
+name = "stress"
+path = "src/bin/stress.rs"

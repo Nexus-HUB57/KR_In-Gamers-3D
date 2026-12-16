@@ -1,0 +1,11 @@
+[package]
+name = "dag_core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Kernel geométrico SoA + grafo procedural não destrutivo (DAG) com cache por hash FNV-1a, undo/redo por comando reversível e serialização determinística amigável a Git."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
