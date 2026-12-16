@@ -1,0 +1,20 @@
+[package]
+name = "viewport_wgpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Viewport PBR em tempo real (WebGPU/wgpu + egui): decodifica o .glb gerado pelo glb_export, renderiza Principled BSDF com empacotamento ORM e painel de edição do DAG em tempo real."
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = [
+    "wgpu",
+    "default_fonts",
+    "x11",
+    "wayland",
+    "clipboard",
+    "links",
+] }
+bytemuck.workspace = true
+dag_core.workspace = true
+glb_export.workspace = true

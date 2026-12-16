@@ -1,0 +1,10 @@
+[package]
+name = "shader_gate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Validador headless de shaders WGSL (naga) para CI/CD: falha o build em erro de compilação e estouro de orçamento mobile (bindings, workgroup, expressões IR)."
+
+[dependencies]
+naga = { version = "24.0", features = ["wgsl-in"] }
