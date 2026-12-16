@@ -289,14 +289,43 @@ fn push_uv_block(bin: &mut Vec<u8>, values: &[[f32; 2]]) -> (usize, usize) {
     (offset, bin.len() - offset)
 }
 
+/// Material PBR metálico-rugosidade com textura baseColor embutida (PNG).
+/// Um asset Forge3D = 1 material (orçamento G100: 1 draw call por instância).
+pub struct AssetMaterial<'a> {
+    pub name: &'a str,
+    /// PNG completo (bytes) da textura baseColor, ex.: 512x512.
+    pub base_color_png: &'a [u8],
+    pub metallic: f32,
+    pub roughness: f32,
+}
+
 /// Codifica uma única malha em .glb (contêiner binário glTF 2.0).
 pub fn encode_glb(mesh: &MeshSoA, name: &str) -> Result<Vec<u8>, String> {
     encode_glb_multi(&[(name, mesh)])
 }
 
+/// Codifica um asset completo: malhas (ex.: cadeia LOD0..LOD3) compartilhando
+/// 1 material PBR com textura PNG embutida no chunk BIN. Só o primeiro node
+/// (LOD0) entra na cena; os demais LODs ficam como meshes nomeadas para o
+/// runtime escolher por distância — nunca todos visíveis ao mesmo tempo.
+pub fn encode_glb_asset(
+    entries: &[(&str, &MeshSoA)],
+    material: &AssetMaterial,
+) -> Result<Vec<u8>, String> {
+    encode_glb_inner(entries, Some(material), false)
+}
+
 /// Codifica múltiplas malhas (ex.: cadeia LOD0..LOD3) em um único .glb:
 /// um node por malha, um buffer BIN compartilhado e uma accessor por bloco.
 pub fn encode_glb_multi(entries: &[(&str, &MeshSoA)]) -> Result<Vec<u8>, String> {
+    encode_glb_inner(entries, None, true)
+}
+
+fn encode_glb_inner(
+    entries: &[(&str, &MeshSoA)],
+    material: Option<&AssetMaterial>,
+    scene_all_nodes: bool,
+) -> Result<Vec<u8>, String> {
     if entries.is_empty() {
         return Err("nenhuma malha para exportar".into());
     }
@@ -380,25 +409,72 @@ pub fn encode_glb_multi(entries: &[(&str, &MeshSoA)]) -> Result<Vec<u8>, String>
         }));
         next_accessor += 4;
 
+        let mut primitive = json!({
+            "attributes": {
+                "POSITION": pos_acc,
+                "NORMAL": pos_acc + 1,
+                "TEXCOORD_0": pos_acc + 2
+            },
+            "indices": pos_acc + 3,
+            "mode": 4
+        });
+        if material.is_some() {
+            primitive["material"] = json!(0);
+        }
         meshes_json.push(json!({
             "name": name,
-            "primitives": [{
-                "attributes": {
-                    "POSITION": pos_acc,
-                    "NORMAL": pos_acc + 1,
-                    "TEXCOORD_0": pos_acc + 2
-                },
-                "indices": pos_acc + 3,
-                "mode": 4
-            }]
+            "primitives": [primitive]
         }));
         nodes_json.push(json!({ "mesh": mi, "name": name }));
     }
 
+    // Textura embutida: bufferView própria (sem target), alinhada a 4 bytes.
+    let mut material_json = Vec::new();
+    let mut image_json = Vec::new();
+    let mut texture_json = Vec::new();
+    let mut sampler_json = Vec::new();
+    if let Some(mat) = material {
+        if mat.base_color_png.is_empty() {
+            return Err("textura baseColor vazia".into());
+        }
+        pad4(&mut bin, 0x00);
+        let img_offset = bin.len();
+        bin.extend_from_slice(mat.base_color_png);
+        buffer_views.push(json!({
+            "buffer": 0,
+            "byteOffset": img_offset,
+            "byteLength": mat.base_color_png.len()
+        }));
+        image_json.push(json!({
+            "name": mat.name,
+            "mimeType": "image/png",
+            "bufferView": buffer_views.len() - 1
+        }));
+        sampler_json.push(json!({
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+        }));
+        texture_json.push(json!({ "sampler": 0, "source": 0 }));
+        material_json.push(json!({
+            "name": mat.name,
+            "pbrMetallicRoughness": {
+                "baseColorTexture": { "index": 0 },
+                "metallicFactor": mat.metallic,
+                "roughnessFactor": mat.roughness
+            }
+        }));
+    }
+
     pad4(&mut bin, 0x00);
 
-    let scene_nodes: Vec<usize> = (0..entries.len()).collect();
-    let gltf = json!({
+    let scene_nodes: Vec<usize> = if scene_all_nodes {
+        (0..entries.len()).collect()
+    } else {
+        vec![0]
+    };
+    let mut gltf = json!({
         "asset": { "version": "2.0", "generator": "forge3d-glb-export" },
         "scene": 0,
         "scenes": [{ "nodes": scene_nodes }],
@@ -408,6 +484,12 @@ pub fn encode_glb_multi(entries: &[(&str, &MeshSoA)]) -> Result<Vec<u8>, String>
         "bufferViews": buffer_views,
         "accessors": accessors
     });
+    if material.is_some() {
+        gltf["materials"] = json!(material_json);
+        gltf["images"] = json!(image_json);
+        gltf["textures"] = json!(texture_json);
+        gltf["samplers"] = json!(sampler_json);
+    }
 
     let mut json_bytes = serde_json::to_vec(&gltf).map_err(|e| e.to_string())?;
     pad4(&mut json_bytes, 0x20);
