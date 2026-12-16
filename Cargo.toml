@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dag_core",
+    "crates/glb_export",
+    "crates/shader_gate",
+    "crates/viewport_wgpu",
+    "crates/rag_kernel",
+]
+# O viewport (wgpu/eframe) tem árvore de dependências pesada e exige janela real;
+# builds e testes rápidos do núcleo rodam apenas nos crates default.
+# Pipeline completo (CI e release): `cargo test --workspace --all`
+default-members = [
+    "crates/dag_core",
+    "crates/glb_export",
+    "crates/shader_gate",
+    "crates/rag_kernel",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Nexus-HUB57/KR_In-Gamers-3D"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+bytemuck = { version = "1.25", features = ["derive"] }
+dag_core = { path = "crates/dag_core" }
+glb_export = { path = "crates/glb_export" }
