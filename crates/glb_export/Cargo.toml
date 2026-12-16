@@ -25,3 +25,7 @@ path = "src/bin/smoke.rs"
 [[bin]]
 name = "stress"
 path = "src/bin/stress.rs"
+
+[[bin]]
+name = "forge_barrel"
+path = "src/bin/forge_barrel.rs"
