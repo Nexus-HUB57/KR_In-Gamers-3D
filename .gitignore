@@ -1,0 +1,18 @@
+# Dependências
+node_modules/
+__pycache__/
+
+# Sistema e temporários
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Backups de ferramentas 3D
+*.blend1
+*.blend2
+*.bak
+
+# Binários grandes: versionar via LFS ou releases (descomente se necessário)
+# *.glb
+# *.fbx
