@@ -1,18 +1,21 @@
-# Dependências
+# Rust
+/target
+**/target
+
+# Node (apps/zforge_node)
 node_modules/
+dist/
+.env
+
+# Artefatos regeneráveis
+examples/*.glb
+rag_index.json
+reports/stress_report.json
+
+# Diversos
+*.blend1
+.DS_Store
 __pycache__/
 
-# Sistema e temporários
-.DS_Store
-Thumbs.db
-*.tmp
-*.log
-
-# Backups de ferramentas 3D
-*.blend1
-*.blend2
-*.bak
-
-# Binários grandes: versionar via LFS ou releases (descomente se necessário)
-# *.glb
-# *.fbx
+# Deploy local do painel
+.zcode-site/
