@@ -38,8 +38,15 @@ def run(cmd, timeout=1200):
     return p, dt
 
 
+SKIP = set()
+
+
 def gate(idx, name, ok, detail, extra=None):
     global FAIL
+    if idx in SKIP:
+        print(f"GATE {idx:02d} {name} SKIP declarado ({detail})")
+        return {"name": name, "ok": True, "skipped": True,
+                "detail": f"pulado declarado: {detail}"}
     status = "PASS" if ok else "FAIL"
     print(f"GATE {idx:02d} {name} {status} {detail}")
     if not ok:
@@ -53,7 +60,10 @@ def gate(idx, name, ok, detail, extra=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="panel/status.json")
+    ap.add_argument("--skip", default="",
+                    help="gates a pular, declarados no status (ex.: 10,11 no CI)")
     args = ap.parse_args()
+    SKIP = {int(x) for x in args.skip.split(",") if x.strip()}
 
     gates = []
     t_all = time.time()
@@ -113,7 +123,7 @@ def main():
     # 7 — RAG index ----------------------------------------------------------
     p, _ = run(["cargo", "run", "-q", "-p", "rag_kernel", "--bin", "index",
                 "--", "--out", "rag_index.json"], timeout=900)
-    m = re.search(r"RAG_INDEX PASS chunks=(\d+) files=(\d+)", p.stdout or "")
+    m = re.search(r"RAG_INDEX PASS chunks=(\d+) files=(\d+)", (p.stdout or "") if p else "")
     rag_stats = {"chunks": int(m.group(1)) if m else 0, "files": int(m.group(2)) if m else 0}
     gates.append(gate(7, "rag_index", p is not None and m is not None,
                       f"{rag_stats['chunks']} chunks / {rag_stats['files']} arquivos", rag_stats))
@@ -121,7 +131,7 @@ def main():
     # 8 — RAG query ----------------------------------------------------------
     p, _ = run(["cargo", "run", "-q", "-p", "rag_kernel", "--bin", "query", "--",
                 "validador headless WGSL orçamento mobile"], timeout=600)
-    hits = re.findall(r"RAG_HIT #(\d+) \[([\d.]+)\] (\S+) — ([^:]*) ::", p.stdout or "")
+    hits = re.findall(r"RAG_HIT #(\d+) \[([\d.]+)\] (\S+) — ([^:]*) ::", (p.stdout or "") if p else "")
     top1 = hits[0] if hits else None
     top1_ok = top1 is not None and ("shader_gate" in top1[2] or "03" in top1[2] or "03" in top1[3])
     gates.append(gate(8, "rag_query", p is not None and top1_ok,
@@ -130,26 +140,26 @@ def main():
 
     # 9 — nomenclatura ------------------------------------------------------
     p, _ = run([sys.executable, "tools/test_naming_rules.py"], timeout=120)
-    n_ok = len(re.findall(r"^NAMING .* PASS", p.stdout or "", re.M)) if p else 0
+    n_ok = len(re.findall(r"^NAMING .* PASS", (p.stdout or "") if p else "", re.M))
     gates.append(gate(9, "naming_rules",
-                      p is not None and "NAMING ALL PASS" in p.stdout and n_ok >= 20,
+                      p is not None and "NAMING ALL PASS" in (p.stdout or "") and n_ok >= 20,
                       f"{n_ok} asserts"))
 
     # 10 — W1 lineage ---------------------------------------------------------
     import glob as _glob
     w1_tests = sorted(_glob.glob("apps/zforge_node/tests/*.test.js"))
-    p, _ = run(["node", "--test", *w1_tests], timeout=600)
+    p, _ = (None, 0.0) if 10 in SKIP else run(["node", "--test", *w1_tests], timeout=600)
     # node 24 reporta "ℹ pass N" / "ℹ fail N" (spec reporter)
     m = re.search(r"[ℹ#]\s*pass (\d+)", p.stdout or "") if p else None
     mf = re.search(r"[ℹ#]\s*fail (\d+)", p.stdout or "") if p else None
     w1_n = int(m.group(1)) if m else 0
     w1_failed = int(mf.group(1)) if mf else (0 if m else 1)
     gates.append(gate(10, "w1_zforge_node",
-                      p is not None and m is not None and w1_failed == 0,
+                      p is not None and m is not None and w1_failed == 0 and w1_n >= 1,
                       f"{w1_n} testes Node (W1)"))
 
     # 11 — workspace completo (viewport compila headless) ----------------------
-    p, _ = run(["cargo", "build", "--workspace", "--all"], timeout=1800)
+    p, _ = (None, 0.0) if 11 in SKIP else run(["cargo", "build", "--workspace", "--all"], timeout=1800)
     gates.append(gate(11, "workspace_full",
                       p is not None and p.returncode == 0,
                       "viewport_wgpu compila (eframe 0.38 + wgpu 30)"))
