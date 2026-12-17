@@ -1,0 +1,32 @@
+{
+  "name": "zforge3d",
+  "version": "0.1.0",
+  "description": "ZFORGE 3D — sistema nativo de modelagem procedural 3D com RAG + LLM + Skills + MCP. Zero dependências externas. Interoperável via glTF 2.0 + PBR.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "zforge": "src/cli.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "demo": "node src/cli.js compile examples/snaptrap.spec.json -o dist/snaptrap.glb"
+  },
+  "keywords": [
+    "3d",
+    "procedural",
+    "gltf",
+    "glb",
+    "pbr",
+    "rag",
+    "llm",
+    "mcp",
+    "skills",
+    "gamedev",
+    "zforge"
+  ],
+  "license": "MIT",
+  "author": "gcodegames / zu-ai"
+}
