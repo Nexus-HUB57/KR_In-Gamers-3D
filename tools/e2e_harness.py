@@ -94,6 +94,7 @@ def main():
                           f"{n_ok}/2 shaders dentro do orçamento"))
 
     # 5 — smoke --------------------------------------------------------------
+    os.makedirs("examples", exist_ok=True)  # checkout limpo não tem a pasta (glb gitignored)
     p, _ = run(["cargo", "run", "--release", "-q", "-p", "glb_export", "--bin", "smoke",
                 "--", "--out", "examples"], timeout=900)
     n_smoke = len(re.findall(r"^SMOKE .* PASS", p.stdout or "", re.M)) if p else 0
@@ -102,6 +103,7 @@ def main():
                       f"{n_smoke} checks", {"checks": n_smoke}))
 
     # 6 — stress -------------------------------------------------------------
+    os.makedirs("reports", exist_ok=True)
     p, _ = run(["cargo", "run", "--release", "-q", "-p", "glb_export", "--bin", "stress",
                 "--", "--out", "reports/stress_report.json"], timeout=900)
     stress = {}
