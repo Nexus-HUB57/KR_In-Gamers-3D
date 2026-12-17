@@ -57,10 +57,10 @@ TREINO/
 
 **Plataforma nativa de modelagem 3D procedural com RAG + LLMs + Skills + MCPs** — interoperável via glTF 2.0, sem dependência exclusiva de Blender, Maya, ZBrush, Houdini, Substance, Unreal, Unity ou Godot no fluxo de *criação* (eles permanecem consumidores dos assets via padrões abertos).
 
-> **W1 — ZFORGE 3D (Node.js)**: protótipo nativo com kernel + PBR + texturas + animação + MCP (8 tools) + RAG TF-IDF 384d + 77 testes → preservado em `apps/zforge_node/`.
+> **W1 — ZFORGE 3D (Node.js)**: protótipo nativo com kernel + PBR + texturas + animação + MCP (8 tools) + RAG TF-IDF 384d + 77 testes (execução local; `src/` e `tests/` ainda NÃO versionados — no repo hoje só README, exemplos e package.json) → `apps/zforge_node/`.
 > **W2 — Forge3D-rs (este monorepo)**: núcleo de produção Rust + WebGPU — kernel DAG não destrutivo, I/O glTF 2.0 com cadeia LOD, viewport PBR em tempo real, shader gate para CI/CD e RAG de embeddings.
 
-### Arquitetura (camadas do blueprint)
+### Arquitetura (camadas do blueprint — só o `00` está versionado; 01–07 são desenho futuro, ainda não escritos)
 
 ```
 blueprint/01  Núcleo Geométrico        MeshSoA (SoA) -> half-edge/radial-edge, n-gons, Catmull-Clark, booleanas
@@ -121,7 +121,7 @@ node apps/zforge_node/src/cli.js bake --preset obsidian --size 256 --out example
 
 ### CI/CD
 
-- `ci.yml` — 12 gates encadeados: build, 26 testes do núcleo, shader gate desktop+mobile, smoke e2e, stress release, RAG index+query, regras de nomenclatura (Python), 77 testes W1 (Node), workspace completo (viewport compila headless) e harness consolidado gerando `panel/status.json`.
+- `ci.yml` — harness gates 1–9 no CI (build, testes, shader gate desktop+mobile, smoke, stress, RAG index+query, nomenclatura) gerando `panel/status.json`; gates 10 (W1, testes não versionados) e 11 (viewport, libs gráficas) declarados fora do CI, prova local.
 - `shader-gate.yml` — valida `shaders/**` e `crates/shader_gate/**` nos dois perfis em toda PR.
 
 ## Estrutura completa do repositório

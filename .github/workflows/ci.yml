@@ -9,7 +9,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Gate 1-2 build + testes (default-members)
-        run: cargo test
-      - name: Gate 9 nomenclatura (sem Blender)
-        run: python3 tools/test_naming_rules.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Gates viáveis no CI: 1-9 do harness (build, testes, shader_gate
+      # desktop+mobile, smoke, stress, RAG index+query, nomenclatura).
+      # Declarados NÃO viáveis no CI hoje:
+      #   gate 10 (W1 Node): apps/zforge_node/tests/ não está versionado —
+      #     0 testes no repo; volta ao CI quando os testes entrarem.
+      #   gate 11 (workspace_full/viewport_wgpu): exige libs gráficas de
+      #     janela (eframe/wgpu) ausentes no runner; prova local.
+      #   gate 12 é a escrita do panel/status.json pelo próprio harness.
+      - name: Harness gates 1-9 (status real do painel)
+        run: python3 tools/e2e_harness.py --out panel/status.json --skip 10,11
+      - name: Publicar status gerado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panel-status
+          path: panel/status.json
+          if-no-files-found: ignore

@@ -17,8 +17,8 @@
 | 7 | RAG index | `cargo run -p rag_kernel --bin index -- --out rag_index.json` | chunks > 100, determinístico |
 | 8 | RAG query | `cargo run -p rag_kernel --bin query -- "ORM metallic roughness"` | top-1 = doc de ORM |
 | 9 | Nomenclatura | `python3 tools/test_naming_rules.py` | 100% asserts |
-| 10 | W1 lineage | `node --test apps/zforge_node/tests/` | 77 testes |
-| 11 | Workspace completo | `cargo build --workspace --all` | viewport compila (headless ok) |
+| 10 | W1 lineage | `node --test apps/zforge_node/tests/` | ≥1 teste verde — hoje 0 versionados: gate VERMELHO honesto até `tests/` entrar no repo; fora do CI (`--skip 10`) |
+| 11 | Workspace completo | `cargo build --workspace --all` | viewport compila — prova local; fora do CI (`--skip 11`, runner sem libs gráficas) |
 | 12 | Status | harness escreve `panel/status.json` | painel Sandbox+Preview atualizado |
 
 ## Regras do harness
@@ -30,3 +30,9 @@
 - Exit codes: 0 = todos verdes; 1 = qualquer vermelho (falha o pipeline).
 - Artefatos versionáveis: `reports/stress_report.json`, `panel/status.json`,
   `rag_index.json` (regeneráveis — `examples/*.glb` e índices são gitignored).
+
+- CI roda os gates 1–9 via harness (`--skip 10,11`) e publica o
+  `panel/status.json` gerado como artefato. Número de painel sem
+  `status.json` versionado/gerado pelo harness é narrativa, não prova.
+- Gate com 0 testes executados é FAIL, nunca PASS (corrigido 2026-12-17:
+  W1 passava com `node --test` vazio).

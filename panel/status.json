@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17T21:52:33+0000",
+  "all_green": false,
+  "gates": [
+    {
+      "name": "build_core",
+      "ok": true,
+      "detail": "cargo build"
+    },
+    {
+      "name": "cargo_test",
+      "ok": true,
+      "detail": "26 passed / 0 failed",
+      "passed": 26,
+      "failed": 0
+    },
+    {
+      "name": "shader_gate_desktop",
+      "ok": true,
+      "detail": "2/2 shaders dentro do orçamento"
+    },
+    {
+      "name": "shader_gate_mobile",
+      "ok": true,
+      "detail": "2/2 shaders dentro do orçamento"
+    },
+    {
+      "name": "smoke_e2e",
+      "ok": true,
+      "detail": "14 checks",
+      "checks": 14
+    },
+    {
+      "name": "stress_release",
+      "ok": true,
+      "detail": "99856 verts, 198450 tris, 340 MB/s",
+      "stress": {
+        "profile": "release",
+        "s1_wide_dag": {
+          "build_ms": 0.9255589999999999,
+          "cold_ms": 254.171957,
+          "nodes": 2501
+        },
+        "s2_cache_hit": {
+          "cold_ms": 254.171957,
+          "hot_ms": 59.933723,
+          "speedup_x": 4.240883834298096
+        },
+        "s3_big_mesh": {
+          "decode_ms": 6.421297,
+          "encode_ms": 10.000008,
+          "glb_bytes": 5577736,
+          "positions_fnv1a": "0x8b2b87d22429dd9d",
+          "throughput_mb_s": 339.66460034692733,
+          "tris": 198450,
+          "verts": 99856
+        },
+        "s4_lods": {
+          "levels": [
+            {
+              "name": "SM_GridStress_LOD0",
+              "optimize_ms": 31.687254,
+              "ratio": 1.0,
+              "tris": 198450,
+              "verts": 99856
+            },
+            {
+              "name": "SM_GridStress_LOD1",
+              "optimize_ms": 12.338075,
+              "ratio": 0.5,
+              "tris": 98568,
+              "verts": 49729
+            },
+            {
+              "name": "SM_GridStress_LOD2",
+              "optimize_ms": 6.193454999999999,
+              "ratio": 0.25,
+              "tris": 49298,
+              "verts": 24964
+            },
+            {
+              "name": "SM_GridStress_LOD3",
+              "optimize_ms": 3.015906,
+              "ratio": 0.12,
+              "tris": 23762,
+              "verts": 12100
+            }
+          ],
+          "lod_ms": 70.06373500000001
+        },
+        "s5_determinism": {
+          "json_bytes": 551913,
+          "ms": 3.53829
+        },
+        "summary": {
+          "all_sections_pass": true,
+          "dag_nodes": 2501,
+          "mesh_tris": 198450,
+          "mesh_verts": 99856
+        },
+        "tool": "forge3d-stress"
+      },
+      "lods": [
+        {
+          "name": "SM_GridStress_LOD0",
+          "tris": 198450
+        },
+        {
+          "name": "SM_GridStress_LOD1",
+          "tris": 98568
+        },
+        {
+          "name": "SM_GridStress_LOD2",
+          "tris": 49298
+        },
+        {
+          "name": "SM_GridStress_LOD3",
+          "tris": 23762
+        }
+      ]
+    },
+    {
+      "name": "rag_index",
+      "ok": true,
+      "detail": "160 chunks / 27 arquivos",
+      "chunks": 160,
+      "files": 27
+    },
+    {
+      "name": "rag_query",
+      "ok": true,
+      "detail": "top-1: crates/shader_gate/Cargo.toml",
+      "hits": [
+        {
+          "rank": "1",
+          "score": "0.5030",
+          "path": "crates/shader_gate/Cargo.toml",
+          "heading": "crates/shader_gate/Cargo.toml"
+        },
+        {
+          "rank": "2",
+          "score": "0.4334",
+          "path": "crates/shader_gate/src/lib.rs",
+          "heading": "crates/shader_gate/src/lib.rs"
+        },
+        {
+          "rank": "3",
+          "score": "0.3690",
+          "path": "crates/shader_gate/src/lib.rs",
+          "heading": "crates/shader_gate/src/lib.rs"
+        },
+        {
+          "rank": "4",
+          "score": "0.3406",
+          "path": "crates/glb_export/src/bin/forge_barrel.rs",
+          "heading": "crates/glb_export/src/bin/forge_barrel.rs"
+        },
+        {
+          "rank": "5",
+          "score": "0.3383",
+          "path": "hardwriten/conventions.md",
+          "heading": "GLB gerado pelo Forge3D (contrato de arquivo)"
+        }
+      ]
+    },
+    {
+      "name": "naming_rules",
+      "ok": true,
+      "detail": "21 asserts"
+    },
+    {
+      "name": "w1_zforge_node",
+      "ok": false,
+      "detail": "0 testes Node (W1)"
+    },
+    {
+      "name": "workspace_full",
+      "ok": true,
+      "detail": "viewport_wgpu compila (eframe 0.38 + wgpu 30)"
+    }
+  ],
+  "meta": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "node": "v24.22.1"
+  }
+}
