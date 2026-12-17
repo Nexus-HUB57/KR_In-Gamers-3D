@@ -1,7 +1,8 @@
 # Convenções Hard-Written (contratos de pipeline)
 
-Regras fixas de asset do ecossistema In-Games — aplicadas por
-`tools/blender_batch_export.py`, `tools/test_naming_rules.py` e pelos
+Regras fixas de asset do ecossistema In-Games — aplicadas pelo caminho
+**nativo** `crates/glb_export` (padrão, sem atravessadores),
+`tools/test_naming_rules.py` e pelos
 testes Rust (nomenclatura duplicada proposital nos dois lados do gate: um
 lado valida o que o outro exporta).
 
@@ -30,7 +31,10 @@ lado valida o que o outro exporta).
 9. Unreal — prefixos: `UCX_<NomeDaMalha>_<NN>` (colisor), `SM_` (estática),
    `SK_` (esquelética).
 10. LODs: `<Asset>_LOD0..LOD3` (razões 1.0/0.5/0.25/0.12, orçamento por
-    gênero — BR mobile: hero props 5–10k tris no LOD0).
+    gênero — teto provado no moto g(100): **hero props ≤2.000 tris no
+    LOD0**, 1 material, textura ≤512²; o barril forjado do CIGKV
+    (1.592 tris) é a referência. Orçamentos acima disso exigem prova
+    de FPS no G100 antes de virar convenção).
 11. Animações em loop: nome com `loop`/`cycle` **sem hífen** (Godot).
 
 ## Serialização (Git-friendly)
@@ -46,3 +50,9 @@ lado valida o que o outro exporta).
 15. `asset.generator = "forge3d-glb-export"`; `asset.version = "2.0"`.
 16. Malhas vazias, índices fora do intervalo e contagens divergentes de
     atributos = **erro de export** (nunca arquivo inválido silencioso).
+
+17. **Caminho nativo é o padrão**: asset novo nasce no Forge3D
+    (`dag_core` → `glb_export` → `.glb` determinístico). Ferramenta
+    externa (ex.: Blender, `tools/blender_batch_export.py`) é **legado/
+    atravessador**: só para importar acervo antigo, nunca como etapa
+    obrigatória do pipeline.

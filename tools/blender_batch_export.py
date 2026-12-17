@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Blender batch export + validação de contratos de asset (Forge3D).
+"""LEGADO/ATRAVESSADOR — Blender batch export (Forge3D).
+
+O caminho padrão e nativo é crates/glb_export (sem ferramenta externa).
+Este script existe só para importar acervo antigo em .blend; asset novo
+não deve depender dele. Ver hardwriten/conventions.md regra 17.
+
 
 Executar em modo headless:
 
