@@ -1,0 +1,15 @@
+name: Forge3D gates
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Gate 1-2 build + testes (default-members)
+        run: cargo test
+      - name: Gate 9 nomenclatura (sem Blender)
+        run: python3 tools/test_naming_rules.py
