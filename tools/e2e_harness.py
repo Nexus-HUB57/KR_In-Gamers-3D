@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--skip", default="",
                     help="gates a pular, declarados no status (ex.: 10,11 no CI)")
     args = ap.parse_args()
+    global SKIP
     SKIP = {int(x) for x in args.skip.split(",") if x.strip()}
 
     gates = []
