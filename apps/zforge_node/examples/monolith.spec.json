@@ -1,0 +1,49 @@
+{
+  "$schema": "zforge3d/assetspec-1",
+  "name": "Monolito de Obsidiana",
+  "author": "gcodegames",
+  "tags": ["priadus", "relic", "obsidian", "pbr-textures"],
+  "seed": 4711,
+  "parts": [
+    { "id": "root", "shape": { "type": "pivot" } },
+
+    { "id": "core", "parent": "root",
+      "shape": { "type": "sphere", "r": 1.4, "widthSeg": 24, "heightSeg": 16 },
+      "modifiers": [
+        { "type": "subdivide", "times": 1 },
+        { "type": "displace", "amp": 0.3, "freq": 1.1, "octaves": 5 },
+        { "type": "smooth", "iterations": 1, "lambda": 0.35 }
+      ],
+      "material": {
+        "preset": "obsidian",
+        "maps": {
+          "baseColor": "textures/obsidian_baseColor.png",
+          "orm": "textures/obsidian_orm.png",
+          "normal": "textures/obsidian_normal.png"
+        }
+      } },
+
+    { "id": "ring", "parent": "root", "shape": { "type": "pivot" },
+      "transform": { "position": [0, 1.1, 0], "rotation": [0.35, 0, 0] } },
+
+    { "id": "shard", "parent": "ring",
+      "shape": { "type": "sphere", "r": 0.3, "widthSeg": 12, "heightSeg": 8 },
+      "transform": { "position": [0, 0.4, 0], "rotation": [0, 0, 0.4] },
+      "modifiers": [ { "type": "displace", "amp": 0.1, "freq": 2.5, "octaves": 4 } ],
+      "material": {
+        "preset": "obsidian",
+        "maps": {
+          "baseColor": "textures/obsidian_baseColor.png",
+          "orm": "textures/obsidian_orm.png",
+          "normal": "textures/obsidian_normal.png"
+        }
+      },
+      "repeat": { "count": 3, "radius": 2.4 } }
+  ],
+  "anims": [
+    { "name": "orbit", "duration": 8,
+      "channels": [
+        { "target": "ring", "axis": "y", "mode": "loop", "rest": 0, "amp": 1 }
+      ] }
+  ]
+}
