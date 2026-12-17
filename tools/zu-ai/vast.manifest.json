@@ -1,0 +1,190 @@
+{
+  "$schema": "zforge3d/vast-manifest-2",
+  "id": "kr-in-gamers-3d",
+  "name": "KR In-Gamers 3D — Forge3D (plataforma própria de modelagem 3D)",
+  "description": "Manifest VAST da zu-ai: clone sob demanda dos 3 núcleos orquestrados (epicgames + meshy + godotengine), libs de referência permissivas e a própria plataforma Forge3D como ferramenta nº 1 da cadeia.",
+  "generated_by": "Nexus-HUB57",
+  "defaults": {
+    "clone_dir": "ai-tools",
+    "clone_depth": 1,
+    "single_branch": true
+  },
+  "tools": [
+    {
+      "id": "forge3d-monorepo",
+      "name": "Forge3D (KR In-Gamers 3D) — plataforma nativa Rust+WebGPU",
+      "category": "3d-platform",
+      "source": "https://github.com/Nexus-HUB57/KR_In-Gamers-3D.git",
+      "license": "MIT",
+      "role": "Ferramenta nº 1 da cadeia: kernel DAG, glTF 2.0 + LODs, shader gate, viewport PBR, RAG",
+      "commands": {
+        "build": "cargo build --workspace --all",
+        "test": "cargo test",
+        "shader": "cargo run --release -p shader_gate -- shaders --profile=mobile",
+        "smoke": "cargo run --release -p glb_export --bin smoke -- --out examples",
+        "stress": "cargo run --release -p glb_export --bin stress -- --out reports/stress_report.json",
+        "harness": "python3 tools/e2e_harness.py --out panel/status.json",
+        "viewport": "cargo run -p viewport_wgpu"
+      }
+    },
+    {
+      "id": "nucleo-epicgames",
+      "name": "epicgames (Unreal Engine) — Núcleo 1: padrões de produção",
+      "category": "tri-nuclear",
+      "source": "https://github.com/epicgames",
+      "role": "RE de convenções: UCX_<Malha>_NN, SM_/SK_, LOD Picker, ORM packed, FBX flow, Nanite como consumidor",
+      "clone": false,
+      "notes": "Organização de referência — RE contextualizada em blueprint/07; sem clone em massa (repositórios gigantes)."
+    },
+    {
+      "id": "nucleo-meshy",
+      "name": "meshy.ai — Núcleo 2: generativa imagem→asset",
+      "category": "tri-nuclear",
+      "source": "https://www.meshy.ai",
+      "role": "RE do fluxo público image-to-3D: malha bruta → retopo → UV → bake PBR; provedor pluggável do adapter assíncrono",
+      "clone": false,
+      "notes": "Endpoint comercial — integrado via trait GenProvider (blueprint/05), não via git."
+    },
+    {
+      "id": "nucleo-godot",
+      "name": "godotengine/godot — Núcleo 3: runtime aberto de referência",
+      "category": "tri-nuclear",
+      "source": "https://github.com/godotengine/godot.git",
+      "license": "MIT",
+      "role": "Importer glTF 2.0 (sem Draco, +Y up), sufixos de colisão/nav, LOD automático — contratos espelhados no validador",
+      "clone_depth": 1
+    },
+    {
+      "id": "godot-demo-projects",
+      "name": "godotengine/godot-demo-projects — corpus de shaders",
+      "category": "reference",
+      "source": "https://github.com/godotengine/godot-demo-projects.git",
+      "license": "CC0-1.0",
+      "role": "Exemplos oficiais de shaders espaciais/pós-processamento — corpus de testes do shader_gate (W3)"
+    },
+    {
+      "id": "jolt-physics",
+      "name": "jrouwe/JoltPhysics",
+      "category": "physics",
+      "source": "https://github.com/jrouwe/JoltPhysics.git",
+      "license": "MIT",
+      "role": "Corpos rígidos determinísticos multicore (referência de produção: Horizon, Death Stranding 2) — BR servidor dedicado"
+    },
+    {
+      "id": "box2d",
+      "name": "erincatto/box2d (+ box2d-lite)",
+      "category": "physics",
+      "source": "https://github.com/erincatto/box2d.git",
+      "license": "MIT",
+      "role": "Motor 2D de referência; box2d-lite como base enxuta de estudo de integradores/restrições"
+    },
+    {
+      "id": "hunyuan3d-2",
+      "name": "Tencent-Hunyuan/Hunyuan3D-2 (DiT + Paint)",
+      "category": "ai3d",
+      "source": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git",
+      "role": "Geração de geometria (flow-based diffusion transformer) + síntese de textura em alta resolução — provedor GenProvider"
+    },
+    {
+      "id": "triposr",
+      "name": "VAST-AI-Research/TripoSR",
+      "category": "ai3d",
+      "source": "https://github.com/VAST-AI-Research/TripoSR.git",
+      "role": "Reconstrução 3D feedforward de imagem única (<0,5s em A100) — prototipagem rápida de props"
+    },
+    {
+      "id": "triposg",
+      "name": "VAST-AI-Research/TripoSG",
+      "category": "ai3d",
+      "source": "https://github.com/VAST-AI-Research/TripoSG.git",
+      "role": "Malhas de alta fidelidade via rectified flow — preserva arestas vivas e detalhes finos"
+    },
+    {
+      "id": "trellis",
+      "name": "microsoft/TRELLIS",
+      "category": "ai3d",
+      "source": "https://github.com/microsoft/TRELLIS.git",
+      "role": "Arquitetura aberta de geração de ativos 3D (base de pesquisa de pipelines de síntese geométrica)"
+    },
+    {
+      "id": "meshoptimizer",
+      "name": "zeux/meshoptimizer (crate meshopt 0.7)",
+      "category": "graphics",
+      "source": "https://github.com/zeux/meshoptimizer.git",
+      "license": "MIT",
+      "role": "INTEGRADO: simplify_sloppy (LODs) + optimize_vertex_cache/fetch + gltfpack + clusterlod — já no glb_export"
+    },
+    {
+      "id": "xatlas",
+      "name": "jpcy/xatlas",
+      "category": "graphics",
+      "source": "https://github.com/jpcy/xatlas.git",
+      "license": "MIT",
+      "role": "Parametrização/empacotamento de atlas UV (W3): lightmaps e pintura"
+    },
+    {
+      "id": "manifold",
+      "name": "elalish/manifold (+ bindings manifold-csg)",
+      "category": "geometry",
+      "source": "https://github.com/elalish/manifold.git",
+      "role": "CSG topologicamente válido — booleanas exatas do W4"
+    },
+    {
+      "id": "truck-cad",
+      "name": "ricosjp/truck (+ cadcore/cadr)",
+      "category": "geometry",
+      "source": "https://github.com/ricosjp/truck.git",
+      "license": "Apache-2.0",
+      "role": "Kernel B-rep/NURBS em Rust (W4): modelo exato e STEP"
+    },
+    {
+      "id": "gltf-rs",
+      "name": "gltf-rs/gltf",
+      "category": "io",
+      "source": "https://github.com/gltf-rs/gltf.git",
+      "license": "MIT OR Apache-2.0",
+      "role": "INTEGRADO (dev-dep): cross-validation de accessors contra o decode_glb"
+    },
+    {
+      "id": "egui",
+      "name": "emilk/egui (+ eframe/egui-wgpu)",
+      "category": "ui",
+      "source": "https://github.com/emilk/egui.git",
+      "license": "MIT OR Apache-2.0",
+      "role": "INTEGRADO: painel do viewport (sliders DAG/ORM em tempo real)"
+    },
+    {
+      "id": "blender-godot-pipeline",
+      "name": "indiedevcasts/blender-godot-pipeline",
+      "category": "pipeline",
+      "source": "https://github.com/indiedevcasts/blender-godot-pipeline.git",
+      "role": "Add-on Blender↔Godot: colisores automáticos e reimportação glTF — referência de UX do validador"
+    },
+    {
+      "id": "polyhaven",
+      "name": "Poly Haven (corpus PBR CC0)",
+      "category": "corpus",
+      "source": "https://polyhaven.com",
+      "role": "HDRIs e texturas PBR CC0 — calibração do IBL/presets (corpus de validação, não dependência)"
+    },
+    {
+      "id": "sketchfab-pbr",
+      "name": "Sketchfab (corpus PBR CC)",
+      "category": "corpus",
+      "source": "https://sketchfab.com/features/pbr",
+      "role": "Assets rotulados CC para round-trip em escala (fuzzer W3)"
+    },
+    {
+      "id": "zforge3d-w1",
+      "name": "ZFORGE 3D (W1, Node.js) — linhagem do Forge3D",
+      "category": "legacy",
+      "source": "local: apps/zforge_node",
+      "role": "Kernel + 19 presets PBR + texturizer PNG/ORM + animação + MCP (8 tools) + RAG 384d + 77 testes",
+      "commands": {
+        "test": "node --test apps/zforge_node/tests/",
+        "cli": "node apps/zforge_node/src/cli.js presets",
+        "mcp": "node apps/zforge_node/src/cli.js mcp"
+      }
+    }
+  ]
+}
