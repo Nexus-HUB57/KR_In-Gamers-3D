@@ -1,0 +1,58 @@
+{
+  "$schema": "zforge3d/assetspec-1",
+  "name": "Priadus Snaptrap",
+  "author": "gcodegames",
+  "tags": ["priadus", "flora", "carnivora", "T08", "khaaos-run"],
+  "seed": 8742,
+  "parts": [
+    { "id": "root", "shape": { "type": "pivot" } },
+
+    { "id": "leaf", "parent": "root",
+      "shape": { "type": "cylinder", "rTop": 0.02, "rBot": 0.05, "h": 0.8, "radial": 5 },
+      "transform": { "position": [0, 0.35, 0], "rotation": [1.05, 0, 0] },
+      "material": { "preset": "vine" },
+      "repeat": { "count": 5, "radius": 0.3 } },
+
+    { "id": "stem", "parent": "root",
+      "shape": { "type": "cylinder", "rTop": 0.06, "rBot": 0.1, "h": 0.55, "radial": 6 },
+      "transform": { "position": [0, 0.3, 0] },
+      "material": { "preset": "swampRoot" } },
+
+    { "id": "head", "parent": "root", "shape": { "type": "pivot" },
+      "transform": { "position": [0, 0.72, 0] } },
+
+    { "id": "jawTop", "parent": "head",
+      "shape": { "type": "sphere", "r": 0.22, "widthSeg": 8, "heightSeg": 6 },
+      "transform": { "rotation": [0.55, 0, 0], "scale": [1, 0.55, 1] },
+      "material": { "preset": "moss" } },
+
+    { "id": "jawBot", "parent": "head",
+      "shape": { "type": "sphere", "r": 0.22, "widthSeg": 8, "heightSeg": 6 },
+      "transform": { "rotation": [-0.55, 0, 0], "scale": [1, 0.55, 1] },
+      "material": { "preset": "moss" } },
+
+    { "id": "toothTop", "parent": "jawTop",
+      "shape": { "type": "cone", "r": 0.035, "h": 0.16, "radial": 4 },
+      "transform": { "position": [0, 0.09, 0], "rotation": [2.8, 0, 0], "scale": [1, 1.8, 1] },
+      "material": { "preset": "acid" },
+      "repeat": { "count": 7, "radius": 0.17 } },
+
+    { "id": "toothBot", "parent": "jawBot",
+      "shape": { "type": "cone", "r": 0.035, "h": 0.16, "radial": 4 },
+      "transform": { "position": [0, -0.09, 0], "rotation": [0.3, 0, 0], "scale": [1, 1.8, 1] },
+      "material": { "preset": "acid" },
+      "repeat": { "count": 7, "radius": 0.17 } },
+
+    { "id": "lure", "parent": "head",
+      "shape": { "type": "sphere", "r": 0.11, "widthSeg": 8, "heightSeg": 6 },
+      "transform": { "position": [0, 0.12, 0] },
+      "material": { "preset": "acid", "emissiveStrength": 2.2 } }
+  ],
+  "anims": [
+    { "name": "bite", "duration": 3.3,
+      "channels": [
+        { "target": "jawTop", "axis": "x", "mode": "pulse", "rest": 0.55, "amp": 0.55, "freqHz": 0.3024, "phase": 0 },
+        { "target": "jawBot", "axis": "x", "mode": "pulse", "rest": -0.55, "amp": -0.55, "freqHz": 0.3024, "phase": 0 }
+      ] }
+  ]
+}
