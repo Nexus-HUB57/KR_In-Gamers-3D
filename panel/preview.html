@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Forge3D — Preview Vivo (F1)</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:system-ui,sans-serif;background:#10151c;color:#e8eef4;overflow:hidden}
+  header{position:fixed;inset:0 0 auto 0;padding:10px 12px;background:rgba(16,21,28,.88);z-index:3}
+  h1{font-size:16px;letter-spacing:.04em}
+  h1 small{display:block;font-size:11px;color:#9fb3c8;font-weight:400;margin-top:2px}
+  nav{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  button{background:#1d2836;color:#e8eef4;border:1px solid #35506e;border-radius:999px;padding:8px 14px;font-size:14px;touch-action:manipulation}
+  button.on{background:#c8501e;border-color:#c8501e;color:#fff}
+  #gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+  #hud{position:fixed;left:10px;right:10px;bottom:10px;background:rgba(16,21,28,.9);border:1px solid #35506e;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;z-index:3}
+  #hud b{color:#ffb37a}
+  .ok{color:#7ee787}.bad{color:#ff7b72}
+  #hint{position:fixed;right:10px;top:118px;font-size:11px;color:#cfe0ef;background:rgba(16,21,28,.65);padding:4px 8px;border-radius:8px;z-index:3}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<header>
+  <h1>Forge3D — Preview Vivo <small>F1 · assets forjados, sem atravessador · luz de dia claro do CIGKV · escala humana 1,80 m</small></h1>
+  <nav id="assets"></nav>
+  <nav>
+    <button id="lod">LOD0</button>
+    <button id="wire">Wireframe</button>
+    <button id="human" class="on">Escala humana</button>
+  </nav>
+</header>
+<div id="hint">arrastar gira · pinça/roda aproxima</div>
+<div id="hud">Carregando asset forjado…</div>
+<script>
+'use strict';
+/* Preview vivo F1: parser GLB + WebGL proprios da Forge.
+   Nenhuma biblioteca, CDN ou servico externo: o julgamento e nosso. */
+const ASSETS=[
+  {id:'barril', nome:'Barril CIGKV', url:'../assets/SM_Barril_CIGKV.glb'},
+  {id:'tanque', nome:'Tanque CIGKV', url:'../assets/SM_Tanque_CIGKV.glb'},
+  {id:'hummer', nome:'Hummer CIGKV', url:'../assets/SM_Hummer_CIGKV.glb'},
+];
+const GATE={tris:2000, materiais:1, textura:512};
+const canvas=document.getElementById('gl'), hud=document.getElementById('hud');
+const gl=canvas.getContext('webgl',{antialias:true});
+if(!gl){hud.textContent='WebGL indisponivel neste aparelho.';throw new Error('sem webgl');}
+
+function parseGLB(buf){
+  const dv=new DataView(buf);
+  if(dv.getUint32(0,true)!==0x46546C67) throw new Error('nao e GLB');
+  let off=12,json=null,bin=null;
+  while(off<buf.byteLength){
+    const len=dv.getUint32(off,true),type=dv.getUint32(off+4,true);
+    const chunk=buf.slice(off+8,off+8+len);
+    if(type===0x4E4F534A) json=JSON.parse(new TextDecoder().decode(chunk));
+    if(type===0x004E4942) bin=chunk;
+    off+=8+len;
+  }
+  if(!json||!bin) throw new Error('GLB incompleto');
+  return {json,bin};
+}
+function accessor(g,i){
+  const a=g.json.accessors[i],v=g.json.bufferViews[a.bufferView];
+  const comp={5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array}[a.componentType];
+  const n={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type];
+  const start=(v.byteOffset||0)+(a.byteOffset||0);
+  if(v.byteStride&&v.byteStride!==comp.BYTES_PER_ELEMENT*n){
+    const out=new comp(a.count*n),src=new comp(g.bin,start);
+    const stride=v.byteStride/comp.BYTES_PER_ELEMENT;
+    for(let k=0;k<a.count;k++)for(let c=0;c<n;c++)out[k*n+c]=src[k*stride+c];
+    return {data:out,count:a.count,min:a.min,max:a.max};
+  }
+  return {data:new comp(g.bin,start,a.count*n),count:a.count,min:a.min,max:a.max};
+}
+function medir(g){
+  const lods=g.json.meshes.map(m=>{
+    let tris=0;for(const p of m.primitives)tris+=g.json.accessors[p.indices].count/3;
+    const pos=g.json.accessors[m.primitives[0].attributes.POSITION];
+    return {tris,min:pos.min,max:pos.max};
+  });
+  return {lods,materiais:(g.json.materials||[]).length,imagens:(g.json.images||[]).length};
+}
+function gate(m,texPx){
+  const checks=[
+    ['tris LOD0 '+m.lods[0].tris+' ≤ '+GATE.tris,m.lods[0].tris<=GATE.tris],
+    ['materiais '+m.materiais+' = '+GATE.materiais,m.materiais===GATE.materiais],
+    ['textura '+texPx+'px ≤ '+GATE.textura+'px',texPx<=GATE.textura],
+    ['pivo na base (y≈0)',Math.abs(m.lods[0].min[1])<0.05],
+    ['LOD monotona',m.lods.every((l,i)=>i===0||l.tris<m.lods[i-1].tris)],
+  ];
+  return {checks,ok:checks.every(c=>c[1])};
+}
+
+const VS='attribute vec3 p;attribute vec3 n;attribute vec2 uv;uniform mat4 mvp;uniform mat4 nm;varying vec3 vn;varying vec2 vuv;void main(){vn=normalize((nm*vec4(n,0.)).xyz);vuv=uv;gl_Position=mvp*vec4(p,1.);}';
+const FS='precision mediump float;varying vec3 vn;varying vec2 vuv;uniform sampler2D tex;uniform float wire;void main(){vec3 base=texture2D(tex,vuv).rgb;vec3 sol=normalize(vec3(.45,.85,.35));float dif=max(dot(normalize(vn),sol),0.);vec3 c=base*(.38+.72*dif)+base*vec3(.10,.13,.18);if(wire>.5)c=vec3(1.,.62,.25);gl_FragColor=vec4(c,1.);}';
+function shader(t,s){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);
+  if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));return h;}
+const prog=gl.createProgram();
+gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);gl.useProgram(prog);
+const A={p:gl.getAttribLocation(prog,'p'),n:gl.getAttribLocation(prog,'n'),uv:gl.getAttribLocation(prog,'uv')};
+const U={mvp:gl.getUniformLocation(prog,'mvp'),nm:gl.getUniformLocation(prog,'nm'),
+         tex:gl.getUniformLocation(prog,'tex'),wire:gl.getUniformLocation(prog,'wire')};
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+
+function buffer(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b;}
+function subir(g,lod){
+  const prim=g.json.meshes[lod].primitives[0];
+  const pos=accessor(g,prim.attributes.POSITION),nor=accessor(g,prim.attributes.NORMAL),
+        uv=accessor(g,prim.attributes.TEXCOORD_0),idx=accessor(g,prim.indices);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+  const idxData=idx.data instanceof Uint32Array?idx.data:new Uint32Array(idx.data);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idxData,gl.STATIC_DRAW);
+  return {pb:buffer(pos.data),nb:buffer(nor.data),ub:buffer(uv.data),ib,
+          count:idx.count,min:pos.min,max:pos.max};
+}
+function textura(g){
+  return new Promise((res,rej)=>{
+    const img=g.json.images&&g.json.images[0];
+    if(!img||img.bufferView===undefined)return res({tex:null,px:0});
+    const v=g.json.bufferViews[img.bufferView];
+    const blob=new Blob([new Uint8Array(g.bin,v.byteOffset||0,v.byteLength)],{type:img.mimeType||'image/png'});
+    const el=new Image();
+    el.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,el);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.generateMipmap(gl.TEXTURE_2D);URL.revokeObjectURL(el.src);
+      res({tex:t,px:Math.max(el.naturalWidth,el.naturalHeight)});};
+    el.onerror=rej;el.src=URL.createObjectURL(blob);
+  });
+}
+/* silhueta humana 1,80 m: caixa simples ao lado do asset */
+function humano(){
+  const h=1.8,w=.24,d=.14,x=0;
+  const v=[[-w,0,-d],[w,0,-d],[w,h,-d],[-w,h,-d],[-w,0,d],[w,0,d],[w,h,d],[-w,h,d]];
+  const f=[[0,1,2,0,2,3],[5,4,7,5,7,6],[4,0,3,4,3,7],[1,5,6,1,6,2],[3,2,6,3,6,7]];
+  const pos=[],nor=[],uv=[];
+  for(const face of f)for(const i of face){pos.push(v[i][0]+x,v[i][1],v[i][2]);nor.push(0,0,1);uv.push(0,0);}
+  return {pb:buffer(new Float32Array(pos)),nb:buffer(new Float32Array(nor)),
+          ub:buffer(new Float32Array(uv)),count:pos.length/3,plain:true};
+}
+const humanMesh=humano();
+
+function mat4(){return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]);}
+function mul(a,b){const o=mat4();for(let c=0;c<4;c++)for(let r=0;r<4;r++){
+  o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];}return o;}
+function persp(fov,asp,n,f){const t=1/Math.tan(fov/2),o=new Float32Array(16);
+  o[0]=t/asp;o[5]=t;o[10]=(f+n)/(n-f);o[11]=-1;o[14]=2*f*n/(n-f);return o;}
+function trans(x,y,z){const o=mat4();o[12]=x;o[13]=y;o[14]=z;return o;}
+function rotX(a){const o=mat4(),c=Math.cos(a),s=Math.sin(a);o[5]=c;o[6]=s;o[9]=-s;o[10]=c;return o;}
+function rotY(a){const o=mat4(),c=Math.cos(a),s=Math.sin(a);o[0]=c;o[2]=-s;o[8]=s;o[10]=c;return o;}
+
+let atual=null,glb=null,medida=null,tex=null,lod=0,wire=false,showHuman=true;
+let yaw=.7,pitch=.32,dist=8,centro=[0,.5,0],raio=2;
+async function carregar(asset){
+  hud.textContent='Carregando '+asset.nome+'…';
+  const r=await fetch(asset.url);
+  if(!r.ok)throw new Error('HTTP '+r.status+' em '+asset.url);
+  glb=parseGLB(await r.arrayBuffer());
+  medida=medir(glb);
+  const t=await textura(glb);tex=t.tex;
+  lod=0;atual=subir(glb,0);
+  const mn=medida.lods[0].min,mx=medida.lods[0].max;
+  centro=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2];
+  raio=Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]);
+  dist=raio*2.1+1.5;
+  document.getElementById('lod').textContent='LOD0 · '+medida.lods[0].tris+' tris';
+  const g=gate(medida,t.px);
+  const dim=[0,1,2].map(i=>(mx[i]-mn[i]).toFixed(2)).join(' × ');
+  hud.innerHTML='<b>'+asset.nome+'</b> · '+dim+' m · LODs '+
+    medida.lods.map(l=>l.tris).join(' / ')+' tris<br>Gate G100: '+
+    g.checks.map(c=>'<span class="'+(c[1]?'ok':'bad')+'">'+(c[1]?'✓':'✗')+' '+c[0]+'</span>').join(' · ')+
+    '<br><b class="'+(g.ok?'ok':'bad')+'">'+(g.ok?'APROVADO no teto G100':'FORA do teto G100 — nao atravessa')+'</b>';
+  document.querySelectorAll('#assets button').forEach(b=>b.classList.toggle('on',b.dataset.id===asset.id));
+}
+function desenhar(mesh,mvp,wireMode,plain){
+  gl.uniformMatrix4fv(U.mvp,false,mvp);
+  gl.uniformMatrix4fv(U.nm,false,mvp);
+  gl.uniform1f(U.wire,wireMode?1:0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,mesh.pb);gl.enableVertexAttribArray(A.p);gl.vertexAttribPointer(A.p,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,mesh.nb);gl.enableVertexAttribArray(A.n);gl.vertexAttribPointer(A.n,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,mesh.ub);gl.enableVertexAttribArray(A.uv);gl.vertexAttribPointer(A.uv,2,gl.FLOAT,false,0,0);
+  if(mesh.plain||plain){gl.drawArrays(gl.TRIANGLES,0,mesh.count);return;}
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.ib);
+  gl.drawElements(wireMode?gl.LINES:gl.TRIANGLES,mesh.count,gl.UNSIGNED_INT,0);
+}
+function frame(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  const w=innerWidth,h=innerHeight;
+  if(canvas.width!==w*dpr||canvas.height!==h*dpr){canvas.width=w*dpr;canvas.height=h*dpr;}
+  gl.viewport(0,0,canvas.width,canvas.height);
+  /* ceu de dia claro do CIGKV (clima travado) */
+  gl.clearColor(.62,.76,.88,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  if(atual){
+    const proj=persp(.9,w/h,.05,200);
+    const view=mul(trans(0,0,-dist),mul(rotX(pitch),rotY(yaw)));
+    const model=trans(-centro[0],-centro[1],-centro[2]);
+    const mvp=mul(proj,mul(view,model));
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.tex,0);
+    desenhar(atual,mvp,wire,false);
+    if(showHuman){
+      const hx=centro[0]+(medida.lods[0].max[0]-medida.lods[0].min[0])/2+.55;
+      const hm=mul(proj,mul(view,trans(hx-centro[0],-centro[1],-centro[2])));
+      desenhar(humanMesh,hm,false,true);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+let drag=null,pinch=0;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;
+  yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(-.2,Math.min(1.2,pitch+(e.clientY-drag.y)*.008));
+  drag={x:e.clientX,y:e.clientY};});
+canvas.addEventListener('pointerup',()=>drag=null);
+canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(raio*.7,Math.min(raio*6,dist*(1+Math.sign(e.deltaY)*.09)));},{passive:false});
+canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){
+  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  if(pinch)dist=Math.max(raio*.7,Math.min(raio*6,dist*pinch/d));pinch=d;}},{passive:true});
+canvas.addEventListener('touchend',()=>pinch=0);
+
+const nav=document.getElementById('assets');
+for(const a of ASSETS){const b=document.createElement('button');b.textContent=a.nome;b.dataset.id=a.id;
+  b.onclick=()=>carregar(a).catch(e=>hud.innerHTML='<span class="bad">Erro: '+e.message+'</span>');nav.appendChild(b);}
+document.getElementById('lod').onclick=e=>{if(!glb)return;lod=(lod+1)%medida.lods.length;
+  atual=subir(glb,lod);e.target.textContent='LOD'+lod+' · '+medida.lods[lod].tris+' tris';};
+document.getElementById('wire').onclick=e=>{wire=!wire;e.target.classList.toggle('on',wire);};
+document.getElementById('human').onclick=e=>{showHuman=!showHuman;e.target.classList.toggle('on',showHuman);};
+carregar(ASSETS[1]).catch(e=>hud.innerHTML='<span class="bad">Erro: '+e.message+'</span>');
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
