@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-20",
+  "policy": "CC0-first: fontes sem cadastro, sem paywall e genuinamente produzidas por humanos têm prioridade na Forge. Fontes com licença variada exigem verificação por asset antes de entrar em produção.",
+  "assets": [
+    {
+      "name": "Poly Haven",
+      "license": "CC0 (domínio público)",
+      "cc0": true,
+      "no_signup": true,
+      "no_paywall": true,
+      "human_made": true,
+      "url": "https://polyhaven.com",
+      "focus": "HDRIs de alta resolução (até 16K), texturas PBR fotodigitalizadas sem emendas (até 8K+) e modelos 3D hiperrealistas. Produzido por humanos via fotogrametria real, sem IA generativa."
+    },
+    {
+      "name": "Sketchfab",
+      "license": "Variada por modelo (CC + comerciais)",
+      "cc0": false,
+      "url": "https://sketchfab.com",
+      "focus": "Plataforma e loja para visualizar e baixar modelos 3D com materiais PBR (veículos, personagens com rig, armas, cenários e props). Conferir a licença em cada modelo antes do uso."
+    },
+    {
+      "name": "Fab (Epic Games)",
+      "license": "Varia por item (comercial e CC)",
+      "cc0": false,
+      "url": "https://www.fab.com",
+      "focus": "Mercado oficial da Epic Games (absorveu o Quixel Megascans); scans fotogramétricos de alto padrão para motores."
+    },
+    {
+      "name": "AmbientCG",
+      "license": "CC0 (domínio público)",
+      "cc0": true,
+      "no_signup": true,
+      "no_paywall": true,
+      "human_made": true,
+      "url": "https://ambientcg.com",
+      "focus": "Texturas PBR escaneadas, sem cadastro nem paywall."
+    },
+    {
+      "name": "Kenney.nl",
+      "license": "CC0 (domínio público)",
+      "cc0": true,
+      "no_signup": true,
+      "no_paywall": true,
+      "human_made": true,
+      "url": "https://kenney.nl",
+      "focus": "Kits de game assets 3D/2D padronizados para prototipagem rápida."
+    },
+    {
+      "name": "Poly Pizza",
+      "license": "CC0 / CC-BY (por item)",
+      "cc0": true,
+      "url": "https://poly.pizza",
+      "focus": "Acervo estilo Google Poly; ideal para protótipos low-poly."
+    },
+    {
+      "name": "NASA 3D Resources",
+      "license": "Domínio público (governo dos EUA)",
+      "cc0": true,
+      "url": "https://nasa3d.arc.nasa.gov",
+      "focus": "Modelos 3D reais de veículos e equipamentos espaciais."
+    },
+    {
+      "name": "OpenGameArt",
+      "license": "Mista (CC0/CC-BY/CC-BY-SA — conferir por asset)",
+      "cc0": false,
+      "url": "https://opengameart.org",
+      "focus": "Biblioteca comunitária de assets de jogos (modelos, texturas, áudio)."
+    }
+  ]
+}

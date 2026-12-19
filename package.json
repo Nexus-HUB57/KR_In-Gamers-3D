@@ -1,0 +1,18 @@
+{
+  "name": "kr-in-gamers-3d",
+  "version": "1.0.0",
+  "description": "KR In-Gamers 3D — camada Node da Forge: registro das 77 bibliotecas de modelagem 3D, ForgeNet (GPU descentralizada com PoW/FTOK, LoRA+Tor, fullnodes) e camada Agentic nativa (9 orquestradores, canais aleatórios, grafo E2E, força computacional x122, loop perpétuo via GitHub Actions)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test test/forgenet.test.mjs test/agentic.test.mjs",
+    "test:forgenet": "node --test test/forgenet.test.mjs",
+    "test:agentic": "node --test test/agentic.test.mjs",
+    "heartbeat": "node scripts/agentic-heartbeat.mjs",
+    "relay": "node scripts/channel-relay.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
