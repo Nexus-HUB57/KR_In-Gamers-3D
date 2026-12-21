@@ -68,9 +68,9 @@ test('executeGraph: nós independentes executam em paralelo', async () => {
   assert.equal(r.provenance, 'local-native-e2e');
 });
 
-test('grafo orquestrado E2E: 9 nós, 5 níveis, ponte ForgeNet + relay e consenso', async () => {
+test('grafo orquestrado E2E: 10 nós, 6 níveis, cérebro + ponte ForgeNet + relay e consenso', async () => {
   const g = buildOrchestrationGraph();
-  assert.equal(g.nodes.size, 9);
+  assert.equal(g.nodes.size, 10, '9 orquestradores + orx-brain');
   const fakeBlock = (tasks) => ({ index: 1, hash: '0000deadbeef1234', tasks });
   const result = await executeGraph(
     buildOrchestrationGraph(),
@@ -85,8 +85,11 @@ test('grafo orquestrado E2E: 9 nós, 5 níveis, ponte ForgeNet + relay e consens
       mine: fakeBlock,
     }
   );
-  assert.equal(result.levels.length, 5, 'raízes → planner → build/miner → reviewer → arbiter');
+  assert.equal(result.levels.length, 6, 'raízes → cérebro → planner → build/miner → reviewer → arbiter');
   assert.deepEqual(result.levels[0], ['orx-cortex-input', 'orx-limbico', 'orx-relay', 'orx-reptil']);
+  assert.deepEqual(result.levels[1], ['orx-brain'], 'cérebro depende da memória límbica');
+  const brainOut = result.outputs['orx-brain'];
+  assert.equal(brainOut.mode, 'stub', 'sem ctx.brain o cérebro degrada para stub sem quebrar o ciclo');
   const miner = result.outputs['orx-miner'];
   assert.equal(miner.mode, 'forgenet');
   assert.equal(miner.block.tasks, 6, 'planner fatia o prompt de 6 tokens em 6 tarefas');
@@ -94,6 +97,24 @@ test('grafo orquestrado E2E: 9 nós, 5 níveis, ponte ForgeNet + relay e consens
   const arbiter = result.outputs['orx-arbiter'];
   assert.equal(arbiter.decision, 'prossiga');
   assert.equal(arbiter.approvals, 4);
+});
+
+test('grafo orquestrado: com ctx.brain o cérebro injeta conhecimento consolidado sem quebrar o consenso', async () => {
+  const result = await executeGraph(
+    buildOrchestrationGraph(),
+    { prompt: 'cena cc0', rules: [], memories: [] },
+    {
+      workflows: [],
+      brain: { cycle: 3, consolidated: ['lod-chain', 'pbr-metal-rough'], params: { 'lod-chain': { levels: 3 } }, fitness: 0.61, brFit: 0.5 },
+    }
+  );
+  const brainOut = result.outputs['orx-brain'];
+  assert.equal(brainOut.mode, 'native');
+  assert.equal(brainOut.cycle, 3);
+  assert.deepEqual(brainOut.consolidated, ['lod-chain', 'pbr-metal-rough']);
+  assert.equal(brainOut.brFit, 0.5);
+  assert.equal(result.outputs['orx-miner'].mode, 'stub');
+  assert.equal(result.outputs['orx-arbiter'].decision, 'prossiga');
 });
 
 test('grafo orquestrado: sem ctx.mine o miner degrada para stub sem quebrar o ciclo', async () => {

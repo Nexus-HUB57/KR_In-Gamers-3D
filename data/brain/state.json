@@ -1,0 +1,2432 @@
+{
+  "version": 1,
+  "seed": "kr-cerebro-perpetuo",
+  "genre": "battle-royale",
+  "cycle": 1,
+  "ticks": 1,
+  "dayIndex": 20808,
+  "lastExploreDay": 20808,
+  "fitness": 0.842857,
+  "config": {
+    "decay": 0.985,
+    "confirmBoost": 1.12,
+    "weaken": 0.9,
+    "exploreFraction": 0.4
+  },
+  "params": {
+    "poisson-reconstruction": {
+      "depth": 10,
+      "samples": 1.5
+    },
+    "pbr-metal-rough": {
+      "metallic": 0.8,
+      "roughness": 0.35
+    },
+    "nerf-gaussian-splatting": {
+      "iters": 30000,
+      "splatsM": 2
+    },
+    "bake-texture-transfer": {
+      "resolution": 2048
+    },
+    "skinning-rig": {
+      "bones": 70,
+      "maxInfluences": 4
+    },
+    "collision-convex-decomp": {
+      "hullVerts": 16
+    },
+    "uv-atlas-packing": {
+      "margin": 4,
+      "maxTexPx": 2048
+    },
+    "retarget-animation": {
+      "fps": 30,
+      "frames": 24
+    },
+    "foliage-instancing": {
+      "density": 0.6,
+      "drawDistance": 250
+    },
+    "trim-sheet-texturing": {
+      "tiles": 8
+    },
+    "decimate-lowpoly": {
+      "targetTris": 12000
+    },
+    "world-streaming": {
+      "cells": 64,
+      "budgetMB": 256
+    },
+    "terrain-sculpt-erosion": {
+      "resolution": 1024,
+      "erosionIters": 40
+    },
+    "hdri-lighting": {
+      "intensity": 1,
+      "rotYDeg": 180
+    }
+  },
+  "consolidated": [
+    {
+      "id": "poisson-reconstruction",
+      "score": 15.0705
+    },
+    {
+      "id": "pbr-metal-rough",
+      "score": 11.9579
+    },
+    {
+      "id": "nerf-gaussian-splatting",
+      "score": 8.9241
+    },
+    {
+      "id": "bake-texture-transfer",
+      "score": 8.471
+    },
+    {
+      "id": "skinning-rig",
+      "score": 7.0132
+    },
+    {
+      "id": "collision-convex-decomp",
+      "score": 5.9297
+    },
+    {
+      "id": "uv-atlas-packing",
+      "score": 4.925
+    },
+    {
+      "id": "retarget-animation",
+      "score": 3.94
+    },
+    {
+      "id": "foliage-instancing",
+      "score": 3.0732
+    },
+    {
+      "id": "trim-sheet-texturing",
+      "score": 2.2064
+    },
+    {
+      "id": "decimate-lowpoly",
+      "score": 2.0882
+    },
+    {
+      "id": "world-streaming",
+      "score": 2.0882
+    },
+    {
+      "id": "terrain-sculpt-erosion",
+      "score": 1.9897
+    },
+    {
+      "id": "hdri-lighting",
+      "score": 1.97
+    }
+  ],
+  "refs": [
+    {
+      "id": "godot-engine",
+      "name": "Godot Engine",
+      "url": "https://godotengine.org",
+      "category": "motores-runtime",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Motor 2D/3D FOSS completo (nós, GDScript, editor integrado), base recomendada para indie sem orçamento.",
+      "tokens": 18,
+      "algos": [],
+      "confidence": 0.5208828997891396,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "unreal-engine",
+      "name": "Unreal Engine",
+      "url": "https://www.unrealengine.com",
+      "category": "motores-runtime",
+      "license": "Proprietária (grátis até US$ 1M de receita; conferir termos vigentes)",
+      "type": "biblioteca",
+      "focus": "Motor AAA com Nanite/Lumen; padrão de estúdios e opção para indie acima do limite de receita.",
+      "tokens": 20,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "unity",
+      "name": "Unity",
+      "url": "https://unity.com",
+      "category": "motores-runtime",
+      "license": "Proprietária (grátis abaixo do limite de receita atual)",
+      "type": "biblioteca",
+      "focus": "Motor líder em mobile/XR, pipelines URP/HDRP, ecossistema de assets e serviços.",
+      "tokens": 15,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cryengine",
+      "name": "CryEngine",
+      "url": "https://www.cryengine.com",
+      "category": "motores-runtime",
+      "license": "Proprietária (royalty de 5%)",
+      "type": "biblioteca",
+      "focus": "Motor referência em cenários, vegetação e iluminação fotorealista.",
+      "tokens": 10,
+      "algos": [
+        "hdri-lighting",
+        "foliage-instancing"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "o3de",
+      "name": "Open 3D Engine (O3DE)",
+      "url": "https://o3de.org",
+      "category": "motores-runtime",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Motor modular de código aberto, alternativa Apache para estúdios.",
+      "tokens": 14,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "url": "https://bevyengine.org",
+      "category": "motores-runtime",
+      "license": "MIT / Apache-2.0",
+      "type": "biblioteca",
+      "focus": "ECS reativo em Rust, arquitetura alinhada ao princípio reativo da Forge.",
+      "tokens": 13,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "defold",
+      "name": "Defold",
+      "url": "https://defold.com",
+      "category": "motores-runtime",
+      "license": "Apache-2.0 (código aberto)",
+      "type": "biblioteca",
+      "focus": "Motor leve orientado a mobile com build minimalista.",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "panda3d",
+      "name": "Panda3D",
+      "url": "https://www.panda3d.org",
+      "category": "motores-runtime",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Motor FOSS maduro com bindings Python (origem Disney/CMU).",
+      "tokens": 11,
+      "algos": [
+        "skinning-rig"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "jmonkeyengine",
+      "name": "jMonkeyEngine",
+      "url": "https://jmonkeyengine.org",
+      "category": "motores-runtime",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Motor 3D nativo JVM para jogos em Java.",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.5119922027736902,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "playcanvas",
+      "name": "PlayCanvas",
+      "url": "https://playcanvas.com",
+      "category": "motores-runtime",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Motor WebGL/WebGPU com editor web colaborativo.",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5399888787698001,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "three-js",
+      "name": "Three.js",
+      "url": "https://threejs.org",
+      "category": "web-gpu",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Biblioteca 3D WebGL/WebGPU dominante na web.",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "babylon-js",
+      "name": "Babylon.js",
+      "url": "https://www.babylonjs.com",
+      "category": "web-gpu",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Engine web completa (física, PBR, XR) mantida com Microsoft.",
+      "tokens": 12,
+      "algos": [
+        "pbr-metal-rough",
+        "collision-convex-decomp"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "react-three-fiber",
+      "name": "React Three Fiber",
+      "url": "https://r3f.docs.pmnd.rs",
+      "category": "web-gpu",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Renderizador React para Three.js — cena declarativa por componentes.",
+      "tokens": 13,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "a-frame",
+      "name": "A-Frame",
+      "url": "https://aframe.io",
+      "category": "web-gpu",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Framework declarativo de WebVR/XR sobre Three.js.",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.5636695980746299,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "wgpu",
+      "name": "wgpu",
+      "url": "https://github.com/gfx-rs/wgpu",
+      "category": "web-gpu",
+      "license": "MIT / Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Implementação WebGPU multiplataforma (base de renderers Rust e Python).",
+      "tokens": 11,
+      "algos": [],
+      "confidence": 0.5141431461041793,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cesiumjs",
+      "name": "CesiumJS",
+      "url": "https://cesium.com/platform/cesiumjs",
+      "category": "web-gpu",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Plataforma 3D geoespacial para mundos abertos e terrenos reais.",
+      "tokens": 11,
+      "algos": [
+        "terrain-sculpt-erosion"
+      ],
+      "confidence": 0.4199916363181546,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "filament",
+      "name": "Filament",
+      "url": "https://github.com/google/filament",
+      "category": "web-gpu",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Renderer PBR físico leve (Android/iOS/desktop) do Google.",
+      "tokens": 11,
+      "algos": [
+        "pbr-metal-rough"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "url": "https://www.blender.org",
+      "category": "dcc",
+      "license": "GPL-3.0",
+      "type": "biblioteca",
+      "focus": "DCC FOSS central do pipeline (modelagem, sculpt, UV, animação, Cycles/Eevee, addons Python).",
+      "tokens": 15,
+      "algos": [
+        "uv-atlas-packing",
+        "retarget-animation"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "houdini",
+      "name": "Houdini",
+      "url": "https://www.sidefx.com",
+      "category": "dcc",
+      "license": "Proprietária (Apprentice grátis / Indie pago)",
+      "type": "biblioteca",
+      "focus": "Proceduralismo node-based padrão para FX e geração de cena.",
+      "tokens": 11,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "url": "https://www.autodesk.com/products/maya",
+      "category": "dcc",
+      "license": "Proprietária (estudante grátis)",
+      "type": "biblioteca",
+      "focus": "DCC padrão AAA para rigging e animação.",
+      "tokens": 9,
+      "algos": [
+        "skinning-rig",
+        "retarget-animation"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "3ds-max",
+      "name": "3ds Max",
+      "url": "https://www.autodesk.com/products/3ds-max",
+      "category": "dcc",
+      "license": "Proprietária",
+      "type": "biblioteca",
+      "focus": "DCC para archviz, props e pipelines de jogo.",
+      "tokens": 11,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "zbrush",
+      "name": "ZBrush",
+      "url": "https://www.maxon.net/en/zbrush",
+      "category": "dcc",
+      "license": "Proprietária",
+      "type": "biblioteca",
+      "focus": "Sculpt digital de alta densidade para personagens e orgânicos.",
+      "tokens": 11,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "substance-3d-painter",
+      "name": "Substance 3D Painter",
+      "url": "https://www.adobe.com/products/substance3d-painter.html",
+      "category": "dcc",
+      "license": "Proprietária (grátis p/ estudantes)",
+      "type": "biblioteca",
+      "focus": "Texturing PBR por camadas com export direto para motores.",
+      "tokens": 13,
+      "algos": [
+        "pbr-metal-rough"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cinema-4d",
+      "name": "Cinema 4D",
+      "url": "https://www.maxon.net/en/cinema-4d",
+      "category": "dcc",
+      "license": "Proprietária",
+      "type": "biblioteca",
+      "focus": "DCC de motion graphics com MoGraph.",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "sketchup",
+      "name": "SketchUp",
+      "url": "https://www.sketchup.com",
+      "category": "dcc",
+      "license": "Proprietária (versão web gratuita)",
+      "type": "biblioteca",
+      "focus": "Modelagem arquitetônica rápida (push/pull).",
+      "tokens": 7,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "rhino-3d",
+      "name": "Rhino 3D",
+      "url": "https://www.rhino3d.com",
+      "category": "dcc",
+      "license": "Proprietária",
+      "type": "biblioteca",
+      "focus": "NURBS de precisão para design industrial; extensível via openNURBS.",
+      "tokens": 12,
+      "algos": [],
+      "confidence": 0.5303147340659052,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "open3d",
+      "name": "Open3D",
+      "url": "https://www.open3d.org",
+      "category": "malhas-geometria",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Nuvens de pontos, reconstrução e visualização 3D com bindings Python.",
+      "tokens": 12,
+      "algos": [
+        "uv-atlas-packing",
+        "poisson-reconstruction"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "pcl",
+      "name": "Point Cloud Library (PCL)",
+      "url": "https://pointclouds.org",
+      "category": "malhas-geometria",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Processamento de nuvens de pontos (filtragem, registro, segmentação).",
+      "tokens": 13,
+      "algos": [
+        "uv-atlas-packing"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "libigl",
+      "name": "libigl",
+      "url": "https://libigl.github.io",
+      "category": "malhas-geometria",
+      "license": "MPL-2.0",
+      "type": "biblioteca",
+      "focus": "Algoritmos de geometria: deformação, parametrização, remeshing.",
+      "tokens": 8,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "pmp-library",
+      "name": "PMP Library",
+      "url": "https://www.pmp-library.org",
+      "category": "malhas-geometria",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Processamento de malhas poligonais (smoothing, decimation, reparo).",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "openmesh",
+      "name": "OpenMesh",
+      "url": "https://www.openmesh.org",
+      "category": "malhas-geometria",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Estrutura de dados half-edge para malhas.",
+      "tokens": 8,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "meshlab",
+      "name": "MeshLab",
+      "url": "https://www.meshlab.net",
+      "category": "malhas-geometria",
+      "license": "GPL-3.0",
+      "type": "biblioteca",
+      "focus": "Limpeza/reparo de malhas e nuvens (padrão em fotogrametria).",
+      "tokens": 11,
+      "algos": [
+        "uv-atlas-packing",
+        "poisson-reconstruction"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "pymeshlab",
+      "name": "PyMeshLab",
+      "url": "https://github.com/cnr-isti-vclab/PyMeshLab",
+      "category": "malhas-geometria",
+      "license": "GPL-3.0",
+      "type": "biblioteca",
+      "focus": "Automatização de filtros do MeshLab via Python.",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "trimesh",
+      "name": "trimesh",
+      "url": "https://github.com/mikedh/trimesh",
+      "category": "malhas-geometria",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Malhas em Python (carga, booleanas, ray casting, muitos formatos).",
+      "tokens": 11,
+      "algos": [],
+      "confidence": 0.4653369201859459,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "pyvista",
+      "name": "PyVista",
+      "url": "https://docs.pyvista.org",
+      "category": "malhas-geometria",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Interface Python para VTK (malhas e volumes com API limpa).",
+      "tokens": 12,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "vtk",
+      "name": "VTK",
+      "url": "https://www.vtk.org",
+      "category": "malhas-geometria",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Toolkit de visualização científica 3D.",
+      "tokens": 7,
+      "algos": [],
+      "confidence": 0.41658151760231704,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "assimp",
+      "name": "Assimp",
+      "url": "https://github.com/assimp/assimp",
+      "category": "malhas-geometria",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Importador universal de formatos 3D (40+ formatos).",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.4874938224023208,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "meshoptimizer",
+      "name": "meshoptimizer",
+      "url": "https://github.com/zeux/meshoptimizer",
+      "category": "malhas-geometria",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Otimização de malhas para runtime (index, simplificação, vertex cache).",
+      "tokens": 11,
+      "algos": [
+        "decimate-lowpoly"
+      ],
+      "confidence": 0.565048336321488,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "tinyobjloader",
+      "name": "tinyobjloader",
+      "url": "https://github.com/tinyobjloader/tinyobjloader",
+      "category": "malhas-geometria",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Parser OBJ rápido e single-header.",
+      "tokens": 7,
+      "algos": [],
+      "confidence": 0.5136335290735587,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "gltf-transform",
+      "name": "glTF-Transform",
+      "url": "https://gltf-transform.dev",
+      "category": "malhas-geometria",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Pipeline de otimização/edição de glTF (projeto Khronos).",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cgal",
+      "name": "CGAL",
+      "url": "https://www.cgal.org",
+      "category": "cad-parametrico",
+      "license": "GPL-3.0 / LGPL (licença comercial disponível)",
+      "type": "biblioteca",
+      "focus": "Algoritmos de geometria computacional (booleans, arranjos, triangulação).",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5806995572941378,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "opencascade",
+      "name": "Open CASCADE Technology (OCCT)",
+      "url": "https://dev.opencascade.org",
+      "category": "cad-parametrico",
+      "license": "LGPL-2.1 (com exceção)",
+      "type": "biblioteca",
+      "focus": "Kernel CAD B-Rep/NURBS completo.",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.5567407398950308,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cadquery",
+      "name": "CadQuery",
+      "url": "https://cadquery.readthedocs.io",
+      "category": "cad-parametrico",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Modelagem paramétrica em Python sobre OCCT.",
+      "tokens": 8,
+      "algos": [],
+      "confidence": 0.5632971141347661,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "build123d",
+      "name": "build123d",
+      "url": "https://github.com/gumyr/build123d",
+      "category": "cad-parametrico",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Modelagem paramétrica por código com API moderna.",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "openscad",
+      "name": "OpenSCAD",
+      "url": "https://openscad.org",
+      "category": "cad-parametrico",
+      "license": "GPL-2.0",
+      "type": "biblioteca",
+      "focus": "Modelagem CSG por script (código → malha).",
+      "tokens": 8,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "url": "https://www.freecad.org",
+      "category": "cad-parametrico",
+      "license": "LGPL-2.1",
+      "type": "biblioteca",
+      "focus": "CAD paramétrico FOSS completo com workbenches Python.",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.4241809996170923,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "colmap",
+      "name": "COLMAP",
+      "url": "https://colmap.github.io",
+      "category": "fotogrametria-nerf-gs",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Structure-from-Motion + Multi-View Stereo (padrão-ouro).",
+      "tokens": 6,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting"
+      ],
+      "confidence": 0.575173664665781,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "openmvs",
+      "name": "OpenMVS",
+      "url": "https://github.com/cdcseacave/openMVS",
+      "category": "fotogrametria-nerf-gs",
+      "license": "AGPL-3.0",
+      "type": "biblioteca",
+      "focus": "Reconstrução densa de malha a partir de MVS.",
+      "tokens": 10,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting"
+      ],
+      "confidence": 0.42964016320183873,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "alicevision",
+      "name": "AliceVision",
+      "url": "https://alicevision.org",
+      "category": "fotogrametria-nerf-gs",
+      "license": "MPL-2.0",
+      "type": "biblioteca",
+      "focus": "Framework de fotogrametria (base do Meshroom).",
+      "tokens": 8,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting"
+      ],
+      "confidence": 0.5423373096715659,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "meshroom",
+      "name": "Meshroom",
+      "url": "https://github.com/alicevision/Meshroom",
+      "category": "fotogrametria-nerf-gs",
+      "license": "MPL-2.0",
+      "type": "biblioteca",
+      "focus": "Pipeline fotogramétrico node-based (foto → malha + textura).",
+      "tokens": 8,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting",
+        "bake-texture-transfer"
+      ],
+      "confidence": 0.5530596216768027,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "nerfstudio",
+      "name": "Nerfstudio",
+      "url": "https://docs.nerf.studio",
+      "category": "fotogrametria-nerf-gs",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Pipeline NeRF modular (treino, render, export).",
+      "tokens": 8,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "instant-ngp",
+      "name": "instant-ngp",
+      "url": "https://github.com/NVlabs/instant-ngp",
+      "category": "fotogrametria-nerf-gs",
+      "license": "Licença NVIDIA Source (não comercial)",
+      "type": "biblioteca",
+      "focus": "NeRF com hashgrid ultrarrápido (Müller et al.).",
+      "tokens": 9,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting"
+      ],
+      "confidence": 0.4506979121733457,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "gaussian-splatting",
+      "name": "Gaussian Splatting (Inria)",
+      "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+      "category": "fotogrametria-nerf-gs",
+      "license": "Não comercial (licença Inria)",
+      "type": "biblioteca",
+      "focus": "Referência original de rasterização de gaussianas 3D.",
+      "tokens": 11,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting",
+        "skinning-rig"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "gsplat",
+      "name": "gsplat",
+      "url": "https://github.com/nerfstudio-project/gsplat",
+      "category": "fotogrametria-nerf-gs",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Kernel CUDA de splatting com licença permissiva (alternativa FOSS).",
+      "tokens": 11,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting"
+      ],
+      "confidence": 0.4458591832220554,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "url": "https://opencv.org",
+      "category": "fotogrametria-nerf-gs",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Visão computacional (calibração, features, suporte a SLAM).",
+      "tokens": 9,
+      "algos": [
+        "poisson-reconstruction",
+        "nerf-gaussian-splatting"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cycles",
+      "name": "Cycles",
+      "url": "https://github.com/blender/cycles",
+      "category": "renderizacao-shading-cor",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Path tracer físico do Blender (GPU/CPU).",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "mitsuba-3",
+      "name": "Mitsuba 3",
+      "url": "https://www.mitsuba-renderer.org",
+      "category": "renderizacao-shading-cor",
+      "license": "GPL-3.0",
+      "type": "biblioteca",
+      "focus": "Renderer de pesquisa diferenciável (autodiff) para materiais.",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "pbrt-v4",
+      "name": "PBRT v4",
+      "url": "https://www.pbrt.org",
+      "category": "renderizacao-shading-cor",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Renderer de referência acadêmica (livro Physically Based Rendering).",
+      "tokens": 11,
+      "algos": [
+        "pbr-metal-rough",
+        "collision-convex-decomp"
+      ],
+      "confidence": 0.43460668160114435,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "embree",
+      "name": "Embree",
+      "url": "https://github.com/RenderKit/embree",
+      "category": "renderizacao-shading-cor",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Kernels SIMD de ray tracing em CPU (Intel).",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.532840811861679,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "optix",
+      "name": "NVIDIA OptiX",
+      "url": "https://developer.nvidia.com/optix",
+      "category": "renderizacao-shading-cor",
+      "license": "Proprietária (grátis)",
+      "type": "biblioteca",
+      "focus": "Ray tracing acelerado por hardware RTX.",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "bgfx",
+      "name": "bgfx",
+      "url": "https://github.com/bkaradzic/bgfx",
+      "category": "renderizacao-shading-cor",
+      "license": "BSD-2",
+      "type": "biblioteca",
+      "focus": "Camada de renderização multi-API (Vulkan/DX/Metal/GL).",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.46606822916772217,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "magnum",
+      "name": "Magnum Graphics",
+      "url": "https://magnum.graphics",
+      "category": "renderizacao-shading-cor",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Wrappers finos sobre Vulkan/OpenGL/GLFW com design modular.",
+      "tokens": 12,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "ogre3d",
+      "name": "OGRE 3D",
+      "url": "https://www.ogre3d.org",
+      "category": "renderizacao-shading-cor",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Engine de rendering FOSS madura.",
+      "tokens": 8,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "vulkan-scene-graph",
+      "name": "Vulkan Scene Graph",
+      "url": "https://github.com/vsg-dev/VulkanSceneGraph",
+      "category": "renderizacao-shading-cor",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Grafo de cena sobre Vulkan (sucessor moderno do OSG).",
+      "tokens": 13,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "osl",
+      "name": "Open Shading Language",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenShadingLanguage",
+      "category": "renderizacao-shading-cor",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Shading procedural (Cycles/Houdini/Arnold).",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "openimageio",
+      "name": "OpenImageIO",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenImageIO",
+      "category": "renderizacao-shading-cor",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Leitura/escrita de texturas e imagens (EXR, PNG, etc.).",
+      "tokens": 11,
+      "algos": [
+        "bake-texture-transfer"
+      ],
+      "confidence": 0.5280605404404923,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "opencolorio",
+      "name": "OpenColorIO",
+      "url": "https://opencolorio.org",
+      "category": "renderizacao-shading-cor",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Gerenciamento de cor ACES para o pipeline.",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.4289875678345561,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "materialx",
+      "name": "MaterialX",
+      "url": "https://materialx.org",
+      "category": "renderizacao-shading-cor",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Grafo de materiais portável entre DCC e motores.",
+      "tokens": 10,
+      "algos": [
+        "pbr-metal-rough"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "openvdb",
+      "name": "OpenVDB",
+      "url": "https://www.openvdb.org",
+      "category": "volumes-cena-formatos",
+      "license": "MPL-2.0",
+      "type": "biblioteca",
+      "focus": "Volumes esparsos (fumaça/fogo, campos de distância).",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "openusd",
+      "name": "OpenUSD",
+      "url": "https://openusd.org",
+      "category": "volumes-cena-formatos",
+      "license": "Apache-2.0 (modificada)",
+      "type": "biblioteca",
+      "focus": "Universal Scene Description (Pixar) — composição de cenas colaborativa.",
+      "tokens": 10,
+      "algos": [],
+      "confidence": 0.4742369356984273,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "alembic",
+      "name": "Alembic",
+      "url": "https://github.com/alembic/alembic",
+      "category": "volumes-cena-formatos",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Cache de geometria animada (interoperabilidade entre DCCs).",
+      "tokens": 9,
+      "algos": [],
+      "confidence": 0.48808354733511805,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "draco",
+      "name": "Draco",
+      "url": "https://github.com/google/draco",
+      "category": "volumes-cena-formatos",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Compressão de malhas e nuvens para streaming web.",
+      "tokens": 10,
+      "algos": [
+        "world-streaming",
+        "uv-atlas-packing"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "opennurbs",
+      "name": "openNURBS",
+      "url": "https://github.com/mcneel/opennurbs",
+      "category": "volumes-cena-formatos",
+      "license": "Licença openNURBS (permissiva)",
+      "type": "biblioteca",
+      "focus": "Leitura/escrita de arquivos .3dm (Rhino).",
+      "tokens": 8,
+      "algos": [],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "jolt-physics",
+      "name": "Jolt Physics",
+      "url": "https://github.com/jrouwe/JoltPhysics",
+      "category": "fisica-simulacao",
+      "license": "MIT",
+      "type": "biblioteca",
+      "focus": "Física de alto desempenho (adotada por Godot e O3DE).",
+      "tokens": 12,
+      "algos": [
+        "collision-convex-decomp"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "bullet-physics",
+      "name": "Bullet Physics",
+      "url": "https://github.com/bulletphysics/bullet3",
+      "category": "fisica-simulacao",
+      "license": "zlib",
+      "type": "biblioteca",
+      "focus": "Física FOSS com bindings amplos (motores, robótica).",
+      "tokens": 10,
+      "algos": [
+        "collision-convex-decomp"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "physx",
+      "name": "NVIDIA PhysX",
+      "url": "https://github.com/NVIDIA-Omniverse/PhysX",
+      "category": "fisica-simulacao",
+      "license": "BSD-3",
+      "type": "biblioteca",
+      "focus": "Física open-source da NVIDIA (rígidos, fluidos, cloth).",
+      "tokens": 10,
+      "algos": [
+        "skinning-rig",
+        "collision-convex-decomp"
+      ],
+      "confidence": 0.5776771752350032,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "mujoco",
+      "name": "MuJoCo",
+      "url": "https://mujoco.org",
+      "category": "fisica-simulacao",
+      "license": "Apache-2.0",
+      "type": "biblioteca",
+      "focus": "Simulação física de precisão para robótica/ML (DeepMind).",
+      "tokens": 10,
+      "algos": [
+        "collision-convex-decomp"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cc0-poly-haven",
+      "name": "Poly Haven",
+      "url": "https://polyhaven.com",
+      "category": "assets-cc0",
+      "license": "CC0 (domínio público)",
+      "type": "asset-source",
+      "focus": "HDRIs de alta resolução (até 16K), texturas PBR fotodigitalizadas sem emendas (até 8K+) e modelos 3D hiperrealistas. Produzido por humanos via fotogrametria real, sem IA generativa.",
+      "tokens": 29,
+      "algos": [
+        "pbr-metal-rough",
+        "poisson-reconstruction",
+        "hdri-lighting",
+        "bake-texture-transfer"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cc0-sketchfab",
+      "name": "Sketchfab",
+      "url": "https://sketchfab.com",
+      "category": "assets-cc0",
+      "license": "Variada por modelo (CC + comerciais)",
+      "type": "asset-source",
+      "focus": "Plataforma e loja para visualizar e baixar modelos 3D com materiais PBR (veículos, personagens com rig, armas, cenários e props). Conferir a licença em cada modelo antes do uso.",
+      "tokens": 31,
+      "algos": [
+        "pbr-metal-rough",
+        "skinning-rig"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cc0-fab-epic-games",
+      "name": "Fab (Epic Games)",
+      "url": "https://www.fab.com",
+      "category": "assets-cc0",
+      "license": "Varia por item (comercial e CC)",
+      "type": "asset-source",
+      "focus": "Mercado oficial da Epic Games (absorveu o Quixel Megascans); scans fotogramétricos de alto padrão para motores.",
+      "tokens": 20,
+      "algos": [
+        "poisson-reconstruction"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cc0-ambientcg",
+      "name": "AmbientCG",
+      "url": "https://ambientcg.com",
+      "category": "assets-cc0",
+      "license": "CC0 (domínio público)",
+      "type": "asset-source",
+      "focus": "Texturas PBR escaneadas, sem cadastro nem paywall.",
+      "tokens": 9,
+      "algos": [
+        "pbr-metal-rough",
+        "poisson-reconstruction",
+        "bake-texture-transfer"
+      ],
+      "confidence": 0.535040779854171,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cc0-kenney-nl",
+      "name": "Kenney.nl",
+      "url": "https://kenney.nl",
+      "category": "assets-cc0",
+      "license": "CC0 (domínio público)",
+      "type": "asset-source",
+      "focus": "Kits de game assets 3D/2D padronizados para prototipagem rápida.",
+      "tokens": 13,
+      "algos": [],
+      "confidence": 0.5469300592690707,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cc0-poly-pizza",
+      "name": "Poly Pizza",
+      "url": "https://poly.pizza",
+      "category": "assets-cc0",
+      "license": "CC0 / CC-BY (por item)",
+      "type": "asset-source",
+      "focus": "Acervo estilo Google Poly; ideal para protótipos low-poly.",
+      "tokens": 11,
+      "algos": [
+        "decimate-lowpoly"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cc0-nasa-3d-resources",
+      "name": "NASA 3D Resources",
+      "url": "https://nasa3d.arc.nasa.gov",
+      "category": "assets-cc0",
+      "license": "Domínio público (governo dos EUA)",
+      "type": "asset-source",
+      "focus": "Modelos 3D reais de veículos e equipamentos espaciais.",
+      "tokens": 12,
+      "algos": [],
+      "confidence": 0.5258889258699492,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "cc0-opengameart",
+      "name": "OpenGameArt",
+      "url": "https://opengameart.org",
+      "category": "assets-cc0",
+      "license": "Mista (CC0/CC-BY/CC-BY-SA — conferir por asset)",
+      "type": "asset-source",
+      "focus": "Biblioteca comunitária de assets de jogos (modelos, texturas, áudio).",
+      "tokens": 11,
+      "algos": [
+        "bake-texture-transfer"
+      ],
+      "confidence": 0.5126337499544025,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "khronos-gltf-spec",
+      "name": "glTF 2.0 Specification (Khronos Group)",
+      "url": "https://github.com/KhronosGroup/glTF",
+      "category": "repositorio",
+      "license": "MIT/Apache-2.0 (especificação aberta)",
+      "type": "repositorio",
+      "focus": "Padrão aberto de entrega de malhas 3D: materiais PBR metal-rough, texturas, LOD, animação e compressão — fundamento do pipeline de entrega do ecossistema.",
+      "tokens": 29,
+      "algos": [
+        "lod-chain",
+        "pbr-metal-rough",
+        "retarget-animation",
+        "bake-texture-transfer"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "khronos-gltf-sample-assets",
+      "name": "glTF Sample Assets (Khronos Group)",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "category": "repositorio",
+      "license": "CC0/variadas por asset",
+      "type": "repositorio",
+      "focus": "Ativos de amostra oficiais para validar pipelines de textura, material PBR, skinning e animação de ponta a ponta.",
+      "tokens": 24,
+      "algos": [
+        "pbr-metal-rough",
+        "skinning-rig",
+        "retarget-animation",
+        "bake-texture-transfer"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "khronos-gltf-blender-io",
+      "name": "glTF Blender IO (Khronos Group)",
+      "url": "https://github.com/KhronosGroup/glTF-Blender-IO",
+      "category": "repositorio",
+      "license": "Apache-2.0",
+      "type": "repositorio",
+      "focus": "Export/import Blender↔glTF: materiais PBR, armaduras, skinning e animações — ponte DCC para o runtime.",
+      "tokens": 21,
+      "algos": [
+        "pbr-metal-rough",
+        "skinning-rig"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "quixel-megascans",
+      "name": "Quixel Megascans",
+      "url": "https://quixel.com/megascans",
+      "category": "plataforma",
+      "license": "gratuito com Unreal Engine (EULA proprietário)",
+      "type": "plataforma",
+      "focus": "Biblioteca de scans fotogramétricos 3D: terreno, rocha, folhagem e superfícies tiling para cenários de mapa grande com orçamento realista.",
+      "tokens": 22,
+      "algos": [
+        "world-streaming",
+        "trim-sheet-texturing",
+        "poisson-reconstruction",
+        "foliage-instancing",
+        "terrain-sculpt-erosion"
+      ],
+      "confidence": 0.5493452892452478,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "substance-3d",
+      "name": "Adobe Substance 3D",
+      "url": "https://www.substance3d.com",
+      "category": "plataforma",
+      "license": "proprietário (assinatura)",
+      "type": "plataforma",
+      "focus": "Texturização paramétrica PBR com smart materials, baking e trim sheets para personagens, armas e cenários.",
+      "tokens": 19,
+      "algos": [
+        "pbr-metal-rough",
+        "trim-sheet-texturing"
+      ],
+      "confidence": 0.5785243935324251,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "speedtree",
+      "name": "SpeedTree",
+      "url": "https://www.speedtree.com",
+      "category": "plataforma",
+      "license": "proprietário",
+      "type": "plataforma",
+      "focus": "Vegetação procedural com cadeia de LOD e vento — folhagem em instancing para campos visuais de battle royale.",
+      "tokens": 19,
+      "algos": [
+        "lod-chain",
+        "foliage-instancing"
+      ],
+      "confidence": 0.5,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    },
+    {
+      "id": "marmoset-toolbag",
+      "name": "Marmoset Toolbag",
+      "url": "https://marmoset.co",
+      "category": "plataforma",
+      "license": "proprietário",
+      "type": "plataforma",
+      "focus": "Baking, texturing e review de render de personagens e armas — validação visual do pipeline de textura.",
+      "tokens": 19,
+      "algos": [
+        "bake-texture-transfer"
+      ],
+      "confidence": 0.5346111733699217,
+      "ingestedAt": 1797895998956,
+      "lastSeenAt": 1797895998956,
+      "cycles": 1
+    }
+  ],
+  "algos": [
+    {
+      "id": "hdri-lighting",
+      "role": "iluminação por HDRI",
+      "keywords": [
+        "hdri",
+        "iluminacao",
+        "lighting",
+        "skybox"
+      ],
+      "params": {
+        "intensity": 1,
+        "rotYDeg": 180
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "cryengine",
+        "cc0-poly-haven"
+      ],
+      "weight": 0.98697
+    },
+    {
+      "id": "foliage-instancing",
+      "role": "instancing de folhagem",
+      "keywords": [
+        "folhagem",
+        "foliage",
+        "vegetacao",
+        "instancing",
+        "arvore",
+        "planta"
+      ],
+      "params": {
+        "density": 0.6,
+        "drawDistance": 250
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "cryengine",
+        "quixel-megascans",
+        "speedtree"
+      ],
+      "weight": 0.9880732
+    },
+    {
+      "id": "skinning-rig",
+      "role": "rig e skinning de personagens",
+      "keywords": [
+        "rig",
+        "skin",
+        "esqueleto",
+        "bones",
+        "armadura",
+        "personagem"
+      ],
+      "params": {
+        "bones": 70,
+        "maxInfluences": 4
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "panda3d",
+        "maya",
+        "gaussian-splatting",
+        "physx",
+        "cc0-sketchfab",
+        "khronos-gltf-sample-assets",
+        "khronos-gltf-blender-io"
+      ],
+      "weight": 0.9920132
+    },
+    {
+      "id": "pbr-metal-rough",
+      "role": "material PBR metal-rough",
+      "keywords": [
+        "pbr",
+        "metal-rough",
+        "roughness",
+        "material"
+      ],
+      "params": {
+        "metallic": 0.8,
+        "roughness": 0.35
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "babylon-js",
+        "filament",
+        "substance-3d-painter",
+        "pbrt-v4",
+        "materialx",
+        "cc0-poly-haven",
+        "cc0-sketchfab",
+        "cc0-ambientcg",
+        "khronos-gltf-spec",
+        "khronos-gltf-sample-assets",
+        "khronos-gltf-blender-io",
+        "substance-3d"
+      ],
+      "weight": 0.9969579
+    },
+    {
+      "id": "collision-convex-decomp",
+      "role": "decomposição convexa de colisão",
+      "keywords": [
+        "colisao",
+        "collision",
+        "fisica",
+        "physic"
+      ],
+      "params": {
+        "hullVerts": 16
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "babylon-js",
+        "pbrt-v4",
+        "jolt-physics",
+        "bullet-physics",
+        "physx",
+        "mujoco"
+      ],
+      "weight": 0.9909297
+    },
+    {
+      "id": "terrain-sculpt-erosion",
+      "role": "escultura de terreno com erosão",
+      "keywords": [
+        "terreno",
+        "terrain",
+        "heightmap",
+        "erosao",
+        "paisagem"
+      ],
+      "params": {
+        "resolution": 1024,
+        "erosionIters": 40
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "cesiumjs",
+        "quixel-megascans"
+      ],
+      "weight": 0.9869897
+    },
+    {
+      "id": "uv-atlas-packing",
+      "role": "empacotamento de atlas UV",
+      "keywords": [
+        "uv",
+        "atlas",
+        "packing",
+        "unwrap"
+      ],
+      "params": {
+        "margin": 4,
+        "maxTexPx": 2048
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "blender",
+        "open3d",
+        "pcl",
+        "meshlab",
+        "draco"
+      ],
+      "weight": 0.9899249999999999
+    },
+    {
+      "id": "retarget-animation",
+      "role": "retarget de animação / live action",
+      "keywords": [
+        "animacao",
+        "animation",
+        "retarget",
+        "mocap",
+        "live action"
+      ],
+      "params": {
+        "fps": 30,
+        "frames": 24
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "blender",
+        "maya",
+        "khronos-gltf-spec",
+        "khronos-gltf-sample-assets"
+      ],
+      "weight": 0.98894
+    },
+    {
+      "id": "poisson-reconstruction",
+      "role": "reconstrução de scans por Poisson",
+      "keywords": [
+        "fotogrametria",
+        "photogrammetry",
+        "poisson",
+        "scan",
+        "reconstrucao"
+      ],
+      "params": {
+        "depth": 10,
+        "samples": 1.5
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "open3d",
+        "meshlab",
+        "colmap",
+        "openmvs",
+        "alicevision",
+        "meshroom",
+        "nerfstudio",
+        "instant-ngp",
+        "gaussian-splatting",
+        "gsplat",
+        "opencv",
+        "cc0-poly-haven",
+        "cc0-fab-epic-games",
+        "cc0-ambientcg",
+        "quixel-megascans"
+      ],
+      "weight": 1.0000705
+    },
+    {
+      "id": "decimate-lowpoly",
+      "role": "decimação para orçamento lowpoly",
+      "keywords": [
+        "lowpoly",
+        "low-poly",
+        "decimate",
+        "simplificacao",
+        "polycount",
+        "poligono"
+      ],
+      "params": {
+        "targetTris": 12000
+      },
+      "targetParam": "targetTris",
+      "targetKey": "polys_por_personagem",
+      "sources": [
+        "meshoptimizer",
+        "cc0-poly-pizza"
+      ],
+      "weight": 0.9870882
+    },
+    {
+      "id": "nerf-gaussian-splatting",
+      "role": "captura neural de cena real",
+      "keywords": [
+        "nerf",
+        "gaussian",
+        "splatting"
+      ],
+      "params": {
+        "iters": 30000,
+        "splatsM": 2
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "colmap",
+        "openmvs",
+        "alicevision",
+        "meshroom",
+        "nerfstudio",
+        "instant-ngp",
+        "gaussian-splatting",
+        "gsplat",
+        "opencv"
+      ],
+      "weight": 0.9939241
+    },
+    {
+      "id": "bake-texture-transfer",
+      "role": "bake e transferência de texturas",
+      "keywords": [
+        "bake",
+        "textura",
+        "texture",
+        "transfer"
+      ],
+      "params": {
+        "resolution": 2048
+      },
+      "targetParam": "resolution",
+      "targetKey": "textura_max_px",
+      "sources": [
+        "meshroom",
+        "openimageio",
+        "cc0-poly-haven",
+        "cc0-ambientcg",
+        "cc0-opengameart",
+        "khronos-gltf-spec",
+        "khronos-gltf-sample-assets",
+        "marmoset-toolbag"
+      ],
+      "weight": 0.993471
+    },
+    {
+      "id": "world-streaming",
+      "role": "streaming de mundo grande por células",
+      "keywords": [
+        "streaming",
+        "open world",
+        "mundo grande",
+        "mapa",
+        "celula"
+      ],
+      "params": {
+        "cells": 64,
+        "budgetMB": 256
+      },
+      "targetParam": "cells",
+      "targetKey": "mapa_cells_streaming",
+      "sources": [
+        "draco",
+        "quixel-megascans"
+      ],
+      "weight": 0.9870882
+    },
+    {
+      "id": "lod-chain",
+      "role": "cadeia de LOD com erro de tela",
+      "keywords": [
+        "lod",
+        "nivel de detalhe",
+        "level of detail"
+      ],
+      "params": {
+        "levels": 3,
+        "ratio": 0.5
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "khronos-gltf-spec",
+        "speedtree"
+      ],
+      "weight": 0.98697
+    },
+    {
+      "id": "trim-sheet-texturing",
+      "role": "texturização por trim sheet",
+      "keywords": [
+        "trim sheet",
+        "tiling",
+        "tileable"
+      ],
+      "params": {
+        "tiles": 8
+      },
+      "targetParam": null,
+      "targetKey": null,
+      "sources": [
+        "quixel-megascans",
+        "substance-3d"
+      ],
+      "weight": 0.9872064
+    }
+  ],
+  "edges": [
+    {
+      "from": "cryengine",
+      "to": "hdri-lighting",
+      "weight": 0.985
+    },
+    {
+      "from": "cryengine",
+      "to": "foliage-instancing",
+      "weight": 0.985
+    },
+    {
+      "from": "panda3d",
+      "to": "skinning-rig",
+      "weight": 0.985
+    },
+    {
+      "from": "babylon-js",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "babylon-js",
+      "to": "collision-convex-decomp",
+      "weight": 0.985
+    },
+    {
+      "from": "cesiumjs",
+      "to": "terrain-sculpt-erosion",
+      "weight": 0.8865
+    },
+    {
+      "from": "filament",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "blender",
+      "to": "uv-atlas-packing",
+      "weight": 0.985
+    },
+    {
+      "from": "blender",
+      "to": "retarget-animation",
+      "weight": 0.985
+    },
+    {
+      "from": "maya",
+      "to": "skinning-rig",
+      "weight": 0.985
+    },
+    {
+      "from": "maya",
+      "to": "retarget-animation",
+      "weight": 0.985
+    },
+    {
+      "from": "substance-3d-painter",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "open3d",
+      "to": "uv-atlas-packing",
+      "weight": 0.985
+    },
+    {
+      "from": "open3d",
+      "to": "poisson-reconstruction",
+      "weight": 0.985
+    },
+    {
+      "from": "pcl",
+      "to": "uv-atlas-packing",
+      "weight": 0.985
+    },
+    {
+      "from": "meshlab",
+      "to": "uv-atlas-packing",
+      "weight": 0.985
+    },
+    {
+      "from": "meshlab",
+      "to": "poisson-reconstruction",
+      "weight": 0.985
+    },
+    {
+      "from": "meshoptimizer",
+      "to": "decimate-lowpoly",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "colmap",
+      "to": "poisson-reconstruction",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "colmap",
+      "to": "nerf-gaussian-splatting",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "openmvs",
+      "to": "poisson-reconstruction",
+      "weight": 0.8865
+    },
+    {
+      "from": "openmvs",
+      "to": "nerf-gaussian-splatting",
+      "weight": 0.8865
+    },
+    {
+      "from": "alicevision",
+      "to": "poisson-reconstruction",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "alicevision",
+      "to": "nerf-gaussian-splatting",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "meshroom",
+      "to": "poisson-reconstruction",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "meshroom",
+      "to": "nerf-gaussian-splatting",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "meshroom",
+      "to": "bake-texture-transfer",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "nerfstudio",
+      "to": "poisson-reconstruction",
+      "weight": 0.985
+    },
+    {
+      "from": "nerfstudio",
+      "to": "nerf-gaussian-splatting",
+      "weight": 0.985
+    },
+    {
+      "from": "instant-ngp",
+      "to": "poisson-reconstruction",
+      "weight": 0.8865
+    },
+    {
+      "from": "instant-ngp",
+      "to": "nerf-gaussian-splatting",
+      "weight": 0.8865
+    },
+    {
+      "from": "gaussian-splatting",
+      "to": "poisson-reconstruction",
+      "weight": 0.985
+    },
+    {
+      "from": "gaussian-splatting",
+      "to": "nerf-gaussian-splatting",
+      "weight": 0.985
+    },
+    {
+      "from": "gaussian-splatting",
+      "to": "skinning-rig",
+      "weight": 0.985
+    },
+    {
+      "from": "gsplat",
+      "to": "poisson-reconstruction",
+      "weight": 0.8865
+    },
+    {
+      "from": "gsplat",
+      "to": "nerf-gaussian-splatting",
+      "weight": 0.8865
+    },
+    {
+      "from": "opencv",
+      "to": "poisson-reconstruction",
+      "weight": 0.985
+    },
+    {
+      "from": "opencv",
+      "to": "nerf-gaussian-splatting",
+      "weight": 0.985
+    },
+    {
+      "from": "pbrt-v4",
+      "to": "pbr-metal-rough",
+      "weight": 0.8865
+    },
+    {
+      "from": "pbrt-v4",
+      "to": "collision-convex-decomp",
+      "weight": 0.8865
+    },
+    {
+      "from": "openimageio",
+      "to": "bake-texture-transfer",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "materialx",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "draco",
+      "to": "world-streaming",
+      "weight": 0.985
+    },
+    {
+      "from": "draco",
+      "to": "uv-atlas-packing",
+      "weight": 0.985
+    },
+    {
+      "from": "jolt-physics",
+      "to": "collision-convex-decomp",
+      "weight": 0.985
+    },
+    {
+      "from": "bullet-physics",
+      "to": "collision-convex-decomp",
+      "weight": 0.985
+    },
+    {
+      "from": "physx",
+      "to": "skinning-rig",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "physx",
+      "to": "collision-convex-decomp",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "mujoco",
+      "to": "collision-convex-decomp",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-poly-haven",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-poly-haven",
+      "to": "poisson-reconstruction",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-poly-haven",
+      "to": "hdri-lighting",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-poly-haven",
+      "to": "bake-texture-transfer",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-sketchfab",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-sketchfab",
+      "to": "skinning-rig",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-fab-epic-games",
+      "to": "poisson-reconstruction",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-ambientcg",
+      "to": "pbr-metal-rough",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "cc0-ambientcg",
+      "to": "poisson-reconstruction",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "cc0-ambientcg",
+      "to": "bake-texture-transfer",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "cc0-poly-pizza",
+      "to": "decimate-lowpoly",
+      "weight": 0.985
+    },
+    {
+      "from": "cc0-opengameart",
+      "to": "bake-texture-transfer",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "khronos-gltf-spec",
+      "to": "lod-chain",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-spec",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-spec",
+      "to": "retarget-animation",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-spec",
+      "to": "bake-texture-transfer",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-sample-assets",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-sample-assets",
+      "to": "skinning-rig",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-sample-assets",
+      "to": "retarget-animation",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-sample-assets",
+      "to": "bake-texture-transfer",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-blender-io",
+      "to": "pbr-metal-rough",
+      "weight": 0.985
+    },
+    {
+      "from": "khronos-gltf-blender-io",
+      "to": "skinning-rig",
+      "weight": 0.985
+    },
+    {
+      "from": "quixel-megascans",
+      "to": "world-streaming",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "quixel-megascans",
+      "to": "trim-sheet-texturing",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "quixel-megascans",
+      "to": "poisson-reconstruction",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "quixel-megascans",
+      "to": "foliage-instancing",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "quixel-megascans",
+      "to": "terrain-sculpt-erosion",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "substance-3d",
+      "to": "pbr-metal-rough",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "substance-3d",
+      "to": "trim-sheet-texturing",
+      "weight": 1.1032000000000002
+    },
+    {
+      "from": "speedtree",
+      "to": "lod-chain",
+      "weight": 0.985
+    },
+    {
+      "from": "speedtree",
+      "to": "foliage-instancing",
+      "weight": 0.985
+    },
+    {
+      "from": "marmoset-toolbag",
+      "to": "bake-texture-transfer",
+      "weight": 1.1032000000000002
+    }
+  ],
+  "journal": [
+    {
+      "at": "2026-12-21T23:33:18.956Z",
+      "cycle": 1,
+      "day": 20808,
+      "facet": "f4",
+      "explored": 37,
+      "confirmed": 24,
+      "weakened": 13,
+      "note": "reexploracao-empirica-24h"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-21T23:33:18.956Z",
+      "cycle": 1,
+      "generations": 6,
+      "evaluated": 126,
+      "fitness": 0.842857
+    }
+  ]
+}

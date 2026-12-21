@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "genre": "battle-royale",
+  "policy": "Engenharia reversa apenas de conceitos, parâmetros e pipelines públicos. Nenhum asset, código ou marca de terceiros é copiado — referências alimentam somente o grafo de conhecimento nativo do cérebro.",
+  "profile": {
+    "needs": [
+      { "keyword": "lowpoly", "weight": 3 },
+      { "keyword": "lod", "weight": 3 },
+      { "keyword": "streaming", "weight": 3 },
+      { "keyword": "pbr", "weight": 3 },
+      { "keyword": "textura", "weight": 3 },
+      { "keyword": "terreno", "weight": 2 },
+      { "keyword": "folhagem", "weight": 2 },
+      { "keyword": "rig", "weight": 2 },
+      { "keyword": "colisao", "weight": 2 },
+      { "keyword": "uv", "weight": 2 },
+      { "keyword": "fotogrametria", "weight": 1 },
+      { "keyword": "hdri", "weight": 1 }
+    ],
+    "targets": {
+      "polys_por_personagem": 12000,
+      "polys_por_veiculo": 30000,
+      "textura_max_px": 2048,
+      "mapa_cells_streaming": 64,
+      "draw_calls_cenario": 2500
+    }
+  },
+  "references": [
+    {
+      "id": "khronos-gltf-spec",
+      "name": "glTF 2.0 Specification (Khronos Group)",
+      "type": "repositorio",
+      "license": "MIT/Apache-2.0 (especificação aberta)",
+      "language": "-",
+      "url": "https://github.com/KhronosGroup/glTF",
+      "focus": "Padrão aberto de entrega de malhas 3D: materiais PBR metal-rough, texturas, LOD, animação e compressão — fundamento do pipeline de entrega do ecossistema."
+    },
+    {
+      "id": "khronos-gltf-sample-assets",
+      "name": "glTF Sample Assets (Khronos Group)",
+      "type": "repositorio",
+      "license": "CC0/variadas por asset",
+      "language": "-",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "focus": "Ativos de amostra oficiais para validar pipelines de textura, material PBR, skinning e animação de ponta a ponta."
+    },
+    {
+      "id": "gltf-transform",
+      "name": "glTF Transform",
+      "type": "repositorio",
+      "license": "MIT",
+      "language": "TypeScript",
+      "url": "https://github.com/donmccurdy/glTF-Transform",
+      "focus": "Otimização e2e de malhas e texturas: weld, dedup, simplification (decimação), texture resize/compress e pruning — núcleo do orçamento de polígono para mapas grandes."
+    },
+    {
+      "id": "meshoptimizer",
+      "name": "meshoptimizer",
+      "type": "repositorio",
+      "license": "MIT",
+      "language": "C/C++",
+      "url": "https://github.com/zeux/meshoptimizer",
+      "focus": "Otimização de index buffers e vertex cache, simplification e compressão de malhas para streaming de mundo grande com orçamento de memória."
+    },
+    {
+      "id": "khronos-gltf-blender-io",
+      "name": "glTF Blender IO (Khronos Group)",
+      "type": "repositorio",
+      "license": "Apache-2.0",
+      "language": "Python",
+      "url": "https://github.com/KhronosGroup/glTF-Blender-IO",
+      "focus": "Export/import Blender↔glTF: materiais PBR, armaduras, skinning e animações — ponte DCC para o runtime."
+    },
+    {
+      "id": "quixel-megascans",
+      "name": "Quixel Megascans",
+      "type": "plataforma",
+      "license": "gratuito com Unreal Engine (EULA proprietário)",
+      "language": "-",
+      "url": "https://quixel.com/megascans",
+      "focus": "Biblioteca de scans fotogramétricos 3D: terreno, rocha, folhagem e superfícies tiling para cenários de mapa grande com orçamento realista."
+    },
+    {
+      "id": "substance-3d",
+      "name": "Adobe Substance 3D",
+      "type": "plataforma",
+      "license": "proprietário (assinatura)",
+      "language": "-",
+      "url": "https://www.substance3d.com",
+      "focus": "Texturização paramétrica PBR com smart materials, baking e trim sheets para personagens, armas e cenários."
+    },
+    {
+      "id": "speedtree",
+      "name": "SpeedTree",
+      "type": "plataforma",
+      "license": "proprietário",
+      "language": "-",
+      "url": "https://www.speedtree.com",
+      "focus": "Vegetação procedural com cadeia de LOD e vento — folhagem em instancing para campos visuais de battle royale."
+    },
+    {
+      "id": "marmoset-toolbag",
+      "name": "Marmoset Toolbag",
+      "type": "plataforma",
+      "license": "proprietário",
+      "language": "-",
+      "url": "https://marmoset.co",
+      "focus": "Baking, texturing e review de render de personagens e armas — validação visual do pipeline de textura."
+    }
+  ]
+}

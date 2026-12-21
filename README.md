@@ -2,7 +2,7 @@
 
 **Repositório de Desenvolvimento e Modelagem 3D do Khaaos Run — aqui vive o cérebro do KR, agora com braço Forge3D,GPU descentralizada ForgeNet e tecido agêntico nativo de última onda.**
 
-O universo Khaaos Run é uma plataforma battle royale viva, jogável em `gcodegames.top`, com cinco mundos (Barburhen, CIGKV, Priadus, Ckesalth e Arukheea). Este repositório é o braço de modelagem 3D desse universo — e, mais do que isso, é onde mora o **cérebro** que orquestra esse braço: um núcleo de agentes de IA inspirado na arquitetura funcional do cérebro humano, executado por **9 orquestradores nativos** em **grafos end-to-end**, com **força computacional de workflow x122**, **GPU descentralizada (ForgeNet)** e **loop perpétuo via GitHub Actions** — **sem depender de nenhum vendor externo de IA** (Gemini, Argon, Minimax, Claude, Grok, Manus, ChatGPT, Nano).
+O universo Khaaos Run é uma plataforma battle royale viva, jogável em `gcodegames.top`, com cinco mundos (Barburhen, CIGKV, Priadus, Ckesalth e Arukheea). Este repositório é o braço de modelagem 3D desse universo — e, mais do que isso, é onde mora o **cérebro** que orquestra esse braço: um núcleo de agentes de IA inspirado na arquitetura funcional do cérebro humano, executado por **10 orquestradores nativos** em **grafos end-to-end**, com **força computacional de workflow x122**, **GPU descentralizada (ForgeNet)** e **loop perpétuo via GitHub Actions** — **sem depender de nenhum vendor externo de IA** (Gemini, Argon, Minimax, Claude, Grok, Manus, ChatGPT, Nano).
 
 O objetivo não é copiar o cérebro. É copiar **o que cada camada dele faz**.
 
@@ -78,7 +78,7 @@ TREINO/
 
 O tecido agêntico **não requer** Gemini, Argon, Minimax, Claude, Grok, Manus, ChatGPT ou Nano — nem qualquer API paga, chave ou nuvem de terceiros. A garantia é **por construção**: `executeGraph()` injeta um `fetch` que lança erro, e há teste dedicado provando que o grafo orquestrado completo roda sem nenhuma chamada de rede. Modelos de referência de até **5T de parâmetros** (nível frontier) são citados como conceito de escala para os adapters LoRA — nunca como dependência de execução.
 
-## Os 9 Orquestradores (≥ 7 exigidos)
+## Os 10 Orquestradores (≥ 7 exigidos)
 
 Mapeados diretamente nas camadas do CEREBRO + pontes de sistema:
 
@@ -86,33 +86,52 @@ Mapeados diretamente nas camadas do CEREBRO + pontes de sistema:
 |---|---|---|---|---|---|
 | 1 | `orx-reptil` | CEREBRO/01 nucleo_reptiliano | Guardião de sobrevivência (regras inquebráveis: identidade, licença, budget) | `chan-guard-a` | 5 |
 | 2 | `orx-limbico` | CEREBRO/02 memoria_limbica | Memória contextual com peso emocional | `chan-memory-b` | 3 |
-| 3 | `orx-cortex-input` | CEREBRO/03 neocórtex (IV) | Tokenização do prompt bruto | `chan-plan-c` | 2 |
-| 4 | `orx-planner` | CEREBRO/03 neocórtex (II–III) | Decomposição do objetivo em grafo de trabalho | `chan-plan-c/d` | 4 |
-| 5 | `orx-builder` | CEREBRO/03 neocórtex (V) | Geração de cena/código/assets via Skills | `chan-build-d` | 4 |
-| 6 | `orx-reviewer` | CEREBRO/03 neocórtex (VI) | Feedback/autoavaliação contra contratos | `chan-review-e` | 4 |
-| 7 | `orx-miner` | PONTE/ForgeNet | Enfileira trabalho útil no mempool e minera blocos FTOK | `chan-gpu-f` | 5 |
-| 8 | `orx-relay` | PONTE/GitHub-Actions | Mantém conexões vivas e reativa workflows adormecidos (> 3 anos) | `chan-relay-g` | 5 |
-| 9 | `orx-arbiter` | PONTE/Consenso | Quórum entre orquestradores e arbitragem de conflitos | `chan-arbiter-h` | 3 |
+| 3 | `orx-brain` | CEREBRO/04 neocórtex (associativa) | **CÉREBRO do ecossistema**: engenharia reversa das referências mundiais + otimização exponencial de parâmetros — bot fulltime | `chan-memory-b/c` | 5 |
+| 4 | `orx-cortex-input` | CEREBRO/03 neocórtex (IV) | Tokenização do prompt bruto | `chan-plan-c` | 2 |
+| 5 | `orx-planner` | CEREBRO/03 neocórtex (II–III) | Decomposição do objetivo em grafo de trabalho | `chan-plan-c/d` | 4 |
+| 6 | `orx-builder` | CEREBRO/03 neocórtex (V) | Geração de cena/código/assets via Skills | `chan-build-d` | 4 |
+| 7 | `orx-reviewer` | CEREBRO/03 neocórtex (VI) | Feedback/autoavaliação contra contratos | `chan-review-e` | 4 |
+| 8 | `orx-miner` | PONTE/ForgeNet | Enfileira trabalho útil no mempool e minera blocos FTOK | `chan-gpu-f` | 5 |
+| 9 | `orx-relay` | PONTE/GitHub-Actions | Mantém conexões vivas e reativa workflows adormecidos (> 3 anos) | `chan-relay-g` | 5 |
+| 10 | `orx-arbiter` | PONTE/Consenso | Quórum entre orquestradores e arbitragem de conflitos | `chan-arbiter-h` | 3 |
 
 Todos com `vendor: local-native` e `transport: inproc` — verificados por teste.
+
+## O Cérebro do Ecossistema — Bot Agêntico fulltime
+
+`src/agentic/brain.mjs` + `src/agentic/brainbot.mjs` implementam o **cérebro vivo** do ecossistema (Gerativo Generativo Reativo Sistêmico): memória persistente alimentada end-to-end por **engenharia reversa** das referências mundiais — repos GitHub (Khronos glTF, glTF-Transform, meshoptimizer…), plataformas (Quixel Megascans, Substance 3D, SpeedTree, Marmoset) e bibliotecas/softwares de **texturas e modelagem 3D para jogos Battle Royale** (`data/references/battle-royale.json` + registro de 77 libs + fontes CC0). Zero vendor de IA: cada fase é código nativo determinístico.
+
+Ciclo do bot (`ForgeBrainBot.tick()` — orquestração completa fulltime em loop perpétuo):
+
+| Fase | Função nativa | O que faz |
+|---|---|---|
+| 1 · EXPLORE (povoar) | `ingestReference()` | Engenharia reversa e2e: referência → tokens → algoritmos com **templates de parâmetros** (`REVERSE_PATTERNS`, 17 padrões: LOD, streaming, PBR, atlas UV, Poisson, rig, decimação, erosão…) → arestas referência→algoritmo |
+| 2 · REEXPLORE (24 h) | `reexplore()` | **Reexploração empírica a cada 24 horas**: PRNG por (seed, dia) sorteia a faceta do dia (~40% do corpus) e confirma/reforça ou enfraquece o que o cérebro sabia — auditável no `journal` |
+| 3 · CONSOLIDATE (potencializar) | `consolidateBrain()` | Decay suave + dedupe + score de entrada → **top-K do conhecimento consolidado** |
+| 4 · OPTIMIZE (exponencial) | `optimizeParams()` | Estratégia (1+λ) elitista com população que **dobra por geração** (2→4→8→…): mutação multiplicativa determinística, parâmetros presos em [0.25×, 4×] do template e empurrados para os **alvos do gênero** (≤ 12k tris/personagem, textura ≤ 2048 px, streaming ≤ 64 células) |
+| 5 · EXECUTE | grafo E2E | 10 orquestradores nativos com o cérebro injetado no contexto + ponte ForgeNet (FTOK) + x122 |
+| 6 · PERSIST | `serializeBrain()` | Memória gravada em `data/brain/state.json` — o próximo ciclo **parte do conhecimento consolidado anterior**: evolução cumulativa, nunca do zero |
+
+Primeira execução real: **92 referências → 15 algoritmos → 81 arestas**, brFit **1.0** (cobertura total do perfil BR) e fitness **0.843**, com 126 candidatos avaliados em 6 gerações. Rodar local: `npm run brain`.
 
 ## Canais aleatórios + grafo nativo end-to-end
 
 O tecido de canais (`src/agentic/channels.mjs`) sorteia canais com **PRNG mulberry32 + seed FNV-1a** (a mesma família de hash do kernel Rust): aleatoriedade **determinística e auditável** — mesma seed reproduz a mesma sequência, o que permite debugar qualquer decisão do loop.
 
-O grafo padrão (`buildOrchestrationGraph()`) tem **9 nós e 5 níveis topológicos**; nós do mesmo nível executam em `Promise.all` (paralelismo nativo):
+O grafo padrão (`buildOrchestrationGraph()`) tem **10 nós e 6 níveis topológicos**; nós do mesmo nível executam em `Promise.all` (paralelismo nativo):
 
 ```
-nível 0:  orx-reptil ─┐
+nível 0:  orx-reptil ──┐
           orx-limbico ─┤ (raízes, paralelo)
           orx-cortex-input ─┐
-          orx-relay ────┤   │
-                        │   │
-nível 1:  orx-planner  ←─┘
-nível 2:  orx-builder ──┐
+          orx-relay ────┘   │
+          (limbico)→│       │
+nível 1:  orx-brain ←┘       │ (cérebro: conhecimento consolidado)
+nível 2:  orx-planner ←──────┘ (cortex-input + brain)
+nível 3:  orx-builder ──┐
           orx-miner  ───┤ (paralelo)
-nível 3:  orx-reviewer ←┘
-nível 4:  orx-arbiter (quórum: reviewer+miner+relay+reptil → prossiga|escalar)
+nível 4:  orx-reviewer ←┘
+nível 5:  orx-arbiter (quórum: reviewer+miner+relay+reptil → prossiga|escalar)
 ```
 
 Ciclos são detectados e rejeitados no nivelamento de Kahn — grafos nativos genuínos não admitem dependência circular.
@@ -204,7 +223,7 @@ Matriz de motores por perfil de estúdio:
 ```bash
 # Camada Node (registro 77 libs + ForgeNet + agêntico + SDK) — zero dependências
 npm run validate                             # 77 bibliotecas + 8 fontes CC0-first
-npm test                                     # 50 testes (13 ForgeNet + 16 Agentic + 21 SDK)
+npm test                                     # 62 testes (13 ForgeNet + 17 Agentic + 21 SDK + 11 Cérebro)
 npm run e2e                                  # SDK Agentic e2e live action (grava .forge/e2e-live.json + .forge/asset.glb)
 npm run heartbeat                            # tick do loop perpétuo (grava .forge/heartbeat.json)
 npm run relay                                # plano de reestabelecimento (.forge/relay-plan.json)
@@ -240,12 +259,13 @@ python3 tools/e2e_harness.py --out panel/status.json
 
 | Workflow | Cadência | O que faz |
 |---|---|---|
-| `agentic-heartbeat` | a cada 30 min (48 ticks/dia) + dispatch | Valida 77 libs, roda os **50 testes**, executa o grafo E2E dos 9 orquestradores com ponte ForgeNet, mede x122, roda os canais e grava `.forge/heartbeat.json` (tick monotônico) |
+| `agentic-heartbeat` | a cada 30 min (48 ticks/dia) + dispatch | Valida 77 libs, roda os **62 testes**, executa o grafo E2E dos 10 orquestradores com ponte ForgeNet, mede x122, roda os canais e grava `.forge/heartbeat.json` (tick monotônico) |
 | `agentic-relay` | a cada 1 h + dispatch | Escaneia o inventário de workflows, detecta **dormência > 3 anos** (`DORMANT_THRESHOLD_MS = 94.608.000.000 ms`), gera `.forge/relay-plan.json` e **re-dispacha o heartbeat** via `gh workflow run` |
 | `agentic-sdk-e2e` | a cada 1 h + dispatch | Roda os 21 testes do SDK + o **e2e live action nativo** completo (modelagem → rig → retarget → GLB) com PoW FTOK; grava `.forge/e2e-live.json` + `.forge/asset.glb` |
 | `forgenet-tick` | a cada 15 min (96 ticks/dia) + dispatch | Trabalho útil real: indexa 77 libs + 8 fontes CC0 no mempool, **minera blocos PoW SHA-256** (difficulty 4) e grava `.forge/ledger-state.json` |
 | `fabric-rebalance` | a cada 1 h + dispatch | Escalonador reativo: cota ponderada por flops entre nós, fatiamento **x122**, perfil de força computacional → `.forge/fabric.json` |
-| `chain-perpetuo` | a cada 30 min + dispatch | **Orquestrador-meta**: re-dispacha todos os outros 5 via `gh workflow run` (`actions: write`) — fecha o loop perpétuo e reativa qualquer Action adormecida |
+| `chain-perpetuo` | a cada 30 min + dispatch | **Orquestrador-meta**: re-dispacha todos os outros 6 via `gh workflow run` (`actions: write`) — fecha o loop perpétuo e reativa qualquer Action adormecida |
+| `brain-reexplora` | a cada 24 h (06:23 UTC) + dispatch | **TICK 7 — Bot do Cérebro**: engenharia reversa das referências mundiais, reexploração empírica da faceta do dia, consolidação top-K, otimização exponencial (2→4→8→…), grafo E2E e persistência da memória em `data/brain/state.json` — o cérebro evolui cumulativamente a cada ciclo |
 | `ci.yml` | por push/PR | Harness gates 1–9 (build, testes, shader gate, smoke, stress, RAG) |
 
 Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
@@ -257,7 +277,7 @@ Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 ## CI/CD
 
 - `ci.yml` — harness gates 1–9 no CI (build, testes, shader gate desktop+mobile, smoke, stress, RAG index+query, nomenclatura) gerando `panel/status.json`; gates 10 (W1) e 11 (viewport) declarados fora do CI, prova local.
-- Ticks 1–6 do loop perpétuo: `agentic-heartbeat.yml` (30 min), `agentic-relay.yml` (1 h), `agentic-sdk-e2e.yml` (1 h), `forgenet-tick.yml` (15 min), `fabric-rebalance.yml` (1 h), `chain-perpetuo.yml` (30 min, orquestrador-meta).
+- Ticks 1–7 do loop perpétuo: `agentic-heartbeat.yml` (30 min), `agentic-relay.yml` (1 h), `agentic-sdk-e2e.yml` (1 h), `forgenet-tick.yml` (15 min), `fabric-rebalance.yml` (1 h), `chain-perpetuo.yml` (30 min, orquestrador-meta), `brain-reexplora.yml` (24 h, Bot do Cérebro).
 
 ## Estrutura completa do repositório
 
@@ -269,22 +289,23 @@ hardwriten/               contratos fixos: conventions.md + harness.md
 crates/                   Forge3D-rs (W2): dag_core, glb_export, shader_gate, viewport_wgpu, rag_kernel
 shaders/                  pbr_orm.wgsl + blit_srgb.wgsl (gateados por naga)
 apps/zforge_node/         Forge3D W1 (Node, zero deps): kernel, PBR, MCP, RAG, 77 testes
-data/                     libraries.json (77 libs, 9 categorias) + assets.json (8 fontes, 5 CC0-first)
-scripts/                  validate.mjs + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs
+data/                     libraries.json (77 libs, 9 categorias) + assets.json (8 fontes, 5 CC0-first) + references/battle-royale.json (perfil BR) + brain/state.json (memória do cérebro)
+scripts/                  validate.mjs + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
 src/forgenet/             ledger PoW · scheduler reativo · LoRA+Tor · fullnode
-src/agentic/              grafo E2E · 9 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline)
-test/                     13 ForgeNet + 16 Agentic + 21 SDK Agentic (node --test)
+src/agentic/              grafo E2E · 10 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline) · cérebro (brain · brainbot)
+test/                     13 ForgeNet + 17 Agentic + 21 SDK Agentic + 11 Cérebro (node --test)
 docs/                     ARCHITECTURE.md (nível PhD-dev)
-.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json (estado do loop perpétuo)
+.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + brain.json (estado do loop perpétuo)
 tools/                    blender_batch_export.py, e2e_harness.py, test_naming_rules.py, zu-ai/vast.manifest.json
 panel/                    painel de desenvolvimento (index.html lê status.json do harness)
-.github/workflows/        ci.yml + 6 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · fabric-rebalance · chain-perpetuo)
+.github/workflows/        ci.yml + 7 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · fabric-rebalance · chain-perpetuo · brain-reexplora)
 ```
 
 ## Roadmap
 
 - **R1 ✅** — Registro 77 libs + validador; ForgeNet protótipo (ledger/scheduler/LoRA+Tor/fullnode, 13 testes); camada agêntica nativa (grafo E2E, 9 orquestradores, canais, x122, relay, 16 testes); loop perpétuo GitHub Actions.
 - **R2 ✅** — **SDK Agentic AI** para modelagem 3D + live action end-to-end (interface compatível tripo3d/apiv3): geometria procedural nativa, rig Mixamo-compatible de 20 juntas, clipes idle/walk/run/jump, câmera orbit/dolly, export glTF 2.0/GLB real, pipeline E2E de 12 nós com PoW FTOK e x122 (21 testes); 7 orquestradores GitHub Actions no loop perpétuo.
+- **R2.1 ✅** — **CÉREBRO do ecossistema** (novo): Bot Agêntico fulltime `orx-brain` (10º orquestrador; TICK 7 `brain-reexplora` a cada 24 h) — engenharia reversa das referências mundiais de texturas/modelagem para Battle Royale, reexploração empírica diária por faceta, consolidação top-K, otimização exponencial (1+λ) de parâmetros e memória cumulativa em `data/brain/state.json` (11 testes).
 - **R3** — Studio UI (prompt → blueprint → preview): modos `/blueprint` e `/handwritten`, preview iframe sandbox + console bridge.
 - **R4** — Integração real: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil, MCP servers `forge-asset/scene/validate` (envolvendo o SDK Agentic).
 - **R5** — Skills versionadas + RAG sobre `data/assets.json` e as 77 libs; adapter neural ONNX opcional (fora do caminho crítico).
