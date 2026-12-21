@@ -1,0 +1,51 @@
+# Loop perpétuo · TICK 3 — SDK Agentic e2e live action
+# Roda a cada hora: executa o pipeline nativo completo de modelagem 3D + live
+# action (modelagem → textura → rig-check → rig → retarget com câmera → GLB →
+# lowpoly/UV/segmentação), minera o bloco FTOK na ForgeNet e grava
+# .forge/e2e-live.json + .forge/asset.glb. Zero vendors: modo nativo padrão;
+# TRIPO_API_KEY só entra como opt-in externo se configurado como secret.
+name: agentic-sdk-e2e
+
+on:
+  schedule:
+    - cron: '5 * * * *' # todo minuto 5 — deslocado dos demais ticks
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: 'Prompt do asset (arquétipo: humanoid/creature/vehicle/building/prop)'
+        default: 'personagem guerreiro cc0 lowpoly'
+      preset:
+        description: 'Preset de live action (preset:idle|walk|run|jump)'
+        default: 'preset:walk'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentic-sdk-e2e
+  cancel-in-progress: false # o loop nunca se cancela — ticks se enfileiram
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Testes do SDK Agentic (21)
+        run: node --test test/agentic-sdk.test.mjs
+
+      - name: e2e live action nativo (grafo E2E + ForgeNet + x122)
+        run: node scripts/sdk-e2e-live.mjs --prompt "${{ github.event.inputs.prompt || 'personagem guerreiro cc0 lowpoly' }}" --preset "${{ github.event.inputs.preset || 'preset:walk' }}"
+
+      - name: Persiste relatório + asset GLB (loop perpétuo)
+        run: |
+          git config user.name "orx-relay[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add .forge/e2e-live.json .forge/asset.glb
+          git diff --cached --quiet || (git commit -m "chore(sdk): e2e live action nativo (${GITHUB_RUN_NUMBER}) — loop perpétuo" && git push)

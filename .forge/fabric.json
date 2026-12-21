@@ -1,0 +1,35 @@
+{
+  "tick": "fabric-rebalance",
+  "at": "2026-12-21T23:02:21.291Z",
+  "loop": "perpetuo",
+  "nodes": [
+    "gpu-local",
+    "gpu-peer",
+    "gpu-block-7"
+  ],
+  "tasksScheduled": 77,
+  "plan": [
+    {
+      "node": "gpu-local",
+      "tasks": 29
+    },
+    {
+      "node": "gpu-peer",
+      "tasks": 17
+    },
+    {
+      "node": "gpu-block-7",
+      "tasks": 31
+    }
+  ],
+  "etaSampleMs": 80000,
+  "shards": 122,
+  "compute": {
+    "scale": 122,
+    "nodes": 122,
+    "totalFlops": 265,
+    "lanes": 122,
+    "speedup": 122,
+    "capacityIndex": 32330
+  }
+}

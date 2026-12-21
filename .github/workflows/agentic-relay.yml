@@ -1,0 +1,51 @@
+# Loop perpétuo · TICK 2 — relay de reestabelecimento de conexões
+# Roda a cada 1 h: escaneia workflows adormecidos (limiar: 3 anos), gera
+# .forge/relay-plan.json e re-dispacha o heartbeat quando há conexão a reviver.
+# Reativa também workflows legados (ci, shader-gate...) via workflow_dispatch.
+name: agentic-relay
+
+on:
+  schedule:
+    - cron: '15 * * * *' # todo minuto 15 — deslocado do heartbeat
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Motivo da reativação'
+        default: 'loop-perpetuo'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentic-relay
+  cancel-in-progress: false
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Gera plano de reestabelecimento (dormência > 3 anos)
+        run: node scripts/channel-relay.mjs
+
+      - name: Persiste o plano
+        run: |
+          git config user.name "orx-relay[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add .forge/relay-plan.json
+          git diff --cached --quiet || (git commit -m "chore(relay): reestabelecer conexões adormecidas (${GITHUB_RUN_NUMBER})" && git push)
+
+      - name: Re-dispacha o heartbeat se houver conexão a reviver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! grep -q '"status": "todas-conexoes-ativas"' .forge/relay-plan.json; then
+            gh workflow run agentic-heartbeat.yml --ref main || true
+          fi

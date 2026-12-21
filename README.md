@@ -1,6 +1,6 @@
 # KR_In-Gamers-3D
 
-**Repositório de Desenvolvimento e Modelagem 3D do Khaaos Run — aqui vive o cérebro do KR, agora com braço Forge3D, GPU descentralizada ForgeNet e tecido agêntico nativo de última onda.**
+**Repositório de Desenvolvimento e Modelagem 3D do Khaaos Run — aqui vive o cérebro do KR, agora com braço Forge3D,GPU descentralizada ForgeNet e tecido agêntico nativo de última onda.**
 
 O universo Khaaos Run é uma plataforma battle royale viva, jogável em `gcodegames.top`, com cinco mundos (Barburhen, CIGKV, Priadus, Ckesalth e Arukheea). Este repositório é o braço de modelagem 3D desse universo — e, mais do que isso, é onde mora o **cérebro** que orquestra esse braço: um núcleo de agentes de IA inspirado na arquitetura funcional do cérebro humano, executado por **9 orquestradores nativos** em **grafos end-to-end**, com **força computacional de workflow x122**, **GPU descentralizada (ForgeNet)** e **loop perpétuo via GitHub Actions** — **sem depender de nenhum vendor externo de IA** (Gemini, Argon, Minimax, Claude, Grok, Manus, ChatGPT, Nano).
 
@@ -125,6 +125,23 @@ Ciclos são detectados e rejeitados no nivelamento de Kahn — grafos nativos ge
 - `computeProfile(nodes)` — `lanes = min(122, nós)`, `speedup ≈ lanes`, `capacityIndex = Σ flops × lanes` (índice de força computacional);
 - `saturate(nodes)` — completa a frota até saturar o paralelismo x122 (cada lane mapeia para worker/GPU do fullnode em produção).
 
+## SDK Agentic AI — modelagem 3D + live action end-to-end
+
+O **SDK Agentic** (`src/agentic/sdk.mjs` + módulos nativos) entrega o ciclo completo de geração 3D — da frase ao asset animado — com **interface compatível com o `tripo3d` (tripo-python-sdk 1.x, apiv3)** em Node: `text_to_model`, `image_to_model`, `multiview_to_model`, `texture_model`, `check_riggable`, `rig_model`, `retarget_animation`, `convert_model`, `smart_lowpoly`, `mesh_uv`, `mesh_segmentation`, `mesh_completion`, `import_model`, `wait_for_task`, `download_task_models`, `list_tasks`, `get_balance`.
+
+**Política de fornecedor (rigorosa):**
+
+- `provider: 'native'` (**padrão absoluto**) — execução in-process, zero rede, zero chave: o mesmo `executeGraph` que proíbe `fetch` executa o pipeline; geração é **grafa/geométrica nativa** (icosfera com deslocamento radial determinístico, simetria bilateral para humanoides, composição de primitivas por arquétipo);
+- `provider: 'tripo'` (**opt-in externo explícito**) — só ativa se o chamador pedir **E** fornecer `TRIPO_API_KEY` (`tsk_…`); espelha as rotas apiv3 (`/v3/generation/text-to-model`, `/v3/animations/rig`, `/v3/mesh/decimate`…) com `fetch` próprio; nunca é o caminho padrão.
+
+Módulos nativos (todos testados, zero dependências):
+
+1. **Geometria** (`geometry.mjs`) — icosfera subdividida (topologia fechada, V−E+F=2), cilindro/box/esfera com winding consistente, arquétipos por palavra-chave (humanoid/creature/vehicle/building/prop), normais suaves, decimador de retopologia (quantização em grade).
+2. **Live action** (`livelink.mjs`) — esqueleto bípede de **20 juntas com nomes compatíveis Mixamo**, pesos de skin (2 influências, soma 1), clipes procedurais determinísticos (`preset:idle|walk|run|jump`) com quaternions normalizados, `retarget()` 100% mapeado, trilho de câmera **orbit/dolly** para o shot de live action.
+3. **Export real** (`gltf.mjs`) — documento **glTF 2.0 válido** (POSITION/NORMAL/JOINTS_0/WEIGHTS_0, skins com inverseBindMatrices, animações LINEAR, câmera perspectiva) e **GLB binário** (header + chunk JSON + chunk BIN) — abre em Blender, Godot, Unreal e three.js.
+4. **Pipeline E2E** (`pipeline.mjs`) — grafo de 12 nós / 7 níveis: `modelagem → {textura, rig_check, lowpoly, segmento} → {rig, uv, completar} → live_action → export → miner → fabric`; cada estágio vira tarefa útil no mempool ForgeNet (FTOK via PoW) e é fatiado em **x122 shards**.
+5. **e2e_live()** — espelho nativo de `scripts/e2e_live.py` do SDK oficial: casos PASS/FAIL com guard de orçamento, relatório JSON auditável; CLI em `scripts/sdk-e2e-live.mjs` (`npm run e2e`) grava `.forge/e2e-live.json` + `.forge/asset.glb`.
+
 ## ForgeNet — GPU descentralizada estilo Bitcoin
 
 Subcamadas (`src/forgenet/`), todas com testes:
@@ -185,11 +202,14 @@ Matriz de motores por perfil de estúdio:
 ### Execução rápida
 
 ```bash
-# Camada Node (registro 77 libs + ForgeNet + agêntico) — zero dependências
-node scripts/validate.mjs                      # 77 bibliotecas + 8 fontes CC0-first
-node --test test/forgenet.test.mjs test/agentic.test.mjs   # 29 testes
-node scripts/agentic-heartbeat.mjs             # tick do loop perpétuo (grava .forge/heartbeat.json)
-node scripts/channel-relay.mjs                 # plano de reestabelecimento (.forge/relay-plan.json)
+# Camada Node (registro 77 libs + ForgeNet + agêntico + SDK) — zero dependências
+npm run validate                             # 77 bibliotecas + 8 fontes CC0-first
+npm test                                     # 50 testes (13 ForgeNet + 16 Agentic + 21 SDK)
+npm run e2e                                  # SDK Agentic e2e live action (grava .forge/e2e-live.json + .forge/asset.glb)
+npm run heartbeat                            # tick do loop perpétuo (grava .forge/heartbeat.json)
+npm run relay                                # plano de reestabelecimento (.forge/relay-plan.json)
+npm run tick:forgenet                        # minerador PoW de trabalho útil (.forge/ledger-state.json)
+npm run tick:fabric                          # rebalance x122 (.forge/fabric.json)
 
 # Núcleo Rust
 cargo test                       # 26 testes: dag, glTF round-trip, shader gate, RAG
@@ -216,12 +236,17 @@ python3 tools/e2e_harness.py --out panel/status.json
 
 ## Loop perpétuo — GitHub Actions (Works dormindo nunca mais)
 
-Dois workflows agênticos mantêm o sistema vivo **sem intervenção humana e sem nenhum vendor de IA**:
+**Sete orquestradores agênticos** (≥ 7 exigidos) mantêm o sistema vivo **sem intervenção humana e sem nenhum vendor de IA**:
 
 | Workflow | Cadência | O que faz |
 |---|---|---|
-| `agentic-heartbeat` | a cada 30 min (48 ticks/dia) + dispatch | Valida 77 libs, roda os 29 testes, executa o grafo E2E dos 9 orquestradores com ponte ForgeNet, mede x122, roda os canais e grava `.forge/heartbeat.json` (tick monotônico) |
+| `agentic-heartbeat` | a cada 30 min (48 ticks/dia) + dispatch | Valida 77 libs, roda os **50 testes**, executa o grafo E2E dos 9 orquestradores com ponte ForgeNet, mede x122, roda os canais e grava `.forge/heartbeat.json` (tick monotônico) |
 | `agentic-relay` | a cada 1 h + dispatch | Escaneia o inventário de workflows, detecta **dormência > 3 anos** (`DORMANT_THRESHOLD_MS = 94.608.000.000 ms`), gera `.forge/relay-plan.json` e **re-dispacha o heartbeat** via `gh workflow run` |
+| `agentic-sdk-e2e` | a cada 1 h + dispatch | Roda os 21 testes do SDK + o **e2e live action nativo** completo (modelagem → rig → retarget → GLB) com PoW FTOK; grava `.forge/e2e-live.json` + `.forge/asset.glb` |
+| `forgenet-tick` | a cada 15 min (96 ticks/dia) + dispatch | Trabalho útil real: indexa 77 libs + 8 fontes CC0 no mempool, **minera blocos PoW SHA-256** (difficulty 4) e grava `.forge/ledger-state.json` |
+| `fabric-rebalance` | a cada 1 h + dispatch | Escalonador reativo: cota ponderada por flops entre nós, fatiamento **x122**, perfil de força computacional → `.forge/fabric.json` |
+| `chain-perpetuo` | a cada 30 min + dispatch | **Orquestrador-meta**: re-dispacha todos os outros 5 via `gh workflow run` (`actions: write`) — fecha o loop perpétuo e reativa qualquer Action adormecida |
+| `ci.yml` | por push/PR | Harness gates 1–9 (build, testes, shader gate, smoke, stress, RAG) |
 
 Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 
@@ -232,8 +257,7 @@ Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 ## CI/CD
 
 - `ci.yml` — harness gates 1–9 no CI (build, testes, shader gate desktop+mobile, smoke, stress, RAG index+query, nomenclatura) gerando `panel/status.json`; gates 10 (W1) e 11 (viewport) declarados fora do CI, prova local.
-- `agentic-heartbeat.yml` — TICK 1 do loop perpétuo (30 min).
-- `agentic-relay.yml` — TICK 2 do loop perpétuo (1 h) + re-dispatch automático.
+- Ticks 1–6 do loop perpétuo: `agentic-heartbeat.yml` (30 min), `agentic-relay.yml` (1 h), `agentic-sdk-e2e.yml` (1 h), `forgenet-tick.yml` (15 min), `fabric-rebalance.yml` (1 h), `chain-perpetuo.yml` (30 min, orquestrador-meta).
 
 ## Estrutura completa do repositório
 
@@ -246,24 +270,25 @@ crates/                   Forge3D-rs (W2): dag_core, glb_export, shader_gate, vi
 shaders/                  pbr_orm.wgsl + blit_srgb.wgsl (gateados por naga)
 apps/zforge_node/         Forge3D W1 (Node, zero deps): kernel, PBR, MCP, RAG, 77 testes
 data/                     libraries.json (77 libs, 9 categorias) + assets.json (8 fontes, 5 CC0-first)
-scripts/                  validate.mjs + agentic-heartbeat.mjs + channel-relay.mjs
+scripts/                  validate.mjs + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs
 src/forgenet/             ledger PoW · scheduler reativo · LoRA+Tor · fullnode
-src/agentic/              grafo E2E · 9 orquestradores · canais aleatórios · x122 · relay GH Actions
-test/                     13 testes ForgeNet + 16 testes Agentic (node --test)
+src/agentic/              grafo E2E · 9 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline)
+test/                     13 ForgeNet + 16 Agentic + 21 SDK Agentic (node --test)
 docs/                     ARCHITECTURE.md (nível PhD-dev)
-.forge/                   heartbeat.json + relay-plan.json (estado do loop perpétuo)
+.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json (estado do loop perpétuo)
 tools/                    blender_batch_export.py, e2e_harness.py, test_naming_rules.py, zu-ai/vast.manifest.json
 panel/                    painel de desenvolvimento (index.html lê status.json do harness)
-.github/workflows/        ci.yml + agentic-heartbeat.yml + agentic-relay.yml
+.github/workflows/        ci.yml + 6 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · fabric-rebalance · chain-perpetuo)
 ```
 
 ## Roadmap
 
 - **R1 ✅** — Registro 77 libs + validador; ForgeNet protótipo (ledger/scheduler/LoRA+Tor/fullnode, 13 testes); camada agêntica nativa (grafo E2E, 9 orquestradores, canais, x122, relay, 16 testes); loop perpétuo GitHub Actions.
-- **R2** — Studio UI (prompt → blueprint → preview): modos `/blueprint` e `/handwritten`, preview iframe sandbox + console bridge.
-- **R3** — Integração real: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil, MCP servers `forge-asset/scene/validate`.
-- **R4** — Skills versionadas + RAG sobre `data/assets.json` e as 77 libs; adapter neural ONNX opcional (fora do caminho crítico).
-- **R5** — Frota de fullnodes em GPU pública real; FTOK creditado por render/finetune verificado.
+- **R2 ✅** — **SDK Agentic AI** para modelagem 3D + live action end-to-end (interface compatível tripo3d/apiv3): geometria procedural nativa, rig Mixamo-compatible de 20 juntas, clipes idle/walk/run/jump, câmera orbit/dolly, export glTF 2.0/GLB real, pipeline E2E de 12 nós com PoW FTOK e x122 (21 testes); 7 orquestradores GitHub Actions no loop perpétuo.
+- **R3** — Studio UI (prompt → blueprint → preview): modos `/blueprint` e `/handwritten`, preview iframe sandbox + console bridge.
+- **R4** — Integração real: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil, MCP servers `forge-asset/scene/validate` (envolvendo o SDK Agentic).
+- **R5** — Skills versionadas + RAG sobre `data/assets.json` e as 77 libs; adapter neural ONNX opcional (fora do caminho crítico).
+- **R6** — Frota de fullnodes em GPU pública real; FTOK creditado por render/finetune verificado.
 
 ## Licenças e compliance
 

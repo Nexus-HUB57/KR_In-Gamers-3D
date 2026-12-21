@@ -47,6 +47,10 @@ const result = await executeGraph(
       { name: 'ci', lastRunAt: now },
       { name: 'agentic-heartbeat', lastRunAt: now },
       { name: 'agentic-relay', lastRunAt: now },
+      { name: 'agentic-sdk-e2e', lastRunAt: now },
+      { name: 'forgenet-tick', lastRunAt: now },
+      { name: 'fabric-rebalance', lastRunAt: now },
+      { name: 'chain-perpetuo', lastRunAt: now },
     ],
     mine: mine ?? undefined,
   }
@@ -71,7 +75,15 @@ const ledger = globalThis.__ledger;
 const state = buildHeartbeat({
   tick: (Number(prev.tick) || 0) + 1,
   channels: fabric.channels,
-  workflows: [{ name: 'ci', lastRunAt: now }, { name: 'agentic-heartbeat', lastRunAt: now }, { name: 'agentic-relay', lastRunAt: now }],
+  workflows: [
+    { name: 'ci', lastRunAt: now },
+    { name: 'agentic-heartbeat', lastRunAt: now },
+    { name: 'agentic-relay', lastRunAt: now },
+    { name: 'agentic-sdk-e2e', lastRunAt: now },
+    { name: 'forgenet-tick', lastRunAt: now },
+    { name: 'fabric-rebalance', lastRunAt: now },
+    { name: 'chain-perpetuo', lastRunAt: now },
+  ],
   now,
 });
 if (!loopInvariant(state)) {

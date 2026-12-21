@@ -1,0 +1,62 @@
+{
+  "tick": 1,
+  "at": "2026-12-21T23:02:14.795Z",
+  "loop": "perpetuo",
+  "connections": [
+    {
+      "id": "chan-guard-a",
+      "status": "active"
+    },
+    {
+      "id": "chan-memory-b",
+      "status": "active"
+    },
+    {
+      "id": "chan-plan-c",
+      "status": "active"
+    },
+    {
+      "id": "chan-build-d",
+      "status": "active"
+    },
+    {
+      "id": "chan-review-e",
+      "status": "active"
+    },
+    {
+      "id": "chan-gpu-f",
+      "status": "active"
+    },
+    {
+      "id": "chan-relay-g",
+      "status": "active"
+    },
+    {
+      "id": "chan-arbiter-h",
+      "status": "active"
+    }
+  ],
+  "revived": [],
+  "plan": [],
+  "nextTickAt": "2026-12-21T23:32:14.795Z",
+  "orchestrators": 9,
+  "graph": {
+    "id": "forge-agentic-e2e",
+    "levels": 5,
+    "durationMs": 285,
+    "provenance": "local-native-e2e"
+  },
+  "compute": {
+    "scale": 122,
+    "nodes": 122,
+    "totalFlops": 136,
+    "lanes": 122,
+    "speedup": 122,
+    "capacityIndex": 16592
+  },
+  "ledger": {
+    "height": 2,
+    "valid": true
+  },
+  "channelsTicks": 3
+}

@@ -1,0 +1,44 @@
+# Loop perpétuo · TICK 6 — chain-perpetuo (orquestrador-meta, auto-reconstrução)
+# Roda a cada 30 min: re-dispacha TODOS os orquestradores do ecossistema via
+# workflow_dispatch — é o elo que fecha o loop perpétuo e reestabelece
+# conexões com qualquer Action adormecida (> 3 anos), adormecida ou não.
+# Se um workflow falhar, o loop segue: a cadeia nunca morre.
+name: chain-perpetuo
+
+on:
+  schedule:
+    - cron: '45 * * * *' # todo minuto 45 — deslocado dos demais ticks
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write # direito de re-dispachar os orquestradores (loop perpétuo)
+
+concurrency:
+  group: chain-perpetuo
+  cancel-in-progress: false
+
+jobs:
+  chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Inventário dos orquestradores (≥ 7 exigidos)
+        run: |
+          ls .github/workflows/*.yml
+          echo "orquestradores: $(ls .github/workflows/*.yml | wc -l)"
+
+      - name: Re-dispacha todos os orquestradores (loop perpétuo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in agentic-heartbeat agentic-relay agentic-sdk-e2e forgenet-tick fabric-rebalance; do
+            gh workflow run "$wf.yml" --ref main && echo "[dispatch ok] $wf" || echo "[dispatch falhou — o loop segue] $wf"
+          done

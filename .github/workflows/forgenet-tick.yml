@@ -1,0 +1,40 @@
+# Loop perpétuo · TICK 4 — forgenet-tick (minerador PoW de trabalho útil)
+# Roda a cada 15 min: transforma o registro (77 bibliotecas + 8 fontes CC0) em
+# tarefas de índice no mempool, minera blocos com PoW SHA-256 (dificuldade 4),
+# valida a cadeia encadeada e grava .forge/ledger-state.json — cada tick =
+# ≥ 1 bloco FTOK permanente no histórico do repo.
+name: forgenet-tick
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # 96 ticks/dia
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forgenet-tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Minera blocos de trabalho útil (77 libs + 8 fontes CC0)
+        run: node scripts/forgenet-tick.mjs
+
+      - name: Persiste o estado da cadeia (loop perpétuo)
+        run: |
+          git config user.name "forgenet-tick[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add .forge/ledger-state.json
+          git diff --cached --quiet || (git commit -m "chore(forgenet): bloco PoW minerado (${GITHUB_RUN_NUMBER}) — loop perpétuo" && git push)
