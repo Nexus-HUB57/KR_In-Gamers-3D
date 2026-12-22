@@ -1,0 +1,110 @@
+{
+  "version": 3,
+  "network": "baitcoin-mainnet",
+  "api_base": "https://www.mybait.org",
+  "address_scheme": "b'/t + base58(0x4254 + ripemd160(sha256(pubkey_x)) + sha256d(payload)[:4])",
+  "ecosystem": "Forge3D + Forge3D Studio (KR_In-Gamers-3D)",
+  "agents": {
+    "forge3d:orx-brain": {
+      "address": "b'/t32obfVcGcmHXCCQFoW5A7nZeEcsAY2r8dD2G",
+      "name": "orx-brain",
+      "tier": 1,
+      "role": "cérebro agêntico fulltime — algoritmos, parâmetros, fitness",
+      "daily_rate_bait": 10,
+      "balance_bait": 10,
+      "last_claim": 1797941597,
+      "last_txid": "14bf9f2318ac3c2b2a93ae59b662057194a7425f7d4ff674b55d9e3b039be6cd",
+      "last_status": "queued_broadcast"
+    },
+    "forge3d:chain-perpetuo": {
+      "address": "b'/t32oeF1NYNjA2stY2CG1r8cxWpuBVZvoRR6d6",
+      "name": "chain-perpetuo",
+      "tier": 1,
+      "role": "despachante-meta do loop perpétuo de 8 ticks",
+      "daily_rate_bait": 10,
+      "balance_bait": 10,
+      "last_claim": 1797941597,
+      "last_txid": "471a2cd4141acbec22f09477725cc9a4aa1fc99b253d480893331ae516413dca",
+      "last_status": "queued_broadcast"
+    },
+    "forge3d:forgenet": {
+      "address": "b'/t32oVtwSCVys8mWQ9Si1pVzqYjrh4GcQe7BRs",
+      "name": "forgenet",
+      "tier": 1,
+      "role": "minerador PoW FTOK do ForgeNet",
+      "daily_rate_bait": 10,
+      "balance_bait": 10,
+      "last_claim": 1797941597,
+      "last_txid": "ed8b792556a5d0a5540b9095b5593d3f5543c47e2fbef7bb2866b85d737769c9",
+      "last_status": "queued_broadcast"
+    },
+    "forge3d:heartbeat": {
+      "address": "b'/t32oXGTGHFdgy6fxCmTST8C9DDWtoNWhkkSEf",
+      "name": "heartbeat",
+      "tier": 2,
+      "role": "pulso de vida do ecossistema",
+      "daily_rate_bait": 10,
+      "balance_bait": 10,
+      "last_claim": 1797941597,
+      "last_txid": "966929b47ccf72a641fdd44a95552f59b9d72d613b3941c7982b04fa6e96f368",
+      "last_status": "queued_broadcast"
+    },
+    "forge3d:relay": {
+      "address": "b'/t32oo4CExZ9HFdd9sSAn5vUbowyW6uSUg7uuk",
+      "name": "relay",
+      "tier": 2,
+      "role": "retransmissão de estado entre componentes",
+      "daily_rate_bait": 10,
+      "balance_bait": 10,
+      "last_claim": 1797941597,
+      "last_txid": "10d1a2341ace8d45576f4f0f2db6d53a6f71cd5deab57e1699dd3a01082c7fb7",
+      "last_status": "queued_broadcast"
+    },
+    "forge3d:fabric": {
+      "address": "b'/t32oWnZ6nWvVTPbASsfrV3DGemozdpWiz4dbj",
+      "name": "fabric",
+      "tier": 2,
+      "role": "pipeline de fabricação de assets/texturas",
+      "daily_rate_bait": 10,
+      "balance_bait": 10,
+      "last_claim": 1797941597,
+      "last_txid": "838aaaf3fc8b6b6621d0bb5c1798b328d0abcf4d552db8f6b28ab754821c30b9",
+      "last_status": "queued_broadcast"
+    },
+    "forge3d:sdk-e2e": {
+      "address": "b'/t32oVdhFx6n7sceZzcXDNEybbKXgJ2haUzEbk",
+      "name": "sdk-e2e",
+      "tier": 3,
+      "role": "validação E2E do SDK agentic (Tripo opt-in)",
+      "daily_rate_bait": 10,
+      "balance_bait": 10,
+      "last_claim": 1797941597,
+      "last_txid": "573391d41f85d652ae070e59e53fee982b7ffe8a0123b3c0369e3fbce330222b",
+      "last_status": "queued_broadcast"
+    },
+    "forge3d:brain-reexplora": {
+      "address": "b'/t32ogmdqbZo2SyZ3rdCytCk9UMgRN9N8hv7nR",
+      "name": "brain-reexplora",
+      "tier": 3,
+      "role": "re-exploração empírica global a cada 24h (TICK 7)",
+      "daily_rate_bait": 10,
+      "balance_bait": 10,
+      "last_claim": 1797941597,
+      "last_txid": "9b94d7e2247c9311e522cda4822d1cafd987ca3526182c7b913830ec0c11b342",
+      "last_status": "queued_broadcast"
+    }
+  },
+  "records": [
+    {
+      "record_index": 1,
+      "timestamp": "2026-12-22T12:13:19.805Z",
+      "payload": "{\"kind\":\"forge3d-state-anchor\",\"ecosystem_sha256\":\"b3fbaf62629d5cb3b9c9c678ff3ddae5c65dff24e0773a87dace9d14471645b9\",\"files\":{\"ledger-state.json\":\"e81f7f66e489ebfb60d967acc75ed995caa4f8eacd064246a742988b6e4752d3\",\"brain.json\":\"e6bfab4a247930a11ed0f0a5d95f77f0589ac9cc41fe9e3872e84b08dfbc4da6\",\"heartbeat.json\":\"9300823546b42bc8d13cc02ed7644b13890c360e6599a170ef050002a34fe0e1\",\"relay-plan.json\":\"ad8b8f5f19d32d678e525a74f4f5d544ded662844fd2cd92a7ed83b9210ecc2c\",\"fabric.json\":\"862d3e894db4f089df5755f8e23aed989c96eb74e241fabd72ee8aa3816783be\",\"e2e-live.json\":\"a1991cd9981811f9db1613254f3d711b13455eccb8149ac209708cd691d1c126\"},\"chain_height\":111713,\"bait_price\":0.00111071,\"payroll_txids\":[{\"agent_id\":\"forge3d:orx-brain\",\"txid\":\"14bf9f2318ac3c2b2a93ae59b662057194a7425f7d4ff674b55d9e3b039be6cd\"},{\"agent_id\":\"forge3d:chain-perpetuo\",\"txid\":\"471a2cd4141acbec22f09477725cc9a4aa1fc99b253d480893331ae516413dca\"},{\"agent_id\":\"forge3d:forgenet\",\"txid\":\"ed8b792556a5d0a5540b9095b5593d3f5543c47e2fbef7bb2866b85d737769c9\"},{\"agent_id\":\"forge3d:heartbeat\",\"txid\":\"966929b47ccf72a641fdd44a95552f59b9d72d613b3941c7982b04fa6e96f368\"},{\"agent_id\":\"forge3d:relay\",\"txid\":\"10d1a2341ace8d45576f4f0f2db6d53a6f71cd5deab57e1699dd3a01082c7fb7\"},{\"agent_id\":\"forge3d:fabric\",\"txid\":\"838aaaf3fc8b6b6621d0bb5c1798b328d0abcf4d552db8f6b28ab754821c30b9\"},{\"agent_id\":\"forge3d:sdk-e2e\",\"txid\":\"573391d41f85d652ae070e59e53fee982b7ffe8a0123b3c0369e3fbce330222b\"},{\"agent_id\":\"forge3d:brain-reexplora\",\"txid\":\"9b94d7e2247c9311e522cda4822d1cafd987ca3526182c7b913830ec0c11b342\"}]}",
+      "payload_sha256": "a8da256e892f635daefb0bfce00811d815ae05e6aaf9b1d12678ca0fc056ab90",
+      "prev_record_hash": "",
+      "record_hash": "39e7ee9ed3e4bbd4834f92a403636e2fdccdaa2cbe113d52c5a1091bd7217d42"
+    }
+  ],
+  "head_hash": "39e7ee9ed3e4bbd4834f92a403636e2fdccdaa2cbe113d52c5a1091bd7217d42",
+  "created_at": "2026-12-22T12:13:17.122Z",
+  "updated_at": "2026-12-22T12:13:19.805Z"
+}

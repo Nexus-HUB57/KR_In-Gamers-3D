@@ -1,12 +1,12 @@
 {
   "name": "kr-in-gamers-3d",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "KR In-Gamers 3D — camada Node da Forge: registro das 77 bibliotecas de modelagem 3D, ForgeNet (GPU descentralizada com PoW/FTOK, LoRA+Tor, fullnodes), camada Agentic nativa (10 orquestradores com CÉREBRO orx-brain, canais aleatórios, grafo E2E, força computacional x122, loop perpétuo via GitHub Actions) e SDK Agentic AI para modelagem 3D + live action end-to-end (interface compatível tripo3d, provider nativo zero-vendor, adaptador Tripo opt-in)",
   "type": "module",
   "license": "MIT",
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test test/forgenet.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs",
+    "test": "node --test test/forgenet.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs test/bait.test.mjs",
     "test:forgenet": "node --test test/forgenet.test.mjs",
     "test:agentic": "node --test test/agentic.test.mjs",
     "test:sdk": "node --test test/agentic-sdk.test.mjs",
@@ -16,8 +16,10 @@
     "e2e": "node scripts/sdk-e2e-live.mjs",
     "tick:forgenet": "node scripts/forgenet-tick.mjs",
     "tick:fabric": "node scripts/fabric-rebalance.mjs",
+    "tick:bait": "node scripts/bait-treasury.mjs",
     "brain": "node scripts/brain-tick.mjs",
-    "test:bait": "node --test test/bait-forge.test.mjs"
+    "test:bait": "node --test test/bait-forge.test.mjs",
+    "test:bait-treasury": "node --test test/bait.test.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
