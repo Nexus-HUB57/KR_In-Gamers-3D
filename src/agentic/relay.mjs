@@ -6,7 +6,14 @@
 export const DORMANT_YEARS = 3;
 export const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 export const DORMANT_THRESHOLD_MS = DORMANT_YEARS * YEAR_MS;
-export const PERPETUAL_WORKFLOWS = ['agentic-heartbeat', 'agentic-relay'];
+export const PERPETUAL_WORKFLOWS = [
+  'agentic-heartbeat',
+  'agentic-relay',
+  'agentic-sdk-e2e',
+  'forgenet-tick',
+  'fabric-rebalance',
+  'chain-perpetuo',
+];
 
 function toMs(ts) {
   if (typeof ts === 'number') return ts;

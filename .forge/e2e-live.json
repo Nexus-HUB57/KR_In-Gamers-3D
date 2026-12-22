@@ -1,0 +1,366 @@
+{
+  "tick": "sdk-e2e-live",
+  "at": "2026-12-21T23:11:39.562Z",
+  "loop": "perpetuo",
+  "mode": "native-forge",
+  "vendor": "local-native",
+  "passed": 15,
+  "failed": 0,
+  "spent": 18,
+  "budget": 1500,
+  "cases": [
+    {
+      "case": "text_to_model",
+      "ok": true,
+      "task_id": "nat_88ea2dd7_1",
+      "status": "success",
+      "credits": 1,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_88ea2dd7_1.gltf"
+      },
+      "bytes": 10441,
+      "output_keys": [
+        "archetype",
+        "detail",
+        "model_url",
+        "triangles",
+        "vertices"
+      ],
+      "elapsed_ms": 3
+    },
+    {
+      "case": "text_to_image",
+      "ok": true,
+      "task_id": "nat_f38bd7c4_2",
+      "status": "success",
+      "credits": 1,
+      "error_code": null,
+      "output_keys": [
+        "image_url",
+        "note",
+        "palette"
+      ],
+      "elapsed_ms": 0
+    },
+    {
+      "case": "texture_model",
+      "ok": true,
+      "task_id": "nat_990a154a_3",
+      "status": "success",
+      "credits": 2,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_990a154a_3.gltf"
+      },
+      "bytes": 10423,
+      "output_keys": [
+        "base_color",
+        "model_url",
+        "textured"
+      ],
+      "elapsed_ms": 1
+    },
+    {
+      "case": "check_riggable",
+      "ok": true,
+      "task_id": "nat_7350cfee_4",
+      "status": "success",
+      "credits": 1,
+      "error_code": null,
+      "output_keys": [
+        "aspect",
+        "rig_type",
+        "riggable"
+      ],
+      "elapsed_ms": 0
+    },
+    {
+      "case": "rig_check.rig_type",
+      "ok": true,
+      "detail": "biped"
+    },
+    {
+      "case": "rig_model",
+      "ok": true,
+      "task_id": "nat_a101d902_5",
+      "status": "success",
+      "credits": 3,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_a101d902_5.gltf"
+      },
+      "bytes": 21288,
+      "output_keys": [
+        "joints",
+        "model_url",
+        "rig_type"
+      ],
+      "elapsed_ms": 1
+    },
+    {
+      "case": "retarget_animation",
+      "ok": true,
+      "task_id": "nat_bae541e2_6",
+      "status": "success",
+      "credits": 2,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_bae541e2_6.gltf"
+      },
+      "bytes": 33970,
+      "output_keys": [
+        "animation",
+        "baked",
+        "camera",
+        "channels",
+        "unmapped"
+      ],
+      "elapsed_ms": 2
+    },
+    {
+      "case": "convert_model",
+      "ok": true,
+      "task_id": "nat_2c79827d_7",
+      "status": "success",
+      "credits": 2,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_2c79827d_7.glb"
+      },
+      "bytes": 22772,
+      "output_keys": [
+        "bytes",
+        "filename",
+        "format",
+        "url"
+      ],
+      "elapsed_ms": 1
+    },
+    {
+      "case": "smart_lowpoly",
+      "ok": true,
+      "task_id": "nat_365e9e22_8",
+      "status": "success",
+      "credits": 2,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_365e9e22_8.gltf"
+      },
+      "bytes": 10057,
+      "output_keys": [
+        "dropped",
+        "face_limit",
+        "triangles",
+        "vertices"
+      ],
+      "elapsed_ms": 1
+    },
+    {
+      "case": "mesh_uv",
+      "ok": true,
+      "task_id": "nat_4064323e_9",
+      "status": "success",
+      "credits": 1,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_4064323e_9.gltf"
+      },
+      "bytes": 10057,
+      "output_keys": [
+        "atlas",
+        "islands",
+        "note",
+        "resolution"
+      ],
+      "elapsed_ms": 0
+    },
+    {
+      "case": "mesh_segmentation",
+      "ok": true,
+      "task_id": "nat_9fe9a442_10",
+      "status": "success",
+      "credits": 1,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_9fe9a442_10.gltf"
+      },
+      "bytes": 10441,
+      "output_keys": [
+        "granularity",
+        "segments"
+      ],
+      "elapsed_ms": 0
+    },
+    {
+      "case": "mesh_completion",
+      "ok": true,
+      "task_id": "nat_67e9a961_11",
+      "status": "success",
+      "credits": 1,
+      "error_code": null,
+      "files": {
+        "model": "forge-nat_67e9a961_11.gltf"
+      },
+      "bytes": 10441,
+      "output_keys": [
+        "completed",
+        "holes",
+        "note"
+      ],
+      "elapsed_ms": 1
+    },
+    {
+      "case": "import_model",
+      "ok": true,
+      "task_id": "nat_af6ff1ee_12",
+      "status": "success",
+      "credits": 1,
+      "error_code": null,
+      "output_keys": [
+        "formats",
+        "imported",
+        "source"
+      ],
+      "elapsed_ms": 3
+    },
+    {
+      "case": "get_usage",
+      "ok": true,
+      "detail": "5 linha(s)"
+    },
+    {
+      "case": "list_tasks",
+      "ok": true,
+      "detail": "perdidos: 0"
+    }
+  ],
+  "pipeline": {
+    "graphId": "forge-sdk-e2e-live",
+    "levels": [
+      [
+        "modelagem"
+      ],
+      [
+        "lowpoly",
+        "rig_check",
+        "segmento",
+        "textura"
+      ],
+      [
+        "completar",
+        "rig",
+        "uv"
+      ],
+      [
+        "live_action"
+      ],
+      [
+        "export"
+      ],
+      [
+        "miner"
+      ],
+      [
+        "fabric"
+      ]
+    ],
+    "provenance": "local-native-e2e",
+    "miner": {
+      "mode": "forgenet",
+      "tasks": [
+        {
+          "id": "nat_88ea2dd7_1",
+          "type": "text_to_model",
+          "stage": "text_to_model",
+          "costFlops": 1000
+        },
+        {
+          "id": "nat_990a154a_5",
+          "type": "texture_model",
+          "stage": "texture_model",
+          "costFlops": 1250
+        },
+        {
+          "id": "nat_7350cfee_3",
+          "type": "check_riggable",
+          "stage": "check_riggable",
+          "costFlops": 1500
+        },
+        {
+          "id": "nat_365e9e22_2",
+          "type": "smart_lowpoly",
+          "stage": "smart_lowpoly",
+          "costFlops": 1750
+        },
+        {
+          "id": "nat_6bdc3de0_4",
+          "type": "mesh_segmentation",
+          "stage": "mesh_segmentation",
+          "costFlops": 2000
+        },
+        {
+          "id": "nat_a101d902_7",
+          "type": "rig_model",
+          "stage": "rig_model",
+          "costFlops": 2250
+        },
+        {
+          "id": "nat_7d716860_8",
+          "type": "mesh_uv",
+          "stage": "mesh_uv",
+          "costFlops": 2500
+        },
+        {
+          "id": "nat_92e2bed7_6",
+          "type": "mesh_completion",
+          "stage": "mesh_completion",
+          "costFlops": 2750
+        },
+        {
+          "id": "nat_94080348_9",
+          "type": "retarget_animation",
+          "stage": "retarget_animation",
+          "costFlops": 3000
+        },
+        {
+          "id": "nat_8e2ce20c_10",
+          "type": "convert_model",
+          "stage": "convert_model",
+          "costFlops": 3250
+        }
+      ],
+      "block": {
+        "index": 1,
+        "hash": "0000ac48af0a",
+        "reward": 10
+      },
+      "gate": "miner"
+    },
+    "fabric": {
+      "mode": "forgenet",
+      "shards": 122,
+      "tasksPerShard": 1,
+      "profile": {
+        "scale": 122,
+        "nodes": 122,
+        "totalFlops": 136,
+        "lanes": 122,
+        "speedup": 122,
+        "capacityIndex": 16592
+      },
+      "gate": "fabric"
+    },
+    "ledger": {
+      "height": 2,
+      "valid": true,
+      "ftokOrxMiner": 10,
+      "difficulty": 4
+    },
+    "asset": {
+      "filename": "forge-nat_8e2ce20c_10.glb",
+      "bytes": 22776,
+      "format": "glb"
+    }
+  }
+}

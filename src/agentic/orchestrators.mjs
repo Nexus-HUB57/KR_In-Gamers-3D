@@ -1,4 +1,4 @@
-// Camada Agentic · 9 orquestradores nativos (mapeados nas camadas do CEREBRO)
+// Camada Agentic · 10 orquestradores nativos (mapeados nas camadas do CEREBRO)
 // ZERO dependência de vendors externos (Gemini, Argon, Minimax, Claude, Grok,
 // Manus, ChatGPT, Nano): cada orquestrador é código nativo determinístico executado
 // in-process pelos grafos end-to-end. "Última onda" aqui = RAG nativo, grafo de
@@ -44,6 +44,28 @@ export const ORCHESTRATORS = [
         recalled: memories.slice(-8),
         emotionalWeight: memories.length,
         gate: 'limbico',
+      };
+    },
+  },
+  {
+    id: 'orx-brain',
+    layer: 'CEREBRO/04 neocortex (cortez associativa — conhecimento)',
+    role: 'engenharia reversa das referências mundiais + otimização exponencial de parâmetros (bot fulltime)',
+    channels: ['chan-memory-b', 'chan-plan-c'],
+    vendor: VENDOR_POLICY.vendor,
+    transport: VENDOR_POLICY.transport,
+    weight: 5,
+    run: async (payload, ctx) => {
+      const brain = ctx?.brain;
+      if (!brain) return { mode: 'stub', consolidated: 0, params: 0, brFit: 0, gate: 'brain' };
+      return {
+        mode: 'native',
+        cycle: brain.cycle ?? 0,
+        consolidated: Array.isArray(brain.consolidated) ? brain.consolidated : [],
+        params: brain.params ?? {},
+        fitness: Number(brain.fitness ?? 0),
+        brFit: Number(brain.brFit ?? 0),
+        gate: 'brain',
       };
     },
   },
@@ -183,8 +205,9 @@ export function getOrchestrator(id) {
 }
 
 // Grafo agêntico end-to-end padrão: sobrevivência + memória + entrada rodam em
-// paralelo; plano → build/mineração; revisão; consenso fecha o ciclo.
-// 5 níveis topológicos, 9 nós, zero rede.
+// paralelo; o cérebro (conhecimento reverso) alimenta o plano; build/mineração;
+// revisão; consenso fecha o ciclo.
+// 6 níveis topológicos, 10 nós, zero rede.
 export function buildOrchestrationGraph() {
   const byId = new Map(ORCHESTRATORS.map((o) => [o.id, o]));
   const run = (id) => byId.get(id).run;
@@ -194,7 +217,8 @@ export function buildOrchestrationGraph() {
   addNode(g, { id: 'orx-limbico', run: run('orx-limbico'), deps: [] });
   addNode(g, { id: 'orx-cortex-input', run: run('orx-cortex-input'), deps: [] });
   addNode(g, { id: 'orx-relay', run: run('orx-relay'), deps: [] });
-  addNode(g, { id: 'orx-planner', run: run('orx-planner'), deps: ['orx-cortex-input'] });
+  addNode(g, { id: 'orx-brain', run: run('orx-brain'), deps: ['orx-limbico'] });
+  addNode(g, { id: 'orx-planner', run: run('orx-planner'), deps: ['orx-cortex-input', 'orx-brain'] });
   addNode(g, { id: 'orx-builder', run: run('orx-builder'), deps: ['orx-planner'] });
   addNode(g, { id: 'orx-miner', run: run('orx-miner'), deps: ['orx-planner'] });
   addNode(g, { id: 'orx-reviewer', run: run('orx-reviewer'), deps: ['orx-builder'] });

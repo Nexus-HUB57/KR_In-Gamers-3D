@@ -1,0 +1,46 @@
+# Loop perpétuo · TICK 1 — heartbeat agêntico
+# Roda a cada 30 min: executa o grafo agêntico E2E (9 orquestradores nativos,
+# zero vendors), valida ForgeNet + registro 77 libs, roda os testes (50: 13
+# ForgeNet + 14 Agentic + 21 SDK Agentic) e grava .forge/heartbeat.json —
+# mantendo as conexões vivas em loop perpétuo.
+name: agentic-heartbeat
+
+on:
+  schedule:
+    - cron: '*/30 * * * *' # loop perpétuo: 48 ticks/dia
+  workflow_dispatch: {} # re-dispatch manual/relay
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentic-heartbeat
+  cancel-in-progress: false # o loop nunca se cancela — ticks se enfileiram
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Valida registro 77 libs + fontes CC0
+        run: node scripts/validate.mjs
+
+      - name: Testes ForgeNet (13) + Agentic (14) + SDK Agentic (21)
+        run: npm test
+
+      - name: Tick do heartbeat (grafo E2E + x122 + canais)
+        run: node scripts/agentic-heartbeat.mjs
+
+      - name: Persiste o tick (loop perpétuo)
+        run: |
+          git config user.name "orx-relay[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add .forge/heartbeat.json
+          git diff --cached --quiet || (git commit -m "chore(forge): heartbeat tick ${GITHUB_RUN_NUMBER} — loop perpétuo" && git push)

@@ -1,0 +1,48 @@
+# Loop perpétuo · TICK 7 — brain-reexplora (Bot da AI Agêntico do CÉREBRO, fulltime)
+# Reexploração EMPÍRICA A CADA 24 HORAS: povoa e alimenta o cérebro do ecossistema
+# com engenharia reversa end-to-end das referências mundiais (repos GitHub,
+# plataformas, bibliotecas e softwares de texturas e modelagem 3D para jogos
+# Battle Royale), consolida conhecimento e otimiza parâmetros/algoritmos de forma
+# EXPONENCIAL (Gerativo Generativo Reativo Sistêmico). A memória persiste em
+# data/brain/state.json: cada ciclo parte do conhecimento consolidado do anterior.
+name: brain-reexplora
+
+on:
+  schedule:
+    - cron: '23 6 * * *' # reexploração empírica a cada 24 horas (06:23 UTC)
+  workflow_dispatch: {} # re-dispatch pelo chain-perpetuo (loop perpétuo)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brain-reexplora
+  cancel-in-progress: false # o loop do cérebro nunca se cancela
+
+jobs:
+  brain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Valida registro 77 libs + fontes CC0 + referências BR
+        run: node scripts/validate.mjs
+
+      - name: Testes ForgeNet + Agentic + SDK Agentic + Cérebro
+        run: npm test
+
+      - name: Ciclo do Bot do Cérebro (explore → reexplore 24h → consolidate → optimize → execute)
+        run: node scripts/brain-tick.mjs
+
+      - name: Persiste a memória do cérebro (loop perpétuo)
+        run: |
+          git config user.name "orx-brain[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/brain/state.json .forge/brain.json
+          git diff --cached --quiet || (git commit -m "chore(brain): ciclo ${GITHUB_RUN_NUMBER} — engenharia reversa + otimização exponencial, reexploração 24h" && git push)

@@ -1,0 +1,39 @@
+# Loop perpétuo · TICK 5 — fabric-rebalance (escalonador reativo + x122)
+# Roda a cada hora: distribui a carga de indexação entre os nós da frota com
+# cota ponderada por flops, satura o paralelismo em 122 lanes (WORKFLOW_SCALE),
+# calcula o perfil de força computacional e grava .forge/fabric.json.
+name: fabric-rebalance
+
+on:
+  schedule:
+    - cron: '20 * * * *' # todo minuto 20 — deslocado dos demais ticks
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabric-rebalance
+  cancel-in-progress: false
+
+jobs:
+  rebalance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Rebalanceia a frota (cota ponderada + fatiamento x122)
+        run: node scripts/fabric-rebalance.mjs
+
+      - name: Persiste o perfil de computação (loop perpétuo)
+        run: |
+          git config user.name "fabric-rebalance[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add .forge/fabric.json
+          git diff --cached --quiet || (git commit -m "chore(fabric): rebalance x122 (${GITHUB_RUN_NUMBER}) — loop perpétuo" && git push)
