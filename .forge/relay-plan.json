@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-22T07:00:55.582Z",
-  "baseTick": 3,
+  "generatedAt": "2026-12-22T15:03:38.593Z",
+  "baseTick": 5,
   "loop": "perpetuo",
   "workflowsScanned": [
     "agentic-heartbeat",
     "agentic-relay",
     "agentic-sdk-e2e",
+    "bait-treasury",
     "brain-reexplora",
     "chain-perpetuo",
     "ci",
