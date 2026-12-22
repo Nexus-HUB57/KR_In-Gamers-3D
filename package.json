@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test test/forgenet.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs",
+    "test": "node --test test/forgenet.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs",
     "test:forgenet": "node --test test/forgenet.test.mjs",
     "test:agentic": "node --test test/agentic.test.mjs",
     "test:sdk": "node --test test/agentic-sdk.test.mjs",
@@ -16,7 +16,8 @@
     "e2e": "node scripts/sdk-e2e-live.mjs",
     "tick:forgenet": "node scripts/forgenet-tick.mjs",
     "tick:fabric": "node scripts/fabric-rebalance.mjs",
-    "brain": "node scripts/brain-tick.mjs"
+    "brain": "node scripts/brain-tick.mjs",
+    "test:bait": "node --test test/bait-forge.test.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
