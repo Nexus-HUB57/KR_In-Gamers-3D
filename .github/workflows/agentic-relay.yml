@@ -40,7 +40,14 @@ jobs:
           git config user.name "orx-relay[bot]"
           git config user.email "actions@users.noreply.github.com"
           git add .forge/relay-plan.json
-          git diff --cached --quiet || (git commit -m "chore(relay): reestabelecer conexões adormecidas (${GITHUB_RUN_NUMBER})" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(relay): reestabelecer conexões adormecidas (${GITHUB_RUN_NUMBER})"
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push origin main && exit 0
+              sleep $((RANDOM % 8 + 2))
+            done
+            echo "[persist] push não concluído — o estado será regravado no próximo tick (o loop segue)"
+          fi
 
       - name: Re-dispacha o heartbeat se houver conexão a reviver
         env:

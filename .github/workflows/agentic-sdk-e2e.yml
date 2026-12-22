@@ -48,4 +48,11 @@ jobs:
           git config user.name "orx-relay[bot]"
           git config user.email "actions@users.noreply.github.com"
           git add .forge/e2e-live.json .forge/asset.glb
-          git diff --cached --quiet || (git commit -m "chore(sdk): e2e live action nativo (${GITHUB_RUN_NUMBER}) — loop perpétuo" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(sdk): e2e live action nativo (${GITHUB_RUN_NUMBER}) — loop perpétuo"
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push origin main && exit 0
+              sleep $((RANDOM % 8 + 2))
+            done
+            echo "[persist] push não concluído — o estado será regravado no próximo tick (o loop segue)"
+          fi
