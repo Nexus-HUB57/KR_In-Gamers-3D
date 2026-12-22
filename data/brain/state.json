@@ -2,8 +2,8 @@
   "version": 1,
   "seed": "kr-cerebro-perpetuo",
   "genre": "battle-royale",
-  "cycle": 5,
-  "ticks": 5,
+  "cycle": 6,
+  "ticks": 6,
   "dayIndex": 20809,
   "lastExploreDay": 20809,
   "fitness": 0.842857,
@@ -70,59 +70,59 @@
   "consolidated": [
     {
       "id": "poisson-reconstruction",
-      "score": 15.7657
+      "score": 15.8248
     },
     {
       "id": "pbr-metal-rough",
-      "score": 12.4347
+      "score": 12.4846
     },
     {
       "id": "bake-texture-transfer",
-      "score": 9.2115
+      "score": 9.2309
     },
     {
       "id": "nerf-gaussian-splatting",
-      "score": 9.0502
+      "score": 9.0917
     },
     {
       "id": "skinning-rig",
-      "score": 7.16
+      "score": 7.1905
     },
     {
       "id": "collision-convex-decomp",
-      "score": 6.1654
+      "score": 6.1911
     },
     {
       "id": "uv-atlas-packing",
-      "score": 5.2484
+      "score": 5.2681
     },
     {
       "id": "retarget-animation",
-      "score": 3.9224
+      "score": 3.9424
     },
     {
       "id": "foliage-instancing",
-      "score": 3.3645
+      "score": 3.3731
     },
     {
       "id": "world-streaming",
-      "score": 2.3602
+      "score": 2.3642
     },
     {
       "id": "trim-sheet-texturing",
-      "score": 2.3579
+      "score": 2.362
     },
     {
       "id": "hdri-lighting",
-      "score": 2.122
+      "score": 2.1296
     },
     {
       "id": "lod-chain",
-      "score": 2.122
+      "score": 2.1296
     },
     {
       "id": "decimate-lowpoly",
-      "score": 2.1198
+      "score": 2.1274
     }
   ],
   "refs": [
@@ -136,10 +136,10 @@
       "focus": "Motor 2D/3D FOSS completo (nós, GDScript, editor integrado), base recomendada para indie sem orçamento.",
       "tokens": 18,
       "algos": [],
-      "confidence": 0.6008828997891397,
+      "confidence": 0.6208828997891397,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "unreal-engine",
@@ -151,10 +151,10 @@
       "focus": "Motor AAA com Nanite/Lumen; padrão de estúdios e opção para indie acima do limite de receita.",
       "tokens": 20,
       "algos": [],
-      "confidence": 0.6385666595492513,
+      "confidence": 0.6585666595492513,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "unity",
@@ -166,10 +166,10 @@
       "focus": "Motor líder em mobile/XR, pipelines URP/HDRP, ecossistema de assets e serviços.",
       "tokens": 15,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cryengine",
@@ -184,10 +184,10 @@
         "hdri-lighting",
         "foliage-instancing"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "o3de",
@@ -199,10 +199,10 @@
       "focus": "Motor modular de código aberto, alternativa Apache para estúdios.",
       "tokens": 14,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "bevy",
@@ -214,10 +214,10 @@
       "focus": "ECS reativo em Rust, arquitetura alinhada ao princípio reativo da Forge.",
       "tokens": 13,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "defold",
@@ -229,10 +229,10 @@
       "focus": "Motor leve orientado a mobile com build minimalista.",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "panda3d",
@@ -246,10 +246,10 @@
       "algos": [
         "skinning-rig"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "jmonkeyengine",
@@ -261,10 +261,10 @@
       "focus": "Motor 3D nativo JVM para jogos em Java.",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.6741614841669799,
+      "confidence": 0.6941614841669799,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "playcanvas",
@@ -276,10 +276,10 @@
       "focus": "Motor WebGL/WebGPU com editor web colaborativo.",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.6557298068748788,
+      "confidence": 0.6757298068748788,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "three-js",
@@ -291,10 +291,10 @@
       "focus": "Biblioteca 3D WebGL/WebGPU dominante na web.",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.6508717734366656,
+      "confidence": 0.6708717734366656,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "babylon-js",
@@ -309,10 +309,10 @@
         "pbr-metal-rough",
         "collision-convex-decomp"
       ],
-      "confidence": 0.550989736118354,
+      "confidence": 0.570989736118354,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "react-three-fiber",
@@ -324,10 +324,10 @@
       "focus": "Renderizador React para Three.js — cena declarativa por componentes.",
       "tokens": 13,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "a-frame",
@@ -339,10 +339,10 @@
       "focus": "Framework declarativo de WebVR/XR sobre Three.js.",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.5614296404318885,
+      "confidence": 0.5814296404318885,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "wgpu",
@@ -354,10 +354,10 @@
       "focus": "Implementação WebGPU multiplataforma (base de renderers Rust e Python).",
       "tokens": 11,
       "algos": [],
-      "confidence": 0.6052708070725203,
+      "confidence": 0.6252708070725204,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cesiumjs",
@@ -371,10 +371,10 @@
       "algos": [
         "terrain-sculpt-erosion"
       ],
-      "confidence": 0.4620999806327746,
+      "confidence": 0.4820999806327746,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "filament",
@@ -388,10 +388,10 @@
       "algos": [
         "pbr-metal-rough"
       ],
-      "confidence": 0.5976679873000831,
+      "confidence": 0.6176679873000831,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "blender",
@@ -406,10 +406,10 @@
         "uv-atlas-packing",
         "retarget-animation"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "houdini",
@@ -421,10 +421,10 @@
       "focus": "Proceduralismo node-based padrão para FX e geração de cena.",
       "tokens": 11,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "maya",
@@ -439,10 +439,10 @@
         "skinning-rig",
         "retarget-animation"
       ],
-      "confidence": 0.5373928144201637,
+      "confidence": 0.5573928144201638,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "3ds-max",
@@ -454,10 +454,10 @@
       "focus": "DCC para archviz, props e pipelines de jogo.",
       "tokens": 11,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "zbrush",
@@ -469,10 +469,10 @@
       "focus": "Sculpt digital de alta densidade para personagens e orgânicos.",
       "tokens": 11,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "substance-3d-painter",
@@ -486,10 +486,10 @@
       "algos": [
         "pbr-metal-rough"
       ],
-      "confidence": 0.5222597017651425,
+      "confidence": 0.5422597017651425,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cinema-4d",
@@ -501,10 +501,10 @@
       "focus": "DCC de motion graphics com MoGraph.",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "sketchup",
@@ -516,10 +516,10 @@
       "focus": "Modelagem arquitetônica rápida (push/pull).",
       "tokens": 7,
       "algos": [],
-      "confidence": 0.5007722532283515,
+      "confidence": 0.5207722532283515,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "rhino-3d",
@@ -531,10 +531,10 @@
       "focus": "NURBS de precisão para design industrial; extensível via openNURBS.",
       "tokens": 12,
       "algos": [],
-      "confidence": 0.5644251093314961,
+      "confidence": 0.5844251093314962,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "open3d",
@@ -549,10 +549,10 @@
         "uv-atlas-packing",
         "poisson-reconstruction"
       ],
-      "confidence": 0.6003043008269743,
+      "confidence": 0.6203043008269743,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "pcl",
@@ -566,10 +566,10 @@
       "algos": [
         "uv-atlas-packing"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "libigl",
@@ -581,10 +581,10 @@
       "focus": "Algoritmos de geometria: deformação, parametrização, remeshing.",
       "tokens": 8,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "pmp-library",
@@ -596,10 +596,10 @@
       "focus": "Processamento de malhas poligonais (smoothing, decimation, reparo).",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "openmesh",
@@ -611,10 +611,10 @@
       "focus": "Estrutura de dados half-edge para malhas.",
       "tokens": 8,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "meshlab",
@@ -629,10 +629,10 @@
         "uv-atlas-packing",
         "poisson-reconstruction"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "pymeshlab",
@@ -644,10 +644,10 @@
       "focus": "Automatização de filtros do MeshLab via Python.",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "trimesh",
@@ -659,10 +659,10 @@
       "focus": "Malhas em Python (carga, booleanas, ray casting, muitos formatos).",
       "tokens": 11,
       "algos": [],
-      "confidence": 0.4965269199805335,
+      "confidence": 0.5165269199805335,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "pyvista",
@@ -674,10 +674,10 @@
       "focus": "Interface Python para VTK (malhas e volumes com API limpa).",
       "tokens": 12,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "vtk",
@@ -689,10 +689,10 @@
       "focus": "Toolkit de visualização científica 3D.",
       "tokens": 7,
       "algos": [],
-      "confidence": 0.4965815176023171,
+      "confidence": 0.5165815176023171,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "assimp",
@@ -704,10 +704,10 @@
       "focus": "Importador universal de formatos 3D (40+ formatos).",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.6114899591170252,
+      "confidence": 0.6314899591170252,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "meshoptimizer",
@@ -721,10 +721,10 @@
       "algos": [
         "decimate-lowpoly"
       ],
-      "confidence": 0.6450483363214881,
+      "confidence": 0.6650483363214881,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "tinyobjloader",
@@ -736,10 +736,10 @@
       "focus": "Parser OBJ rápido e single-header.",
       "tokens": 7,
       "algos": [],
-      "confidence": 0.5795160439144821,
+      "confidence": 0.5995160439144821,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "gltf-transform",
@@ -751,10 +751,10 @@
       "focus": "Pipeline de otimização/edição de glTF (projeto Khronos).",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cgal",
@@ -766,10 +766,10 @@
       "focus": "Algoritmos de geometria computacional (booleans, arranjos, triangulação).",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.6606995572941379,
+      "confidence": 0.6806995572941379,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "opencascade",
@@ -781,10 +781,10 @@
       "focus": "Kernel CAD B-Rep/NURBS completo.",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.6367407398950309,
+      "confidence": 0.6567407398950309,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cadquery",
@@ -796,10 +796,10 @@
       "focus": "Modelagem paramétrica em Python sobre OCCT.",
       "tokens": 8,
       "algos": [],
-      "confidence": 0.6432971141347662,
+      "confidence": 0.6632971141347662,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "build123d",
@@ -811,10 +811,10 @@
       "focus": "Modelagem paramétrica por código com API moderna.",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "openscad",
@@ -826,10 +826,10 @@
       "focus": "Modelagem CSG por script (código → malha).",
       "tokens": 8,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "freecad",
@@ -841,10 +841,10 @@
       "focus": "CAD paramétrico FOSS completo com workbenches Python.",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5041809996170924,
+      "confidence": 0.5241809996170924,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "colmap",
@@ -859,10 +859,10 @@
         "poisson-reconstruction",
         "nerf-gaussian-splatting"
       ],
-      "confidence": 0.6551736646657811,
+      "confidence": 0.6751736646657811,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "openmvs",
@@ -877,10 +877,10 @@
         "poisson-reconstruction",
         "nerf-gaussian-splatting"
       ],
-      "confidence": 0.4204378553060816,
+      "confidence": 0.4404378553060816,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "alicevision",
@@ -895,10 +895,10 @@
         "poisson-reconstruction",
         "nerf-gaussian-splatting"
       ],
-      "confidence": 0.622337309671566,
+      "confidence": 0.642337309671566,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "meshroom",
@@ -914,10 +914,10 @@
         "nerf-gaussian-splatting",
         "bake-texture-transfer"
       ],
-      "confidence": 0.6072436005109922,
+      "confidence": 0.6272436005109923,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "nerfstudio",
@@ -932,10 +932,10 @@
         "poisson-reconstruction",
         "nerf-gaussian-splatting"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "instant-ngp",
@@ -950,10 +950,10 @@
         "poisson-reconstruction",
         "nerf-gaussian-splatting"
       ],
-      "confidence": 0.46042784325312835,
+      "confidence": 0.4804278432531284,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "gaussian-splatting",
@@ -969,10 +969,10 @@
         "nerf-gaussian-splatting",
         "skinning-rig"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "gsplat",
@@ -987,10 +987,10 @@
         "poisson-reconstruction",
         "nerf-gaussian-splatting"
       ],
-      "confidence": 0.5258591832220555,
+      "confidence": 0.5458591832220555,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "opencv",
@@ -1005,10 +1005,10 @@
         "poisson-reconstruction",
         "nerf-gaussian-splatting"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cycles",
@@ -1020,10 +1020,10 @@
       "focus": "Path tracer físico do Blender (GPU/CPU).",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "mitsuba-3",
@@ -1035,10 +1035,10 @@
       "focus": "Renderer de pesquisa diferenciável (autodiff) para materiais.",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.5992627969710157,
+      "confidence": 0.6192627969710157,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "pbrt-v4",
@@ -1053,10 +1053,10 @@
         "pbr-metal-rough",
         "collision-convex-decomp"
       ],
-      "confidence": 0.5808074213564396,
+      "confidence": 0.6008074213564396,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "embree",
@@ -1068,10 +1068,10 @@
       "focus": "Kernels SIMD de ray tracing em CPU (Intel).",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.5273073361581192,
+      "confidence": 0.5473073361581192,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "optix",
@@ -1083,10 +1083,10 @@
       "focus": "Ray tracing acelerado por hardware RTX.",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "bgfx",
@@ -1098,10 +1098,10 @@
       "focus": "Camada de renderização multi-API (Vulkan/DX/Metal/GL).",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.5460682291677222,
+      "confidence": 0.5660682291677223,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "magnum",
@@ -1113,10 +1113,10 @@
       "focus": "Wrappers finos sobre Vulkan/OpenGL/GLFW com design modular.",
       "tokens": 12,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "ogre3d",
@@ -1128,10 +1128,10 @@
       "focus": "Engine de rendering FOSS madura.",
       "tokens": 8,
       "algos": [],
-      "confidence": 0.6163942192122341,
+      "confidence": 0.6363942192122342,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "vulkan-scene-graph",
@@ -1143,10 +1143,10 @@
       "focus": "Grafo de cena sobre Vulkan (sucessor moderno do OSG).",
       "tokens": 13,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "osl",
@@ -1158,10 +1158,10 @@
       "focus": "Shading procedural (Cycles/Houdini/Arnold).",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "openimageio",
@@ -1175,10 +1175,10 @@
       "algos": [
         "bake-texture-transfer"
       ],
-      "confidence": 0.5625734458770604,
+      "confidence": 0.5825734458770604,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "opencolorio",
@@ -1190,10 +1190,10 @@
       "focus": "Gerenciamento de cor ACES para o pipeline.",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5089875678345561,
+      "confidence": 0.5289875678345561,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "materialx",
@@ -1207,10 +1207,10 @@
       "algos": [
         "pbr-metal-rough"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "openvdb",
@@ -1222,10 +1222,10 @@
       "focus": "Volumes esparsos (fumaça/fogo, campos de distância).",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "openusd",
@@ -1237,10 +1237,10 @@
       "focus": "Universal Scene Description (Pixar) — composição de cenas colaborativa.",
       "tokens": 10,
       "algos": [],
-      "confidence": 0.5542369356984274,
+      "confidence": 0.5742369356984274,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "alembic",
@@ -1252,10 +1252,10 @@
       "focus": "Cache de geometria animada (interoperabilidade entre DCCs).",
       "tokens": 9,
       "algos": [],
-      "confidence": 0.4992207625322045,
+      "confidence": 0.5192207625322045,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "draco",
@@ -1270,10 +1270,10 @@
         "world-streaming",
         "uv-atlas-packing"
       ],
-      "confidence": 0.6334452346945182,
+      "confidence": 0.6534452346945182,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "opennurbs",
@@ -1285,10 +1285,10 @@
       "focus": "Leitura/escrita de arquivos .3dm (Rhino).",
       "tokens": 8,
       "algos": [],
-      "confidence": 0.6653457635268569,
+      "confidence": 0.6853457635268569,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "jolt-physics",
@@ -1302,10 +1302,10 @@
       "algos": [
         "collision-convex-decomp"
       ],
-      "confidence": 0.5767564209830016,
+      "confidence": 0.5967564209830016,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "bullet-physics",
@@ -1319,10 +1319,10 @@
       "algos": [
         "collision-convex-decomp"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "physx",
@@ -1337,10 +1337,10 @@
         "skinning-rig",
         "collision-convex-decomp"
       ],
-      "confidence": 0.6576771752350032,
+      "confidence": 0.6776771752350033,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "mujoco",
@@ -1354,10 +1354,10 @@
       "algos": [
         "collision-convex-decomp"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cc0-poly-haven",
@@ -1374,10 +1374,10 @@
         "hdri-lighting",
         "bake-texture-transfer"
       ],
-      "confidence": 0.5789494673255832,
+      "confidence": 0.5989494673255832,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cc0-sketchfab",
@@ -1392,10 +1392,10 @@
         "pbr-metal-rough",
         "skinning-rig"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cc0-fab-epic-games",
@@ -1409,10 +1409,10 @@
       "algos": [
         "poisson-reconstruction"
       ],
-      "confidence": 0.5998946151928977,
+      "confidence": 0.6198946151928977,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cc0-ambientcg",
@@ -1428,10 +1428,10 @@
         "poisson-reconstruction",
         "bake-texture-transfer"
       ],
-      "confidence": 0.615040779854171,
+      "confidence": 0.6350407798541711,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cc0-kenney-nl",
@@ -1443,10 +1443,10 @@
       "focus": "Kits de game assets 3D/2D padronizados para prototipagem rápida.",
       "tokens": 13,
       "algos": [],
-      "confidence": 0.6269300592690707,
+      "confidence": 0.6469300592690708,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cc0-poly-pizza",
@@ -1460,10 +1460,10 @@
       "algos": [
         "decimate-lowpoly"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cc0-nasa-3d-resources",
@@ -1475,10 +1475,10 @@
       "focus": "Modelos 3D reais de veículos e equipamentos espaciais.",
       "tokens": 12,
       "algos": [],
-      "confidence": 0.6088064056448639,
+      "confidence": 0.6288064056448639,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "cc0-opengameart",
@@ -1492,10 +1492,10 @@
       "algos": [
         "bake-texture-transfer"
       ],
-      "confidence": 0.6393895579641686,
+      "confidence": 0.6593895579641686,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "khronos-gltf-spec",
@@ -1512,10 +1512,10 @@
         "retarget-animation",
         "bake-texture-transfer"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "khronos-gltf-sample-assets",
@@ -1532,10 +1532,10 @@
         "retarget-animation",
         "bake-texture-transfer"
       ],
-      "confidence": 0.5800000000000001,
+      "confidence": 0.6000000000000001,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "khronos-gltf-blender-io",
@@ -1550,10 +1550,10 @@
         "pbr-metal-rough",
         "skinning-rig"
       ],
-      "confidence": 0.6377915897406639,
+      "confidence": 0.6577915897406639,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "quixel-megascans",
@@ -1571,10 +1571,10 @@
         "foliage-instancing",
         "terrain-sculpt-erosion"
       ],
-      "confidence": 0.6474870606884361,
+      "confidence": 0.6674870606884361,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "substance-3d",
@@ -1589,10 +1589,10 @@
         "pbr-metal-rough",
         "trim-sheet-texturing"
       ],
-      "confidence": 0.6585243935324252,
+      "confidence": 0.6785243935324252,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "speedtree",
@@ -1607,10 +1607,10 @@
         "lod-chain",
         "foliage-instancing"
       ],
-      "confidence": 0.5841636044112967,
+      "confidence": 0.6041636044112967,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     },
     {
       "id": "marmoset-toolbag",
@@ -1624,10 +1624,10 @@
       "algos": [
         "bake-texture-transfer"
       ],
-      "confidence": 0.6993346076179296,
+      "confidence": 0.7193346076179297,
       "ingestedAt": 1797895998956,
-      "lastSeenAt": 1797949550408,
-      "cycles": 5
+      "lastSeenAt": 1797952680606,
+      "cycles": 6
     }
   ],
   "algos": [
@@ -1650,7 +1650,7 @@
         "cryengine",
         "cc0-poly-haven"
       ],
-      "weight": 0.9373250805844026
+      "weight": 0.9253948211826017
     },
     {
       "id": "foliage-instancing",
@@ -1674,7 +1674,7 @@
         "quixel-megascans",
         "speedtree"
       ],
-      "weight": 0.943216157641758
+      "weight": 0.9324410002721213
     },
     {
       "id": "skinning-rig",
@@ -1702,7 +1702,7 @@
         "khronos-gltf-sample-assets",
         "khronos-gltf-blender-io"
       ],
-      "weight": 0.9616391868593613
+      "weight": 0.9544051138374777
     },
     {
       "id": "pbr-metal-rough",
@@ -1733,7 +1733,7 @@
         "khronos-gltf-blender-io",
         "substance-3d"
       ],
-      "weight": 0.9868074807470884
+      "weight": 0.9844899576969455
     },
     {
       "id": "collision-convex-decomp",
@@ -1757,7 +1757,7 @@
         "physx",
         "mujoco"
       ],
-      "weight": 0.9567579342347085
+      "weight": 0.9485977145394491
     },
     {
       "id": "terrain-sculpt-erosion",
@@ -1779,7 +1779,7 @@
         "cesiumjs",
         "quixel-megascans"
       ],
-      "weight": 0.9371298812719189
+      "weight": 0.925149915487832
     },
     {
       "id": "uv-atlas-packing",
@@ -1803,7 +1803,7 @@
         "meshlab",
         "draco"
       ],
-      "weight": 0.9522608975365585
+      "weight": 0.9432451149358305
     },
     {
       "id": "retarget-animation",
@@ -1827,7 +1827,7 @@
         "khronos-gltf-spec",
         "khronos-gltf-sample-assets"
       ],
-      "weight": 0.9461470400057862
+      "weight": 0.9358972381407714
     },
     {
       "id": "poisson-reconstruction",
@@ -1862,7 +1862,7 @@
         "cc0-ambientcg",
         "quixel-megascans"
       ],
-      "weight": 1.0027105699545122
+      "weight": 1.0034946730842795
     },
     {
       "id": "decimate-lowpoly",
@@ -1884,7 +1884,7 @@
         "meshoptimizer",
         "cc0-poly-pizza"
       ],
-      "weight": 0.9374273097338005
+      "weight": 0.925493291575153
     },
     {
       "id": "nerf-gaussian-splatting",
@@ -1911,7 +1911,7 @@
         "gsplat",
         "opencv"
       ],
-      "weight": 0.9707646670727822
+      "weight": 0.9652949403946658
     },
     {
       "id": "bake-texture-transfer",
@@ -1937,7 +1937,7 @@
         "khronos-gltf-sample-assets",
         "marmoset-toolbag"
       ],
-      "weight": 0.9711001961819992
+      "weight": 0.9657645742856916
     },
     {
       "id": "world-streaming",
@@ -1959,7 +1959,7 @@
         "draco",
         "quixel-megascans"
       ],
-      "weight": 0.9383889189083797
+      "weight": 0.9266772728713536
     },
     {
       "id": "lod-chain",
@@ -1979,7 +1979,7 @@
         "khronos-gltf-spec",
         "speedtree"
       ],
-      "weight": 0.9373250805844026
+      "weight": 0.9253948211826017
     },
     {
       "id": "trim-sheet-texturing",
@@ -1998,414 +1998,414 @@
         "quixel-megascans",
         "substance-3d"
       ],
-      "weight": 0.9384911480577779
+      "weight": 0.9267757432639051
     }
   ],
   "edges": [
     {
       "from": "cryengine",
       "to": "hdri-lighting",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "cryengine",
       "to": "foliage-instancing",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "panda3d",
       "to": "skinning-rig",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "babylon-js",
       "to": "pbr-metal-rough",
-      "weight": 0.9096568425403124
+      "weight": 0.9157119899022077
     },
     {
       "from": "babylon-js",
       "to": "collision-convex-decomp",
-      "weight": 0.9096568425403124
+      "weight": 0.9157119899022077
     },
     {
       "from": "cesiumjs",
       "to": "terrain-sculpt-erosion",
-      "weight": 0.8262073573274062
+      "weight": 0.8335142469674952
     },
     {
       "from": "filament",
       "to": "pbr-metal-rough",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "blender",
       "to": "uv-atlas-packing",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "blender",
       "to": "retarget-animation",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "maya",
       "to": "skinning-rig",
-      "weight": 0.9096568425403124
+      "weight": 0.9157119899022077
     },
     {
       "from": "maya",
       "to": "retarget-animation",
-      "weight": 0.9096568425403124
+      "weight": 0.9157119899022077
     },
     {
       "from": "substance-3d-painter",
       "to": "pbr-metal-rough",
-      "weight": 0.9096568425403124
+      "weight": 0.9157119899022077
     },
     {
       "from": "open3d",
       "to": "uv-atlas-packing",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "open3d",
       "to": "poisson-reconstruction",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "pcl",
       "to": "uv-atlas-packing",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "meshlab",
       "to": "uv-atlas-packing",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "meshlab",
       "to": "poisson-reconstruction",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "meshoptimizer",
       "to": "decimate-lowpoly",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "colmap",
       "to": "poisson-reconstruction",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "colmap",
       "to": "nerf-gaussian-splatting",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "openmvs",
       "to": "poisson-reconstruction",
-      "weight": 0.8262073573274062
+      "weight": 0.8335142469674952
     },
     {
       "from": "openmvs",
       "to": "nerf-gaussian-splatting",
-      "weight": 0.8262073573274062
+      "weight": 0.8335142469674952
     },
     {
       "from": "alicevision",
       "to": "poisson-reconstruction",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "alicevision",
       "to": "nerf-gaussian-splatting",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "meshroom",
       "to": "poisson-reconstruction",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "meshroom",
       "to": "nerf-gaussian-splatting",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "meshroom",
       "to": "bake-texture-transfer",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "nerfstudio",
       "to": "poisson-reconstruction",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "nerfstudio",
       "to": "nerf-gaussian-splatting",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "instant-ngp",
       "to": "poisson-reconstruction",
-      "weight": 0.8262073573274062
+      "weight": 0.8335142469674952
     },
     {
       "from": "instant-ngp",
       "to": "nerf-gaussian-splatting",
-      "weight": 0.8262073573274062
+      "weight": 0.8335142469674952
     },
     {
       "from": "gaussian-splatting",
       "to": "poisson-reconstruction",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "gaussian-splatting",
       "to": "nerf-gaussian-splatting",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "gaussian-splatting",
       "to": "skinning-rig",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "gsplat",
       "to": "poisson-reconstruction",
-      "weight": 0.9115395156415624
+      "weight": 0.917566422906939
     },
     {
       "from": "gsplat",
       "to": "nerf-gaussian-splatting",
-      "weight": 0.9115395156415624
+      "weight": 0.917566422906939
     },
     {
       "from": "opencv",
       "to": "poisson-reconstruction",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "opencv",
       "to": "nerf-gaussian-splatting",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "pbrt-v4",
       "to": "pbr-metal-rough",
-      "weight": 1.0139381056185497
+      "weight": 1.0184290340342714
     },
     {
       "from": "pbrt-v4",
       "to": "collision-convex-decomp",
-      "weight": 1.0139381056185497
+      "weight": 1.0184290340342714
     },
     {
       "from": "openimageio",
       "to": "bake-texture-transfer",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "materialx",
       "to": "pbr-metal-rough",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "draco",
       "to": "world-streaming",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "draco",
       "to": "uv-atlas-packing",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "jolt-physics",
       "to": "collision-convex-decomp",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "bullet-physics",
       "to": "collision-convex-decomp",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "physx",
       "to": "skinning-rig",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "physx",
       "to": "collision-convex-decomp",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "mujoco",
       "to": "collision-convex-decomp",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "cc0-poly-haven",
       "to": "pbr-metal-rough",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "cc0-poly-haven",
       "to": "poisson-reconstruction",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "cc0-poly-haven",
       "to": "hdri-lighting",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "cc0-poly-haven",
       "to": "bake-texture-transfer",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "cc0-sketchfab",
       "to": "pbr-metal-rough",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "cc0-sketchfab",
       "to": "skinning-rig",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "cc0-fab-epic-games",
       "to": "poisson-reconstruction",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "cc0-ambientcg",
       "to": "pbr-metal-rough",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "cc0-ambientcg",
       "to": "poisson-reconstruction",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "cc0-ambientcg",
       "to": "bake-texture-transfer",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "cc0-poly-pizza",
       "to": "decimate-lowpoly",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "cc0-opengameart",
       "to": "bake-texture-transfer",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "khronos-gltf-spec",
       "to": "lod-chain",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "khronos-gltf-spec",
       "to": "pbr-metal-rough",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "khronos-gltf-spec",
       "to": "retarget-animation",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "khronos-gltf-spec",
       "to": "bake-texture-transfer",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "khronos-gltf-sample-assets",
       "to": "pbr-metal-rough",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "khronos-gltf-sample-assets",
       "to": "skinning-rig",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "khronos-gltf-sample-assets",
       "to": "retarget-animation",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "khronos-gltf-sample-assets",
       "to": "bake-texture-transfer",
-      "weight": 1.0042611658781246
+      "weight": 1.0088972483899528
     },
     {
       "from": "khronos-gltf-blender-io",
       "to": "pbr-metal-rough",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "khronos-gltf-blender-io",
       "to": "skinning-rig",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "quixel-megascans",
       "to": "world-streaming",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "quixel-megascans",
       "to": "trim-sheet-texturing",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "quixel-megascans",
       "to": "poisson-reconstruction",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "quixel-megascans",
       "to": "foliage-instancing",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "quixel-megascans",
       "to": "terrain-sculpt-erosion",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     },
     {
       "from": "substance-3d",
       "to": "pbr-metal-rough",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "substance-3d",
       "to": "trim-sheet-texturing",
-      "weight": 1.1155271461620002
+      "weight": 1.1184942389695702
     },
     {
       "from": "speedtree",
       "to": "lod-chain",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "speedtree",
       "to": "foliage-instancing",
-      "weight": 1.1177863538834998
+      "weight": 1.1207195585752472
     },
     {
       "from": "marmoset-toolbag",
       "to": "bake-texture-transfer",
-      "weight": 1.2424042518014404
+      "weight": 1.2434681880244187
     }
   ],
   "journal": [
@@ -2462,6 +2462,13 @@
     {
       "at": "2026-12-22T14:25:50.408Z",
       "cycle": 5,
+      "generations": 6,
+      "evaluated": 126,
+      "fitness": 0.842857
+    },
+    {
+      "at": "2026-12-22T15:18:00.606Z",
+      "cycle": 6,
       "generations": 6,
       "evaluated": 126,
       "fitness": 0.842857
