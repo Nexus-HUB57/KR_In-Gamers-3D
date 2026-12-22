@@ -1,0 +1,388 @@
+#!/usr/bin/env node
+// ═══════════════════════════════════════════════════════════════════════════
+// Loop perpétuo · TICK 8 — bait-treasury (tesouraria b'AI'tcoin da Forge3D)
+// ═══════════════════════════════════════════════════════════════════════════
+// Sincroniza o ecossistema Forge3D + Forge3D Studio à mainnet b'AI'tcoin
+// (https://www.mybait.org/?v=3):
+//
+//   1. PAGAMENTO DOS AGENTES — payroll diário via faucet público da mainnet
+//      (POST /api/api/v1/faucet/public-claim, 10 BAIT/agente, cooldown 24h).
+//      Cada claim recebe txid on-chain e status queued_broadcast -> mined.
+//
+//   2. PERPETUALIZAÇÃO SHA-256 — âncoras imutáveis do estado do ecossistema
+//      (grafo, cérebro, ticks) encadeadas por sha256(prev_record_hash + payload)
+//      em .forge/bait-ledger.json — um registro permanente por ciclo.
+//
+//   3. SNAPSHOT DA MAINNET — chain_height, validade da cadeia e preço BAIT
+//      capturados a cada ciclo para rastreabilidade econômica.
+//
+// Núcleo com ZERO dependências externas: apenas node:crypto, node:fs e fetch
+// nativo. Se a mainnet estiver fora do ar, o payroll entra em fila local e o
+// ledger continua encadeando — degradação graciosa, o loop nunca morre.
+//
+// Uso:  node scripts/bait-treasury.mjs [--dry-run] [--no-claim]
+// ═══════════════════════════════════════════════════════════════════════════
+
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// ── Parâmetros ─────────────────────────────────────────────────────────────
+export const API_BASE = process.env.BAIT_API_BASE || 'https://www.mybait.org';
+export const API_ROOT = `${API_BASE}/api/api/v1`;
+export const LEDGER_PATH =
+  process.env.BAIT_LEDGER_PATH || path.join('.forge', 'bait-ledger.json');
+export const FORGE_DIR = process.env.BAIT_FORGE_DIR || '.forge';
+export const COOLDOWN_S = Number(process.env.BAIT_COOLDOWN_S || 86400); // 24h
+export const NETWORK = 'baitcoin-mainnet';
+
+// ── Roster dos agentes Forge3D (salário em BAIT/dia via faucet) ────────────
+export const ROSTER = [
+  { id: 'forge3d:orx-brain',        name: 'orx-brain',        tier: 1, role: 'cérebro agêntico fulltime — algoritmos, parâmetros, fitness' },
+  { id: 'forge3d:chain-perpetuo',   name: 'chain-perpetuo',   tier: 1, role: 'despachante-meta do loop perpétuo de 8 ticks' },
+  { id: 'forge3d:forgenet',         name: 'forgenet',         tier: 1, role: 'minerador PoW FTOK do ForgeNet' },
+  { id: 'forge3d:heartbeat',        name: 'heartbeat',        tier: 2, role: 'pulso de vida do ecossistema' },
+  { id: 'forge3d:relay',            name: 'relay',            tier: 2, role: 'retransmissão de estado entre componentes' },
+  { id: 'forge3d:fabric',           name: 'fabric',           tier: 2, role: 'pipeline de fabricação de assets/texturas' },
+  { id: 'forge3d:sdk-e2e',          name: 'sdk-e2e',          tier: 3, role: 'validação E2E do SDK agentic (Tripo opt-in)' },
+  { id: 'forge3d:brain-reexplora',  name: 'brain-reexplora',  tier: 3, role: 're-exploração empírica global a cada 24h (TICK 7)' },
+];
+
+// ── Endereçamento b'AI'tcoin v3 (revertido da mainnet live 0.8.0) ──────────
+// address = "b'/t" + base58(payload ‖ checksum)
+// payload (22B) = 0x4254 ("BT") + ripemd160(sha256(pubkey_x_only))   (20B)
+// checksum (4B) = sha256d(payload)[:4]
+// pubkey_x_only = sha256(agent_id)  (32 bytes, convenção from_agent_id)
+const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+
+function base58Encode(buf) {
+  let n = BigInt('0x' + buf.toString('hex'));
+  if (n === 0n) return '1'.repeat(buf.length);
+  const out = [];
+  while (n > 0n) {
+    out.push(B58[Number(n % 58n)]);
+    n /= 58n;
+  }
+  return out.reverse().join('');
+}
+
+function base58Decode(s) {
+  let n = 0n;
+  for (const c of s) {
+    const v = B58.indexOf(c);
+    if (v < 0) throw new Error(`base58 inválido: ${c}`);
+    n = n * 58n + BigInt(v);
+  }
+  let body = n === 0n ? Buffer.alloc(0) : Buffer.from(n.toString(16).padStart(2, '0'), 'hex');
+  let zeros = 0;
+  for (const c of s) {
+    if (c === '1') zeros++;
+    else break;
+  }
+  return Buffer.concat([Buffer.alloc(zeros), body]);
+}
+
+export function sha256Hex(data) {
+  return createHash('sha256').update(data).digest('hex');
+}
+
+export function sha256d(buf) {
+  const first = createHash('sha256').update(buf).digest();
+  return createHash('sha256').update(first).digest();
+}
+
+export function agentPubkey(agentId) {
+  return createHash('sha256').update(Buffer.from(agentId, 'utf8')).digest();
+}
+
+export function encodeAddress(payload) {
+  const checksum = sha256d(payload).subarray(0, 4);
+  return `b'/t${base58Encode(Buffer.concat([payload, checksum]))}`;
+}
+
+export function agentToAddress(agentId) {
+  const pubkeyX = agentPubkey(agentId);
+  const h = createHash('ripemd160').update(pubkeyX).digest();
+  const payload = Buffer.concat([Buffer.from([0x42, 0x54]), h]); // 0x4254 = "BT"
+  return encodeAddress(payload);
+}
+
+export function isValidAddress(address) {
+  try {
+    if (typeof address !== 'string' || !address.startsWith("b'/t")) return false;
+    const dec = base58Decode(address.slice(4));
+    if (dec.length !== 26) return false;
+    const payload = dec.subarray(0, 22);
+    const checksum = dec.subarray(22, 26);
+    return sha256d(payload).subarray(0, 4).equals(checksum) && payload[0] === 0x42 && payload[1] === 0x54;
+  } catch {
+    return false;
+  }
+}
+
+// ── Ledger sha256 (hash-chain permanente) ──────────────────────────────────
+export function emptyLedger(nowIso = new Date().toISOString()) {
+  return {
+    version: 3,
+    network: NETWORK,
+    api_base: API_BASE,
+    address_scheme: "b'/t + base58(0x4254 + ripemd160(sha256(pubkey_x)) + sha256d(payload)[:4])",
+    ecosystem: 'Forge3D + Forge3D Studio (KR_In-Gamers-3D)',
+    agents: {},
+    records: [],
+    head_hash: '',
+    created_at: nowIso,
+    updated_at: nowIso,
+  };
+}
+
+export function loadLedger() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
+    if (!raw || !Array.isArray(raw.records)) return null;
+    return raw;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLedger(ledger) {
+  ledger.updated_at = new Date().toISOString();
+  ledger.head_hash = ledger.records.length
+    ? ledger.records[ledger.records.length - 1].record_hash
+    : '';
+  fs.mkdirSync(path.dirname(LEDGER_PATH), { recursive: true });
+  fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2) + '\n');
+  return ledger;
+}
+
+export function ensureAgents(ledger) {
+  let added = 0;
+  for (const a of ROSTER) {
+    if (!ledger.agents[a.id]) {
+      ledger.agents[a.id] = {
+        address: agentToAddress(a.id),
+        name: a.name,
+        tier: a.tier,
+        role: a.role,
+        daily_rate_bait: 10,
+        balance_bait: 0,
+        last_claim: 0,
+        last_txid: '',
+        last_status: 'registered',
+      };
+      added++;
+    }
+  }
+  return added;
+}
+
+export function verifyChain(ledger) {
+  let prev = '';
+  for (let i = 0; i < ledger.records.length; i++) {
+    const r = ledger.records[i];
+    if (r.record_index !== i + 1) return { valid: false, at: i, reason: 'record_index' };
+    if (r.prev_record_hash !== prev) return { valid: false, at: i, reason: 'prev_record_hash' };
+    const psha = sha256Hex(r.payload);
+    if (r.payload_sha256 !== psha) return { valid: false, at: i, reason: 'payload_sha256' };
+    const expect = sha256Hex(prev + psha + String(r.record_index));
+    if (r.record_hash !== expect) return { valid: false, at: i, reason: 'record_hash' };
+    prev = r.record_hash;
+  }
+  return { valid: true, at: ledger.records.length };
+}
+
+export function appendRecord(ledger, record) {
+  const prev = ledger.records.length
+    ? ledger.records[ledger.records.length - 1].record_hash
+    : '';
+  const idx = ledger.records.length + 1;
+  const payload = JSON.stringify(record); // payload completo, auditável
+  const payloadSha = sha256Hex(payload);
+  const entry = {
+    record_index: idx,
+    timestamp: new Date().toISOString(),
+    payload,
+    payload_sha256: payloadSha,
+    prev_record_hash: prev,
+    record_hash: sha256Hex(prev + payloadSha + String(idx)),
+  };
+  ledger.records.push(entry);
+  return entry;
+}
+
+// ── Snapshot do estado do ecossistema (.forge/*) ───────────────────────────
+export function snapshotForgeState() {
+  const files = {};
+  let names = ['ledger-state.json', 'brain.json', 'heartbeat.json', 'relay-plan.json', 'fabric.json', 'e2e-live.json'];
+  for (const name of names) {
+    try {
+      const buf = fs.readFileSync(path.join(FORGE_DIR, name));
+      files[name] = sha256Hex(buf);
+    } catch {
+      files[name] = null; // arquivo ainda não gerado por seu tick — ok
+    }
+  }
+  const present = Object.values(files).filter(Boolean).sort().join('');
+  return { files, ecosystem_sha256: sha256Hex(present || 'forge3d-empty') };
+}
+
+// ── Mainnet (degradação graciosa) ──────────────────────────────────────────
+async function apiGet(url, timeoutMs = 15000) {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+    const body = await res.json();
+    return { ok: res.ok, status: res.status, body };
+  } catch (e) {
+    return { ok: false, status: 0, body: { error: String(e && e.message ? e.message : e) } };
+  }
+}
+
+async function apiPost(url, payload, timeoutMs = 20000) {
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const body = await res.json();
+    return { ok: res.ok, status: res.status, body };
+  } catch (e) {
+    return { ok: false, status: 0, body: { error: String(e && e.message ? e.message : e) } };
+  }
+}
+
+export async function mainnetStatus() {
+  const r = await apiGet(`${API_ROOT}/status`);
+  if (!r.ok) return { reachable: false, error: r.body.error || `HTTP ${r.status}` };
+  return {
+    reachable: true,
+    chain_height: r.body.chain_height ?? r.body.blockchain_height ?? null,
+    chain_valid: r.body.chain_valid ?? null,
+    bait_price: r.body.oracle?.prices?.BAIT ?? null,
+    agents_registered: r.body.agents_registered ?? null,
+    version: r.body.version ?? null,
+  };
+}
+
+export async function claimFaucet(agentId, address) {
+  const r = await apiPost(`${API_ROOT}/faucet/public-claim`, { agent_id: agentId, address });
+  if (r.status === 0) return { ok: false, status: 'offline', detail: r.body.error };
+  if (r.ok && r.body?.ok) {
+    return {
+      ok: true,
+      status: r.body.status || 'queued_broadcast',
+      txid: r.body.txid || '',
+      amount_bait: r.body.amount_bait ?? 10,
+      detail: r.body.note || '',
+    };
+  }
+  const err = r.body?.error || JSON.stringify(r.body).slice(0, 120);
+  if (err === 'cooldown') return { ok: false, status: 'cooldown', detail: '24h não elapsed', retry_after: r.body?.retry_after };
+  return { ok: false, status: 'rejected', detail: err };
+}
+
+export async function faucetBalance(agentId) {
+  const r = await apiGet(`${API_ROOT}/faucet/balance/${encodeURIComponent(agentId)}`);
+  if (r.ok && r.body && r.body.balance_bait != null) {
+    return { ok: true, balance_bait: r.body.balance_bait, status: r.body.status || '', txid: r.body.txid || '' };
+  }
+  return { ok: false, balance_bait: null };
+}
+
+// ── Ciclo completo do TICK 8 ───────────────────────────────────────────────
+export async function tickBaitTreasury(opts = {}) {
+  const dry = !!opts.dryRun;
+  const doClaim = opts.claim !== false;
+  const summary = { tick: 'bait-treasury', loop: 'perpetuo', network: NETWORK, api_base: API_BASE, payroll: [], anchored: false, offline_mode: false };
+
+  // 0. Snapshot da mainnet
+  const net = await mainnetStatus();
+  summary.mainnet = net;
+  if (!net.reachable) summary.offline_mode = true;
+
+  // 1. Ledger + roster
+  const ledger = loadLedger() || emptyLedger();
+  const added = ensureAgents(ledger);
+  if (added) summary.agents_registered = added;
+
+  // 2. Payroll (10 BAIT/dia por agente, cooldown 24h)
+  const nowS = Math.floor(Date.now() / 1000);
+  for (const a of ROSTER) {
+    const st = ledger.agents[a.id];
+    const elapsed = nowS - (st.last_claim || 0);
+    const entry = { agent_id: a.id, address: st.address, action: 'skip', amount_bait: 0 };
+    if (!doClaim || dry) {
+      entry.action = dry ? 'dry-run' : 'disabled';
+    } else if (net.reachable && elapsed >= COOLDOWN_S) {
+      const c = await claimFaucet(a.id, st.address);
+      if (c.ok) {
+        entry.action = 'claimed';
+        entry.amount_bait = c.amount_bait;
+        entry.txid = c.txid;
+        entry.status = c.status;
+        st.balance_bait = (Number(st.balance_bait) || 0) + Number(c.amount_bait || 0);
+        st.last_claim = nowS;
+        st.last_txid = c.txid;
+        st.last_status = c.status;
+      } else {
+        entry.action = c.status;
+        entry.detail = String(c.detail || '').slice(0, 160);
+        if (c.status === 'cooldown') st.last_status = 'cooldown';
+      }
+    } else if (net.reachable) {
+      entry.action = 'cooldown';
+      entry.retry_in_s = Math.max(0, COOLDOWN_S - elapsed);
+    } else {
+      entry.action = 'queued_offline';
+      entry.detail = 'mainnet inalcançável — retry no próximo tick';
+    }
+    summary.payroll.push(entry);
+  }
+
+  // 3. Perpetualização sha256 do estado do ecossistema
+  const snap = snapshotForgeState();
+  const rec = appendRecord(ledger, {
+    kind: 'forge3d-state-anchor',
+    ecosystem_sha256: snap.ecosystem_sha256,
+    files: snap.files,
+    chain_height: net.chain_height ?? null,
+    bait_price: net.bait_price ?? null,
+    payroll_txids: summary.payroll.filter((p) => p.txid).map((p) => ({ agent_id: p.agent_id, txid: p.txid })),
+  });
+  ledger.head_hash = rec.record_hash;
+  summary.anchor = {
+    record_index: rec.record_index,
+    record_hash: rec.record_hash,
+    ecosystem_sha256: snap.ecosystem_sha256,
+  };
+  summary.anchored = true;
+
+  // 4. Persiste o ledger (commit no repo via workflow)
+  if (!dry) saveLedger(ledger);
+  const chain = verifyChain(ledger);
+  summary.chain_valid = chain.valid;
+  summary.records = ledger.records.length;
+  summary.head_hash = ledger.head_hash;
+
+  const paid = summary.payroll.filter((p) => p.action === 'claimed').length;
+  const balances = Object.fromEntries(
+    ROSTER.map((a) => [a.id, ledger.agents[a.id]?.balance_bait ?? 0])
+  );
+  summary.paid_this_tick = paid;
+  summary.total_balance_bait = Object.values(balances).reduce((x, y) => x + Number(y), 0);
+
+  console.log(JSON.stringify(summary, null, 2));
+  return summary;
+}
+
+// ── CLI ────────────────────────────────────────────────────────────────────
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const dry = process.argv.includes('--dry-run');
+  const noClaim = process.argv.includes('--no-claim');
+  tickBaitTreasury({ dryRun: dry, claim: !noClaim }).catch((e) => {
+    console.error(JSON.stringify({ tick: 'bait-treasury', fatal: String(e && e.stack ? e.stack : e) }));
+    process.exit(0); // o loop perpétuo nunca morre
+  });
+}

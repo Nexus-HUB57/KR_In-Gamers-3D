@@ -1,0 +1,156 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// TICK 8 bait-treasury — testes da tesouraria b'AI'tcoin Forge3D
+// Endereçamento v3, hash-chain sha256 do ledger e payroll.
+// ═══════════════════════════════════════════════════════════════════════════
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+// ── Sandbox: ledger e .forge em diretório temporário (antes do import) ──────
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'bait-test-'));
+process.env.BAIT_LEDGER_PATH = path.join(TMP, 'bait-ledger.json');
+process.env.BAIT_FORGE_DIR = path.join(TMP, '.forge');
+process.env.BAIT_API_BASE = 'http://127.0.0.1:1'; // tests 100% offline (refused fast)
+fs.mkdirSync(process.env.BAIT_FORGE_DIR, { recursive: true });
+
+const BT = await import('../scripts/bait-treasury.mjs');
+
+// ── Endereçamento b'AI'tcoin v3 ─────────────────────────────────────────────
+const B58_RE = /^b'\/t[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]{36}$/;
+
+test('endereço determinístico: mesmo agente → mesmo endereço', () => {
+  const a = BT.agentToAddress('forge3d:orx-brain');
+  const b = BT.agentToAddress('forge3d:orx-brain');
+  assert.equal(a, b);
+});
+
+test('vetor conhecido validado live na mainnet (forge3d:probe)', () => {
+  // vetor obtido por claim real HTTP 200 em https://www.mybait.org (2026-12-22)
+  assert.equal(
+    BT.agentToAddress('forge3d:probe'),
+    "b'/t32oV5z5kB2VuPnXmqDkQ3beYQ7kBxT38WfHM"
+  );
+});
+
+test('formato v3: prefixo b\'/t + 36 chars base58', () => {
+  for (const a of BT.ROSTER) {
+    const addr = BT.agentToAddress(a.id);
+    assert.match(addr, B58_RE, `roster ${a.id}`);
+    assert.ok(BT.isValidAddress(addr), `checksum válido ${a.id}`);
+  }
+});
+
+test('checksum rejeita payload adulterado', () => {
+  const good = BT.agentToAddress('forge3d:probe');
+  const dec = good.slice(4);
+  const flip = dec[0] === '3' ? '4' : '3'; // muda 1º char do payload
+  const tampered = "b'/t" + flip + dec.slice(1);
+  assert.equal(good, "b'/t" + dec);
+  assert.equal(BT.isValidAddress(tampered), false);
+});
+
+test('checksum rejeita prefixo errado / comprimento errado', () => {
+  assert.equal(BT.isValidAddress("b'1a2b3c4d5e6f7890abcdef1234567890abcdef12"), false);
+  assert.equal(BT.isValidAddress("b'/t32oV5z5kB2VuPnXmqDkQ3beYQ7kBxT38WfH"), false); // 35 chars
+  assert.equal(BT.isValidAddress(''), false);
+  assert.equal(BT.isValidAddress(null), false);
+});
+
+test('roster: 8 agentes, ids e endereços únicos', () => {
+  assert.equal(BT.ROSTER.length, 8);
+  const ids = BT.ROSTER.map((a) => a.id);
+  assert.equal(new Set(ids).size, 8);
+  const addrs = BT.ROSTER.map((a) => BT.agentToAddress(a.id));
+  assert.equal(new Set(addrs).size, 8);
+  assert.ok(BT.ROSTER.some((a) => a.id.endsWith('orx-brain')));
+  assert.ok(BT.ROSTER.every((a) => a.tier >= 1 && a.tier <= 3 && a.role.length > 5));
+});
+
+// ── Ledger sha256 (hash-chain) ──────────────────────────────────────────────
+test('ledger vazio → ensureAgents registra o roster uma única vez', () => {
+  const led = BT.emptyLedger();
+  assert.equal(BT.ensureAgents(led), 8);
+  assert.equal(Object.keys(led.agents).length, 8);
+  assert.equal(BT.ensureAgents(led), 0); // idempotente
+  assert.ok(BT.isValidAddress(led.agents['forge3d:orx-brain'].address));
+});
+
+test('hash-chain: encadeamento e fórmula record_hash', () => {
+  const led = BT.emptyLedger();
+  BT.ensureAgents(led);
+  const r1 = BT.appendRecord(led, { kind: 't1', ecosystem_sha256: 'a'.repeat(64) });
+  const r2 = BT.appendRecord(led, { kind: 't2', ecosystem_sha256: 'b'.repeat(64) });
+  assert.equal(r1.record_index, 1);
+  assert.equal(r2.record_index, 2);
+  assert.equal(r1.prev_record_hash, '');
+  assert.equal(r2.prev_record_hash, r1.record_hash);
+  const expect2 = BT.sha256Hex(r1.record_hash + r2.payload_sha256 + '2');
+  assert.equal(r2.record_hash, expect2);
+  assert.ok(BT.verifyChain(led).valid);
+});
+
+test('hash-chain detecta adulteração do payload', () => {
+  const led = BT.emptyLedger();
+  BT.ensureAgents(led);
+  BT.appendRecord(led, { kind: 'anchor', ecosystem_sha256: 'c'.repeat(64) });
+  BT.appendRecord(led, { kind: 'anchor', ecosystem_sha256: 'd'.repeat(64) });
+  assert.ok(BT.verifyChain(led).valid);
+  // mexe no payload do histórico → payload_sha256 e record_hash divergem
+  led.records[0].payload = led.records[0].payload.replace('c'.repeat(8), 'e'.repeat(8));
+  const v = BT.verifyChain(led);
+  assert.equal(v.valid, false);
+  assert.ok(['payload_sha256', 'record_hash'].includes(v.reason));
+});
+
+test('saveLedger/loadLedger roundtrip + head_hash', () => {
+  const led = BT.emptyLedger();
+  BT.ensureAgents(led);
+  BT.appendRecord(led, { kind: 'genesis', ecosystem_sha256: 'f'.repeat(64) });
+  BT.saveLedger(led);
+  const loaded = BT.loadLedger();
+  assert.equal(loaded.records.length, 1);
+  assert.equal(loaded.head_hash, loaded.records[0].record_hash);
+  assert.ok(BT.verifyChain(loaded).valid);
+});
+
+test('snapshotForgeState: sha256 do estado presente + tolerante a ausentes', () => {
+  fs.writeFileSync(path.join(TMP, '.forge', 'ledger-state.json'), '{"height":7,"blocksMined":6}');
+  fs.writeFileSync(path.join(TMP, '.forge', 'brain.json'), '{"cycle":3,"fitness":0.843}');
+  const snap = BT.snapshotForgeState();
+  assert.match(snap.ecosystem_sha256, /^[0-9a-f]{64}$/);
+  assert.match(snap.files['ledger-state.json'], /^[0-9a-f]{64}$/);
+  assert.equal(snap.files['heartbeat.json'], null); // arquivo ausente → null (gracioso)
+  const snap2 = BT.snapshotForgeState();
+  assert.equal(snap.ecosystem_sha256, snap2.ecosystem_sha256); // determinístico
+  fs.writeFileSync(path.join(TMP, '.forge', 'brain.json'), '{"cycle":4,"fitness":0.9}');
+  const snap3 = BT.snapshotForgeState();
+  assert.notEqual(snap.ecosystem_sha256, snap3.ecosystem_sha256); // estado mudou → âncora muda
+});
+
+// ── Payroll (offline — degradação graciosa, sem rede nos testes) ────────────
+test('tickBaitTreasury dry-run (offline): payroll simulado, âncora encadeada, ledger não salvo', async () => {
+  fs.rmSync(process.env.BAIT_LEDGER_PATH, { force: true }); // estado limpo
+  const summary = await BT.tickBaitTreasury({ dryRun: true });
+  assert.equal(summary.tick, 'bait-treasury');
+  assert.equal(summary.loop, 'perpetuo');
+  assert.equal(summary.payroll.length, 8);
+  assert.ok(summary.payroll.every((p) => p.action === 'dry-run'));
+  assert.equal(summary.anchored, true);
+  assert.equal(summary.chain_valid, true);
+  assert.equal(summary.records, 1); // ledger de teste começou vazio
+  assert.equal(summary.offline_mode, true); // API base inacessível → degradação graciosa
+  assert.equal(BT.loadLedger(), null); // dry-run não persiste
+});
+
+test('tickBaitTreasury --no-claim: ancora sem tocar no faucet', async () => {
+  fs.rmSync(process.env.BAIT_LEDGER_PATH, { force: true }); // estado limpo
+  const s1 = await BT.tickBaitTreasury({ claim: false });
+  assert.ok(s1.payroll.every((p) => p.action === 'disabled'));
+  assert.equal(s1.chain_valid, true);
+  assert.equal(s1.records, 1);
+  const loaded = BT.loadLedger();
+  assert.equal(loaded.records.length, 1);
+  assert.ok(BT.verifyChain(loaded).valid);
+});
