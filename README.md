@@ -114,6 +114,8 @@ Ciclo do bot (`ForgeBrainBot.tick()` — orquestração completa fulltime em loo
 
 Primeira execução real: **92 referências → 15 algoritmos → 81 arestas**, brFit **1.0** (cobertura total do perfil BR) e fitness **0.843**, com 126 candidatos avaliados em 6 gerações. Rodar local: `npm run brain`.
 
+**Em produção desde 22/12/2026**: o TICK 7 já persistiu no `main` os ciclos 1 → 2 → 3 (commits auditáveis `chore(brain): ciclo N`) — a memória consolidada soma **14 algoritmos** e **14 conjuntos de parâmetros otimizados** (fitness 0.843), com `journal` de reexploração acumulando as facetas empíricas de cada dia. Cada ciclo diário parte do estado persistido do anterior: evolução cumulativa, nunca do zero.
+
 ## Canais aleatórios + grafo nativo end-to-end
 
 O tecido de canais (`src/agentic/channels.mjs`) sorteia canais com **PRNG mulberry32 + seed FNV-1a** (a mesma família de hash do kernel Rust): aleatoriedade **determinística e auditável** — mesma seed reproduz a mesma sequência, o que permite debugar qualquer decisão do loop.
@@ -229,6 +231,7 @@ npm run heartbeat                            # tick do loop perpétuo (grava .fo
 npm run relay                                # plano de reestabelecimento (.forge/relay-plan.json)
 npm run tick:forgenet                        # minerador PoW de trabalho útil (.forge/ledger-state.json)
 npm run tick:fabric                          # rebalance x122 (.forge/fabric.json)
+npm run brain                                # ciclo do Bot do Cérebro (.forge/brain.json + data/brain/state.json)
 
 # Núcleo Rust
 cargo test                       # 26 testes: dag, glTF round-trip, shader gate, RAG
@@ -257,6 +260,8 @@ python3 tools/e2e_harness.py --out panel/status.json
 
 **Sete orquestradores agênticos** (≥ 7 exigidos) mantêm o sistema vivo **sem intervenção humana e sem nenhum vendor de IA**:
 
+> **Status: EM PRODUÇÃO desde 22/12/2026.** Os 8 workflows (7 ticks + CI) estão ativos e verdes no Actions, e os bots `orx-*` já persistiram estado real no `main` — `heartbeat tick 2`, `relay 2`, `sdk 2`, `forgenet bloco PoW 2`, `fabric 2` e `brain ciclo 3`. Cada persistência é um commit auditável; a cadeia nunca morre.
+
 | Workflow | Cadência | O que faz |
 |---|---|---|
 | `agentic-heartbeat` | a cada 30 min (48 ticks/dia) + dispatch | Valida 77 libs, roda os **62 testes**, executa o grafo E2E dos 10 orquestradores com ponte ForgeNet, mede x122, roda os canais e grava `.forge/heartbeat.json` (tick monotônico) |
@@ -273,6 +278,7 @@ Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 1. `detectDormantWorkflows(inventory, now)` — qualquer workflow sem atividade há mais de 3 anos entra no plano;
 2. `reestablishPlan()` — um `workflow_dispatch` por workflow adormecido (`event_type: forge-reestablish`, `loop: perpetuo`);
 3. `loopInvariant(state)` — tick monotônico + conexões presentes: **o loop nunca morre**; `concurrency: cancel-in-progress: false` enfileira ticks em vez de cancelá-los.
+4. **Persistência à prova de corrida (v1.3)** — cada passo que grava estado faz `commit → git pull --rebase -X theirs → push` com **3 tentativas e jitter aleatório**: mesmo quando o `chain-perpetuo` re-dispacha os 6 ticks simultaneamente, nenhum push se perde por non-fast-forward; em disputa pelo mesmo arquivo o estado remoto vence e o próximo tick regrava — o loop segue.
 
 ## CI/CD
 
@@ -303,9 +309,10 @@ panel/                    painel de desenvolvimento (index.html lê status.json 
 
 ## Roadmap
 
-- **R1 ✅** — Registro 77 libs + validador; ForgeNet protótipo (ledger/scheduler/LoRA+Tor/fullnode, 13 testes); camada agêntica nativa (grafo E2E, 9 orquestradores, canais, x122, relay, 16 testes); loop perpétuo GitHub Actions.
+- **R1 ✅** — Registro 77 libs + validador; ForgeNet protótipo (ledger/scheduler/LoRA+Tor/fullnode, 13 testes); camada agêntica nativa (grafo E2E, 10 orquestradores, canais, x122, relay, 17 testes); loop perpétuo GitHub Actions.
 - **R2 ✅** — **SDK Agentic AI** para modelagem 3D + live action end-to-end (interface compatível tripo3d/apiv3): geometria procedural nativa, rig Mixamo-compatible de 20 juntas, clipes idle/walk/run/jump, câmera orbit/dolly, export glTF 2.0/GLB real, pipeline E2E de 12 nós com PoW FTOK e x122 (21 testes); 7 orquestradores GitHub Actions no loop perpétuo.
 - **R2.1 ✅** — **CÉREBRO do ecossistema** (novo): Bot Agêntico fulltime `orx-brain` (10º orquestrador; TICK 7 `brain-reexplora` a cada 24 h) — engenharia reversa das referências mundiais de texturas/modelagem para Battle Royale, reexploração empírica diária por faceta, consolidação top-K, otimização exponencial (1+λ) de parâmetros e memória cumulativa em `data/brain/state.json` (11 testes).
+- **R2.2 ✅** — **Loop perpétuo em produção** (novo, v1.3): 7 ticks + CI ativos e verdes no GitHub Actions; persist steps à prova de corrida (`pull --rebase -X theirs` + 3 tentativas e jitter); bots `orx-*` persistindo estado real no `main` (heartbeat/relay/sdk/forgenet/fabric + cérebro ciclo 1→3, 14 algoritmos consolidados).
 - **R3** — Studio UI (prompt → blueprint → preview): modos `/blueprint` e `/handwritten`, preview iframe sandbox + console bridge.
 - **R4** — Integração real: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil, MCP servers `forge-asset/scene/validate` (envolvendo o SDK Agentic).
 - **R5** — Skills versionadas + RAG sobre `data/assets.json` e as 77 libs; adapter neural ONNX opcional (fora do caminho crítico).
