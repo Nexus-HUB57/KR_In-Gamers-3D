@@ -134,9 +134,17 @@
       "payload_sha256": "10fac196c085441f56fd89522bcea8b31780cf47aa810a4ed5140051b4a1a4ea",
       "prev_record_hash": "0ff317977054c89d79ea45773c795780de62b2d88fa96587dab86c707041b3bc",
       "record_hash": "be3768c35dfd0341f4ac3673b9f8fa37633aa1fb6da9a8742851bbcbc5e411ea"
+    },
+    {
+      "record_index": 6,
+      "timestamp": "2026-12-23T00:42:38.495Z",
+      "payload": "{\"kind\":\"forge3d-state-anchor\",\"ecosystem_sha256\":\"0ba8ed49835fa562140a074d275d751fd5d90b5d86cc379fc773053893d45351\",\"files\":{\"ledger-state.json\":\"0e0320d65a3b9958f112caa1dc5c2a5ef840b30e3c431c0e76fd947dc4223cac\",\"brain.json\":\"87962f7321c40fbb686b2d9e9bb2a7f181968c92b5eb203745316e2b2c29d948\",\"heartbeat.json\":\"8f984a75bcd5fcfc8a6ca2180561338cedfc388fe06040f8317309cbd6d3a2c9\",\"relay-plan.json\":\"2640b6a32e8f8426daa6b58773a338b8f300a3df141208d59751cc45fa8f9e21\",\"fabric.json\":\"89f2eb250d0c0c168d424cf8a7de5c27477f7e618a75104ea5fe1ce7a928cb2c\",\"e2e-live.json\":\"fa1610ca084b1017cf1d4af83f3bfa7af512c35cd4a00aebdae487a5d631808b\"},\"chain_height\":112011,\"bait_price\":0.00111071,\"payroll_txids\":[]}",
+      "payload_sha256": "b537b62bfef2eaed5b97fd59cd7171c3523e52252bc79b4e49297497f523db15",
+      "prev_record_hash": "be3768c35dfd0341f4ac3673b9f8fa37633aa1fb6da9a8742851bbcbc5e411ea",
+      "record_hash": "d9c256ca59890147f8204ce999da41cb165894006fe8386f887f83dc202b4c41"
     }
   ],
-  "head_hash": "be3768c35dfd0341f4ac3673b9f8fa37633aa1fb6da9a8742851bbcbc5e411ea",
+  "head_hash": "d9c256ca59890147f8204ce999da41cb165894006fe8386f887f83dc202b4c41",
   "created_at": "2026-12-22T12:13:17.122Z",
-  "updated_at": "2026-12-22T21:02:23.552Z"
+  "updated_at": "2026-12-23T00:42:38.495Z"
 }
