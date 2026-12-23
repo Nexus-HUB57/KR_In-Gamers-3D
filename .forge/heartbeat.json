@@ -1,6 +1,6 @@
 {
-  "tick": 9,
-  "at": "2026-12-23T00:56:39.591Z",
+  "tick": 10,
+  "at": "2026-12-23T01:44:21.997Z",
   "loop": "perpetuo",
   "connections": [
     {
@@ -38,12 +38,12 @@
   ],
   "revived": [],
   "plan": [],
-  "nextTickAt": "2026-12-23T01:26:39.591Z",
+  "nextTickAt": "2026-12-23T02:14:21.997Z",
   "orchestrators": 10,
   "graph": {
     "id": "forge-agentic-e2e",
     "levels": 6,
-    "durationMs": 22,
+    "durationMs": 72,
     "provenance": "local-native-e2e"
   },
   "compute": {
