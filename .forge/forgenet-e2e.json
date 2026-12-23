@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "tick": "forgenet-e2e",
+  "loop": "perpetuo",
+  "params": {
+    "ledger": {
+      "hash": "sha256",
+      "difficulty": 4,
+      "blockMaxTasks": 16,
+      "ftokPerTask": 1,
+      "genesisPrevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "genesisExemptFromPoW": true
+    },
+    "scheduler": {
+      "strategy": "weighted",
+      "quotaFormula": "max(1, round(flops/Σflops × tarefas))",
+      "leftovers": "nó menos carregado",
+      "etaFormula": "ceil(costFlops / flops × 1000) ms"
+    },
+    "onion": {
+      "version": 3,
+      "pattern": "^[a-z2-7]{56}\\.onion$",
+      "hopsPerCircuit": 3,
+      "sessionIdHex": 32
+    },
+    "router": {
+      "lanes": 9,
+      "hopsPerLane": 3,
+      "seed": "forge-9router-v1",
+      "lanePick": "sha256(\"pick:\"+chave)[0:8hex] mod lanes"
+    },
+    "ai2ai": {
+      "alg": "ECDH-x25519/AES-256-GCM",
+      "kdf": "HKDF-SHA256",
+      "kdfSalt": "forge-ai2ai-v1",
+      "sessionKeyBytes": 32,
+      "ivBytes": 12,
+      "ivPolicy": "sha256(sessionId|lane|plainSha)[0:24hex] — determinístico",
+      "integrity": "tag GCM + sha256(plaintext) + weightsHash"
+    },
+    "lora": {
+      "adapterId": "sha256(baseModel|rank|alpha|weightsHash)[0:24hex]",
+      "weightsHashHexChars": 64,
+      "rankAlphaMin": 1
+    },
+    "scale": {
+      "workflowScale": 122,
+      "shardDeviationMax": 1
+    }
+  },
+  "pool": {
+    "nodes": 17,
+    "baselineNodes": 8,
+    "addedNodes": 9,
+    "totalFlops": 142,
+    "byArea": {
+      "baseline": {
+        "nodes": 8,
+        "flops": 8
+      },
+      "gpu-forging": {
+        "nodes": 5,
+        "flops": 120
+      },
+      "fullnodes": {
+        "nodes": 3,
+        "flops": 12
+      },
+      "lora-tor": {
+        "nodes": 1,
+        "flops": 2
+      }
+    }
+  },
+  "ledger": {
+    "difficulty": 4,
+    "tasks": 77,
+    "blocksMined": 5,
+    "height": 5,
+    "blockCapRespected": true,
+    "rewardMathOk": true,
+    "valid": true,
+    "tamperRejected": true,
+    "ftok": 77
+  },
+  "fullnodes": {
+    "ids": [
+      "fullnode-01",
+      "fullnode-02",
+      "fullnode-03"
+    ],
+    "heightsBeforeSync": [
+      3,
+      1,
+      1
+    ],
+    "heightsAfterSync": [
+      3,
+      3,
+      3
+    ],
+    "adoptedB": true,
+    "adoptedC": true,
+    "blocksMined": [
+      3,
+      0,
+      0
+    ],
+    "ftokAfterSync": [
+      40,
+      0,
+      0
+    ],
+    "valid": true,
+    "converged": true,
+    "tipHash": "000092f9b5981e040f5ca9c915367c94ffcb7c6872d9ea780d0bab7c91e0c8a7"
+  },
+  "schedule": {
+    "tasks": 77,
+    "lanes": 17,
+    "plan": [
+      {
+        "node": "baseline-01",
+        "tasks": 1
+      },
+      {
+        "node": "baseline-02",
+        "tasks": 1
+      },
+      {
+        "node": "baseline-03",
+        "tasks": 1
+      },
+      {
+        "node": "baseline-04",
+        "tasks": 1
+      },
+      {
+        "node": "baseline-05",
+        "tasks": 1
+      },
+      {
+        "node": "baseline-06",
+        "tasks": 1
+      },
+      {
+        "node": "baseline-07",
+        "tasks": 1
+      },
+      {
+        "node": "baseline-08",
+        "tasks": 1
+      },
+      {
+        "node": "gpu-forja-01",
+        "tasks": 13
+      },
+      {
+        "node": "gpu-forja-02",
+        "tasks": 13
+      },
+      {
+        "node": "gpu-forja-03",
+        "tasks": 13
+      },
+      {
+        "node": "gpu-forja-04",
+        "tasks": 13
+      },
+      {
+        "node": "gpu-lora-treino",
+        "tasks": 13
+      },
+      {
+        "node": "fullnode-01",
+        "tasks": 2
+      },
+      {
+        "node": "fullnode-02",
+        "tasks": 2
+      },
+      {
+        "node": "fullnode-03",
+        "tasks": 0
+      },
+      {
+        "node": "relay-onion-01",
+        "tasks": 0
+      }
+    ],
+    "heavyTasks": 13,
+    "lightTasks": 1,
+    "ok": true
+  },
+  "shards": {
+    "count": 122,
+    "deviation": 1,
+    "lossOrDuplicate": 0,
+    "scale": 122,
+    "ok": true
+  },
+  "router": {
+    "lanes": 9,
+    "hopsPerLane": 3,
+    "seed": "forge-9router-v1",
+    "lanesValid": true,
+    "lanePickOk": true,
+    "lanesUsed": [
+      "lane-01",
+      "lane-04"
+    ]
+  },
+  "loraSync": {
+    "adapters": [
+      {
+        "adapter": "d1d599277590054da6a51596",
+        "lane": "lane-01",
+        "hops": 3,
+        "bytes": 187,
+        "verified": true,
+        "byteIdentical": true,
+        "registeredId": "d1d599277590054da6a51596",
+        "weightsHashMatched": true
+      },
+      {
+        "adapter": "934faafb87511184691a90d7",
+        "lane": "lane-04",
+        "hops": 3,
+        "bytes": 187,
+        "verified": true,
+        "byteIdentical": true,
+        "registeredId": "934faafb87511184691a90d7",
+        "weightsHashMatched": true
+      },
+      {
+        "adapter": "452d62541644f0c7f23763aa",
+        "lane": "lane-01",
+        "hops": 3,
+        "bytes": 187,
+        "verified": true,
+        "byteIdentical": true,
+        "registeredId": "452d62541644f0c7f23763aa",
+        "weightsHashMatched": true
+      }
+    ],
+    "adaptersCount": 3,
+    "allVerified": true,
+    "registryMatch": true,
+    "alg": "ECDH-x25519/AES-256-GCM"
+  },
+  "ai2ai": {
+    "alg": "ECDH-x25519/AES-256-GCM",
+    "lane": "lane-03",
+    "from": "orx-hyper3d",
+    "to": "orx-miner",
+    "bytes": 290,
+    "plainSha": "ba34cc4049dbe831916d5f83430a0cde39043b70f4a0fd7350ed15381cabcfdf",
+    "ivHex": "03d94ab199c08291d319e3be",
+    "byteIdentical": true,
+    "tamperRejected": true,
+    "ok": true
+  },
+  "checks": {
+    "ledgerPow": true,
+    "tamperRejected": true,
+    "fullnodeSync": true,
+    "weightedSchedule": true,
+    "shardInvariant": true,
+    "routerLanes": true,
+    "loraSync": true,
+    "ai2ai": true
+  },
+  "ok": true,
+  "at": "2026-12-23T23:40:01.317Z"
+}

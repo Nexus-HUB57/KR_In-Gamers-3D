@@ -4,6 +4,8 @@
 import { createHash } from 'node:crypto';
 
 export const FTOK_PER_TASK = 1; // crédito de computação por tarefa incluída em bloco validado
+export const DEFAULT_DIFFICULTY = 4; // PoW padrão: hash do bloco começa com '0000' (4 zeros hex)
+export const BLOCK_MAX_TASKS = 16; // teto de tarefas por bloco (mempool → bloco)
 
 export function sha256(data) {
   return createHash('sha256').update(data).digest('hex');
@@ -15,7 +17,7 @@ export function blockHash(block) {
 }
 
 export class ForgeLedger {
-  constructor({ difficulty = 4, genesisTimestamp = 0 } = {}) {
+  constructor({ difficulty = DEFAULT_DIFFICULTY, genesisTimestamp = 0 } = {}) {
     this.difficulty = difficulty;
     this.mempool = [];
     const genesis = {
@@ -51,7 +53,7 @@ export class ForgeLedger {
   }
 
   // Minera um bloco: encontra nonce cujo hash começa com '0'.repeat(difficulty)
-  mineBlock(miner, maxTasks = 16) {
+  mineBlock(miner, maxTasks = BLOCK_MAX_TASKS) {
     const tasks = this.mempool.splice(0, maxTasks);
     const prev = this.chain[this.chain.length - 1];
     const target = '0'.repeat(this.difficulty);

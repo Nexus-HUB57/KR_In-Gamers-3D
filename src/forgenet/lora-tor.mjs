@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto';
 
 // Endereço onion v3: 56 caracteres base32 + ".onion"
-const ONION_V3_RE = /^[a-z2-7]{56}\.onion$/;
+export const ONION_V3_RE = /^[a-z2-7]{56}\.onion$/;
 
 export function isValidOnion(addr) {
   return typeof addr === 'string' && ONION_V3_RE.test(addr);
@@ -49,6 +49,10 @@ export class LoraRegistry {
   }
 }
 
+// Saltos fixos do circuito onion (3 hops) e tamanho do sessionId em hex
+export const CIRCUIT_HOPS = 3;
+export const SESSION_ID_HEX = 32;
+
 function hashOf(text) {
   return createHash('sha256').update(text).digest('hex');
 }
@@ -56,14 +60,14 @@ function hashOf(text) {
 // Circuito onion simulado de 3 saltos, determinístico por seed de sessão
 export function buildCircuit(nodes, sessionIdSeed) {
   const valid = nodes.filter((n) => isValidOnion(n.onion));
-  if (valid.length < 3) {
-    throw new Error('circuito exige >= 3 nós com endereço onion v3 válido');
+  if (valid.length < CIRCUIT_HOPS) {
+    throw new Error(`circuito exige >= ${CIRCUIT_HOPS} nós com endereço onion v3 válido`);
   }
   const ordered = [...valid].sort((a, b) =>
     hashOf(a.onion + sessionIdSeed) < hashOf(b.onion + sessionIdSeed) ? -1 : 1
   );
   return {
-    hops: ordered.slice(0, 3).map((n) => n.onion),
-    sessionId: hashOf(sessionIdSeed).slice(0, 32),
+    hops: ordered.slice(0, CIRCUIT_HOPS).map((n) => n.onion),
+    sessionId: hashOf(sessionIdSeed).slice(0, SESSION_ID_HEX),
   };
 }

@@ -178,6 +178,34 @@ Subcamadas (`src/forgenet/`), todas com testes:
 3. **LoRA + Tor** (`lora-tor.mjs`) — registro de adapters (`baseModel|rank|alpha|weightsHash`, id determinístico) + circuito onion v3 de 3 saltos para trocar deltas sem expor IP dos contribuintes.
 4. **FullNode** (`node.mjs`) — `mineBatch()`, `planExecution()` entre pares, `syncFrom()` adota **apenas** a cadeia mais longa válida (regra do Bitcoin, testada contra cadeia adulterada).
 5. **9Router** (`router.mjs`) — **9 lanes onion v3 de 3 saltos** determinísticas sobre os nós do pool + **código fonte criptografado AI↔AI** (ECDH x25519 → HKDF-SHA256 → AES-256-GCM, IV determinístico por sessão/lane/conteúdo, tamper rejeitado pela tag GCM) + **sincronização de deltas LoRA** entre registros de fullnodes end-to-end (`syncLoraThroughRouter`, weightsHash conferido byte a byte). Automatizado no **8º tick** do loop perpétuo: `npm run router:sync` → `.forge/router-sync.json`.
+6. **E2E consolidado** (`e2e.mjs`, v1.5) — a cadeia nativa COMPLETA numa passada única (ledger PoW → tamper → trio de fullnodes → scheduler ponderado → x122 shards → 9Router → sync LoRA → código fonte AI↔AI) e o objeto `SYSTEMIC_PARAMS`, que expõe os **parâmetros nativos sistêmicos lidos das constantes vivas do código** — a âncora anti-alucinação da documentação.
+
+### Parâmetros nativos sistêmicos (end to end)
+
+Todos os valores abaixo são **constantes vivas exportadas pelo código** (`src/forgenet/*.mjs` + `src/agentic/compute.mjs`) — não são números copiados para a doc. O objeto `SYSTEMIC_PARAMS` (`src/forgenet/e2e.mjs`) deriva deles em runtime, e o gate consolidado confere 13 parâmetros contra os valores de referência: **se um parâmetro nativo mudar sem revalidação, `npm run forgenet:e2e` fica vermelho** — a documentação não pode divergir do código por construção.
+
+| Parâmetro nativo | Valor | Fonte (constante viva) |
+|---|---|---|
+| `FTOK_PER_TASK` | **1** — emissão só por trabalho útil incluído em bloco validado (`reward = tasks × FTOK_PER_TASK`) | `src/forgenet/ledger.mjs` |
+| `DEFAULT_DIFFICULTY` | **4** — PoW SHA-256 por prefixo hex: hash do bloco começa com `0000` | `src/forgenet/ledger.mjs` |
+| `BLOCK_MAX_TASKS` | **16** tarefas por bloco (mempool → bloco) | `src/forgenet/ledger.mjs` |
+| Gênese | prevHash `0`×64, miner `genesis`, **isenta de PoW** | `src/forgenet/ledger.mjs` |
+| Estratégia do scheduler | `weighted` — cota `max(1, round(flops/Σflops × tarefas))`, sobras → nó menos carregado, `estimateEta = ceil(costFlops/flops × 1000) ms` | `src/forgenet/scheduler.mjs` |
+| `ONION_V3_RE` | `^[a-z2-7]{56}\.onion$` — endereço onion v3 (fullnode exige; self-peer rejeitado) | `src/forgenet/lora-tor.mjs` |
+| `CIRCUIT_HOPS` / `SESSION_ID_HEX` | **3** saltos distintos por circuito · sessionId de **32** hex chars | `src/forgenet/lora-tor.mjs` |
+| Adapter LoRA | id = `sha256(baseModel\|rank\|alpha\|weightsHash)[0:24]` · weightsHash = sha256 hex de **64** chars · rank/alpha inteiros ≥ **1** | `src/forgenet/lora-tor.mjs` |
+| `ROUTER_LANES` / `ROUTER_SEED` | **9** lanes · seed `'forge-9router-v1'` (lanes determinísticas) · `pickLane = sha256("pick:"+chave)[0:8hex] mod 9` | `src/forgenet/router.mjs` |
+| `AI2AI_ALG` | `ECDH-x25519/AES-256-GCM` — sigilo + autenticidade do código fonte AI↔AI | `src/forgenet/router.mjs` |
+| `AI2AI_KDF_SALT` / `AI2AI_KEY_BYTES` | salt HKDF `'forge-ai2ai-v1'` · chave de sessão de **32 bytes** (HKDF-SHA256 amarrada à sessão da lane) | `src/forgenet/router.mjs` |
+| `AI2AI_IV_BYTES` | **12 bytes** determinísticos: `sha256(sessionId\|lane\|plainSha)[0:24hex]` · integridade = tag GCM + sha256(plaintext) | `src/forgenet/router.mjs` |
+| `WORKFLOW_SCALE` | **122** shards — fatiamento round-robin determinístico, desvio ≤ **1**, nada perdido/duplicado | `src/agentic/compute.mjs` |
+| Pool do núcleo | **17 nós** (8 fabric + 9 aporte) · **142 slots-flop** · quotas PoW do trio `[40, 16, 8]` | `src/agentic/pool.mjs` |
+
+```bash
+npm run forgenet:e2e   # cadeia nativa completa numa passada + parâmetros sistêmicos ancorados (9 gates) → .forge/forgenet-e2e.json
+```
+
+O gate consolidado (TICK 9 do loop perpétuo) executa, numa única passada sobre a frota de 17 nós: **5 blocos PoW** (77 tarefas úteis → FTOK 77), rejeição de payload adulterado, convergência do trio de fullnodes (`3/1/1 → 3/3/3`, tip único, reorg honesto), escalonamento ponderado 77/77 em 17 lanes, **122 shards** com desvio ≤ 1, **9 lanes × 3 saltos**, 3 deltas LoRA byte a byte e o envelope AI↔AI (290B, IV de 12B, tamper rejeitado) — duas execuções produzem o **mesmo relatório estrutural** (12 testes dedicados, incluindo o teste de determinismo).
 
 > **Honestidade intelectual:** este é um protótipo educacional de conceitos (PoW, fullnode, onion routing). **Não é criptomoeda, não tem valor financeiro, não roda rede real Tor/P2P** — a integração real é R3+ no roadmap.
 
@@ -232,11 +260,12 @@ Matriz de motores por perfil de estúdio:
 ```bash
 # Camada Node (registro 77 libs + ForgeNet + agêntico + SDK) — zero dependências
 npm run validate                             # 77 bibliotecas + 8 fontes CC0-first
-npm test                                     # 62 testes (13 ForgeNet + 17 Agentic + 21 SDK + 11 Cérebro)
+npm test                                     # 149 testes (13 ForgeNet + 12 ForgeNet-E2E + 17 Agentic + 21 SDK + 11 Cérebro + 18 BAIT + 21 Studio + 16 Agentes Hyper3D + 10 Pool + 10 9Router)
 npm run e2e                                  # SDK Agentic e2e live action (grava .forge/e2e-live.json + .forge/asset.glb)
 npm run heartbeat                            # tick do loop perpétuo (grava .forge/heartbeat.json)
 npm run relay                                # plano de reestabelecimento (.forge/relay-plan.json)
 npm run tick:forgenet                        # minerador PoW de trabalho útil (.forge/ledger-state.json)
+npm run forgenet:e2e                         # gate consolidado ForgeNet: cadeia nativa completa + parâmetros sistêmicos (.forge/forgenet-e2e.json)
 npm run tick:fabric                          # rebalance x122 (.forge/fabric.json)
 npm run brain                                # ciclo do Bot do Cérebro (.forge/brain.json + data/brain/state.json)
 
@@ -289,26 +318,27 @@ npm run studio        # gate da Studio (8 gates, exit 0/1)
 npm run audit         # auditor G100 em lote → reports/audit_report.json
 npm run investment:plan  # regenera o plano de expansão (determinístico)
 npm run mcp:asset     # (mcp:scene / mcp:validate) servidores MCP stdio
-npm test              # 137 testes (80 existentes + 21 Studio + 16 agentes/investimento + 10 Pool + 10 9Router)
+npm test              # 149 testes (80 existentes + 21 Studio + 16 agentes/investimento + 10 Pool + 10 9Router + 12 ForgeNet-E2E)
 ```
 
 ## Loop perpétuo — GitHub Actions (Works dormindo nunca mais)
 
-**Oito ticks agênticos** (≥ 7 exigidos) mantêm o sistema vivo **sem intervenção humana e sem nenhum vendor de IA**:
+**Nove ticks agênticos** (≥ 7 exigidos) mantêm o sistema vivo **sem intervenção humana e sem nenhum vendor de IA**:
 
-> **Status: EM PRODUÇÃO desde 22/12/2026.** Os workflows (8 ticks + CI) estão ativos e verdes no Actions, e os bots `orx-*` já persistiram estado real no `main` — `heartbeat tick 2`, `relay 2`, `sdk 2`, `forgenet bloco PoW 2`, `fabric 2` e `brain ciclo 3`. Cada persistência é um commit auditável; a cadeia nunca morre.
+> **Status: EM PRODUÇÃO desde 22/12/2026.** Os workflows (9 ticks + CI) estão ativos e verdes no Actions, e os bots `orx-*` já persistiram estado real no `main` — `heartbeat tick 2`, `relay 2`, `sdk 2`, `forgenet bloco PoW 2`, `fabric 2` e `brain ciclo 3`. Cada persistência é um commit auditável; a cadeia nunca morre.
 
 | Workflow | Cadência | O que faz |
 |---|---|---|
-| `agentic-heartbeat` | a cada 30 min (48 ticks/dia) + dispatch | Valida 77 libs, roda os **62 testes**, executa o grafo E2E dos 10 orquestradores com ponte ForgeNet, mede x122, roda os canais e grava `.forge/heartbeat.json` (tick monotônico) |
+| `agentic-heartbeat` | a cada 30 min (48 ticks/dia) + dispatch | Valida 77 libs, roda a suíte completa (`npm test`), executa o grafo E2E dos 10 orquestradores com ponte ForgeNet, mede x122, roda os canais e grava `.forge/heartbeat.json` (tick monotônico) |
 | `agentic-relay` | a cada 1 h + dispatch | Escaneia o inventário de workflows, detecta **dormência > 3 anos** (`DORMANT_THRESHOLD_MS = 94.608.000.000 ms`), gera `.forge/relay-plan.json` e **re-dispacha o heartbeat** via `gh workflow run` |
 | `agentic-sdk-e2e` | a cada 1 h + dispatch | Roda os 21 testes do SDK + o **e2e live action nativo** completo (modelagem → rig → retarget → GLB) com PoW FTOK; grava `.forge/e2e-live.json` + `.forge/asset.glb` |
 | `forgenet-tick` | a cada 15 min (96 ticks/dia) + dispatch | Trabalho útil real: indexa 77 libs + 8 fontes CC0 no mempool, **minera blocos PoW SHA-256** (difficulty 4) e grava `.forge/ledger-state.json` |
 | `fabric-rebalance` | a cada 1 h + dispatch | Escalonador reativo: cota ponderada por flops entre nós, fatiamento **x122**, perfil de força computacional → `.forge/fabric.json` |
-| `chain-perpetuo` | a cada 30 min + dispatch | **Orquestrador-meta**: re-dispacha todos os outros 6 via `gh workflow run` (`actions: write`) — fecha o loop perpétuo e reativa qualquer Action adormecida |
+| `chain-perpetuo` | a cada 30 min + dispatch | **Orquestrador-meta**: re-dispacha todos os outros 8 ticks via `gh workflow run` (`actions: write`) — fecha o loop perpétuo e reativa qualquer Action adormecida |
 | `brain-reexplora` | a cada 24 h (06:23 UTC) + dispatch | **TICK 7 — Bot do Cérebro**: engenharia reversa das referências mundiais, reexploração empírica da faceta do dia, consolidação top-K, otimização exponencial (2→4→8→…), grafo E2E e persistência da memória em `data/brain/state.json` — o cérebro evolui cumulativamente a cada ciclo |
 | `lora-tor-sync` | a cada 2 h (12 ticks/dia) + dispatch | **TICK 8 — 9Router ForgeNet**: ancora a sync num bloco PoW, sobe **9 lanes onion de 3 saltos** sobre os 17 nós do pool, sincroniza os **deltas LoRA** entre registros de fullnodes e troca **código fonte criptografado AI↔AI** (ECDH x25519 + AES-256-GCM) → `.forge/router-sync.json` |
-| `ci.yml` | por push/PR | Harness gates 1–9 (build, testes, shader gate, smoke, stress, RAG) |
+| `forgenet-e2e` | a cada 6 h (4 ticks/dia) + dispatch | **TICK 9 — Gate consolidado ForgeNet**: a cadeia nativa COMPLETA numa passada única (ledger PoW → tamper → trio de fullnodes → scheduler ponderado → x122 shards → 9Router → sync LoRA → código fonte AI↔AI) + **13 parâmetros nativos sistêmicos ancorados nas constantes vivas** → `.forge/forgenet-e2e.json` |
+| `ci.yml` | por push/PR | Harness gates 1–9 (build, testes, shader gate, smoke, stress, RAG) + `npm run validate` + `npm test` + `npm run forgenet:e2e` |
 
 Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 
@@ -320,7 +350,7 @@ Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 ## CI/CD
 
 - `ci.yml` — harness gates 1–9 no CI (build, testes, shader gate desktop+mobile, smoke, stress, RAG index+query, nomenclatura) gerando `panel/status.json`; gates 10 (W1) e 11 (viewport) declarados fora do CI, prova local.
-- Ticks 1–8 do loop perpétuo: `agentic-heartbeat.yml` (30 min), `agentic-relay.yml` (1 h), `agentic-sdk-e2e.yml` (1 h), `forgenet-tick.yml` (15 min), `fabric-rebalance.yml` (1 h), `chain-perpetuo.yml` (30 min, orquestrador-meta), `brain-reexplora.yml` (24 h, Bot do Cérebro), `lora-tor-sync.yml` (2 h, 9Router LoRA+Tor AI↔AI).
+- Ticks 1–9 do loop perpétuo: `agentic-heartbeat.yml` (30 min), `agentic-relay.yml` (1 h), `agentic-sdk-e2e.yml` (1 h), `forgenet-tick.yml` (15 min), `forgenet-e2e.yml` (6 h, gate consolidado da ForgeNet), `fabric-rebalance.yml` (1 h), `chain-perpetuo.yml` (30 min, orquestrador-meta), `brain-reexplora.yml` (24 h, Bot do Cérebro), `lora-tor-sync.yml` (2 h, 9Router LoRA+Tor AI↔AI).
 
 ## Estrutura completa do repositório
 
@@ -336,17 +366,17 @@ skills/                   Forge3D Studio R4: 4 pacotes SKILL.md (formato rodin3d
 src/studio/               Studio R4: envmap (LTASG) · poisson (Bridson) · auditor G100 · skills
 mcp/                      Studio R4: forge-asset-mcp · forge-scene-mcp · forge-validate-mcp (stdio JSON-RPC 2.0)
 data/                     libraries.json (77 libs, 9 categorias) + assets.json (8 fontes, 5 CC0-first) + references/battle-royale.json (perfil BR) + brain/state.json (memória do cérebro)
-scripts/                  validate.mjs + studio-validate.mjs (gate Studio) + investment-validate.mjs (gate dos aportes 1 BTC) + pool-e2e.mjs (pool do núcleo E2E) + lora-tor-sync.mjs (9Router LoRA+Tor AI↔AI) + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
-src/forgenet/             ledger PoW · scheduler reativo · LoRA+Tor · fullnode · 9Router (cripto AI↔AI)
+scripts/                  validate.mjs + studio-validate.mjs (gate Studio) + investment-validate.mjs (gate dos aportes 1 BTC) + pool-e2e.mjs (pool do núcleo E2E) + forgenet-e2e.mjs (gate consolidado ForgeNet, TICK 9) + lora-tor-sync.mjs (9Router LoRA+Tor AI↔AI) + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
+src/forgenet/             ledger PoW · scheduler reativo · LoRA+Tor · fullnode · 9Router (cripto AI↔AI) · e2e consolidado (SYSTEMIC_PARAMS — parâmetros nativos sistêmicos)
 src/agentic/              grafo E2E · 10 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline) · cérebro (brain · brainbot) · pool do núcleo (pool.mjs)
 src/mcp/                  núcleo MCP genérico + 3 servidores Studio
-test/                     13 ForgeNet + 17 Agentic + 21 SDK Agentic + 11 Cérebro + 21 Studio + 10 Pool + 10 9Router (node --test)
+test/                     149 testes (node --test): 13 ForgeNet + 12 ForgeNet-E2E + 17 Agentic + 21 SDK Agentic + 11 Cérebro + 18 BAIT + 21 Studio + 16 Agentes Hyper3D + 10 Pool + 10 9Router
 docs/                     ARCHITECTURE.md (nível PhD-dev) + reverse_engineering.md (mapa Hyper3D/Rodin → Studio)
 reports/                  audit_report.json (auditor G100 em lote) + investment_validation.json (prova dos aportes 1 BTC)
-.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + pool.json + router-sync.json + brain.json (estado do loop perpétuo)
+.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + pool.json + router-sync.json + forgenet-e2e.json + brain.json (estado do loop perpétuo)
 tools/                    blender_batch_export.py, e2e_harness.py, test_naming_rules.py, zu-ai/vast.manifest.json
 panel/                    painel de desenvolvimento (index.html lê status.json) + studio.html (Studio R4: status · /blueprint · /handwritten · auditoria) + studio_status.json
-.github/workflows/        ci.yml + 8 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · fabric-rebalance · chain-perpetuo · brain-reexplora · lora-tor-sync)
+.github/workflows/        ci.yml + 9 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · forgenet-e2e · fabric-rebalance · chain-perpetuo · brain-reexplora · lora-tor-sync)
 ```
 
 ## Roadmap
@@ -358,8 +388,8 @@ panel/                    painel de desenvolvimento (index.html lê status.json)
 - **R3 🔶** — Studio UI: painel estático responsivo `panel/studio.html` entregue com os modos `/blueprint` (form → blueprint JSON determinístico + comando MCP/CLI pronto) e `/handwritten` (convenções hard-written como fonte da verdade) + status/auditoria ao vivo; preview WebGL em iframe sandbox + console bridge seguem pendentes (viewport completo vive no `viewport_wgpu` e no cliente do jogo).
 - **R4 🔶** — **Forge3D Studio R4 entregue**: MCP servers `forge-asset/scene/validate` (13 tools `studio_*`, protocolo do W1), skills versionadas + executor nativo, auditor G100, **ponte dos Agentes AI Hyper3D** (7 agentes nativos + 11º orquestrador `orx-hyper3d`, sincronização end-to-end prompt→grafo→GLB→UE5) e **plano de expansão estrutural do núcleo** (investimento 1 BTC autorizado: 5 áreas, frota 8→17 nós, growth ×37.7 — frações de BTC, compliance Fase 0). Gates: 117 testes verdes, `npm run studio` 8/8. Pendente nesta linha: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil.
 - **R5 🔶** — Skills versionadas ✅ (4 pacotes lintados) + auditor sobre os GLBs ✅; RAG sobre `data/assets.json` e as 77 libs + adapter neural ONNX opcional (fora do caminho crítico) seguem pendentes.
-- **R6** — Frota de fullnodes em GPU pública real; FTOK creditado por render/finetune verificado; **9Router LoRA+Tor entregue** (8º tick automatizado: 9 lanes onion, sync de deltas LoRA e código fonte criptografado AI↔AI via ECDH x25519 + AES-256-GCM).
-- **R7 🔵** — **Forge Cinematics (planejado — extensão futura)**: módulo downstream que usa o **Movie Render Queue do Unreal** para gerar trailers/cinemáticos com os modelos gerados end-to-end (prompt→grafo→GLB→UE5→Level Sequence→MRQ→vídeo). O Forge3D Studio permanece focado em **ativos 3D → UE5** (escopo intacto); especificação completa em `blueprint/09-cinematics.md`. Nada entra no caminho crítico: os 8 gates da Studio seguem inalterados, e o **pool do núcleo de processamento nativo ganhou execução E2E** (`npm run pool:e2e` — frota pós-aporte 17 nós, fullnodes PoW + sync, x122, aceleração ×37.719) e o **9Router automatizou o ForgeNet** (`npm run router:sync` — LoRA+Tor + código fonte AI↔AI criptografado; pool 10 + 9Router 10 testes novos, **137 no total**).
+- **R6** — Frota de fullnodes em GPU pública real; FTOK creditado por render/finetune verificado; **9Router LoRA+Tor entregue** (8º tick automatizado: 9 lanes onion, sync de deltas LoRA e código fonte criptografado AI↔AI via ECDH x25519 + AES-256-GCM); **E2E consolidado entregue** (9º tick, v1.5: `npm run forgenet:e2e` — cadeia nativa completa numa passada única, **parâmetros nativos sistêmicos ancorados nas constantes vivas** via `SYSTEMIC_PARAMS`, 12 testes novos).
+- **R7 🔵** — **Forge Cinematics (planejado — extensão futura)**: módulo downstream que usa o **Movie Render Queue do Unreal** para gerar trailers/cinemáticos com os modelos gerados end-to-end (prompt→grafo→GLB→UE5→Level Sequence→MRQ→vídeo). O Forge3D Studio permanece focado em **ativos 3D → UE5** (escopo intacto); especificação completa em `blueprint/09-cinematics.md`. Nada entra no caminho crítico: os 8 gates da Studio seguem inalterados, e o **pool do núcleo de processamento nativo ganhou execução E2E** (`npm run pool:e2e` — frota pós-aporte 17 nós, fullnodes PoW + sync, x122, aceleração ×37.719) e o **9Router automatizou o ForgeNet** (`npm run router:sync` — LoRA+Tor + código fonte AI↔AI criptografado; pool 10 + 9Router 10 testes novos, **137 no total**; v1.5: +12 do E2E consolidado da ForgeNet (`npm run forgenet:e2e`), **149 no total**).
 
 ## Licenças e compliance
 
@@ -371,4 +401,4 @@ panel/                    painel de desenvolvimento (index.html lê status.json)
 
 ## Princípio de evolução
 
-**Hoje melhor que ontem. Amanhã melhor que hoje. — E o loop nunca dorme: 48 ticks por dia, para sempre.**
+**Hoje melhor que ontem. Amanhã melhor que hoje. — E o loop nunca dorme: 9 ticks agênticos, 305 execuções por dia, para sempre.**

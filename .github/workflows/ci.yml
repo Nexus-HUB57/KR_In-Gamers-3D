@@ -33,3 +33,5 @@ jobs:
         run: |
           npm run validate
           npm test
+      - name: ForgeNet E2E consolidado (cadeia nativa completa + parâmetros sistêmicos)
+        run: npm run forgenet:e2e

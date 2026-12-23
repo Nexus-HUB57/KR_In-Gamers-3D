@@ -20,6 +20,10 @@ import { sha256 } from './ledger.mjs';
 
 export const ROUTER_LANES = 9;
 export const AI2AI_ALG = 'ECDH-x25519/AES-256-GCM';
+export const ROUTER_SEED = 'forge-9router-v1'; // seed fixa do 9Router (lanes determinísticas)
+export const AI2AI_KDF_SALT = 'forge-ai2ai-v1'; // salt HKDF da sessão AI↔AI
+export const AI2AI_KEY_BYTES = 32; // chave de sessão: 32 bytes (64 hex)
+export const AI2AI_IV_BYTES = 12; // IV GCM: 12 bytes derivados de sha256(sessionId|lane|plainSha)
 
 const BASE32 = 'abcdefghijklmnopqrstuvwxyz234567';
 
@@ -34,7 +38,7 @@ export function onionAddress(id) {
 // ── 1. LANES ─────────────────────────────────────────────────────────────────
 
 // 9 lanes onion de 3 saltos, determinísticas pelos nós + seed fixa do router
-export function buildNineRouter(nodes, { lanes = ROUTER_LANES, seed = 'forge-9router-v1' } = {}) {
+export function buildNineRouter(nodes, { lanes = ROUTER_LANES, seed = ROUTER_SEED } = {}) {
   const withOnion = nodes.map((n) => ({ ...n, onion: n.onion ?? onionAddress(n.id) }));
   for (const n of withOnion) {
     if (!isValidOnion(n.onion)) throw new Error(`nó ${n.id} com onion v3 inválido`);
@@ -69,16 +73,16 @@ export function agentKeyPair() {
 // Chave de sessão: ECDH → HKDF-SHA256 → 32 bytes (hex), amarrada à sessão da lane
 export function sharedSessionKey(privPem, peerPubPem, sessionId) {
   const secret = diffieHellman({ privateKey: createPrivateKey(privPem), publicKey: createPublicKey(peerPubPem) });
-  return Buffer.from(hkdfSync('sha256', secret, Buffer.from('forge-ai2ai-v1'), Buffer.from(sessionId), 32)).toString('hex');
+  return Buffer.from(hkdfSync('sha256', secret, Buffer.from(AI2AI_KDF_SALT), Buffer.from(sessionId), AI2AI_KEY_BYTES)).toString('hex');
 }
 
 // Lacra código fonte (texto) num envelope AES-256-GCM — sigilo + tag de autenticidade
 export function sealSource(code, { keyHex, from, to, lane, sessionId }) {
   if (typeof code !== 'string' || code.length === 0) throw new TypeError('código fonte deve ser string não vazia');
   const key = Buffer.from(keyHex, 'hex');
-  if (key.length !== 32) throw new TypeError('keyHex deve ser 32 bytes hex (64 chars)');
+  if (key.length !== AI2AI_KEY_BYTES) throw new TypeError(`keyHex deve ser ${AI2AI_KEY_BYTES} bytes hex (${AI2AI_KEY_BYTES * 2} chars)`);
   const plainSha = sha256(code);
-  const iv = Buffer.from(sha256(`${sessionId}|${lane}|${plainSha}`).slice(0, 24), 'hex'); // 12 bytes determinísticos
+  const iv = Buffer.from(sha256(`${sessionId}|${lane}|${plainSha}`).slice(0, AI2AI_IV_BYTES * 2), 'hex'); // IV determinístico
   const cipher = createCipheriv('aes-256-gcm', key, iv);
   const ct = Buffer.concat([cipher.update(code, 'utf8'), cipher.final()]);
   return {
