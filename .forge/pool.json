@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "tick": "pool-e2e",
+  "loop": "perpetuo",
+  "pool": {
+    "nodes": 17,
+    "baselineNodes": 8,
+    "addedNodes": 9,
+    "totalFlops": 142,
+    "byArea": {
+      "baseline": {
+        "nodes": 8,
+        "flops": 8
+      },
+      "gpu-forging": {
+        "nodes": 5,
+        "flops": 120
+      },
+      "fullnodes": {
+        "nodes": 3,
+        "flops": 12
+      },
+      "lora-tor": {
+        "nodes": 1,
+        "flops": 2
+      }
+    }
+  },
+  "schedule": {
+    "tasks": 77,
+    "lanes": 17,
+    "plan": [
+      {
+        "node": "baseline-01",
+        "flops": 1,
+        "tasks": 1
+      },
+      {
+        "node": "baseline-02",
+        "flops": 1,
+        "tasks": 1
+      },
+      {
+        "node": "baseline-03",
+        "flops": 1,
+        "tasks": 1
+      },
+      {
+        "node": "baseline-04",
+        "flops": 1,
+        "tasks": 1
+      },
+      {
+        "node": "baseline-05",
+        "flops": 1,
+        "tasks": 1
+      },
+      {
+        "node": "baseline-06",
+        "flops": 1,
+        "tasks": 1
+      },
+      {
+        "node": "baseline-07",
+        "flops": 1,
+        "tasks": 1
+      },
+      {
+        "node": "baseline-08",
+        "flops": 1,
+        "tasks": 1
+      },
+      {
+        "node": "gpu-forja-01",
+        "flops": 24,
+        "tasks": 13
+      },
+      {
+        "node": "gpu-forja-02",
+        "flops": 24,
+        "tasks": 13
+      },
+      {
+        "node": "gpu-forja-03",
+        "flops": 24,
+        "tasks": 13
+      },
+      {
+        "node": "gpu-forja-04",
+        "flops": 24,
+        "tasks": 13
+      },
+      {
+        "node": "gpu-lora-treino",
+        "flops": 24,
+        "tasks": 13
+      },
+      {
+        "node": "fullnode-01",
+        "flops": 4,
+        "tasks": 2
+      },
+      {
+        "node": "fullnode-02",
+        "flops": 4,
+        "tasks": 2
+      },
+      {
+        "node": "fullnode-03",
+        "flops": 4,
+        "tasks": 0
+      },
+      {
+        "node": "relay-onion-01",
+        "flops": 2,
+        "tasks": 0
+      }
+    ]
+  },
+  "shards": {
+    "count": 122,
+    "deviation": 1,
+    "lossOrDuplicate": 0,
+    "scale": 122
+  },
+  "fullnodes": {
+    "ids": [
+      "fullnode-01",
+      "fullnode-02",
+      "fullnode-03"
+    ],
+    "onionValid": true,
+    "heightsBeforeSync": [
+      3,
+      1,
+      1
+    ],
+    "heightsAfterSync": [
+      3,
+      3,
+      3
+    ],
+    "adoptedB": true,
+    "adoptedC": true,
+    "blocksMined": [
+      3,
+      1,
+      1
+    ],
+    "ftokAfterSync": [
+      40,
+      0,
+      0
+    ],
+    "valid": true,
+    "converged": true,
+    "tipHash": "000028b8b5cc17b341c1e766be4e3ca2b3ddd061c980419bfa1d411970baf164",
+    "reorgNote": "adoção da cadeia mais longa descarta blocos órfãos de B/C (comportamento honesto estilo Bitcoin)"
+  },
+  "acceleration": {
+    "before": {
+      "scale": 122,
+      "nodes": 8,
+      "totalFlops": 8,
+      "lanes": 8,
+      "speedup": 8,
+      "capacityIndex": 64
+    },
+    "after": {
+      "scale": 122,
+      "nodes": 17,
+      "totalFlops": 142,
+      "lanes": 17,
+      "speedup": 17,
+      "capacityIndex": 2414
+    },
+    "growthFactor": 37.719,
+    "capacityIndexGain": 2350,
+    "saturated": false,
+    "makespanBeforeMs": 12320000,
+    "makespanAfterMs": 1520000,
+    "measuredSpeedup": 8.105,
+    "note": "speedup nominal = lanes (8→17); speedup medido = makespan ponderado pré/pós; capacityIndex ×37.719 é o ganho de força do pool"
+  },
+  "at": "2026-12-23T23:09:42.008Z"
+}
