@@ -17,6 +17,7 @@ para pipelines de jogos, **sem dependência exclusiva** de nenhum deles.
 | 5. IA 3D + extensibilidade | `05-ia3d-extensibilidade-rag.md` | RAG **entregue**; plugins/adapter W3-W4 |
 | 6. Plano + aceite | `06-plano-implementacao-aceite.md` | harness + roadmap |
 | 7. Fusão tri-nuclear | `07-fusao-trinuclear.md` | RE contextualizada |
+| 8. Forge3D Studio (R4) | `08-studio.md` | **entregue** — skills + 3 servidores MCP + auditor G100 + gate próprio |
 
 ## Prova de conceito executável (W2)
 

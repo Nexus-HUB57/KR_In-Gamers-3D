@@ -70,8 +70,8 @@ TREINO/
 |---|---|---|
 | **RAG nativo** | TF-IDF 384d + FNV-1a, zero dependências (W1) + `rag_kernel` Rust 256d | ✅ `apps/zforge_node`, `crates/rag_kernel` |
 | **LLMs** | Pipeline nativo determinístico AssetSpec→cena→GLB; adaptação neural via adapter (ONNX/HTTP) **opcional e externa ao caminho crítico** | ✅ nativo / 🔌 adapter |
-| **MCP** | W1: servidor MCP com 8 tools + resources + prompts. Camada agêntica: 3 servidores planejados (`forge-asset-mcp`, `forge-scene-mcp`, `forge-validate-mcp`) | ✅ W1 / 📋 R4 |
-| **Skills** | Pacotes declarativos versionados (`blueprint-to-scene`, `pbr-material-recipe`, `hdri-lighting-recipe`, `gltf-optimization`) | 📋 R4 |
+| **MCP** | W1: servidor MCP com 8 tools + resources + prompts. Studio R4: 3 servidores nativos (`forge-asset-mcp`, `forge-scene-mcp`, `forge-validate-mcp`) com 10 tools `studio_*` sobre o núcleo `src/mcp/server.mjs` | ✅ W1 / ✅ R4 |
+| **Skills** | Pacotes declarativos versionados no formato rodin3d-skills (`blueprint-to-scene`, `pbr-material-recipe`, `hdri-lighting-recipe`, `gltf-optimization`) com executor nativo em `src/studio/skills.mjs` | ✅ R4 |
 | **FullNode** | `ForgeFullNode`: mempool + ledger PoW + pareamento P2P + sincronização de cadeia mais longa válida | ✅ `src/forgenet/node.mjs` |
 
 ### Independência de vendors (regra nativa genuína)
@@ -256,6 +256,32 @@ python3 tools/e2e_harness.py --out panel/status.json
 | Determinismo | snapshot JSON de 551 913 bytes idêntico entre ordens de inserção invertidas |
 | Shader gate | pbr_orm.wgsl: 5 bindings, 134 expressões IR — dentro do orçamento mobile |
 
+## Forge3D Studio (R4) — Skills · MCP · Auditor · Panel
+
+Camada de autoria da Forge implementada via **engenharia reversa** das
+referências públicas Hyper3D/Rodin (algoritmos, parâmetros, formato de
+skills, padrões de ingestão — mapa completo em
+`docs/reverse_engineering.md`), com execução 100% nativa: zero deps npm,
+zero rede, zero vendor. O jogo consome os assets byte a byte
+(`sha256(SM_Barril_CIGKV.glb)` ≡ `barrel.glb` em `game-runtime`).
+
+| Componente | Onde | O que faz |
+|---|---|---|
+| Skills (4 pacotes) | `skills/*/SKILL.md` + `src/studio/skills.mjs` | `blueprint-to-scene`, `pbr-material-recipe`, `hdri-lighting-recipe`, `gltf-optimization` — formato rodin3d-skills, executor nativo determinístico |
+| Prefilter de envmap | `src/studio/envmap.mjs` | kernel gaussiano do LTASG (hyper3d-envmapgen): roughness → σ → mips de reflexão PBR |
+| Poisson-disk | `src/studio/poisson.mjs` | Bridson determinístico (RE do PoissonDiskSampler do hyper3d) para rigs de luz sem clumping |
+| Auditor G100 | `src/studio/audit.mjs` + `reports/audit_report.json` | convenções 9-17 + orçamento do jogo (≤2000 tris LOD0, 1 material, 512², LOD monotônico, pivô na base) |
+| MCP (3 servidores) | `mcp/forge-{asset,scene,validate}-mcp.mjs` | protocolo do W1 (2024-11-05), 10 tools `studio_*`, stdio JSON-RPC 2.0 |
+| Gate Studio | `scripts/studio-validate.mjs` → `panel/studio_status.json` | 6 gates (skills, MCP, GLB, determinismo, contrato do jogo, blueprint→cena) |
+| Painel Studio | `panel/studio.html` | painel estático responsivo lendo o status gerado |
+
+```bash
+npm run studio        # gate da Studio (6 gates, exit 0/1)
+npm run audit         # auditor G100 em lote → reports/audit_report.json
+npm run mcp:asset     # (mcp:scene / mcp:validate) servidores MCP stdio
+npm test              # 101 testes (80 camada existente + 21 Studio)
+```
+
 ## Loop perpétuo — GitHub Actions (Works dormindo nunca mais)
 
 **Sete orquestradores agênticos** (≥ 7 exigidos) mantêm o sistema vivo **sem intervenção humana e sem nenhum vendor de IA**:
@@ -290,20 +316,25 @@ Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 ```
 CEREBRO/                  cérebro: camada 1 (reptiliano), 2 (límbico), 3 (neocórtex)
 TREINO/                   fases evolutivas de treino (ordem sagrada)
-blueprint/                especificação técnica em 8 documentos (00..07)
-hardwriten/               contratos fixos: conventions.md + harness.md
+blueprint/                especificação técnica em 9 documentos (00..08)
+hardwriten/               contratos fixos: conventions.md + harness.md + aprendizados.md
 crates/                   Forge3D-rs (W2): dag_core, glb_export, shader_gate, viewport_wgpu, rag_kernel
 shaders/                  pbr_orm.wgsl + blit_srgb.wgsl (gateados por naga)
 apps/zforge_node/         Forge3D W1 (Node, zero deps): kernel, PBR, MCP, RAG, 77 testes
+skills/                   Forge3D Studio R4: 4 pacotes SKILL.md (formato rodin3d-skills) com executor nativo
+src/studio/               Studio R4: envmap (LTASG) · poisson (Bridson) · auditor G100 · skills
+mcp/                      Studio R4: forge-asset-mcp · forge-scene-mcp · forge-validate-mcp (stdio JSON-RPC 2.0)
 data/                     libraries.json (77 libs, 9 categorias) + assets.json (8 fontes, 5 CC0-first) + references/battle-royale.json (perfil BR) + brain/state.json (memória do cérebro)
-scripts/                  validate.mjs + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
+scripts/                  validate.mjs + studio-validate.mjs (gate Studio) + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
 src/forgenet/             ledger PoW · scheduler reativo · LoRA+Tor · fullnode
 src/agentic/              grafo E2E · 10 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline) · cérebro (brain · brainbot)
-test/                     13 ForgeNet + 17 Agentic + 21 SDK Agentic + 11 Cérebro (node --test)
-docs/                     ARCHITECTURE.md (nível PhD-dev)
+src/mcp/                  núcleo MCP genérico + 3 servidores Studio
+test/                     13 ForgeNet + 17 Agentic + 21 SDK Agentic + 11 Cérebro + 21 Studio (node --test)
+docs/                     ARCHITECTURE.md (nível PhD-dev) + reverse_engineering.md (mapa Hyper3D/Rodin → Studio)
+reports/                  audit_report.json (auditor G100 em lote — artefato de prova)
 .forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + brain.json (estado do loop perpétuo)
 tools/                    blender_batch_export.py, e2e_harness.py, test_naming_rules.py, zu-ai/vast.manifest.json
-panel/                    painel de desenvolvimento (index.html lê status.json do harness)
+panel/                    painel de desenvolvimento (index.html lê status.json) + studio.html (Studio R4: status · /blueprint · /handwritten · auditoria) + studio_status.json
 .github/workflows/        ci.yml + 7 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · fabric-rebalance · chain-perpetuo · brain-reexplora)
 ```
 
@@ -313,9 +344,9 @@ panel/                    painel de desenvolvimento (index.html lê status.json 
 - **R2 ✅** — **SDK Agentic AI** para modelagem 3D + live action end-to-end (interface compatível tripo3d/apiv3): geometria procedural nativa, rig Mixamo-compatible de 20 juntas, clipes idle/walk/run/jump, câmera orbit/dolly, export glTF 2.0/GLB real, pipeline E2E de 12 nós com PoW FTOK e x122 (21 testes); 7 orquestradores GitHub Actions no loop perpétuo.
 - **R2.1 ✅** — **CÉREBRO do ecossistema** (novo): Bot Agêntico fulltime `orx-brain` (10º orquestrador; TICK 7 `brain-reexplora` a cada 24 h) — engenharia reversa das referências mundiais de texturas/modelagem para Battle Royale, reexploração empírica diária por faceta, consolidação top-K, otimização exponencial (1+λ) de parâmetros e memória cumulativa em `data/brain/state.json` (11 testes).
 - **R2.2 ✅** — **Loop perpétuo em produção** (novo, v1.3): 7 ticks + CI ativos e verdes no GitHub Actions; persist steps à prova de corrida (`pull --rebase -X theirs` + 3 tentativas e jitter); bots `orx-*` persistindo estado real no `main` (heartbeat/relay/sdk/forgenet/fabric + cérebro ciclo 1→3, 14 algoritmos consolidados).
-- **R3** — Studio UI (prompt → blueprint → preview): modos `/blueprint` e `/handwritten`, preview iframe sandbox + console bridge.
-- **R4** — Integração real: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil, MCP servers `forge-asset/scene/validate` (envolvendo o SDK Agentic).
-- **R5** — Skills versionadas + RAG sobre `data/assets.json` e as 77 libs; adapter neural ONNX opcional (fora do caminho crítico).
+- **R3 🔶** — Studio UI: painel estático responsivo `panel/studio.html` entregue com os modos `/blueprint` (form → blueprint JSON determinístico + comando MCP/CLI pronto) e `/handwritten` (convenções hard-written como fonte da verdade) + status/auditoria ao vivo; preview WebGL em iframe sandbox + console bridge seguem pendentes (viewport completo vive no `viewport_wgpu` e no cliente do jogo).
+- **R4 🔶** — **Forge3D Studio R4 entregue**: MCP servers `forge-asset/scene/validate` (10 tools `studio_*`, protocolo do W1), skills versionadas + executor nativo, auditor G100 e gate próprio (101 testes verdes, `npm run studio` 6/6). Pendente nesta linha: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil.
+- **R5 🔶** — Skills versionadas ✅ (4 pacotes lintados) + auditor sobre os GLBs ✅; RAG sobre `data/assets.json` e as 77 libs + adapter neural ONNX opcional (fora do caminho crítico) seguem pendentes.
 - **R6** — Frota de fullnodes em GPU pública real; FTOK creditado por render/finetune verificado.
 
 ## Licenças e compliance

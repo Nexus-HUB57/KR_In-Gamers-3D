@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "studio": "forge3d-studio",
+  "all_green": true,
+  "generated_at": "2026-12-23T22:16:24.287Z",
+  "gates": [
+    {
+      "name": "skills_lint",
+      "ok": true,
+      "detail": "4/4 skills válidas (formato rodin3d-skills)"
+    },
+    {
+      "name": "glb_audit",
+      "ok": true,
+      "detail": "3/3 GLBs no contrato, 1 WARN honesto — SM_Hummer_CIGKV.glb: pivô a 0.027 m do chão — tolerância 0.02 m (regra 02)"
+    },
+    {
+      "name": "envmap_determinism",
+      "ok": true,
+      "detail": "σ=2.88 (raio 9) — bytes idênticos nas 6 faces"
+    },
+    {
+      "name": "game_contract",
+      "ok": true,
+      "detail": "G100 OK (tris 1592/1135/458/148) — espelha game-runtime/test/forge3d-barril-cigkv.test.js"
+    },
+    {
+      "name": "blueprint_pipeline",
+      "ok": true,
+      "detail": "arquétipo=prop, tris 1280/640/320/152 — glTF 30768 bytes"
+    },
+    {
+      "name": "mcp_contract",
+      "ok": true,
+      "detail": "handshake+list+call OK: forge-asset-mcp(3 tools), forge-scene-mcp(3 tools), forge-validate-mcp(4 tools)"
+    }
+  ]
+}
