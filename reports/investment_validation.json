@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "plan": "forge-1btc-expansion",
+  "validated_at": "2026-12-23T22:49:03.177Z",
+  "ok": true,
+  "gates": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "allocation_sum",
+      "ok": true,
+      "detail": "5 áreas · Σ frações = 1 BTC = totalBtc 1 (gpu-forging · fullnodes · lora-tor · banda-relay · reserva-operacional)"
+    },
+    {
+      "name": "allocation_coverage",
+      "ok": true,
+      "detail": "9 entregáveis verificáveis + 5 gates de aceite (um por área)"
+    },
+    {
+      "name": "artifact_sync",
+      "ok": true,
+      "detail": "data/economy/investment-1btc.json ≡ regeneração determinística (byte a byte, sem preço fiat)"
+    },
+    {
+      "name": "expansion_effect",
+      "ok": true,
+      "detail": "frota 8→17 nós · totalFlops 8→142 · capacityIndex 64→2414 (growth ×37.719, ganho +2350)"
+    },
+    {
+      "name": "ceiling_check",
+      "ok": true,
+      "detail": "teto x122 · lanes/speedup 8→17 · saturated=false — cada nó novo ainda multiplica o paralelismo efetivo"
+    },
+    {
+      "name": "fullnode_scale",
+      "ok": true,
+      "detail": "3 fullnodes dedicados (fullnode-01, fullnode-02, fullnode-03, 4 slots-flop cada) · ids únicos sem self-peer · 9 nós mapeados nas áreas do plano"
+    },
+    {
+      "name": "compliance",
+      "ok": true,
+      "detail": "custody=false · exchange=false · fiat_price_invented=false — plano e medição apenas (compliance Fase 0)"
+    },
+    {
+      "name": "arithmetic_recheck",
+      "ok": true,
+      "detail": "aritmética pura: flops 8+134=142 · lanes 17 · capacityIndex 2414 · growth 2414/64=×37.719 — confirmado"
+    }
+  ],
+  "summary": {
+    "totalBtc": 1,
+    "areas": 5,
+    "fleet": "8→17 nós",
+    "totalFlops": "8→142",
+    "capacityIndex": "64→2414",
+    "growthFactor": 37.719,
+    "scaleCeiling": 122,
+    "saturated": false
+  },
+  "mirror": "mesmo espírito de scripts/studio-validate.mjs (exit 0/1 + artefato de prova)"
+}
