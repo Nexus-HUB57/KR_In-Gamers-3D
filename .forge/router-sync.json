@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "tick": "lora-tor-sync",
+  "at": "2026-12-23T23:18:18.890Z",
+  "loop": "perpetuo",
+  "router": {
+    "lanes": 9,
+    "hopsPerLane": 3,
+    "nodes": 17,
+    "laneIds": [
+      "lane-01",
+      "lane-02",
+      "lane-03",
+      "lane-04",
+      "lane-05",
+      "lane-06",
+      "lane-07",
+      "lane-08",
+      "lane-09"
+    ]
+  },
+  "pow": {
+    "blocksMined": [
+      1,
+      1,
+      1
+    ],
+    "valid": true
+  },
+  "loraSync": {
+    "adapters": [
+      {
+        "adapter": "d1d599277590054da6a51596",
+        "lane": "lane-09",
+        "hops": 3,
+        "bytes": 187,
+        "verified": true,
+        "byteIdentical": true,
+        "registeredId": "d1d599277590054da6a51596",
+        "weightsHashMatched": true
+      },
+      {
+        "adapter": "934faafb87511184691a90d7",
+        "lane": "lane-01",
+        "hops": 3,
+        "bytes": 187,
+        "verified": true,
+        "byteIdentical": true,
+        "registeredId": "934faafb87511184691a90d7",
+        "weightsHashMatched": true
+      },
+      {
+        "adapter": "452d62541644f0c7f23763aa",
+        "lane": "lane-08",
+        "hops": 3,
+        "bytes": 187,
+        "verified": true,
+        "byteIdentical": true,
+        "registeredId": "452d62541644f0c7f23763aa",
+        "weightsHashMatched": true
+      }
+    ],
+    "lanesUsed": [
+      "lane-09",
+      "lane-01",
+      "lane-08"
+    ],
+    "allVerified": true,
+    "alg": "ECDH-x25519/AES-256-GCM"
+  },
+  "ai2ai": {
+    "alg": "ECDH-x25519/AES-256-GCM",
+    "lane": "lane-06",
+    "from": "orx-hyper3d",
+    "to": "orx-miner",
+    "bytes": 268,
+    "plainSha": "d0d00d76986b91c64ccca86dc3aa6b73b877e8cd116946a4d6f17182683c8d08",
+    "verified": true,
+    "tamperRejected": true
+  },
+  "gates": {
+    "total": 6,
+    "note": "este gate fecha o conjunto após a gravação"
+  }
+}
