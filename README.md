@@ -146,6 +146,12 @@ Ciclos são detectados e rejeitados no nivelamento de Kahn — grafos nativos ge
 - `computeProfile(nodes)` — `lanes = min(122, nós)`, `speedup ≈ lanes`, `capacityIndex = Σ flops × lanes` (índice de força computacional);
 - `saturate(nodes)` — completa a frota até saturar o paralelismo x122 (cada lane mapeia para worker/GPU do fullnode em produção).
 
+**Pool do Núcleo de Processamento Nativo — execução E2E pós-aporte** (`src/agentic/pool.mjs` + `npm run pool:e2e`): materializa a frota **8→17 nós** (142 slots-flop, 5 áreas), escalona a carga ponderada por flops, fatia em x122, sobe os **3 fullnodes ForgeNet reais** (onion v3 determinístico, mempool, **PoW SHA-256 difficulty 4**, pareamento sem self-peer, sincronização de cadeia mais longa válida com reorg honesto) e mede a aceleração de forma honesta: capacityIndex **64→2414 (×37.719)** + makespan ponderado pré/pós do aporte. Gate executável de 8 verificações com prova em `.forge/pool.json`.
+
+```bash
+npm run pool:e2e   # pool E2E: 17 nós · fullnodes PoW + sync · x122 · aceleração ×37.719
+```
+
 ## SDK Agentic AI — modelagem 3D + live action end-to-end
 
 O **SDK Agentic** (`src/agentic/sdk.mjs` + módulos nativos) entrega o ciclo completo de geração 3D — da frase ao asset animado — com **interface compatível com o `tripo3d` (tripo-python-sdk 1.x, apiv3)** em Node: `text_to_model`, `image_to_model`, `multiview_to_model`, `texture_model`, `check_riggable`, `rig_model`, `retarget_animation`, `convert_model`, `smart_lowpoly`, `mesh_uv`, `mesh_segmentation`, `mesh_completion`, `import_model`, `wait_for_task`, `download_task_models`, `list_tasks`, `get_balance`.
@@ -282,7 +288,7 @@ npm run studio        # gate da Studio (8 gates, exit 0/1)
 npm run audit         # auditor G100 em lote → reports/audit_report.json
 npm run investment:plan  # regenera o plano de expansão (determinístico)
 npm run mcp:asset     # (mcp:scene / mcp:validate) servidores MCP stdio
-npm test              # 117 testes (80 existentes + 21 Studio + 16 agentes/investimento)
+npm test              # 127 testes (80 existentes + 21 Studio + 16 agentes/investimento + 10 Pool)
 ```
 
 ## Loop perpétuo — GitHub Actions (Works dormindo nunca mais)
@@ -328,14 +334,14 @@ skills/                   Forge3D Studio R4: 4 pacotes SKILL.md (formato rodin3d
 src/studio/               Studio R4: envmap (LTASG) · poisson (Bridson) · auditor G100 · skills
 mcp/                      Studio R4: forge-asset-mcp · forge-scene-mcp · forge-validate-mcp (stdio JSON-RPC 2.0)
 data/                     libraries.json (77 libs, 9 categorias) + assets.json (8 fontes, 5 CC0-first) + references/battle-royale.json (perfil BR) + brain/state.json (memória do cérebro)
-scripts/                  validate.mjs + studio-validate.mjs (gate Studio) + investment-validate.mjs (gate dos aportes 1 BTC) + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
+scripts/                  validate.mjs + studio-validate.mjs (gate Studio) + investment-validate.mjs (gate dos aportes 1 BTC) + pool-e2e.mjs (pool do núcleo E2E) + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
 src/forgenet/             ledger PoW · scheduler reativo · LoRA+Tor · fullnode
-src/agentic/              grafo E2E · 10 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline) · cérebro (brain · brainbot)
+src/agentic/              grafo E2E · 10 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline) · cérebro (brain · brainbot) · pool do núcleo (pool.mjs)
 src/mcp/                  núcleo MCP genérico + 3 servidores Studio
-test/                     13 ForgeNet + 17 Agentic + 21 SDK Agentic + 11 Cérebro + 21 Studio (node --test)
+test/                     13 ForgeNet + 17 Agentic + 21 SDK Agentic + 11 Cérebro + 21 Studio + 10 Pool (node --test)
 docs/                     ARCHITECTURE.md (nível PhD-dev) + reverse_engineering.md (mapa Hyper3D/Rodin → Studio)
 reports/                  audit_report.json (auditor G100 em lote) + investment_validation.json (prova dos aportes 1 BTC)
-.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + brain.json (estado do loop perpétuo)
+.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + pool.json + brain.json (estado do loop perpétuo)
 tools/                    blender_batch_export.py, e2e_harness.py, test_naming_rules.py, zu-ai/vast.manifest.json
 panel/                    painel de desenvolvimento (index.html lê status.json) + studio.html (Studio R4: status · /blueprint · /handwritten · auditoria) + studio_status.json
 .github/workflows/        ci.yml + 7 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · fabric-rebalance · chain-perpetuo · brain-reexplora)
@@ -351,7 +357,7 @@ panel/                    painel de desenvolvimento (index.html lê status.json)
 - **R4 🔶** — **Forge3D Studio R4 entregue**: MCP servers `forge-asset/scene/validate` (13 tools `studio_*`, protocolo do W1), skills versionadas + executor nativo, auditor G100, **ponte dos Agentes AI Hyper3D** (7 agentes nativos + 11º orquestrador `orx-hyper3d`, sincronização end-to-end prompt→grafo→GLB→UE5) e **plano de expansão estrutural do núcleo** (investimento 1 BTC autorizado: 5 áreas, frota 8→17 nós, growth ×37.7 — frações de BTC, compliance Fase 0). Gates: 117 testes verdes, `npm run studio` 8/8. Pendente nesta linha: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil.
 - **R5 🔶** — Skills versionadas ✅ (4 pacotes lintados) + auditor sobre os GLBs ✅; RAG sobre `data/assets.json` e as 77 libs + adapter neural ONNX opcional (fora do caminho crítico) seguem pendentes.
 - **R6** — Frota de fullnodes em GPU pública real; FTOK creditado por render/finetune verificado.
-- **R7 🔵** — **Forge Cinematics (planejado — extensão futura)**: módulo downstream que usa o **Movie Render Queue do Unreal** para gerar trailers/cinemáticos com os modelos gerados end-to-end (prompt→grafo→GLB→UE5→Level Sequence→MRQ→vídeo). O Forge3D Studio permanece focado em **ativos 3D → UE5** (escopo intacto); especificação completa em `blueprint/09-cinematics.md`. Nada entra no caminho crítico: os 8 gates da Studio e os 117 testes seguem inalterados.
+- **R7 🔵** — **Forge Cinematics (planejado — extensão futura)**: módulo downstream que usa o **Movie Render Queue do Unreal** para gerar trailers/cinemáticos com os modelos gerados end-to-end (prompt→grafo→GLB→UE5→Level Sequence→MRQ→vídeo). O Forge3D Studio permanece focado em **ativos 3D → UE5** (escopo intacto); especificação completa em `blueprint/09-cinematics.md`. Nada entra no caminho crítico: os 8 gates da Studio seguem inalterados, e o **pool do núcleo de processamento nativo ganhou execução E2E** (`npm run pool:e2e` — frota pós-aporte 17 nós, fullnodes PoW + sync, x122, aceleração ×37.719; 10 testes novos, **127 no total**).
 
 ## Licenças e compliance
 
