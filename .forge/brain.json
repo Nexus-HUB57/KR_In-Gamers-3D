@@ -1,20 +1,24 @@
 {
   "tick": "brain-reexplora",
   "bot": "orx-brain",
-  "at": "2026-12-22T21:02:07.827Z",
+  "at": "2026-12-23T01:44:26.804Z",
   "loop": "perpetuo",
-  "cycle": 7,
-  "dayIndex": 20809,
-  "nextReexploreAt": "2026-12-23T00:00:00.000Z",
+  "cycle": 8,
+  "dayIndex": 20810,
+  "nextReexploreAt": "2026-12-24T00:00:00.000Z",
   "explore": {
     "ingested": 92,
     "extracted": 81
   },
   "reexplore": {
-    "skipped": true,
-    "reason": "faceta ja explorada neste ciclo de 24h",
-    "day": 20809,
-    "cycle": 7
+    "at": "2026-12-23T01:44:26.804Z",
+    "cycle": 8,
+    "day": 20810,
+    "facet": "f6",
+    "explored": 37,
+    "confirmed": 36,
+    "weakened": 1,
+    "note": "reexploracao-empirica-24h"
   },
   "consolidate": {
     "refs": 92,
@@ -23,35 +27,35 @@
     "top": [
       {
         "id": "poisson-reconstruction",
-        "score": 15.8829
+        "score": 16.3589
       },
       {
         "id": "pbr-metal-rough",
-        "score": 12.5337
-      },
-      {
-        "id": "bake-texture-transfer",
-        "score": 9.25
+        "score": 13.2089
       },
       {
         "id": "nerf-gaussian-splatting",
-        "score": 9.1327
+        "score": 9.5917
+      },
+      {
+        "id": "bake-texture-transfer",
+        "score": 9.391
       },
       {
         "id": "skinning-rig",
-        "score": 7.2206
+        "score": 7.3853
       },
       {
         "id": "collision-convex-decomp",
-        "score": 6.2165
+        "score": 6.5982
       },
       {
         "id": "uv-atlas-packing",
-        "score": 5.2876
+        "score": 5.429
       },
       {
         "id": "retarget-animation",
-        "score": 3.9621
+        "score": 4.2257
       }
     ]
   },
@@ -69,12 +73,12 @@
         "metallic": 0.8,
         "roughness": 0.35
       },
-      "bake-texture-transfer": {
-        "resolution": 2048
-      },
       "nerf-gaussian-splatting": {
         "iters": 30000,
         "splatsM": 2
+      },
+      "bake-texture-transfer": {
+        "resolution": 2048
       },
       "skinning-rig": {
         "bones": 70,
@@ -95,23 +99,23 @@
         "density": 0.6,
         "drawDistance": 250
       },
-      "world-streaming": {
-        "cells": 64,
-        "budgetMB": 256
-      },
       "trim-sheet-texturing": {
         "tiles": 8
       },
-      "hdri-lighting": {
-        "intensity": 1,
-        "rotYDeg": 180
+      "decimate-lowpoly": {
+        "targetTris": 12000
+      },
+      "world-streaming": {
+        "cells": 64,
+        "budgetMB": 256
       },
       "lod-chain": {
         "levels": 3,
         "ratio": 0.5
       },
-      "decimate-lowpoly": {
-        "targetTris": 12000
+      "hdri-lighting": {
+        "intensity": 1,
+        "rotYDeg": 180
       }
     }
   },
@@ -120,9 +124,9 @@
     "algos": 15,
     "edges": 81,
     "consolidated": 14,
-    "journal": 2,
-    "cycle": 7,
-    "ticks": 7,
+    "journal": 3,
+    "cycle": 8,
+    "ticks": 8,
     "fitness": 0.842857,
     "brFit": 1,
     "genre": "battle-royale"
@@ -130,7 +134,7 @@
   "graph": {
     "id": "forge-agentic-e2e",
     "levels": 6,
-    "durationMs": 64,
+    "durationMs": 873,
     "provenance": "local-native-e2e"
   },
   "compute": {
