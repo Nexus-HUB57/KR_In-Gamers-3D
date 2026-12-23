@@ -1,0 +1,100 @@
+{
+  "audited": 3,
+  "passed": 3,
+  "failed": 0,
+  "warnings": 1,
+  "results": [
+    {
+      "name": "SM_Barril_CIGKV.glb",
+      "ok": true,
+      "errors": [],
+      "warns": [],
+      "stats": {
+        "generator": "forge3d-glb-export",
+        "materials": [
+          "M_Barril_CIGKV"
+        ],
+        "texture": {
+          "width": 512,
+          "height": 512
+        },
+        "trisByLod": [
+          1592,
+          1135,
+          458,
+          148
+        ],
+        "lods": [
+          "SM_Barril_CIGKV_LOD0",
+          "SM_Barril_CIGKV_LOD1",
+          "SM_Barril_CIGKV_LOD2",
+          "SM_Barril_CIGKV_LOD3"
+        ],
+        "pivotDeviationY": 0,
+        "bytes": 233656
+      }
+    },
+    {
+      "name": "SM_Hummer_CIGKV.glb",
+      "ok": true,
+      "errors": [],
+      "warns": [
+        "pivô a 0.027 m do chão — tolerância 0.02 m (regra 02)"
+      ],
+      "stats": {
+        "generator": "forge3d-glb-export",
+        "materials": [
+          "M_Veiculo_CIGKV"
+        ],
+        "texture": {
+          "width": 512,
+          "height": 512
+        },
+        "trisByLod": [
+          896,
+          448,
+          209,
+          76
+        ],
+        "lods": [
+          "SM_Hummer_CIGKV_LOD0",
+          "SM_Hummer_CIGKV_LOD1",
+          "SM_Hummer_CIGKV_LOD2",
+          "SM_Hummer_CIGKV_LOD3"
+        ],
+        "pivotDeviationY": 0.02699655294418335,
+        "bytes": 260656
+      }
+    },
+    {
+      "name": "SM_Tanque_CIGKV.glb",
+      "ok": true,
+      "errors": [],
+      "warns": [],
+      "stats": {
+        "generator": "forge3d-glb-export",
+        "materials": [
+          "M_Veiculo_CIGKV"
+        ],
+        "texture": {
+          "width": 512,
+          "height": 512
+        },
+        "trisByLod": [
+          1544,
+          750,
+          344,
+          168
+        ],
+        "lods": [
+          "SM_Tanque_CIGKV_LOD0",
+          "SM_Tanque_CIGKV_LOD1",
+          "SM_Tanque_CIGKV_LOD2",
+          "SM_Tanque_CIGKV_LOD3"
+        ],
+        "pivotDeviationY": 0,
+        "bytes": 337924
+      }
+    }
+  ]
+}
