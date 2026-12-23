@@ -319,7 +319,7 @@ Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 ```
 CEREBRO/                  cérebro: camada 1 (reptiliano), 2 (límbico), 3 (neocórtex)
 TREINO/                   fases evolutivas de treino (ordem sagrada)
-blueprint/                especificação técnica em 9 documentos (00..08)
+blueprint/                especificação técnica em 10 documentos (00..09)
 hardwriten/               contratos fixos: conventions.md + harness.md + aprendizados.md
 crates/                   Forge3D-rs (W2): dag_core, glb_export, shader_gate, viewport_wgpu, rag_kernel
 shaders/                  pbr_orm.wgsl + blit_srgb.wgsl (gateados por naga)
@@ -328,13 +328,13 @@ skills/                   Forge3D Studio R4: 4 pacotes SKILL.md (formato rodin3d
 src/studio/               Studio R4: envmap (LTASG) · poisson (Bridson) · auditor G100 · skills
 mcp/                      Studio R4: forge-asset-mcp · forge-scene-mcp · forge-validate-mcp (stdio JSON-RPC 2.0)
 data/                     libraries.json (77 libs, 9 categorias) + assets.json (8 fontes, 5 CC0-first) + references/battle-royale.json (perfil BR) + brain/state.json (memória do cérebro)
-scripts/                  validate.mjs + studio-validate.mjs (gate Studio) + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
+scripts/                  validate.mjs + studio-validate.mjs (gate Studio) + investment-validate.mjs (gate dos aportes 1 BTC) + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
 src/forgenet/             ledger PoW · scheduler reativo · LoRA+Tor · fullnode
 src/agentic/              grafo E2E · 10 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline) · cérebro (brain · brainbot)
 src/mcp/                  núcleo MCP genérico + 3 servidores Studio
 test/                     13 ForgeNet + 17 Agentic + 21 SDK Agentic + 11 Cérebro + 21 Studio (node --test)
 docs/                     ARCHITECTURE.md (nível PhD-dev) + reverse_engineering.md (mapa Hyper3D/Rodin → Studio)
-reports/                  audit_report.json (auditor G100 em lote — artefato de prova)
+reports/                  audit_report.json (auditor G100 em lote) + investment_validation.json (prova dos aportes 1 BTC)
 .forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + brain.json (estado do loop perpétuo)
 tools/                    blender_batch_export.py, e2e_harness.py, test_naming_rules.py, zu-ai/vast.manifest.json
 panel/                    painel de desenvolvimento (index.html lê status.json) + studio.html (Studio R4: status · /blueprint · /handwritten · auditoria) + studio_status.json
@@ -351,6 +351,7 @@ panel/                    painel de desenvolvimento (index.html lê status.json)
 - **R4 🔶** — **Forge3D Studio R4 entregue**: MCP servers `forge-asset/scene/validate` (13 tools `studio_*`, protocolo do W1), skills versionadas + executor nativo, auditor G100, **ponte dos Agentes AI Hyper3D** (7 agentes nativos + 11º orquestrador `orx-hyper3d`, sincronização end-to-end prompt→grafo→GLB→UE5) e **plano de expansão estrutural do núcleo** (investimento 1 BTC autorizado: 5 áreas, frota 8→17 nós, growth ×37.7 — frações de BTC, compliance Fase 0). Gates: 117 testes verdes, `npm run studio` 8/8. Pendente nesta linha: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil.
 - **R5 🔶** — Skills versionadas ✅ (4 pacotes lintados) + auditor sobre os GLBs ✅; RAG sobre `data/assets.json` e as 77 libs + adapter neural ONNX opcional (fora do caminho crítico) seguem pendentes.
 - **R6** — Frota de fullnodes em GPU pública real; FTOK creditado por render/finetune verificado.
+- **R7 🔵** — **Forge Cinematics (planejado — extensão futura)**: módulo downstream que usa o **Movie Render Queue do Unreal** para gerar trailers/cinemáticos com os modelos gerados end-to-end (prompt→grafo→GLB→UE5→Level Sequence→MRQ→vídeo). O Forge3D Studio permanece focado em **ativos 3D → UE5** (escopo intacto); especificação completa em `blueprint/09-cinematics.md`. Nada entra no caminho crítico: os 8 gates da Studio e os 117 testes seguem inalterados.
 
 ## Licenças e compliance
 

@@ -18,6 +18,7 @@ para pipelines de jogos, **sem dependência exclusiva** de nenhum deles.
 | 6. Plano + aceite | `06-plano-implementacao-aceite.md` | harness + roadmap |
 | 7. Fusão tri-nuclear | `07-fusao-trinuclear.md` | RE contextualizada |
 | 8. Forge3D Studio (R4) | `08-studio.md` | **entregue** — skills + 3 servidores MCP + auditor G100 + gate próprio |
+| 9. Forge Cinematics (extensão futura) | `09-cinematics.md` | **planejado (R7)** — Movie Render Queue · UE5; a Studio segue focada em ativos 3D → UE5 |
 
 ## Prova de conceito executável (W2)
 

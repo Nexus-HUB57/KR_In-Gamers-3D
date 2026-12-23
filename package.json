@@ -12,6 +12,7 @@
     "studio": "node scripts/studio-validate.mjs",
     "audit": "node src/studio/audit.mjs assets/ --out reports/audit_report.json",
     "investment:plan": "node scripts/investment-plan.mjs",
+    "investment:validate": "node scripts/investment-validate.mjs",
     "mcp:asset": "node mcp/forge-asset-mcp.mjs",
     "mcp:scene": "node mcp/forge-scene-mcp.mjs",
     "mcp:validate": "node mcp/forge-validate-mcp.mjs",
