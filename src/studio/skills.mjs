@@ -17,12 +17,13 @@ import { assembleGltf, serializeGltf } from '../agentic/gltf.mjs';
 import { prefilterMipChain, roughnessToSigma } from './envmap.mjs';
 import { poissonDisk } from './poisson.mjs';
 import { auditGlb, G100_BUDGETS } from './audit.mjs';
+import { listAgents, runAgent } from './agents.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const SKILLS_DIR = resolve(__dirname, '../../skills');
 
 // Skills oficiais da Studio (R4) — cada uma com SKILL.md em skills/<nome>/
-export const STUDIO_SKILLS = ['blueprint-to-scene', 'pbr-material-recipe', 'hdri-lighting-recipe', 'gltf-optimization'];
+export const STUDIO_SKILLS = ['blueprint-to-scene', 'pbr-material-recipe', 'hdri-lighting-recipe', 'gltf-optimization', 'hyper3d-agent-bridge'];
 
 const REQUIRED_SECTIONS = ['## Overview', '## Quick Start', '## Parameter Reference', '## Usage Recipes', '## Error Handling'];
 
@@ -244,7 +245,7 @@ export function optimizePlan({ buffer, name = 'asset', targetTris = G100_BUDGETS
 }
 
 // Dispatcher: executa a skill pelo nome com os parâmetros dados.
-export function runSkill(name, params = {}) {
+export function runSkill(name, params = {}, ctx = {}) {
   switch (name) {
     case 'blueprint-to-scene':
       return { skill: name, ...compileBlueprint(params) };
@@ -254,6 +255,11 @@ export function runSkill(name, params = {}) {
       return { skill: name, ...lightingRecipe(params) };
     case 'gltf-optimization':
       return { skill: name, ...optimizePlan(params) };
+    case 'hyper3d-agent-bridge': {
+      // sem params.agent: devolve o catálogo; com params.agent: executa com capability check
+      const result = params.agent ? runAgent(params.agent, params.params ?? {}, ctx) : null;
+      return { skill: name, agents: listAgents(), result };
+    }
     default:
       throw new Error(`skill desconhecida: ${name} (disponíveis: ${STUDIO_SKILLS.join(', ')})`);
   }

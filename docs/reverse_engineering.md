@@ -2,7 +2,10 @@
 
 > Fontes analisadas (clonadas e lidas linha a linha em 2026-12-23):
 > `Hyper3D/hyper3d` · `Hyper3D/hyper3d-envmapgen` · `DeemosTech/rodin3d-skills`
-> · `DeemosTech/ChatAvatarImportTool-Omni`. Cada seção documenta o que a
+> · `DeemosTech/ChatAvatarImportTool-Omni` · **(2ª leva)**
+> `DeemosTech/hyper3d-cli` · `HyperLan-git/Hyper3d` · `FatihHDR/3d-model-generator`
+> · `Silentzx2/ForMesh3D` · org `Hyper3D` (5 repos: hyper3d, hyper3d-envmapgen,
+> hyper3d-examples, hyper2d, hyper3d.github.io). Cada seção documenta o que a
 > referência FAZ e o que a Studio reproduz nativamente (regra do CÉREBRO:
 > copiar o que cada camada faz, não o código do vendor).
 
@@ -147,3 +150,93 @@ generate_species_abilities.py (48 abilities → C++/GAS + DataTable + GE manifes
 | MCP | `src/mcp/server.mjs` + `mcp/forge-*.mjs` | protocolo do W1 (apps/zforge_node) — 3 servidores planejados no README, agora implementados |
 | Gate/harness | `scripts/studio-validate.mjs` | hardwriten/harness.md (gates executáveis, exit 0/1, artefato de prova) |
 | Painel | `panel/studio.html` + `panel/studio_status.json` | hardwriten/aprendizados.md ("número sem status gerado é narrativa") |
+
+## 7. 2ª leva — Agentes AI Hyper3D (ponte nativa `src/studio/agents.mjs`)
+
+### 7.1 DeemosTech/hyper3d-cli — CLI oficial (TypeScript, monorepo)
+
+**O que é:** CLI para a API Hyper3D com MCP **client** HTTP (StreamableHTTP),
+OAuth Device Flow via CIMD público, e as operações Rodin completas
+(`rodinGenerate/Agentic/Polygen/Rigging/RiggingRetarget`, uploads, status/result
+com poll de 30 s — sob o teto de 60 s do client MCP).
+
+**Padrões extraídos:**
+
+| Padrão na ref | Arquivo | Tradução na Studio |
+|---|---|---|
+| `secureUrl` — HTTPS-only, HTTP só em localhost | `packages/cli/src/endpoints.ts` | `validateRemoteEndpoint()` — função executável com os mesmos limites + rejeita credenciais na URL |
+| `uploadContract` — maxBytes (image 25 MiB / model 128 MiB), allowlist de imagem, declaração `{filename, size_bytes}` | `packages/cli/src/upload-contract.ts` | `validateUpload()` — contrato executável por tipo (model/mesh/image/animation/thumbnail) |
+| Paginação de tools com dedup de cursor | `packages/cli/src/mcp.ts` | anotado como evolução do núcleo MCP (`tools/list` com `nextCursor`) |
+| Credenciais em `~/.hyper3d` (0700/0600), lock com heartbeat | `docs/architecture.md` | documentado como padrão para adapters opt-in — nenhum agente nativo precisa de chave |
+| Poll com timeout explícito (30 s) | `operations.ts` | `UPSTREAM_CONTRACT.poll` |
+
+### 7.2 HyperLan-git/Hyper3d — engine Java LWJGL
+
+**O que é:** engine 3D em Java (`fr.hyper.*`) — modelo didático de engine.
+
+**Padrões extraídos:** `ModelLoader.java` carrega **OBJ** (v/vt/vn/f com
+triangulação de quads) — confirma por contraste por que a Forge escolheu
+glTF 2.0/GLB como formato único (malha+material+LOD num arquivo);
+`CubeMapTexture.java` usa a ordem de faces GL (right/left/top/bottom/back/front
+= PX/NX/PY/NY/PZ/NZ) — a mesma ordem que `CUBE_FACES` do `envmap.mjs` já
+seguia (glTF/DDS).
+
+### 7.3 FatihHDR/3d-model-generator — frontend Rodin (Next.js)
+
+**O que é:** UI web que fala com a Rodin API (submit → status → download).
+
+**Padrões extraídos:** `lib/form-schema.ts` (zod) é a **surface completa de
+parâmetros de geração** — `condition_mode` (concat/fuse), `quality`
+(high/medium/low/extra-low), `geometry_file_format` com **default glb**,
+`material` (PBR/Shaded), `TAPose`, `use_hyper`. Virou
+`UPSTREAM_CONTRACT` em `src/studio/agents.mjs` — a Studio aceita e valida os
+mesmos parâmetros, executando nativamente (a `.refine` que exige prompt OU
+imagens virou o `capability()` do agente).
+
+### 7.4 Silentzx2/ForMesh3D — plataforma de malha com MCP FastMCP
+
+**O que é:** plataforma web + MCP server (FastMCP sobre Streamable HTTP com
+auth) para geração/pós-processo de malhas.
+
+**Padrões extraídos (`mcp/formesh-mcp/src/`):**
+
+| Padrão na ref | Arquivo | Tradução na Studio |
+|---|---|---|
+| Allowlist de tools por domínio registrada centralmente | `tools/register.py` | registro `HYPER3D_AGENTS` com domínios rodin/formesh |
+| Capability check antes de gerar | `tools/mesh_postprocess.py` (`check_*_capability`) | `agent.capability(params)` no dispatcher — checar antes de executar |
+| Pipeline de pós-processo completo: LOD profiles → collision → bake → engine export (GLB + PNG) | `tools/mesh_postprocess.py` | agente `formesh-mesh-postprocess`: plano LOD + colisão UCX_ (convenção 09) + bake ORM + pacote de engine (unreal-5.8/godot-4/three.js-web) |
+| Limites de upload (mesh 200 MiB, image 50 MiB, thumb 5 MiB) + formats {glb, gltf, obj, fbx, ply, stl, usdz} | `tools/assets.py` | mesclados em `UPSTREAM_CONTRACT` (teto por tipo = o mais permissivo dos dois contratos) |
+| Status seguro (`_safe_status`) para jobs | `tools/jobs.py` | falhas de agente retornam `ok:false + stage` em vez de exceção |
+
+### 7.5 Integração dos agentes na Forge (sincronização end-to-end)
+
+```
+prompt → orx-cortex-input → orx-planner → orx-builder ┐
+                                                      ├─ orx-hyper3d (11º orquestrador)
+mcp scene tools (studio_list_agents / studio_run_agent) ┘
+   │  capability check → execução NATIVA:
+   │    rodin-text-to-3d    → compileBlueprint (cena + LOD G100)
+   │    rodin-rigging       → sdk check_riggable→rig_model→retarget (biped)
+   │    rodin-agentic-e2e   → pipeline.runLiveActionPipeline (12 nós, x122)
+   │    rodin-polygen       → decimador (face_limit)
+   │    formesh-mesh-postprocess → optimizePlan + UCX_ + ORM + pacote de engine
+   │    formesh-asset-ingest     → validateUpload + auditGlb (antes de montar cena)
+   ▼
+GLB contrato G100 → gate npm run studio (8 gates) → jogo (byte a byte) → UE5
+```
+
+Skill nova no catálogo: `skills/hyper3d-agent-bridge/SKILL.md` (5ª skill,
+mesmo formato rodin3d-skills, lintada pelo gate `skills_lint`).
+
+### 7.6 Expansão estrutural do núcleo — investimento 1 BTC (autorizado)
+
+`src/bait/investment.mjs` + `data/economy/investment-1btc.json`: alocação
+estrutural do investimento autorizado pelo dono do ecossistema em frações de
+BTC (gpu-forging 0.45 · fullnodes 0.20 · lora-tor 0.15 · banda-relay 0.10 ·
+reserva 0.10), com **efeito medido** na força computacional do tecido:
+frota 8 → 17 nós, `capacityIndex` 64 → 2.414 (**growth ×37.7**) pelo
+`computeProfile` da camada x122. Compliance da Fase 0 preservado: plano e
+medição apenas — sem custódia, sem câmbio, sem preço fiat inventado (relatório
+fiat é opcional, `withFiatReport(plan, usdBtcRate)` com câmbio informado pelo
+operador); a compra real de hardware é ordem de infraestrutura fora do repo,
+com entregáveis e gate por linha de alocação.

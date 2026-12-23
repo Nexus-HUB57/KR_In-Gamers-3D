@@ -114,6 +114,23 @@ export const ORCHESTRATORS = [
     },
   },
   {
+    id: 'orx-hyper3d',
+    layer: 'CEREBRO/03 neocortex (camada V — ponte de agentes)',
+    role: 'despacha os Agentes AI Hyper3D (Rodin + ForMesh3D) pela ponte nativa com capability check',
+    channels: ['chan-build-d'],
+    vendor: VENDOR_POLICY.vendor,
+    transport: VENDOR_POLICY.transport,
+    weight: 4,
+    run: async (payload) => {
+      const { runAgent, listAgents } = await import('../studio/agents.mjs');
+      const agent = payload?.agent ?? null;
+      const params = payload?.params ?? {};
+      if (!agent) return { dispatched: null, catalog: listAgents().map((a) => a.id), gate: 'hyper3d' };
+      const result = runAgent(agent, params, payload?.ctx ?? {});
+      return { dispatched: agent, ok: result.ok === true, result, gate: 'hyper3d' };
+    },
+  },
+  {
     id: 'orx-reviewer',
     layer: 'CEREBRO/03 neocortex (camada VI)',
     role: 'feedback/autoavaliacao contra contratos',

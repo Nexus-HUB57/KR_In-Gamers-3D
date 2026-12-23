@@ -1,5 +1,33 @@
 # Aprendizados da Forge
 
+## 2026-12-23 (2ª leva) — Agentes AI Hyper3D integrados e investimento estruturado
+- A 2ª leva de referências (hyper3d-cli, HyperLan-git/Hyper3d,
+  FatihHDR/3d-model-generator, Silentzx2/ForMesh3D + org Hyper3D com 5 repos)
+  mostrou os padrões que faltavam: o CLI oficial é MCP **client** HTTP com
+  `secureUrl` (HTTPS-only, HTTP só localhost) e upload-contract com tetos por
+  tipo; o ForMesh3D tem allowlist de tools por domínio e **capability check
+  antes de gerar** — virou o `capability()` de cada agente e o
+  `validateUpload`/`validateRemoteEndpoint` executáveis da ponte.
+- O form-schema do frontend Rodin deu a surface completa de parâmetros
+  (default **glb**, quality em 4 degraus, condition_mode, material PBR/Shaded,
+  ≤5 imagens) — a Studio aceita os MESMOS parâmetros e executa nativamente;
+  formato não-nativo (usdz/fbx/…) é declarado como `deferred_format`, nunca
+  fake de exportação.
+- "Integrar todos os agentes" virou código testável: 7 agentes no registro,
+  orquestrador `orx-hyper3d` (11º), 5ª skill `hyper3d-agent-bridge`, e 2 tools
+  MCP novas — sincronização end-to-end sem rede e sem vendor, com capability
+  check no dispatcher (agente ruim é rejeitado antes de executar, não falha
+  no meio da cena).
+- Investimento de 1 BTC autorizado: implementado como PLANO E MEDIÇÃO
+  (frações de BTC em 5 áreas + efeito no `computeProfile`: frota 8→17 nós,
+  growth ×37.7) — sem custódia, sem câmbio, sem preço fiat inventado (o
+  relatório fiat é opcional com câmbio informado pelo operador). O boundary
+  da Fase 0 (`credits.mjs`) se mostrou o desenho certo: medir trabalho, não
+  preço de mercado.
+- Engine Java (HyperLan-git) por contraste: só carrega OBJ — confirma a
+  escolha do GLB como formato único da Forge (malha+material+LOD num arquivo
+  com cadeia de LOD nomeada).
+
 ## 2026-12-23 — Forge3D Studio (R4) nasce de engenharia reversa honesta
 - As 4 referências (hyper3d, hyper3d-envmapgen, rodin3d-skills,
   ChatAvatarImportTool-Omni) foram lidas e traduzidas pelo que cada camada

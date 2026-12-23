@@ -2,12 +2,12 @@
   "schema_version": 1,
   "studio": "forge3d-studio",
   "all_green": true,
-  "generated_at": "2026-12-23T22:16:24.287Z",
+  "generated_at": "2026-12-23T22:28:37.275Z",
   "gates": [
     {
       "name": "skills_lint",
       "ok": true,
-      "detail": "4/4 skills válidas (formato rodin3d-skills)"
+      "detail": "5/5 skills válidas (formato rodin3d-skills)"
     },
     {
       "name": "glb_audit",
@@ -30,9 +30,19 @@
       "detail": "arquétipo=prop, tris 1280/640/320/152 — glTF 30768 bytes"
     },
     {
+      "name": "agents_registry",
+      "ok": true,
+      "detail": "7 agentes (Rodin ×5 + ForMesh3D ×2) — capability/upload/secureUrl OK"
+    },
+    {
+      "name": "investment_plan",
+      "ok": true,
+      "detail": "5 áreas (gpu-forging:0.45 | fullnodes:0.2 | lora-tor:0.15 | banda-relay:0.1 | reserva-operacional:0.1) — frota 8→17 nós, growth x37.719"
+    },
+    {
       "name": "mcp_contract",
       "ok": true,
-      "detail": "handshake+list+call OK: forge-asset-mcp(3 tools), forge-scene-mcp(3 tools), forge-validate-mcp(4 tools)"
+      "detail": "handshake+list+call OK: forge-asset-mcp(3 tools), forge-scene-mcp(5 tools), forge-validate-mcp(5 tools)"
     }
   ]
 }

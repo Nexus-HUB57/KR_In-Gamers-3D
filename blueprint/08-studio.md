@@ -9,21 +9,24 @@
 
 | Componente | Caminho | Status |
 |---|---|---|
-| Skills (formato rodin3d-skills) | `skills/{blueprint-to-scene,pbr-material-recipe,hdri-lighting-recipe,gltf-optimization}/SKILL.md` | **entregue** — lintado por `listSkills()` + gate `skills_lint` |
+| Skills (formato rodin3d-skills) | `skills/{blueprint-to-scene,pbr-material-recipe,hdri-lighting-recipe,gltf-optimization,hyper3d-agent-bridge}/SKILL.md` | **entregue** (5 pacotes) — lintado por `listSkills()` + gate `skills_lint` |
 | Executor nativo das skills | `src/studio/skills.mjs` | **entregue** — compileBlueprint / packORM / lightingRecipe / optimizePlan |
 | Prefilter de envmap (LTASG) | `src/studio/envmap.mjs` | **entregue** — kernel gaussiano do ltasgblur.rs + passes separáveis |
 | Poisson-disk (Bridson) | `src/studio/poisson.mjs` | **entregue** — determinístico por seed, distância mínima testada |
 | Auditor G100 | `src/studio/audit.mjs` | **entregue** — convenções 9-17 + orçamento do jogo, CLI + relatório |
-| MCP (3 servidores R4) | `mcp/forge-{asset,scene,validate}-mcp.mjs` + `src/mcp/{server,servers}.mjs` | **entregue** — protocolo do W1 (2024-11-05), 10 tools no namespace `studio_` |
-| Gate Studio | `scripts/studio-validate.mjs` | **entregue** — 6 gates, exit 0/1, artefato de prova |
+| MCP (3 servidores R4) | `mcp/forge-{asset,scene,validate}-mcp.mjs` + `src/mcp/{server,servers}.mjs` | **entregue** — protocolo do W1 (2024-11-05), 13 tools no namespace `studio_` |
+| **Ponte dos Agentes AI Hyper3D** | `src/studio/agents.mjs` + skill `hyper3d-agent-bridge` + orquestrador `orx-hyper3d` | **entregue** — 7 agentes (Rodin ×5 + ForMesh3D ×2) com capability check, `UPSTREAM_CONTRACT` compatível Rodin (default glb), upload-contract e secureUrl (RE: hyper3d-cli + form-schema + assets.py) |
+| **Expansão estrutural (1 BTC autorizado)** | `src/bait/investment.mjs` + `data/economy/investment-1btc.json` | **entregue** — alocação em 5 áreas (frações de BTC, sem custódia/câmbio/preço inventado) + efeito medido: frota 8→17 nós, growth ×37.7 no `computeProfile` |
+| Gate Studio | `scripts/studio-validate.mjs` | **entregue** — 8 gates, exit 0/1, artefato de prova |
 | Painel Studio | `panel/studio.html` + `panel/studio_status.json` | **entregue** — painel estático lendo o status gerado |
 
 ## Comandos de aceite
 
 ```bash
-npm test                 # 101 testes (80 da camada existente + 21 da Studio)
-npm run studio           # gate da Studio → panel/studio_status.json (6 gates)
+npm test                 # 117 testes (80 existentes + 21 Studio + 16 agentes/investimento)
+npm run studio           # gate da Studio → panel/studio_status.json (8 gates)
 npm run audit            # auditor G100 em lote → reports/audit_report.json
+npm run investment:plan  # regenera data/economy/investment-1btc.json (determinístico)
 node mcp/forge-validate-mcp.mjs   # servidor MCP stdio (JSON-RPC 2.0)
 ```
 
