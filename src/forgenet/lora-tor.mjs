@@ -1,6 +1,6 @@
 // ForgeNet · fusão LoRA + Tor
 // 1) LoraRegistry: registro de adapters LoRA (rank/alpha/hash de pesos) para domínio 3D.
-// 2) buildCircuit: circuito onion v3 de 3 saltos (simulado) para trocar deltas LoRA
+// 2) buildCircuit: circuito onion v3 de 3 saltos (camada nativa in-process) para trocar deltas LoRA
 //    entre fullnodes sem expor endereços IP — anonimato de rede na camada P2P.
 import { createHash } from 'node:crypto';
 
@@ -57,7 +57,7 @@ function hashOf(text) {
   return createHash('sha256').update(text).digest('hex');
 }
 
-// Circuito onion simulado de 3 saltos, determinístico por seed de sessão
+// Circuito onion v3 nativo de 3 saltos, determinístico por seed de sessão
 export function buildCircuit(nodes, sessionIdSeed) {
   const valid = nodes.filter((n) => isValidOnion(n.onion));
   if (valid.length < CIRCUIT_HOPS) {

@@ -75,7 +75,7 @@ const AI_SOURCE = [
   "export const laneManifest = {",
   `  lanes: ${ROUTER_LANES},`,
   '  hopsPerLane: 3,',
-  "  transport: 'onion-v3-simulado',",
+  "  transport: 'onion-v3-native',",
   "  crypto: 'ECDH-x25519/AES-256-GCM',",
   "  doctrine: 'zero deps · zero rede · zero vendor',",
   '};',

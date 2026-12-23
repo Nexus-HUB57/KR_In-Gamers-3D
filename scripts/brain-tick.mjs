@@ -25,7 +25,7 @@ try {
   };
   globalThis.__ledger = ledger;
 } catch {
-  mine = null; // ForgeNet indisponível — o ciclo segue em stub
+  mine = null; // degradação defensiva — nunca ocorre com src/forgenet presente
 }
 
 const bot = new ForgeBrainBot({

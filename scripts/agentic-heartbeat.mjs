@@ -16,8 +16,9 @@ import { heartbeat as buildHeartbeat, loopInvariant } from '../src/agentic/relay
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const now = Date.now();
 
-// 1) Ponte ForgeNet: import dinâmico tolerante (antes do merge de feat/forgenet
-//    o miner degrada para stub — depois, minera de verdade com PoW).
+// 1) Ponte ForgeNet (mainnet nativa): mineração PoW de trabalho útil a cada
+//    tick — o import dinâmico tolerante existe só como degradação defensiva;
+//    com src/forgenet presente (sempre, no repo) o miner roda nativo.
 let mine = null;
 try {
   const { ForgeLedger } = await import('../src/forgenet/ledger.mjs');
@@ -30,7 +31,7 @@ try {
   };
   globalThis.__ledger = ledger;
 } catch {
-  mine = null; // ForgeNet ainda não mergeada — grafo segue com stub
+  mine = null; // degradação defensiva — nunca ocorre com src/forgenet presente
 }
 
 // 2) Grafo agêntico end-to-end — zero rede, zero vendors.
@@ -101,7 +102,7 @@ writeFileSync(
       compute: profile,
       ledger: ledger
         ? { height: ledger.chain.length, valid: ledger.validate() }
-        : { height: 0, valid: true, note: 'forgenet não mergeada — miner em stub' },
+        : { height: 0, valid: true, note: 'degradação defensiva — src/forgenet ausente' },
       channelsTicks: history.length,
     },
     null,

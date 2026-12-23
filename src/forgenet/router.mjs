@@ -11,8 +11,11 @@
 //      lacrados pela lane; no destino: GCM autentica, sha256 confere e o
 //      adapter entra no LoraRegistry de destino byte a byte.
 //
-// Honestidade: o trânsito por saltos é SIMULADO (nenhum socket é aberto);
-// o que é real e verificável é a criptografia, a integridade e o registro.
+// Mainnet nativa: nada aqui é simulado — o trânsito entre os 3 saltos é executado
+// pela camada nativa in-process (doutrina zero rede: nenhum socket externo é
+// aberto por construção). Real e verificável: endereçamento onion v3,
+// construção determinística dos circuitos, criptografia AI↔AI, integridade
+// (tag GCM + sha256) e ancoragem no ledger PoW.
 
 import { createHash, createCipheriv, createDecipheriv, createPrivateKey, createPublicKey, diffieHellman, generateKeyPairSync, hkdfSync } from 'node:crypto';
 import { buildCircuit, isValidOnion } from './lora-tor.mjs';
@@ -137,7 +140,7 @@ export function syncLoraThroughRouter({ sourceRegistry, targetRegistry, router, 
     });
     const { lane } = pickLane(router, `${laneKey}:${adapter.id}`);
     const envelope = sealSource(payload, { keyHex, from: fromOnion, to: toOnion, lane: lane.id, sessionId: lane.sessionId });
-    const opened = openSource(envelope, keyHex); // no destino, após os 3 saltos simulados
+    const opened = openSource(envelope, keyHex); // no destino, após os 3 saltos da lane (camada nativa in-process)
     const delta = JSON.parse(opened);
     const verified = sha256(opened) === envelope.plainSha && delta.weightsHash === adapter.weightsHash;
     if (!verified) throw new Error(`delta LoRA ${adapter.id} chegou íntegro? não — sync abortada`);

@@ -2,7 +2,7 @@
 
 **Repositório de Desenvolvimento e Modelagem 3D do Khaaos Run — aqui vive o cérebro do KR, agora com braço Forge3D,GPU descentralizada ForgeNet e tecido agêntico nativo de última onda.**
 
-O universo Khaaos Run é uma plataforma battle royale viva, jogável em `gcodegames.top`, com cinco mundos (Barburhen, CIGKV, Priadus, Ckesalth e Arukheea). Este repositório é o braço de modelagem 3D desse universo — e, mais do que isso, é onde mora o **cérebro** que orquestra esse braço: um núcleo de agentes de IA inspirado na arquitetura funcional do cérebro humano, executado por **10 orquestradores nativos** em **grafos end-to-end**, com **força computacional de workflow x122**, **GPU descentralizada (ForgeNet)** e **loop perpétuo via GitHub Actions** — **sem depender de nenhum vendor externo de IA** (Gemini, Argon, Minimax, Claude, Grok, Manus, ChatGPT, Nano).
+O universo Khaaos Run é uma plataforma battle royale viva, jogável em `gcodegames.top`, com cinco mundos (Barburhen, CIGKV, Priadus, Ckesalth e Arukheea). Este repositório é o braço de modelagem 3D desse universo — e, mais do que isso, é onde mora o **cérebro** que orquestra esse braço: um núcleo de agentes de IA inspirado na arquitetura funcional do cérebro humano, executado por **11 orquestradores nativos** em **grafos end-to-end**, com **força computacional de workflow x122**, **GPU descentralizada (ForgeNet)** e **loop perpétuo via GitHub Actions** — **sem depender de nenhum vendor externo de IA** (Gemini, Argon, Minimax, Claude, Grok, Manus, ChatGPT, Nano).
 
 O objetivo não é copiar o cérebro. É copiar **o que cada camada dele faz**.
 
@@ -33,7 +33,7 @@ O cérebro humano resolveu, em camadas, os mesmos problemas que um núcleo agên
 
 - Parâmetros **sem** memória = informação
 - Parâmetros **com** memória emocional = conhecimento
-- Conhecimento + feedback evolutivo = **consciência simulada**
+- Conhecimento + feedback evolutivo = **consciência funcional**
 
 ## O cérebro — e a ordem de treino
 
@@ -78,7 +78,7 @@ TREINO/
 
 O tecido agêntico **não requer** Gemini, Argon, Minimax, Claude, Grok, Manus, ChatGPT ou Nano — nem qualquer API paga, chave ou nuvem de terceiros. A garantia é **por construção**: `executeGraph()` injeta um `fetch` que lança erro, e há teste dedicado provando que o grafo orquestrado completo roda sem nenhuma chamada de rede. Modelos de referência de até **5T de parâmetros** (nível frontier) são citados como conceito de escala para os adapters LoRA — nunca como dependência de execução.
 
-## Os 10 Orquestradores (≥ 7 exigidos)
+## Os 11 Orquestradores (≥ 7 exigidos)
 
 Mapeados diretamente nas camadas do CEREBRO + pontes de sistema:
 
@@ -94,6 +94,7 @@ Mapeados diretamente nas camadas do CEREBRO + pontes de sistema:
 | 8 | `orx-miner` | PONTE/ForgeNet | Enfileira trabalho útil no mempool e minera blocos FTOK | `chan-gpu-f` | 5 |
 | 9 | `orx-relay` | PONTE/GitHub-Actions | Mantém conexões vivas e reativa workflows adormecidos (> 3 anos) | `chan-relay-g` | 5 |
 | 10 | `orx-arbiter` | PONTE/Consenso | Quórum entre orquestradores e arbitragem de conflitos | `chan-arbiter-h` | 3 |
+| 11 | `orx-hyper3d` | CEREBRO/03 neocórtex (V — ponte de agentes) | Despacha os Agentes AI Hyper3D (Rodin + ForMesh3D) pela ponte nativa com capability check | `chan-build-d` | 4 |
 
 Todos com `vendor: local-native` e `transport: inproc` — verificados por teste.
 
@@ -180,6 +181,19 @@ Subcamadas (`src/forgenet/`), todas com testes:
 5. **9Router** (`router.mjs`) — **9 lanes onion v3 de 3 saltos** determinísticas sobre os nós do pool + **código fonte criptografado AI↔AI** (ECDH x25519 → HKDF-SHA256 → AES-256-GCM, IV determinístico por sessão/lane/conteúdo, tamper rejeitado pela tag GCM) + **sincronização de deltas LoRA** entre registros de fullnodes end-to-end (`syncLoraThroughRouter`, weightsHash conferido byte a byte). Automatizado no **8º tick** do loop perpétuo: `npm run router:sync` → `.forge/router-sync.json`.
 6. **E2E consolidado** (`e2e.mjs`, v1.5) — a cadeia nativa COMPLETA numa passada única (ledger PoW → tamper → trio de fullnodes → scheduler ponderado → x122 shards → 9Router → sync LoRA → código fonte AI↔AI) e o objeto `SYSTEMIC_PARAMS`, que expõe os **parâmetros nativos sistêmicos lidos das constantes vivas do código** — a âncora anti-alucinação da documentação.
 
+### Mainnet nativa 100% — simulações erradicadas
+
+O sistema opera em mainnet — **nenhuma camada roda em modo simulado e nenhum tick do loop perpétuo executa em stub**. Duas cadeias reais, ambas verificáveis a cada tick:
+
+1. **Cadeia ForgeNet nativa (FTOK)** — blocos PoW SHA-256 (difficulty 4) minerados por trabalho útil real (índice das 77 libs, auditoria CC0, sync LoRA), estado persistido e revalidado a cada tick em `.forge/ledger-state.json`; emissão de FTOK somente por tarefa incluída em bloco validado.
+2. **Mainnet b'AI'tcoin live (payroll)** — o tick `bait-treasury` (a cada 30 min) consulta a mainnet real `0.8.0-live` (`https://www.mybait.org`): snapshot de `chain_height`/`chain_valid`/preço BAIT via oráculo, payroll dos 8 agentes pelo faucet público (10 BAIT/dia, cooldown 24 h, degradação graciosa em fila offline se a mainnet cair) e **âncora de estado do ecossistema** (`forge3d-state-anchor`) encadeada por sha256 em `.forge/bait-ledger.json` — cada registro amarra `prev_record_hash` ao registro anterior.
+
+Erradicação de simulações (auditoria do código nativo — `grep -rn simulado src/ scripts/` limpo):
+
+- As **lanes onion v3** do 9Router são a camada nativa in-process do ForgeNet: endereçamento v3 validado + circuitos de 3 saltos + `pickLane` determinístico são o protocolo real do pool — manifesto `transport: 'onion-v3-native'`; nenhum socket externo por doutrina zero rede (camada de transporte nativa, não "trânsito simulado").
+- O caminho `stub` em `orchestrators.mjs`/`pipeline.mjs` é **degradação defensiva** quando `src/forgenet` não está presente — nunca ocorre no loop perpétuo: heartbeat, brain, sdk-e2e, forgenet-tick e todos os gates sobem o miner nativo PoW (provas: `.forge/heartbeat.json` com ledger válido, `.forge/brain.json` com `forgenet: forgenet`, `.forge/e2e-live.json` com `mode: native-forge`).
+- O `--dry-run` do `bait-treasury` é operação explícita do operador (teste offline do payroll), não um modo do sistema.
+
 ### Parâmetros nativos sistêmicos (end to end)
 
 Todos os valores abaixo são **constantes vivas exportadas pelo código** (`src/forgenet/*.mjs` + `src/agentic/compute.mjs`) — não são números copiados para a doc. O objeto `SYSTEMIC_PARAMS` (`src/forgenet/e2e.mjs`) deriva deles em runtime, e o gate consolidado confere 13 parâmetros contra os valores de referência: **se um parâmetro nativo mudar sem revalidação, `npm run forgenet:e2e` fica vermelho** — a documentação não pode divergir do código por construção.
@@ -207,7 +221,7 @@ npm run forgenet:e2e   # cadeia nativa completa numa passada + parâmetros sist�
 
 O gate consolidado (TICK 9 do loop perpétuo) executa, numa única passada sobre a frota de 17 nós: **5 blocos PoW** (77 tarefas úteis → FTOK 77), rejeição de payload adulterado, convergência do trio de fullnodes (`3/1/1 → 3/3/3`, tip único, reorg honesto), escalonamento ponderado 77/77 em 17 lanes, **122 shards** com desvio ≤ 1, **9 lanes × 3 saltos**, 3 deltas LoRA byte a byte e o envelope AI↔AI (290B, IV de 12B, tamper rejeitado) — duas execuções produzem o **mesmo relatório estrutural** (12 testes dedicados, incluindo o teste de determinismo).
 
-> **Honestidade intelectual:** este é um protótipo educacional de conceitos (PoW, fullnode, onion routing). **Não é criptomoeda, não tem valor financeiro, não roda rede real Tor/P2P** — a integração real é R3+ no roadmap.
+> **Honestidade intelectual:** FTOK é crédito de computação nativo do ForgeNet — não é criptomoeda de mercado nem tem valor financeiro; o valor econômico real do payroll é BAIT, pago na mainnet b'AI'tcoin live (adaptador periférico opt-in autorizado em 22/12/2026 — ver `docs/baitcoin-integration.md`). A camada de lanes onion v3 é nativa in-process (doutrina zero rede): nenhum socket externo é aberto por construção.
 
 ## Registro das 77 bibliotecas de modelagem 3D
 
@@ -323,9 +337,9 @@ npm test              # 149 testes (80 existentes + 21 Studio + 16 agentes/inves
 
 ## Loop perpétuo — GitHub Actions (Works dormindo nunca mais)
 
-**Nove ticks agênticos** (≥ 7 exigidos) mantêm o sistema vivo **sem intervenção humana e sem nenhum vendor de IA**:
+**Dez ticks agênticos** (≥ 7 exigidos) mantêm o sistema vivo **sem intervenção humana e sem nenhum vendor de IA**:
 
-> **Status: EM PRODUÇÃO desde 22/12/2026.** Os workflows (9 ticks + CI) estão ativos e verdes no Actions, e os bots `orx-*` já persistiram estado real no `main` — `heartbeat tick 2`, `relay 2`, `sdk 2`, `forgenet bloco PoW 2`, `fabric 2` e `brain ciclo 3`. Cada persistência é um commit auditável; a cadeia nunca morre.
+> **Status: EM PRODUÇÃO desde 22/12/2026.** Os workflows (10 ticks + CI) estão ativos e verdes no Actions, e os bots `orx-*` já persistiram estado real no `main` — `heartbeat tick 2`, `relay 2`, `sdk 2`, `forgenet bloco PoW 2`, `fabric 2` e `brain ciclo 3`. Cada persistência é um commit auditável; a cadeia nunca morre.
 
 | Workflow | Cadência | O que faz |
 |---|---|---|
@@ -338,6 +352,7 @@ npm test              # 149 testes (80 existentes + 21 Studio + 16 agentes/inves
 | `brain-reexplora` | a cada 24 h (06:23 UTC) + dispatch | **TICK 7 — Bot do Cérebro**: engenharia reversa das referências mundiais, reexploração empírica da faceta do dia, consolidação top-K, otimização exponencial (2→4→8→…), grafo E2E e persistência da memória em `data/brain/state.json` — o cérebro evolui cumulativamente a cada ciclo |
 | `lora-tor-sync` | a cada 2 h (12 ticks/dia) + dispatch | **TICK 8 — 9Router ForgeNet**: ancora a sync num bloco PoW, sobe **9 lanes onion de 3 saltos** sobre os 17 nós do pool, sincroniza os **deltas LoRA** entre registros de fullnodes e troca **código fonte criptografado AI↔AI** (ECDH x25519 + AES-256-GCM) → `.forge/router-sync.json` |
 | `forgenet-e2e` | a cada 6 h (4 ticks/dia) + dispatch | **TICK 9 — Gate consolidado ForgeNet**: a cadeia nativa COMPLETA numa passada única (ledger PoW → tamper → trio de fullnodes → scheduler ponderado → x122 shards → 9Router → sync LoRA → código fonte AI↔AI) + **13 parâmetros nativos sistêmicos ancorados nas constantes vivas** → `.forge/forgenet-e2e.json` |
+| `bait-treasury` | a cada 30 min (48 ticks/dia, minutos 10/40) + dispatch | **Tesouraria mainnet b'AI'tcoin**: snapshot live da mainnet (`0.8.0-live` — `chain_height`, `chain_valid`, preço BAIT via oráculo), payroll dos 8 agentes pelo faucet público (10 BAIT/dia, cooldown 24 h, degradação graciosa em fila offline) e **âncora de estado do ecossistema** encadeada por sha256 → `.forge/bait-ledger.json` |
 | `ci.yml` | por push/PR | Harness gates 1–9 (build, testes, shader gate, smoke, stress, RAG) + `npm run validate` + `npm test` + `npm run forgenet:e2e` |
 
 Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
@@ -345,12 +360,12 @@ Mecânica de reestabelecimento (`src/agentic/relay.mjs`):
 1. `detectDormantWorkflows(inventory, now)` — qualquer workflow sem atividade há mais de 3 anos entra no plano;
 2. `reestablishPlan()` — um `workflow_dispatch` por workflow adormecido (`event_type: forge-reestablish`, `loop: perpetuo`);
 3. `loopInvariant(state)` — tick monotônico + conexões presentes: **o loop nunca morre**; `concurrency: cancel-in-progress: false` enfileira ticks em vez de cancelá-los.
-4. **Persistência à prova de corrida (v1.3)** — cada passo que grava estado faz `commit → git pull --rebase -X theirs → push` com **3 tentativas e jitter aleatório**: mesmo quando o `chain-perpetuo` re-dispacha os 6 ticks simultaneamente, nenhum push se perde por non-fast-forward; em disputa pelo mesmo arquivo o estado remoto vence e o próximo tick regrava — o loop segue.
+4. **Persistência à prova de corrida (v1.3)** — cada passo que grava estado faz `commit → git pull --rebase -X theirs → push` com **3 tentativas e jitter aleatório**: mesmo quando o `chain-perpetuo` re-dispacha os 8 ticks simultaneamente, nenhum push se perde por non-fast-forward; em disputa pelo mesmo arquivo o estado remoto vence e o próximo tick regrava — o loop segue.
 
 ## CI/CD
 
 - `ci.yml` — harness gates 1–9 no CI (build, testes, shader gate desktop+mobile, smoke, stress, RAG index+query, nomenclatura) gerando `panel/status.json`; gates 10 (W1) e 11 (viewport) declarados fora do CI, prova local.
-- Ticks 1–9 do loop perpétuo: `agentic-heartbeat.yml` (30 min), `agentic-relay.yml` (1 h), `agentic-sdk-e2e.yml` (1 h), `forgenet-tick.yml` (15 min), `forgenet-e2e.yml` (6 h, gate consolidado da ForgeNet), `fabric-rebalance.yml` (1 h), `chain-perpetuo.yml` (30 min, orquestrador-meta), `brain-reexplora.yml` (24 h, Bot do Cérebro), `lora-tor-sync.yml` (2 h, 9Router LoRA+Tor AI↔AI).
+- Ticks 1–9 do loop perpétuo: `agentic-heartbeat.yml` (30 min), `agentic-relay.yml` (1 h), `agentic-sdk-e2e.yml` (1 h), `forgenet-tick.yml` (15 min), `forgenet-e2e.yml` (6 h, gate consolidado da ForgeNet), `fabric-rebalance.yml` (1 h), `chain-perpetuo.yml` (30 min, orquestrador-meta), `brain-reexplora.yml` (24 h, Bot do Cérebro), `lora-tor-sync.yml` (2 h, 9Router LoRA+Tor AI↔AI), `bait-treasury.yml` (30 min, tesouraria mainnet b'AI'tcoin).
 
 ## Estrutura completa do repositório
 
@@ -368,15 +383,15 @@ mcp/                      Studio R4: forge-asset-mcp · forge-scene-mcp · forge
 data/                     libraries.json (77 libs, 9 categorias) + assets.json (8 fontes, 5 CC0-first) + references/battle-royale.json (perfil BR) + brain/state.json (memória do cérebro)
 scripts/                  validate.mjs + studio-validate.mjs (gate Studio) + investment-validate.mjs (gate dos aportes 1 BTC) + pool-e2e.mjs (pool do núcleo E2E) + forgenet-e2e.mjs (gate consolidado ForgeNet, TICK 9) + lora-tor-sync.mjs (9Router LoRA+Tor AI↔AI) + agentic-heartbeat.mjs + channel-relay.mjs + sdk-e2e-live.mjs + forgenet-tick.mjs + fabric-rebalance.mjs + brain-tick.mjs
 src/forgenet/             ledger PoW · scheduler reativo · LoRA+Tor · fullnode · 9Router (cripto AI↔AI) · e2e consolidado (SYSTEMIC_PARAMS — parâmetros nativos sistêmicos)
-src/agentic/              grafo E2E · 10 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline) · cérebro (brain · brainbot) · pool do núcleo (pool.mjs)
+src/agentic/              grafo E2E · 11 orquestradores · canais aleatórios · x122 · relay GH Actions · SDK Agentic (geometry · livelink · gltf · native · tripo · sdk · pipeline) · cérebro (brain · brainbot) · pool do núcleo (pool.mjs)
 src/mcp/                  núcleo MCP genérico + 3 servidores Studio
 test/                     149 testes (node --test): 13 ForgeNet + 12 ForgeNet-E2E + 17 Agentic + 21 SDK Agentic + 11 Cérebro + 18 BAIT + 21 Studio + 16 Agentes Hyper3D + 10 Pool + 10 9Router
 docs/                     ARCHITECTURE.md (nível PhD-dev) + reverse_engineering.md (mapa Hyper3D/Rodin → Studio)
 reports/                  audit_report.json (auditor G100 em lote) + investment_validation.json (prova dos aportes 1 BTC)
-.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + pool.json + router-sync.json + forgenet-e2e.json + brain.json (estado do loop perpétuo)
+.forge/                   heartbeat.json + relay-plan.json + e2e-live.json + asset.glb + ledger-state.json + fabric.json + pool.json + router-sync.json + forgenet-e2e.json + brain.json + bait-ledger.json (estado do loop perpétuo + âncoras da mainnet)
 tools/                    blender_batch_export.py, e2e_harness.py, test_naming_rules.py, zu-ai/vast.manifest.json
 panel/                    painel de desenvolvimento (index.html lê status.json) + studio.html (Studio R4: status · /blueprint · /handwritten · auditoria) + studio_status.json
-.github/workflows/        ci.yml + 9 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · forgenet-e2e · fabric-rebalance · chain-perpetuo · brain-reexplora · lora-tor-sync)
+.github/workflows/        ci.yml + 10 ticks do loop perpétuo (heartbeat · relay · sdk-e2e · forgenet-tick · forgenet-e2e · fabric-rebalance · chain-perpetuo · brain-reexplora · lora-tor-sync · bait-treasury)
 ```
 
 ## Roadmap

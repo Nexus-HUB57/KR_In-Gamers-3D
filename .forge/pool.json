@@ -154,7 +154,7 @@
     ],
     "valid": true,
     "converged": true,
-    "tipHash": "00004f51aded6b3f1eea252263f529be84f37ef551f77a0b6ccaf902d698c066",
+    "tipHash": "0000e4f7ea46b3a789382ba42f33b5eaea38317ce047df725d2d58edfb385747",
     "reorgNote": "adoção da cadeia mais longa descarta blocos órfãos de B/C (comportamento honesto estilo Bitcoin)"
   },
   "acceleration": {
@@ -182,5 +182,5 @@
     "measuredSpeedup": 8.105,
     "note": "speedup nominal = lanes (8→17); speedup medido = makespan ponderado pré/pós; capacityIndex ×37.719 é o ganho de força do pool"
   },
-  "at": "2026-12-23T23:40:02.644Z"
+  "at": "2026-12-23T23:52:11.397Z"
 }
