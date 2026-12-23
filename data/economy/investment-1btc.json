@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "plan": "forge-1btc-expansion",
+  "authorized_at": "2026-12-23",
+  "totalBtc": 1,
+  "lines": [
+    {
+      "area": "gpu-forging",
+      "btc": 0.45,
+      "purpose": "frota de GPUs para forja (modelagem + texturização + LoRA)",
+      "deliverables": [
+        "4× GPU 24GB VRAM (nós de forja)",
+        "1× nó de treino LoRA 2-GPU"
+      ],
+      "gate": "forgenet: nós mineram FTOK e honram x122 shards"
+    },
+    {
+      "area": "fullnodes",
+      "btc": 0.2,
+      "purpose": "fullnodes ForgeNet dedicados (mempool + ledger + pareamento)",
+      "deliverables": [
+        "3× fullnodes em hosts distintos",
+        "redundância de ledger via sincronização de cadeia mais longa"
+      ],
+      "gate": "fullnode: escala entre si e pares sem self-peer"
+    },
+    {
+      "area": "lora-tor",
+      "btc": 0.15,
+      "purpose": "adapter LoRA + circuitos onion (Tor) para os nós",
+      "deliverables": [
+        "treino de adapters por domínio de asset",
+        "relays onion v3 dos fullnodes"
+      ],
+      "gate": "lora+tor: registro determinístico + circuito de 3 saltos"
+    },
+    {
+      "area": "banda-relay",
+      "btc": 0.1,
+      "purpose": "banda e relay do loop perpétuo (GitHub Actions + relays)",
+      "deliverables": [
+        "relay dedicado para o channel-relay",
+        "armazenamento de artefatos do loop"
+      ],
+      "gate": "relay: plano de reestabelecimento ativo"
+    },
+    {
+      "area": "reserva-operacional",
+      "btc": 0.1,
+      "purpose": "reserva operacional (falha de hardware, picos de forja)",
+      "deliverables": [
+        "conta de infraestrutura do ecossistema"
+      ],
+      "gate": "não entra no caminho crítico de código"
+    }
+  ],
+  "compliance": {
+    "custody": false,
+    "exchange": false,
+    "fiat_price_invented": false,
+    "note": "plano e medição apenas — compra real de hardware é ordem de infraestrutura fora do repo; conversão fiat opcional via parâmetro usdBtcRate"
+  },
+  "computeExpansion": {
+    "baselineNodes": 8,
+    "addedNodes": 9,
+    "before": {
+      "scale": 122,
+      "nodes": 8,
+      "totalFlops": 8,
+      "lanes": 8,
+      "speedup": 8,
+      "capacityIndex": 64
+    },
+    "after": {
+      "scale": 122,
+      "nodes": 17,
+      "totalFlops": 142,
+      "lanes": 17,
+      "speedup": 17,
+      "capacityIndex": 2414
+    },
+    "growthFactor": 37.719,
+    "capacityIndexGain": 2350,
+    "scaleCeiling": 122,
+    "saturated": false,
+    "note": "frota ainda abaixo do teto x122 — cada nó novo aumenta o paralelismo efetivo (expansão multiplicativa)"
+  }
+}

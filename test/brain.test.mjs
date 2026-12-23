@@ -11,6 +11,7 @@ import {
   registerGenreProfile, REVERSE_PATTERNS, GENRE_PROFILES, DAY_MS,
 } from '../src/agentic/brain.mjs';
 import { ForgeBrainBot } from '../src/agentic/brainbot.mjs';
+import { ORCHESTRATORS } from '../src/agentic/orchestrators.mjs';
 import { mulberry32, hashSeed } from '../src/agentic/channels.mjs';
 
 const NOW = 1_800_000_000_000; // timestamp fixo p/ determinismo
@@ -210,7 +211,7 @@ test('ForgeBrainBot: ciclo fulltime completo e2e (explore→24h→consolidate→
   assert.ok(r1.consolidate.top.length > 0);
   assert.ok(r1.optimize.evaluated > 0, 'otimização exponencial rodou');
   assert.equal(r1.graph.levels, 6, 'grafo agêntico com orx-brain');
-  assert.equal(r1.orchestrators, 10);
+  assert.equal(r1.orchestrators, ORCHESTRATORS.length, 'grafo carrega todos os orquestradores registrados (11 desde a ponte orx-hyper3d)');
   assert.equal(r1.compute.speedup, 122, 'força computacional x122');
   assert.equal(r1.forgenet, 'forgenet', 'ponte ForgeNet minera no ciclo');
   assert.ok(r1.brain.refs >= bot.refs.length);

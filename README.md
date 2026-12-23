@@ -267,19 +267,22 @@ zero rede, zero vendor. O jogo consome os assets byte a byte
 
 | Componente | Onde | O que faz |
 |---|---|---|
-| Skills (4 pacotes) | `skills/*/SKILL.md` + `src/studio/skills.mjs` | `blueprint-to-scene`, `pbr-material-recipe`, `hdri-lighting-recipe`, `gltf-optimization` — formato rodin3d-skills, executor nativo determinístico |
+| Skills (5 pacotes) | `skills/*/SKILL.md` + `src/studio/skills.mjs` | `blueprint-to-scene`, `pbr-material-recipe`, `hdri-lighting-recipe`, `gltf-optimization`, `hyper3d-agent-bridge` — formato rodin3d-skills, executor nativo determinístico |
 | Prefilter de envmap | `src/studio/envmap.mjs` | kernel gaussiano do LTASG (hyper3d-envmapgen): roughness → σ → mips de reflexão PBR |
 | Poisson-disk | `src/studio/poisson.mjs` | Bridson determinístico (RE do PoissonDiskSampler do hyper3d) para rigs de luz sem clumping |
 | Auditor G100 | `src/studio/audit.mjs` + `reports/audit_report.json` | convenções 9-17 + orçamento do jogo (≤2000 tris LOD0, 1 material, 512², LOD monotônico, pivô na base) |
-| MCP (3 servidores) | `mcp/forge-{asset,scene,validate}-mcp.mjs` | protocolo do W1 (2024-11-05), 10 tools `studio_*`, stdio JSON-RPC 2.0 |
-| Gate Studio | `scripts/studio-validate.mjs` → `panel/studio_status.json` | 6 gates (skills, MCP, GLB, determinismo, contrato do jogo, blueprint→cena) |
+| MCP (3 servidores) | `mcp/forge-{asset,scene,validate}-mcp.mjs` | protocolo do W1 (2024-11-05), 13 tools `studio_*`, stdio JSON-RPC 2.0 |
+| **Agentes AI Hyper3D** | `src/studio/agents.mjs` + orquestrador `orx-hyper3d` | 7 agentes nativos (Rodin: text/image-to-3d, rigging, agentic-e2e, polygen · ForMesh3D: mesh-postprocess, asset-ingest) com capability check, `UPSTREAM_CONTRACT` compatível Rodin (default **glb**), upload-contract (image 25 MiB / model 128 MiB / mesh 200 MiB) e secureUrl HTTPS-only — RE de hyper3d-cli, form-schema e ForMesh3D |
+| **Expansão do núcleo (1 BTC autorizado)** | `src/bait/investment.mjs` + `data/economy/investment-1btc.json` | alocação estrutural em 5 áreas (gpu-forging 0.45 · fullnodes 0.20 · lora-tor 0.15 · banda-relay 0.10 · reserva 0.10) com efeito medido: frota 8→17 nós, growth ×37.7 no `computeProfile` — frações de BTC, sem custódia/câmbio/preço fiat inventado (compliance Fase 0) |
+| Gate Studio | `scripts/studio-validate.mjs` → `panel/studio_status.json` | 8 gates (skills, GLB, determinismo, contrato do jogo, blueprint→cena, agentes, investimento, MCP) |
 | Painel Studio | `panel/studio.html` | painel estático responsivo lendo o status gerado |
 
 ```bash
-npm run studio        # gate da Studio (6 gates, exit 0/1)
+npm run studio        # gate da Studio (8 gates, exit 0/1)
 npm run audit         # auditor G100 em lote → reports/audit_report.json
+npm run investment:plan  # regenera o plano de expansão (determinístico)
 npm run mcp:asset     # (mcp:scene / mcp:validate) servidores MCP stdio
-npm test              # 101 testes (80 camada existente + 21 Studio)
+npm test              # 117 testes (80 existentes + 21 Studio + 16 agentes/investimento)
 ```
 
 ## Loop perpétuo — GitHub Actions (Works dormindo nunca mais)
@@ -345,7 +348,7 @@ panel/                    painel de desenvolvimento (index.html lê status.json)
 - **R2.1 ✅** — **CÉREBRO do ecossistema** (novo): Bot Agêntico fulltime `orx-brain` (10º orquestrador; TICK 7 `brain-reexplora` a cada 24 h) — engenharia reversa das referências mundiais de texturas/modelagem para Battle Royale, reexploração empírica diária por faceta, consolidação top-K, otimização exponencial (1+λ) de parâmetros e memória cumulativa em `data/brain/state.json` (11 testes).
 - **R2.2 ✅** — **Loop perpétuo em produção** (novo, v1.3): 7 ticks + CI ativos e verdes no GitHub Actions; persist steps à prova de corrida (`pull --rebase -X theirs` + 3 tentativas e jitter); bots `orx-*` persistindo estado real no `main` (heartbeat/relay/sdk/forgenet/fabric + cérebro ciclo 1→3, 14 algoritmos consolidados).
 - **R3 🔶** — Studio UI: painel estático responsivo `panel/studio.html` entregue com os modos `/blueprint` (form → blueprint JSON determinístico + comando MCP/CLI pronto) e `/handwritten` (convenções hard-written como fonte da verdade) + status/auditoria ao vivo; preview WebGL em iframe sandbox + console bridge seguem pendentes (viewport completo vive no `viewport_wgpu` e no cliente do jogo).
-- **R4 🔶** — **Forge3D Studio R4 entregue**: MCP servers `forge-asset/scene/validate` (10 tools `studio_*`, protocolo do W1), skills versionadas + executor nativo, auditor G100 e gate próprio (101 testes verdes, `npm run studio` 6/6). Pendente nesta linha: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil.
+- **R4 🔶** — **Forge3D Studio R4 entregue**: MCP servers `forge-asset/scene/validate` (13 tools `studio_*`, protocolo do W1), skills versionadas + executor nativo, auditor G100, **ponte dos Agentes AI Hyper3D** (7 agentes nativos + 11º orquestrador `orx-hyper3d`, sincronização end-to-end prompt→grafo→GLB→UE5) e **plano de expansão estrutural do núcleo** (investimento 1 BTC autorizado: 5 áreas, frota 8→17 nós, growth ×37.7 — frações de BTC, compliance Fase 0). Gates: 117 testes verdes, `npm run studio` 8/8. Pendente nesta linha: cliente Tor para circuitos onion, dedupe de replay no mempool, reputação anti-Sybil.
 - **R5 🔶** — Skills versionadas ✅ (4 pacotes lintados) + auditor sobre os GLBs ✅; RAG sobre `data/assets.json` e as 77 libs + adapter neural ONNX opcional (fora do caminho crítico) seguem pendentes.
 - **R6** — Frota de fullnodes em GPU pública real; FTOK creditado por render/finetune verificado.
 

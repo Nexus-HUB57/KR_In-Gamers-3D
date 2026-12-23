@@ -14,6 +14,8 @@ import { createMcpServer } from './server.mjs';
 import { listSkills, readSkill, runSkill, STUDIO_SKILLS } from '../studio/skills.mjs';
 import { auditGlb, auditPath, parseGlb, G100_BUDGETS } from '../studio/audit.mjs';
 import { compileBlueprint, packORM, lightingRecipe } from '../studio/skills.mjs';
+import { listAgents, runAgent } from '../studio/agents.mjs';
+import { allocateInvestment, expansionProfile, BASELINE_NODES } from '../bait/investment.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(__dirname, '../..');
@@ -150,6 +152,19 @@ export const SCENE_TOOLS = [
       properties: { roughness: { type: 'number' }, lightCount: { type: 'integer' }, seed: { type: 'integer' } },
     },
   },
+  {
+    name: 'studio_list_agents',
+    description: 'Lista os Agentes AI Hyper3D da ponte nativa (Rodin + ForMesh3D) com capacidades e fontes RE.',
+    inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'studio_run_agent',
+    description: 'Executa um agente da ponte Hyper3D com capability check (rodin-text-to-3d, formesh-asset-ingest, …).',
+    inputSchema: {
+      type: 'object', required: ['id'],
+      properties: { id: { type: 'string' }, params: { type: 'object' } },
+    },
+  },
 ];
 
 export function createSceneServer() {
@@ -181,6 +196,12 @@ export function createSceneServer() {
           return ok(packORM(args));
         case 'studio_lighting_recipe':
           return ok(lightingRecipe(args));
+        case 'studio_list_agents':
+          return ok({ agents: listAgents(), note: 'ponte nativa zero-vendor — adapter externo é opt-in (padrão tripo.mjs)' });
+        case 'studio_run_agent': {
+          const r = runAgent(String(args.id), args.params ?? {}, {});
+          return ok(r);
+        }
         default:
           throw new Error(`ferramenta desconhecida: ${name}`);
       }
@@ -207,8 +228,13 @@ export const VALIDATE_TOOLS = [
   },
   {
     name: 'studio_run_skill',
-    description: 'Executa uma skill Studio nativa (blueprint-to-scene, pbr-material-recipe, hdri-lighting-recipe, gltf-optimization).',
+    description: 'Executa uma skill Studio nativa (blueprint-to-scene, pbr-material-recipe, hdri-lighting-recipe, gltf-optimization, hyper3d-agent-bridge).',
     inputSchema: { type: 'object', required: ['name'], properties: { name: { type: 'string' }, params: { type: 'object' } } },
+  },
+  {
+    name: 'studio_investment_plan',
+    description: 'Plano de expansão do núcleo (investimento autorizado, frações de BTC) + efeito na força computacional do tecido.',
+    inputSchema: { type: 'object', properties: { btc: { type: 'number', default: 1 } } },
   },
 ];
 
@@ -249,6 +275,11 @@ export function createValidateServer() {
           const detail = readSkill(String(args.name));
           if (!detail.valid) throw new Error(`skill inválida: ${detail.errors.join('; ')}`);
           return ok(runSkill(String(args.name), args.params ?? {}));
+        }
+        case 'studio_investment_plan': {
+          const plan = allocateInvestment({ btc: args.btc ?? 1 });
+          const profile = expansionProfile({ baseline: BASELINE_NODES });
+          return ok({ plan, computeExpansion: { before: profile.before, after: profile.after, growthFactor: profile.growthFactor, capacityIndexGain: profile.capacityIndexGain, saturated: profile.saturated, note: profile.note } });
         }
         default:
           throw new Error(`ferramenta desconhecida: ${name}`);
