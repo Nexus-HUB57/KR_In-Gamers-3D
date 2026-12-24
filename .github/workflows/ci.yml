@@ -25,7 +25,7 @@ jobs:
         run: python3 tools/e2e_harness.py --out panel/status.json --skip 10,11
       - name: Publicar status gerado
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: panel-status
           path: panel/status.json
