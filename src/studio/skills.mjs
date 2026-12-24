@@ -12,6 +12,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { VectorStore } from '../../apps/zforge_node/src/rag/store.js';
+import { ensureKnowledgeIndexed } from '../../apps/zforge_node/src/rag/pipeline.js';
 import { generateMesh, vertexNormals, decimate } from '../agentic/geometry.mjs';
 import { assembleGltf, serializeGltf } from '../agentic/gltf.mjs';
 import { prefilterMipChain, roughnessToSigma } from './envmap.mjs';
@@ -22,8 +24,9 @@ import { listAgents, runAgent } from './agents.mjs';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const SKILLS_DIR = resolve(__dirname, '../../skills');
 
-// Skills oficiais da Studio (R4) — cada uma com SKILL.md em skills/<nome>/
-export const STUDIO_SKILLS = ['blueprint-to-scene', 'pbr-material-recipe', 'hdri-lighting-recipe', 'gltf-optimization', 'hyper3d-agent-bridge'];
+// Skills oficiais da Studio (R4 + ciclo de estado da arte 2026-12-24) — cada
+// uma com SKILL.md em skills/<nome>/
+export const STUDIO_SKILLS = ['blueprint-to-scene', 'pbr-material-recipe', 'hdri-lighting-recipe', 'gltf-optimization', 'hyper3d-agent-bridge', 'neural-3d-recipe', 'rag-eval-recipe'];
 
 const REQUIRED_SECTIONS = ['## Overview', '## Quick Start', '## Parameter Reference', '## Usage Recipes', '## Error Handling'];
 
@@ -100,7 +103,7 @@ export function listSkills({ dir = SKILLS_DIR } = {}) {
   });
 }
 
-// ── Implementações nativas das skills ────────────────────────────────────────
+// ── Implementações nativas das skills ────────────────────────────────────
 
 // blueprint-to-scene: blueprint declarativo → cena nativa → GLB (LOD0 na
 // cena, plano LOD completo — mesmo contrato do exportador nativo glb_export).
@@ -244,6 +247,117 @@ export function optimizePlan({ buffer, name = 'asset', targetTris = G100_BUDGETS
   };
 }
 
+// neural-3d-recipe: presets do estado da arte 2025-2026 (RE dos docs oficiais
+// TRELLIS/Hunyuan3D/Meshy/TripoSR — cf. docs/estado-da-arte-2026.md) por
+// estágio shape/texturing. Determinístico: mesma entrada, mesmo preset.
+const NEURAL_PROVIDERS = {
+  trellis: {
+    stage: 'shape',
+    params: { seed: 0, ssGuidanceStrength: 7.5, ssSamplingSteps: 12, slatGuidanceStrength: 3, slatSamplingSteps: 12, meshSimplify: 0.95, textureSize: 1024 },
+    source: 'microsoft/TRELLIS (SLAT 64³, rectified flow — app.py oficial)',
+  },
+  'hunyuan3d-2.1': {
+    stage: 'texturing',
+    params: { viewsPerPass: 6, paintResolution: 512, pbr: true, exportFormat: 'glb', octreeResolution: 256 },
+    source: 'Tencent-Hunyuan/Hunyuan3D-2.1 (paint 2B, PBR de produção)',
+  },
+  'meshy-7': {
+    stage: 'texturing',
+    params: { pbrMaps: true, resolution: 2048, resolutionCeiling: 8192, topology: 'quad', targetPolycount: 50000 },
+    source: 'Meshy 7 Flagship + Remesh API (quads com polycount alvo)',
+  },
+  triposr: {
+    stage: 'shape',
+    params: { imageResolution: 512, targetSeconds: 0.5, license: 'MIT' },
+    source: 'VAST-AI-Research/TripoSR (LRM < 0,5 s, MIT)',
+  },
+};
+const NEURAL_QUALITY = ['production', 'draft'];
+
+export function neuralRecipe({ provider = 'trellis', quality = 'production', seed = null } = {}) {
+  const p = NEURAL_PROVIDERS[provider];
+  if (!p) throw new RangeError(`provider desconhecido: ${provider} (disponíveis: ${Object.keys(NEURAL_PROVIDERS).join(', ')})`);
+  if (!NEURAL_QUALITY.includes(quality)) throw new RangeError(`quality desconhecida: ${quality} (disponíveis: ${NEURAL_QUALITY.join(', ')})`);
+  const params = { ...p.params };
+  if (quality === 'draft') {
+    for (const k of Object.keys(params)) {
+      const v = params[k];
+      if (typeof v !== 'number') continue;
+      if (/Steps|steps/.test(k)) params[k] = Math.max(1, Math.round(v / 2));
+      if (/Resolution|resolution|textureSize|imageResolution/.test(k)) params[k] = Math.round(v / 2);
+    }
+  }
+  if (seed !== null) {
+    if (!Number.isInteger(seed) || seed < 0) throw new RangeError('seed precisa ser inteiro ≥ 0');
+    params.seed = seed;
+  }
+  return {
+    provider,
+    stage: p.stage,
+    quality,
+    params,
+    source: p.source,
+    note: 'preset por estágio — orquestrar via MCP/agentes com seed persistida no ledger (receita reprodutível); saída externa volta sempre para o auditor G100',
+  };
+}
+
+// rag-eval-recipe: golden set de recuperação (RE do ciclo contextual
+// retrieval/rerank — cf. docs/estado-da-arte-2026.md) sobre o corpus nativo.
+// Indexa knowledge/ em memória, roda perguntas-canário com fonte esperada e
+// devolve recall@k honesto (falhas listadas, nada escondido).
+const KNOWLEDGE_DIR = resolve(__dirname, '../../apps/zforge_node/knowledge');
+
+export const RAG_GOLDEN = [
+  { query: 'como funciona metallic e roughness no gltf convenção ORM', expect: 'pbr-metallic-roughness' },
+  { query: 'ruído fbm tileável para texturas', expect: 'procedural-noise' },
+  { query: 'easing k³ mordida snaptrap hinge pivô', expect: 'articulation-rigging' },
+  { query: 'accessor POSITION min max GLB validação', expect: 'gltf-2.0-core' },
+  { query: 'polos T-junctions silhueta weld soldar cracks', expect: 'topology-retopo' },
+  { query: 'preset obsidian jade acid normalStrength baker', expect: 'material-presets-zforge' },
+  { query: 'latentes estruturados TRELLIS octree hunyuan geração neural', expect: 'neural-3d-generation' },
+  { query: 'meshanything tokenização faces autoregressiva orçamento', expect: 'autoregressive-mesh' },
+  { query: 'difusão inpainting albedo cascata texturização por visão', expect: 'texture-diffusion-paint' },
+  { query: 'extensões KHR materials ior clearcoat transmission registro', expect: 'khr-materials-extensions' },
+  { query: 'xatlas unwrap atlas triplanar bleeding costura', expect: 'uv-unwrapping-baking' },
+  { query: 'mcp streamable http tools safe mode agentes', expect: 'mcp-agents-3d' },
+  { query: 'rerank bm25 rrf chunk overlap recall contextual', expect: 'rag-retrieval-optimization' },
+];
+
+export function ragEval({ k = 3, mode = 'hybrid' } = {}) {
+  if (!(k >= 1 && k <= 10)) throw new RangeError('k precisa estar em [1, 10]');
+  if (!['hybrid', 'dense'].includes(mode)) throw new RangeError("mode precisa ser 'hybrid' ou 'dense'");
+  const store = new VectorStore('mem:rag-eval-recipe'); // caminho nunca usado (sem save)
+  const chunks = ensureKnowledgeIndexed(store, KNOWLEDGE_DIR);
+  // Auditoria dupla (Fase B): cada canário é julgado NO denso E NO híbrido —
+  // o recall dos dois sinais é reportado, o gate é o modo pedido.
+  const results = [];
+  let hits = 0;
+  let denseHits = 0;
+  for (const g of RAG_GOLDEN) {
+    const denseTop = store.search(g.query, k).map((h) => String(h.meta?.source ?? ''));
+    const hybridTop = store.searchHybrid(g.query, k).map((h) => String(h.meta?.source ?? ''));
+    const top = mode === 'dense' ? denseTop : hybridTop;
+    const hit = top.some((s) => s.includes(g.expect));
+    if (hit) hits++;
+    const denseHit = denseTop.some((s) => s.includes(g.expect));
+    if (denseHit) denseHits++;
+    results.push({ query: g.query, expect: g.expect, hit, denseHit, top: top.map((s) => s.split('/').pop()) });
+  }
+  const recallOf = (h) => Number((h / RAG_GOLDEN.length).toFixed(4));
+  return {
+    chunks,
+    k,
+    mode,
+    queries: RAG_GOLDEN.length,
+    hits,
+    recall: recallOf(hits),
+    denseRecall: recallOf(denseHits),
+    hybridRecall: mode === 'hybrid' ? recallOf(hits) : null,
+    results,
+    note: hits === RAG_GOLDEN.length ? 'golden set verde — corpus coerente' : 'golden set VERMELHO — falhas listadas acima, corrigir corpus antes de merge',
+  };
+}
+
 // Dispatcher: executa a skill pelo nome com os parâmetros dados.
 export function runSkill(name, params = {}, ctx = {}) {
   switch (name) {
@@ -260,6 +374,10 @@ export function runSkill(name, params = {}, ctx = {}) {
       const result = params.agent ? runAgent(params.agent, params.params ?? {}, ctx) : null;
       return { skill: name, agents: listAgents(), result };
     }
+    case 'neural-3d-recipe':
+      return { skill: name, ...neuralRecipe(params) };
+    case 'rag-eval-recipe':
+      return { skill: name, ...ragEval(params) };
     default:
       throw new Error(`skill desconhecida: ${name} (disponíveis: ${STUDIO_SKILLS.join(', ')})`);
   }
