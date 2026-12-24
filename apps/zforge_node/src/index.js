@@ -32,8 +32,13 @@ export { compileSpec, compileSpecToGLB } from './spec/compiler.js';
 
 // rag
 export { tokenize, TextEmbedder, cosine } from './rag/embed.js';
-export { VectorStore } from './rag/store.js';
+export { Bm25Index, BM25_K1, BM25_B } from './rag/bm25.js';
+export { VectorStore, RRF_K } from './rag/store.js';
 export { chunkText, indexDirectory, ensureKnowledgeIndexed, retrieveContext } from './rag/pipeline.js';
+
+// qa de GLB (Fase C)
+export { validateGLB } from './import/validate.js';
+export { optimizeGLB, simulateACMR, tipsify, DEFAULT_CACHE_SIZE } from './export/optimize.js';
 
 // mcp
 export { TOOLS, RESOURCES, PROMPTS, makeCtx, handleMessage, startStdio, KNOWLEDGE_DIR } from './mcp/server.js';

@@ -1,19 +1,24 @@
 // ZFORGE 3D — Servidor MCP (ZMCP/server)
 // Model Context Protocol sobre stdio (JSON-RPC 2.0, newline-delimited).
-// 8 ferramentas: validate, spec_compile, gltf_inspect, material_presets,
-// texture_bake, rag_query, rag_index, primitives_catalog.
+// 10 ferramentas: validate, spec_compile, gltf_inspect, material_presets,
+// texture_bake, rag_query, rag_index, primitives_catalog, validate_gltf,
+// optimize_gltf (Fase C — QA nativa de GLB, cf. docs/estado-da-arte-2026.md).
 // Recursos: schema, presets, knowledge. Prompts: asset-authoring.
+// Convenção MCP (2025-11-25+): erro de validação de input é Tool Execution
+// Error — o modelo se auto-corrige; nomes de tools em [A-Za-z0-9_-].
 
 import { validateSpec, specSchemaText, SHAPES } from '../spec/schema.js';
 import { compileSpecToGLB } from '../spec/compiler.js';
 import { inspectGLB } from '../import/gltf.js';
+import { validateGLB } from '../import/validate.js';
+import { optimizeGLB } from '../export/optimize.js';
 import { listPresets } from '../materials/pbr.js';
 import { bakePNGs } from '../texture/baker.js';
 import { VectorStore } from '../rag/store.js';
 import { indexDirectory, retrieveContext, ensureKnowledgeIndexed } from '../rag/pipeline.js';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const KNOWLEDGE_DIR = resolve(__dirname, '../../knowledge');
@@ -49,10 +54,14 @@ export const TOOLS = [
   },
   {
     name: 'zforge_texture_bake',
-    description: 'Cozinha texturas PBR procedurais (baseColor/normal/ORM) de um preset em PNG.',
+    description: 'Cozinha texturas PBR procedurais (baseColor/normal/ORM) de um preset em PNG. cascade=true ativa a cascata PBR (albedo primeiro, MR condicionado ao albedo, F0 por IOR).',
     inputSchema: {
       type: 'object', required: ['preset'],
-      properties: { preset: { type: 'string' }, size: { type: 'integer', default: 256 }, out: { type: 'string' } },
+      properties: {
+        preset: { type: 'string' }, size: { type: 'integer', default: 256 }, out: { type: 'string' },
+        cascade: { type: 'boolean', default: false, description: 'cascata PBR (Fase D)' },
+        ior: { type: 'number', default: 1.5, description: 'IOR dielétrico p/ F0 (KHR_materials_ior)' },
+      },
     },
   },
   {
@@ -69,6 +78,23 @@ export const TOOLS = [
     name: 'zforge_primitives_catalog',
     description: 'Catálogo de shapes paramétricos com defaults e modificadores suportados.',
     inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'zforge_validate_gltf',
+    description: 'Validação estrutural nativa de GLB (glTF 2.0): contêiner, bufferViews, accessors, min/max de POSITION, contagens de atributos, range de índices, nós/ciclos, materiais/texturas. Zero dependências.',
+    inputSchema: { type: 'object', required: ['path'], properties: { path: { type: 'string' } } },
+  },
+  {
+    name: 'zforge_optimize_gltf',
+    description: 'Otimização nativa de GLB: reordena índices por cache de vértices (Tipsify, cache FIFO 32) in-place — só aplica se o ACMR melhorar no simulador. Determinístico, zero dependências.',
+    inputSchema: {
+      type: 'object', required: ['path'],
+      properties: {
+        path: { type: 'string' },
+        out: { type: 'string', description: 'caminho de saída .glb (relativo ao cwd); sem out, só o relatório' },
+        vertexCacheSize: { type: 'integer', default: 32 },
+      },
+    },
   },
 ];
 
@@ -125,8 +151,9 @@ async function callTool(name, args, ctx) {
       return ok(listPresets());
     case 'zforge_texture_bake': {
       const dir = resolve(ctx.cwd, args.out ?? 'dist/textures');
-      const { paths } = bakePNGs({ preset: args.preset }, dir, args.preset, { size: args.size ?? 256 });
-      return ok({ baked: Object.keys(paths).length, paths });
+      const opts = { size: args.size ?? 256, cascade: args.cascade === true, ior: args.ior ?? 1.5 };
+      const { paths, set } = bakePNGs({ preset: args.preset }, dir, args.preset, opts);
+      return ok({ baked: Object.keys(paths).length, paths, cascade: set.cascade ?? null });
     }
     case 'zforge_rag_query': {
       const store = ctx.ragStore();
@@ -141,6 +168,22 @@ async function callTool(name, args, ctx) {
     }
     case 'zforge_primitives_catalog': {
       return ok({ shapes: SHAPES, modifiers: ['displace', 'twist', 'taper', 'mirror', 'smooth', 'subdivide', 'weld', 'dropDegenerate'], animModes: ['pulse', 'sin', 'loop'] });
+    }
+    case 'zforge_validate_gltf': {
+      const buf = readFileSync(resolve(ctx.cwd, args.path));
+      return ok(validateGLB(buf));
+    }
+    case 'zforge_optimize_gltf': {
+      const buf = readFileSync(resolve(ctx.cwd, args.path));
+      const { glb, report } = optimizeGLB(buf, { vertexCacheSize: args.vertexCacheSize ?? 32 });
+      const out = { ...report, saved: null };
+      if (args.out) {
+        const target = resolve(ctx.cwd, args.out);
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, glb);
+        out.saved = target;
+      }
+      return ok(out);
     }
     default:
       throw new Error(`ferramenta desconhecida: ${name}`);
