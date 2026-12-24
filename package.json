@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test test/forgenet.test.mjs test/forgenet-e2e.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs test/bait.test.mjs test/btc-fallback.test.mjs test/studio.test.mjs test/hyper3d-agents.test.mjs test/pool.test.mjs test/router.test.mjs test/real-genuino.test.mjs",
+    "test": "node --test test/forgenet.test.mjs test/forgenet-e2e.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs test/bait.test.mjs test/btc-fallback.test.mjs test/studio.test.mjs test/hyper3d-agents.test.mjs test/pool.test.mjs test/router.test.mjs test/real-genuino.test.mjs test/loop-governanca.test.mjs",
     "test:studio": "node --test test/studio.test.mjs",
     "test:agents": "node --test test/hyper3d-agents.test.mjs",
     "studio": "node scripts/studio-validate.mjs",

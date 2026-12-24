@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write # governança via PR (Lucas, 2026-12-24)
+  actions: write # disparar o CI gates na branch do tick
 
 concurrency:
   group: lora-tor-sync
@@ -32,16 +34,7 @@ jobs:
       - name: Sincroniza LoRA+Tor via 9Router com código fonte AI↔AI
         run: node scripts/lora-tor-sync.mjs
 
-      - name: Persiste o estado do 9Router (loop perpétuo)
-        run: |
-          git config user.name "lora-tor-sync[bot]"
-          git config user.email "actions@users.noreply.github.com"
-          git add .forge/router-sync.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(router): sync 9Router LoRA+Tor AI↔AI (${GITHUB_RUN_NUMBER}) — loop perpétuo"
-            for i in 1 2 3; do
-              git pull --rebase -X theirs origin main && git push origin main && exit 0
-              sleep $((RANDOM % 8 + 2))
-            done
-            echo "[persist] push não concluído — o estado será regravado no próximo tick (o loop segue)"
-          fi
+      - name: Persiste o estado do 9Router (loop perpétuo) (via PR + CI)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "bash scripts/loop-pr-persist.sh lora-tor \"lora-tor-sync[bot]\" \"chore(router): sync 9Router LoRA+Tor AI↔AI (${GITHUB_RUN_NUMBER}) — loop perpétuo\" .forge/router-sync.json"

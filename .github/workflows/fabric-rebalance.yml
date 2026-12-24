@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write # governança via PR (Lucas, 2026-12-24)
+  actions: write # disparar o CI gates na branch do tick
 
 concurrency:
   group: fabric-rebalance
@@ -31,16 +33,7 @@ jobs:
       - name: Rebalanceia a frota (cota ponderada + fatiamento x122)
         run: node scripts/fabric-rebalance.mjs
 
-      - name: Persiste o perfil de computação (loop perpétuo)
-        run: |
-          git config user.name "fabric-rebalance[bot]"
-          git config user.email "actions@users.noreply.github.com"
-          git add .forge/fabric.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(fabric): rebalance x122 (${GITHUB_RUN_NUMBER}) — loop perpétuo"
-            for i in 1 2 3; do
-              git pull --rebase -X theirs origin main && git push origin main && exit 0
-              sleep $((RANDOM % 8 + 2))
-            done
-            echo "[persist] push não concluído — o estado será regravado no próximo tick (o loop segue)"
-          fi
+      - name: Persiste o perfil de computação (loop perpétuo) (via PR + CI)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "bash scripts/loop-pr-persist.sh fabric \"fabric-rebalance[bot]\" \"chore(fabric): rebalance x122 (${GITHUB_RUN_NUMBER}) — loop perpétuo\" .forge/fabric.json"

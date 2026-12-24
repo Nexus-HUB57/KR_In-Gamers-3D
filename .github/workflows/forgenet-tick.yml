@@ -12,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write # governança via PR (Lucas, 2026-12-24)
+  actions: write # disparar o CI gates na branch do tick
 
 concurrency:
   group: forgenet-tick
@@ -32,16 +34,7 @@ jobs:
       - name: Minera blocos de trabalho útil (77 libs + 8 fontes CC0)
         run: node scripts/forgenet-tick.mjs
 
-      - name: Persiste o estado da cadeia (loop perpétuo)
-        run: |
-          git config user.name "forgenet-tick[bot]"
-          git config user.email "actions@users.noreply.github.com"
-          git add .forge/ledger-state.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(forgenet): bloco PoW minerado (${GITHUB_RUN_NUMBER}) — loop perpétuo"
-            for i in 1 2 3; do
-              git pull --rebase -X theirs origin main && git push origin main && exit 0
-              sleep $((RANDOM % 8 + 2))
-            done
-            echo "[persist] push não concluído — o estado será regravado no próximo tick (o loop segue)"
-          fi
+      - name: Persiste o estado da cadeia (loop perpétuo) (via PR + CI)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "bash scripts/loop-pr-persist.sh forgenet-tick \"forgenet-tick[bot]\" \"chore(forgenet): bloco PoW minerado (${GITHUB_RUN_NUMBER}) — loop perpétuo\" .forge/ledger-state.json"
