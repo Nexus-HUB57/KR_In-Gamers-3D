@@ -1,6 +1,12 @@
 // ZFORGE 3D — Pipeline RAG (ZBRAIN/pipeline)
 // Corpus de conhecimento nativo (knowledge/*.md) -> chunks -> store ->
 // retriever -> context packer (o "prompt pack" que alimenta o LLM).
+//
+// Fase B (estado da arte 2026): cada chunk ganha HEADER CONTEXTUAL
+// (doc › seção) prefixado ao texto indexado — a versão determinística do
+// contextual retrieval (Anthropic: contexto por chunk reduz falhas de
+// recall@20 em 35%; com BM25 híbrido, −49%). O retriever padrão passou a
+// ser híbrido (dense + BM25 fundidos por RRF) via store.searchHybrid.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, basename, extname } from 'node:path';
@@ -41,7 +47,9 @@ export function chunkText(text, { size = 900, overlap = 150 } = {}) {
   return chunks;
 }
 
-/** Indexa todos os .md/.txt de um diretório (recursivo). */
+/** Indexa todos os .md/.txt de um diretório (recursivo), com header contextual
+ * por chunk: `doc › seção` prefixado ao texto e espelhado no meta (a versão
+ * determinística do contextual retrieval — nada de LLM na camada nativa). */
 export function indexDirectory(dir, store) {
   let count = 0;
   const walk = (d) => {
@@ -51,12 +59,16 @@ export function indexDirectory(dir, store) {
       const ext = extname(entry).toLowerCase();
       if (ext !== '.md' && ext !== '.txt' && ext !== '.json') continue;
       const text = readFileSync(full, 'utf8');
+      const docTitle = (text.match(/^#\s+(.+)$/m)?.[1] ?? '').trim();
       const chunks = chunkText(text);
-      const docs = chunks.map((c, i) => ({
-        id: `${basename(entry)}#${i}`,
-        text: c.text,
-        meta: { source: basename(entry), heading: c.heading },
-      }));
+      const docs = chunks.map((c, i) => {
+        const header = [docTitle, c.heading].filter(Boolean).join(' › ');
+        return {
+          id: `${basename(entry)}#${i}`,
+          text: header ? `${header}\n\n${c.text}` : c.text,
+          meta: { source: basename(entry), heading: c.heading, docTitle, header },
+        };
+      });
       count += docs.length;
       store.addDocs(docs);
     }
@@ -73,19 +85,23 @@ export function ensureKnowledgeIndexed(store, knowledgeDir) {
 
 /**
  * Recupera contexto + empacota no formato consumido pelo LLM.
- * @returns {{ context: string, sources: [{id, score, source, heading}] }}
+ * mode: 'hybrid' (default — dense + BM25 via RRF) | 'dense' (cosseno puro).
+ * @returns {{ context: string, sources: [{id, score, dense, lexical, source, heading, header}] }}
  */
-export function retrieveContext(query, { store, k = 4 } = {}) {
-  const hits = store.search(query, k);
+export function retrieveContext(query, { store, k = 4, mode = 'hybrid' } = {}) {
+  const hits = mode === 'dense'
+    ? store.search(query, k).map((h) => ({ ...h, lexical: 0 }))
+    : store.searchHybrid(query, k);
   const sources = hits.map((h) => ({
-    id: h.id, score: h.score, source: h.meta?.source, heading: h.meta?.heading,
+    id: h.id, score: h.score, dense: h.dense, lexical: h.lexical,
+    source: h.meta?.source, heading: h.meta?.heading, header: h.meta?.header,
   }));
   const context = hits.length
     ? [
-        'CONTEXTO RECUPERADO (RAG ZFORGE):',
+        `CONTEXTO RECUPERADO (RAG ZFORGE — modo ${mode}):`,
         ...hits.map((h, i) =>
-          `[${i + 1}] ${h.meta?.source ?? '?'} ${h.meta?.heading ? '· ' + h.meta.heading : ''} (score ${h.score})\n${h.text}`),
+          `[${i + 1}] ${h.meta?.source ?? '?'} ${h.meta?.heading ? '· ' + h.meta.heading : ''} (rrf ${h.score}${mode === 'hybrid' ? ` · dense ${h.dense} · bm25 ${h.lexical}` : ''})\n${h.text}`),
       ].join('\n\n')
     : '(nenhum contexto relevante encontrado no corpus)';
-  return { context, sources };
+  return { context, sources, mode };
 }
