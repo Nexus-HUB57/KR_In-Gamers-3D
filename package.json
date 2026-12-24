@@ -1,12 +1,12 @@
 {
   "name": "kr-in-gamers-3d",
   "version": "1.6.0",
-  "description": "KR In-Gamers 3D — camada Node da Forge: registro das 77 bibliotecas de modelagem 3D, ForgeNet (GPU descentralizada com PoW/FTOK, LoRA+Tor, fullnodes), camada Agentic nativa (11 orquestradores com CÉREBRO orx-brain, canais aleatórios, grafo E2E, força computacional x122, loop perpétuo via GitHub Actions), SDK Agentic AI para modelagem 3D + live action end-to-end (interface compatível tripo3d, provider nativo zero-vendor, adaptador Tripo opt-in), Forge3D Studio (skills R4 no formato rodin3d-skills, 3 servidores MCP nativos, auditor G100, prefilter de envmap e ponte dos Agentes AI Hyper3D — engenharia reversa Hyper3D/Rodin/ForMesh3D) e plano de expansão estrutural do núcleo (investimento 1 BTC autorizado, frações de BTC sem custódia) e 9Router nativo (9 lanes onion de 3 saltos, sync LoRA+Tor e código fonte criptografado AI↔AI via ECDH x25519 + AES-256-GCM) com gate E2E consolidado (forgenet-e2e: cadeia nativa completa numa passada e parâmetros nativos sistêmicos ancorados nas constantes vivas)",
+  "description": "KR In-Gamers 3D — motor procedural de assets do Khaaos Run: núcleo Rust, receitas que geram GLB (barril, tanque e Hummer do CIGKV medidos em panel/measured-status.json), painel de preview F1/Studio e camada Node de testes. ForgeNet, orquestração agêntica e economia são protótipo local e simulação nomeados como tal em docs/REAL_E_GENUINO.md — nenhuma capacidade não medida é afirmada como produção.",
   "type": "module",
   "license": "MIT",
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test test/forgenet.test.mjs test/forgenet-e2e.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs test/bait.test.mjs test/btc-fallback.test.mjs test/studio.test.mjs test/hyper3d-agents.test.mjs test/pool.test.mjs test/router.test.mjs",
+    "test": "node --test test/forgenet.test.mjs test/forgenet-e2e.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs test/bait.test.mjs test/btc-fallback.test.mjs test/studio.test.mjs test/hyper3d-agents.test.mjs test/pool.test.mjs test/router.test.mjs test/real-genuino.test.mjs",
     "test:studio": "node --test test/studio.test.mjs",
     "test:agents": "node --test test/hyper3d-agents.test.mjs",
     "studio": "node scripts/studio-validate.mjs",
@@ -33,7 +33,8 @@
     "tick:bait": "node scripts/bait-treasury.mjs",
     "brain": "node scripts/brain-tick.mjs",
     "test:bait": "node --test test/bait-forge.test.mjs",
-    "test:bait-treasury": "node --test test/bait.test.mjs"
+    "test:bait-treasury": "node --test test/bait.test.mjs",
+    "measure": "node scripts/measure-real.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
