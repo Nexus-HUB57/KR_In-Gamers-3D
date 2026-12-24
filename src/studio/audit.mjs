@@ -11,7 +11,8 @@
 //   regra 15 — asset.generator = "forge3d-glb-export";
 //   regra 16 — malhas vazias / índices fora do intervalo = erro de export;
 //   regra 10 — cadeia LOD `<Asset>_LOD0..3` monotônica, hero prop ≤ 2000
-//              tris no LOD0, 1 material, textura ≤ 512²;
+//              tris no LOD0, 1 material, textura ≤ 512²; aeronave hero
+//              com teto próprio declarado em ASSET_BUDGET_OVERRIDES;
 //   regra 09 — prefixo SM_ (estática) nos nós;
 //   regra 02 — pivô na base (min_y ≈ 0; glTF é Y-up) — desvio > 2 cm é WARN.
 
@@ -32,6 +33,21 @@ export const G100_BUDGETS = {
   lodRatioMin: 0.3, // banda de razão LOD(n+1)/LOD(n) aceitável (regra 10: 0.5/0.25/0.12 nominal)
   lodRatioMax: 0.75,
 };
+
+// Tetos por asset de classe distinta do prop repetido. Cada override é
+// nomeado e justificado; asset sem override segue no teto de prop.
+// SM_Apache: aeronave hero, máx. 2 instâncias simultâneas em cena —
+// cortar para 2.000 tris achataria tandem/pods/sensores (o "brinquedo"
+// reprovado por Lucas em 2026-12-24). LODs 100/50/25/12% seguem valendo.
+export const ASSET_BUDGET_OVERRIDES = {
+  SM_Apache: { trisLod0: 3500 },
+};
+
+export function budgetsFor(name, budgets = G100_BUDGETS) {
+  const key = String(name).replace(/\.glb$/i, '');
+  const override = ASSET_BUDGET_OVERRIDES[key];
+  return override && budgets === G100_BUDGETS ? { ...budgets, ...override } : budgets;
+}
 
 // Lê e valida o container GLB (header + chunk JSON + chunk BIN).
 export function parseGlb(buffer) {
@@ -81,6 +97,7 @@ function pngSize(bytes, offset) {
 // Auditoria completa de um GLB contra as convenções + orçamento G100.
 // Retorna { name, ok, errors[], warns[], stats } — determinístico (sem timestamps).
 export function auditGlb(buffer, { name = 'asset', budgets = G100_BUDGETS } = {}) {
+  budgets = budgetsFor(name, budgets);
   const errors = [];
   const warns = [];
   let doc = null;
