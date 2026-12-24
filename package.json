@@ -1,12 +1,12 @@
 {
   "name": "kr-in-gamers-3d",
   "version": "1.6.0",
-  "description": "KR In-Gamers 3D — motor procedural de assets do Khaaos Run: núcleo Rust, receitas que geram GLB (barril, tanque e Hummer do CIGKV medidos em panel/measured-status.json), painel de preview F1/Studio e camada Node de testes. ForgeNet, orquestração agêntica e economia são protótipo local e simulação nomeados como tal em docs/REAL_E_GENUINO.md — nenhuma capacidade não medida é afirmada como produção.",
+  "description": "KR In-Gamers 3D — motor procedural de assets do Khaaos Run: núcleo Rust, receitas que geram GLB (barril, tanque, Hummer do CIGKV e Apache de guerra medidos em panel/measured-status.json; veredito do Apache no G100 pendente), painel de preview F1/Studio e camada Node de testes. ForgeNet, orquestração agêntica e economia são protótipo local e simulação nomeados como tal em docs/REAL_E_GENUINO.md — nenhuma capacidade não medida é afirmada como produção.",
   "type": "module",
   "license": "MIT",
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "test": "node --test test/forgenet.test.mjs test/forgenet-e2e.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs test/bait.test.mjs test/btc-fallback.test.mjs test/studio.test.mjs test/hyper3d-agents.test.mjs test/pool.test.mjs test/router.test.mjs test/real-genuino.test.mjs test/loop-governanca.test.mjs",
+    "test": "node --test test/forgenet.test.mjs test/forgenet-e2e.test.mjs test/agentic.test.mjs test/agentic-sdk.test.mjs test/brain.test.mjs test/bait-forge.test.mjs test/bait.test.mjs test/btc-fallback.test.mjs test/studio.test.mjs test/hyper3d-agents.test.mjs test/pool.test.mjs test/router.test.mjs test/real-genuino.test.mjs test/loop-governanca.test.mjs test/apache-zu.test.mjs",
     "test:studio": "node --test test/studio.test.mjs",
     "test:agents": "node --test test/hyper3d-agents.test.mjs",
     "studio": "node scripts/studio-validate.mjs",
