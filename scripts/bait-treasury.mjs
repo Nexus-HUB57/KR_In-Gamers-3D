@@ -26,6 +26,8 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { allocateInvestment } from '../src/bait/investment.mjs';
+import { fallbackState, annotateBacking } from '../src/bait/fallback.mjs';
 
 // ── Parâmetros ─────────────────────────────────────────────────────────────
 export const API_BASE = process.env.BAIT_API_BASE || 'https://www.mybait.org';
@@ -35,6 +37,7 @@ export const LEDGER_PATH =
 export const FORGE_DIR = process.env.BAIT_FORGE_DIR || '.forge';
 export const COOLDOWN_S = Number(process.env.BAIT_COOLDOWN_S || 86400); // 24h
 export const NETWORK = 'baitcoin-mainnet';
+export const DAILY_RATE_BAIT = 10; // BAIT/agente/dia — âncora viva do fallback (FALLBACK_OBLIGATION_BAIT)
 
 // ── Roster dos agentes Forge3D (salário em BAIT/dia via faucet) ────────────
 export const ROSTER = [
@@ -165,7 +168,7 @@ export function ensureAgents(ledger) {
         name: a.name,
         tier: a.tier,
         role: a.role,
-        daily_rate_bait: 10,
+        daily_rate_bait: DAILY_RATE_BAIT,
         balance_bait: 0,
         last_claim: 0,
         last_txid: '',
@@ -274,7 +277,7 @@ export async function claimFaucet(agentId, address) {
       ok: true,
       status: r.body.status || 'queued_broadcast',
       txid: r.body.txid || '',
-      amount_bait: r.body.amount_bait ?? 10,
+      amount_bait: r.body.amount_bait ?? DAILY_RATE_BAIT,
       detail: r.body.note || '',
     };
   }
@@ -341,6 +344,17 @@ export async function tickBaitTreasury(opts = {}) {
     summary.payroll.push(entry);
   }
 
+  // 2b. Fallback do fundo BTC (TICK 10) — respaldo da fila offline por obrigação.
+  // Cada obrigação queued_offline é respaldada pela reserva do fundo (in kind);
+  // o estado é ancorado no registro sha256 deste ciclo (auditável via git).
+  summary.payroll = summary.payroll.map(annotateBacking);
+  const fb = fallbackState({
+    plan: allocateInvestment({ btc: 1 }),
+    rosterSize: ROSTER.length,
+    queuedObligations: summary.payroll.filter((p) => p.action === 'queued_offline').length,
+  });
+  summary.fallback = fb;
+
   // 3. Perpetualização sha256 do estado do ecossistema
   const snap = snapshotForgeState();
   const rec = appendRecord(ledger, {
@@ -350,6 +364,14 @@ export async function tickBaitTreasury(opts = {}) {
     chain_height: net.chain_height ?? null,
     bait_price: net.bait_price ?? null,
     payroll_txids: summary.payroll.filter((p) => p.txid).map((p) => ({ agent_id: p.agent_id, txid: p.txid })),
+    fallback: {
+      state: fb.state,
+      reserve_btc: fb.reserve.btc,
+      queued_obligations: fb.coverage.queued_obligations,
+      max_covered_obligations: fb.coverage.max_covered_obligations,
+      covered: fb.coverage.covered,
+      backing: fb.coverage.backing,
+    },
   });
   ledger.head_hash = rec.record_hash;
   summary.anchor = {

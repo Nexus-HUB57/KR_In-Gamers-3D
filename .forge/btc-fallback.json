@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "tick": "btc-fallback",
+  "loop": "perpetuo",
+  "validated_at": "2026-12-24T00:33:28.911Z",
+  "ok": true,
+  "gates": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "fund_integrity",
+      "ok": true,
+      "detail": "5 áreas · Σ = 1 BTC · reserva 'reserva-operacional' presente (0.1 BTC)"
+    },
+    {
+      "name": "reserve_isolation",
+      "ok": true,
+      "detail": "reserva isolada do caminho crítico — único bucket do fundo disponível para backup"
+    },
+    {
+      "name": "params_anchored",
+      "ok": true,
+      "detail": "4 parâmetros nativos congelados · FALLBACK_OBLIGATION_BAIT ≡ DAILY_RATE_BAIT = 10 (âncora viva do roster)"
+    },
+    {
+      "name": "obligation_math",
+      "ok": true,
+      "detail": "8 agentes × 10 BAIT = 80 BAIT/dia · teto de fila = 8 obrigações (1 dia)"
+    },
+    {
+      "name": "coverage_rule",
+      "ok": true,
+      "detail": "fronteira conferida: 0 → standby · 8 → active coberta · 9 → descoberta (escala ao loop)"
+    },
+    {
+      "name": "wiring_live",
+      "ok": true,
+      "detail": "tick seco live (mainnet online) · fallback standby · reserva 0.1 BTC · chain_valid"
+    },
+    {
+      "name": "mainnet_snapshot",
+      "ok": true,
+      "detail": "mainnet live: chain_height 112616 · chain_valid true · versão 0.8.0-live"
+    },
+    {
+      "name": "no_invented_rate",
+      "ok": true,
+      "detail": "respaldo in kind sem câmbio · custody/exchange/fiat/bait_btc_rate = false"
+    }
+  ],
+  "fallback": {
+    "version": 1,
+    "fund": {
+      "plan": "forge-1btc-expansion",
+      "total_btc": 1,
+      "areas": 5
+    },
+    "reserve": {
+      "area": "reserva-operacional",
+      "btc": 0.1,
+      "share_of_fund": 0.1,
+      "purpose": "reserva operacional (falha de hardware, picos de forja)"
+    },
+    "obligation": {
+      "per_agent_day_bait": 10,
+      "roster_size": 8,
+      "daily_bait": 80
+    },
+    "coverage": {
+      "queued_obligations": 0,
+      "max_covered_obligations": 8,
+      "payroll_days_covered": 1,
+      "covered": true,
+      "backing": "fundo-btc/reserva-operacional"
+    },
+    "state": "standby",
+    "compliance": {
+      "custody": false,
+      "exchange": false,
+      "fiat_price_invented": false,
+      "bait_btc_rate_invented": false,
+      "note": "respaldo por obrigação (in kind) — nenhuma conversão BAIT↔BTC ou preço fiat é inventada"
+    }
+  },
+  "mainnet": {
+    "reachable": true,
+    "chain_height": 112616,
+    "chain_valid": true,
+    "bait_price": 0.00111071,
+    "agents_registered": 5,
+    "version": "0.8.0-live"
+  },
+  "params": {
+    "FALLBACK_RESERVE_AREA": "reserva-operacional",
+    "FALLBACK_COVERED_PAYROLL_DAYS": 1,
+    "FALLBACK_OBLIGATION_BAIT": 10,
+    "FALLBACK_BACKING_ID": "fundo-btc/reserva-operacional"
+  },
+  "ledger_head": {
+    "records": 17,
+    "head_hash": "78a194b8b11aeb2e820526cf347fb22c9b6a95d4c47e621292fd8e00a589323d"
+  },
+  "mirror": "mesmo espírito de scripts/investment-validate.mjs (exit 0/1 + artefato de prova)"
+}

@@ -11,6 +11,11 @@
 # Degradação graciosa: se a mainnet estiver fora do ar, o payroll entra em
 # fila e o ledger continua encadeando — o loop perpétuo nunca morre.
 #
+#   3. VALIDA O FUNDO BTC COMO FALLBACK (TICK 10) — node scripts/btc-fallback-e2e.mjs
+#      confere o plano vivo do fundo (reserva-operacional 0.10 BTC fora do
+#      caminho crítico), a regra de cobertura por obrigação (fila ≤ 8 = 1 dia
+#      de payroll) e a fiação live do tick — artefato .forge/btc-fallback.json.
+#
 # Nota de escopo: distinto da Fase 0 (src/bait/credits.mjs, flag FORGE_BAIT_CREDITS
 # DESLIGADA — créditos internos sem valor). O bait-treasury é a camada de payroll
 # autorizada por Lucas (2026-12-22): faucet público da mainnet (mint, sem custódia,
@@ -44,11 +49,14 @@ jobs:
       - name: Payroll b'AI'tcoin + âncora sha256 do estado Forge3D
         run: node scripts/bait-treasury.mjs
 
+      - name: Valida o fundo BTC como fallback (TICK 10)
+        run: node scripts/btc-fallback-e2e.mjs
+
       - name: Persiste o ledger sha256 (loop perpétuo)
         run: |
           git config user.name "bait-treasury[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add .forge/bait-ledger.json
+          git add .forge/bait-ledger.json .forge/btc-fallback.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(bait): payroll + âncora sha256 (${GITHUB_RUN_NUMBER}) — blockch'AI'n"
             for i in 1 2 3; do
