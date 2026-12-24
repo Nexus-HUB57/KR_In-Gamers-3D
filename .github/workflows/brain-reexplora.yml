@@ -14,6 +14,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write # governança via PR (Lucas, 2026-12-24)
+  actions: write # disparar o CI gates na branch do tick
 
 concurrency:
   group: brain-reexplora
@@ -40,16 +42,7 @@ jobs:
       - name: Ciclo do Bot do Cérebro (explore → reexplore 24h → consolidate → optimize → execute)
         run: node scripts/brain-tick.mjs
 
-      - name: Persiste a memória do cérebro (loop perpétuo)
-        run: |
-          git config user.name "orx-brain[bot]"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/brain/state.json .forge/brain.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(brain): ciclo ${GITHUB_RUN_NUMBER} — engenharia reversa + otimização exponencial, reexploração 24h"
-            for i in 1 2 3; do
-              git pull --rebase -X theirs origin main && git push origin main && exit 0
-              sleep $((RANDOM % 8 + 2))
-            done
-            echo "[persist] push não concluído — a memória será regravada no próximo ciclo (o loop segue)"
-          fi
+      - name: Persiste a memória do cérebro (loop perpétuo) (via PR + CI)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "bash scripts/loop-pr-persist.sh brain \"orx-brain[bot]\" \"chore(brain): ciclo ${GITHUB_RUN_NUMBER} — engenharia reversa + otimização exponencial, reexploração 24h\" data/brain/state.json .forge/brain.json"
