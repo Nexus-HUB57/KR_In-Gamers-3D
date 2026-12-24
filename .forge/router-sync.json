@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "tick": "lora-tor-sync",
-  "at": "2026-12-23T23:18:18.890Z",
+  "at": "2026-12-23T23:57:12.947Z",
   "loop": "perpetuo",
   "router": {
     "lanes": 9,
@@ -73,8 +73,8 @@
     "lane": "lane-06",
     "from": "orx-hyper3d",
     "to": "orx-miner",
-    "bytes": 268,
-    "plainSha": "d0d00d76986b91c64ccca86dc3aa6b73b877e8cd116946a4d6f17182683c8d08",
+    "bytes": 266,
+    "plainSha": "81a91213e2a9396447b18b6797e22d6f51b0091a3b2e132439404103855a17fe",
     "verified": true,
     "tamperRejected": true
   },

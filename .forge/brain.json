@@ -1,9 +1,9 @@
 {
   "tick": "brain-reexplora",
   "bot": "orx-brain",
-  "at": "2026-12-23T21:33:43.008Z",
+  "at": "2026-12-23T23:52:14.393Z",
   "loop": "perpetuo",
-  "cycle": 12,
+  "cycle": 15,
   "dayIndex": 20810,
   "nextReexploreAt": "2026-12-24T00:00:00.000Z",
   "explore": {
@@ -14,7 +14,7 @@
     "skipped": true,
     "reason": "faceta ja explorada neste ciclo de 24h",
     "day": 20810,
-    "cycle": 12
+    "cycle": 15
   },
   "consolidate": {
     "refs": 92,
@@ -23,35 +23,35 @@
     "top": [
       {
         "id": "poisson-reconstruction",
-        "score": 16.5549
+        "score": 16.6943
       },
       {
         "id": "pbr-metal-rough",
-        "score": 13.3586
+        "score": 13.465
       },
       {
         "id": "nerf-gaussian-splatting",
-        "score": 9.7224
+        "score": 9.8154
       },
       {
         "id": "bake-texture-transfer",
-        "score": 9.4565
+        "score": 9.503
       },
       {
         "id": "skinning-rig",
-        "score": 7.4914
+        "score": 7.5668
       },
       {
         "id": "collision-convex-decomp",
-        "score": 6.6734
+        "score": 6.7268
       },
       {
         "id": "uv-atlas-packing",
-        "score": 5.4957
+        "score": 5.5432
       },
       {
         "id": "retarget-animation",
-        "score": 4.286
+        "score": 4.3289
       }
     ]
   },
@@ -121,8 +121,8 @@
     "edges": 81,
     "consolidated": 14,
     "journal": 3,
-    "cycle": 12,
-    "ticks": 12,
+    "cycle": 15,
+    "ticks": 15,
     "fitness": 0.842857,
     "brFit": 1,
     "genre": "battle-royale"
@@ -130,7 +130,7 @@
   "graph": {
     "id": "forge-agentic-e2e",
     "levels": 6,
-    "durationMs": 408,
+    "durationMs": 40,
     "provenance": "local-native-e2e"
   },
   "compute": {
@@ -139,7 +139,7 @@
     "lanes": 122
   },
   "channels": 8,
-  "orchestrators": 10,
+  "orchestrators": 11,
   "forgenet": "forgenet",
   "invariant": true
 }

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T21:57:36.522Z",
-  "baseTick": 16,
+  "generatedAt": "2026-12-23T23:40:10.705Z",
+  "baseTick": 18,
   "loop": "perpetuo",
   "workflowsScanned": [
     "agentic-heartbeat",
@@ -11,7 +11,9 @@
     "chain-perpetuo",
     "ci",
     "fabric-rebalance",
-    "forgenet-tick"
+    "forgenet-e2e",
+    "forgenet-tick",
+    "lora-tor-sync"
   ],
   "plan": [],
   "status": "todas-conexoes-ativas"

@@ -11,12 +11,13 @@
 //   4. sobe 3 fullnodes ForgeNet REAIS (onion v3, mempool, PoW SHA-256,
 //      pareamento sem self-peer, sincronização de cadeia mais longa válida)
 //   5. mede a aceleração de forma honesta: perfil do aporte (capacityIndex
-//      64→2414, ×37.719) + makespan simulado pré vs pós (custo flops/slot,
+//      64→2414, ×37.719) + makespan projetado pré vs pós (custo flops/slot,
 //      determinístico — sem sleep, sem relógio de parede volátil)
 //
-// O tempo é SIMULADO por estimateEta (ms por slot-flop) — duas execuções
-// produzem o mesmo relatório estrutural. Timestamps voláteis ficam só no
-// artefato de prova (.forge/pool.json), como nos demais ticks do loop.
+// O makespan é PROJETADO por estimateEta (ms por slot-flop) — projeção de
+// capacidade, não simulação; duas execuções produzem o mesmo relatório
+// estrutural. Timestamps voláteis ficam só no artefato de prova
+// (.forge/pool.json), como nos demais ticks do loop.
 
 import { BASELINE_NODES, expansionNodes, expansionProfile } from '../bait/investment.mjs';
 import { computeProfile, shardWorkload, WORKFLOW_SCALE } from './compute.mjs';
@@ -112,7 +113,7 @@ export function runPoolE2E({ tasks, difficulty = 4, mineQuotas = [40, 16, 8] } =
   const shardSizes = shards.map((s) => s.length);
   const shardDeviation = Math.max(...shardSizes) - Math.min(...shardSizes);
 
-  // 3) makespan simulado determinístico (pré = só nós base; pós = pool cheio)
+  // 3) makespan projetado determinístico (pré = só nós base; pós = pool cheio)
   const makespan = (nodePlan, fleet) => Math.max(...nodePlan.map((p) => {
     const node = fleet.find((x) => x.id === p.node);
     return p.tasks.reduce((s, id) => s + estimateEta(tasksById[id], node), 0);

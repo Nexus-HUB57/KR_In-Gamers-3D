@@ -1,0 +1,50 @@
+# Loop perpétuo · TICK 9 — forgenet-e2e (gate consolidado da ForgeNet)
+# Roda a cada 6 h: executa a cadeia nativa COMPLETA end to end numa passada
+# única — mempool → PoW SHA-256 (difficulty 4, ≤ 16 tarefas/bloco) → rejeição
+# de tamper → trio de fullnodes (sync da cadeia mais longa válida) → scheduler
+# ponderado → x122 shards → 9Router (9 lanes × 3 saltos) → sync LoRA +
+# código fonte AI↔AI (ECDH x25519 + AES-256-GCM) — e ancora os PARÂMETROS
+# NATIVOS SISTÊMICOS nas constantes vivas do código. Prova em
+# .forge/forgenet-e2e.json.
+name: forgenet-e2e
+
+on:
+  schedule:
+    - cron: '50 */6 * * *' # 4 ticks/dia — minuto 50, deslocado dos demais ticks
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forgenet-e2e
+  cancel-in-progress: false
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cadeia ForgeNet nativa completa E2E (parâmetros sistêmicos ancorados)
+        run: node scripts/forgenet-e2e.mjs
+
+      - name: Persiste o estado E2E (loop perpétuo)
+        run: |
+          git config user.name "forgenet-e2e[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add .forge/forgenet-e2e.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(forgenet): e2e consolidado verde (${GITHUB_RUN_NUMBER}) — loop perpétuo"
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push origin main && exit 0
+              sleep $((RANDOM % 8 + 2))
+            done
+            echo "[persist] push não concluído — o estado será regravado no próximo tick (o loop segue)"
+          fi

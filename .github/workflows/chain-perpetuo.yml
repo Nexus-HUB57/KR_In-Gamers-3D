@@ -39,6 +39,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for wf in agentic-heartbeat agentic-relay agentic-sdk-e2e forgenet-tick fabric-rebalance brain-reexplora bait-treasury; do
+          for wf in agentic-heartbeat agentic-relay agentic-sdk-e2e forgenet-tick forgenet-e2e fabric-rebalance brain-reexplora bait-treasury; do
             gh workflow run "$wf.yml" --ref main && echo "[dispatch ok] $wf" || echo "[dispatch falhou — o loop segue] $wf"
           done
