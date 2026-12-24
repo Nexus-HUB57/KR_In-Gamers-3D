@@ -19,7 +19,7 @@ import { createAssetServer, createSceneServer, createValidateServer } from '../s
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 
-// ── envmap (engenharia reversa do LTASG) ─────────────────────────────────────
+// ── envmap (engenharia reversa do LTASG) ────────────────────────────────────
 
 test('envmap: kernel gaussiano normalizado (fórmula do ltasgblur.rs)', () => {
   const k = gaussianKernel(2, 1.0);
@@ -66,7 +66,7 @@ test('envmap: prefilterCubemap é determinístico e exige as 6 faces', () => {
   assert.throws(() => prefilterCubemap({ faces: { px: new Uint8Array(64) }, size: 4, roughness: 0.5 }), TypeError);
 });
 
-// ── poisson (engenharia reversa do PoissonDiskSampler) ───────────────────────
+// ── poisson (engenharia reversa do PoissonDiskSampler) ─────────────────────
 
 test('poisson: determinístico por seed e respeita a distância mínima', () => {
   const a = poissonDisk({ width: 100, height: 100, radius: 10, seed: 57 });
@@ -80,7 +80,7 @@ test('poisson: determinístico por seed e respeita a distância mínima', () => 
   assert.throws(() => poissonDisk({ width: 0, height: 10, radius: 1 }), RangeError);
 });
 
-// ── auditor GLB (contrato de arquivo + G100) ─────────────────────────────────
+// ── auditor GLB (contrato de arquivo + G100) ────────────────────────────────
 
 function parseGlbOf(rel) {
   return readFileSync(join(root, rel));
@@ -120,7 +120,7 @@ test('audit: rejeita GLB fora do contrato', () => {
   assert.ok(r.errors.length > 0);
 });
 
-// ── skills (formato rodin3d-skills) ──────────────────────────────────────────
+// ── skills (formato rodin3d-skills) ───────────────────────────────────────
 
 test('skills: 4 pacotes válidos com frontmatter e seções obrigatórias', () => {
   const skills = listSkills();
@@ -139,6 +139,30 @@ test('skills: 4 pacotes válidos com frontmatter e seções obrigatórias', () =
 
 test('skills: runSkill desconhecida falha com lista das disponíveis', () => {
   assert.throws(() => runSkill('não-existe'), /disponíveis/);
+});
+
+test('skills: neural-3d-recipe presets por estágio com quality draft', () => {
+  const t = runSkill('neural-3d-recipe', { provider: 'trellis', seed: 57 });
+  assert.equal(t.stage, 'shape');
+  assert.equal(t.params.ssGuidanceStrength, 7.5);
+  assert.equal(t.params.slatSamplingSteps, 12);
+  assert.equal(t.params.meshSimplify, 0.95);
+  assert.equal(t.params.seed, 57);
+  const d = runSkill('neural-3d-recipe', { provider: 'hunyuan3d-2.1', quality: 'draft' });
+  assert.equal(d.stage, 'texturing');
+  assert.equal(d.params.paintResolution, 256);
+  assert.equal(d.params.pbr, true);
+  assert.throws(() => runSkill('neural-3d-recipe', { provider: 'x' }), /disponíveis/);
+  assert.throws(() => runSkill('neural-3d-recipe', { quality: 'x' }), /disponíveis/);
+  assert.throws(() => runSkill('neural-3d-recipe', { seed: -1 }), /inteiro ≥ 0/);
+});
+
+test('skills: rag-eval-recipe golden set verde no corpus nativo', () => {
+  const r = runSkill('rag-eval-recipe', { k: 3 });
+  assert.ok(r.chunks >= 20, `chunks ${r.chunks}`);
+  assert.equal(r.queries, 13);
+  assert.equal(r.hits, r.queries, `golden set vermelho: ${JSON.stringify(r.results.filter((x) => !x.hit))}`);
+  assert.equal(r.recall, 1);
 });
 
 test('skills: blueprint-to-scene gera cena com plano LOD monotônico e metas atingidas', () => {
@@ -188,7 +212,7 @@ test('skills: gltf-optimization audita o barril e recomenda a cadeia G100', () =
   assert.ok(over.suggestion.includes('decimar'));
 });
 
-// ── MCP (protocolo do W1, servidores da Studio) ──────────────────────────────
+// ── MCP (protocolo do W1, servidores da Studio) ──────────────────────────
 
 test('mcp: núcleo genérico exige name/version/tools e responde o protocolo do W1', async () => {
   assert.throws(() => createMcpServer({ version: '1' }), TypeError);
