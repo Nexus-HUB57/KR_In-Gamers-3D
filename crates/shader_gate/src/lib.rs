@@ -130,13 +130,29 @@ mod tests {
     }
 
     #[test]
-    fn erro_semantico_falha() {
-        // parse válido, semântica inválida: retorna f32 onde o retorno é vec4
+    fn erro_de_tipo_falha() {
+        // naga 30 detecta a conversão impossível já no parse WGSL
+        // (no naga 24 ela só aparecia na validação semântica).
         let bad = "@fragment fn fs() -> @location(0) vec4<f32> { return 1.0; }";
         let err = check_source(bad, Profile::Desktop).unwrap_err();
         assert!(
+            err.contains("parse") || err.contains("validação"),
+            "tipo divergente deve falhar: {err}"
+        );
+    }
+
+    #[test]
+    fn erro_semantico_falha() {
+        // parse válido, semântica inválida: dois globais no mesmo binding
+        let bad = r#"
+            @group(0) @binding(0) var<uniform> a: vec4<f32>;
+            @group(0) @binding(0) var<uniform> b: vec4<f32>;
+            @fragment fn fs() -> @location(0) vec4<f32> { return a + b; }
+        "#;
+        let err = check_source(bad, Profile::Desktop).unwrap_err();
+        assert!(
             err.contains("validação"),
-            "tipo divergente deve falhar na validação semântica: {err}"
+            "binding duplicado deve falhar na validação semântica: {err}"
         );
     }
 
