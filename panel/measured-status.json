@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-24T11:17:45.304Z",
+  "metodo": "scripts/measure-real.mjs — parse GLB real, SHA-256, contagem de código versionado; sem estimativas",
+  "assets_glb": [
+    {
+      "arquivo": "assets/SM_Barril_CIGKV.glb",
+      "bytes": 233656,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 1757,
+      "triangulos": 3333,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4",
+      "deterministico": true,
+      "parse_ms_mediana": 0.033
+    },
+    {
+      "arquivo": "assets/SM_Hummer_CIGKV.glb",
+      "bytes": 260656,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 2427,
+      "triangulos": 1629,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e",
+      "deterministico": true,
+      "parse_ms_mediana": 0.023
+    },
+    {
+      "arquivo": "assets/SM_Tanque_CIGKV.glb",
+      "bytes": 337924,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 4401,
+      "triangulos": 2806,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
+      "deterministico": true,
+      "parse_ms_mediana": 0.023
+    }
+  ],
+  "codigo": {
+    "rust": {
+      "arquivos": 16,
+      "linhas": 5092
+    },
+    "node_src": {
+      "arquivos": 31,
+      "linhas": 5624
+    },
+    "testes_node_arquivos": 13
+  },
+  "workflows": {
+    "total": 11,
+    "agendados": 10,
+    "agendados_lista": [
+      "agentic-heartbeat.yml",
+      "agentic-relay.yml",
+      "agentic-sdk-e2e.yml",
+      "bait-treasury.yml",
+      "brain-reexplora.yml",
+      "chain-perpetuo.yml",
+      "fabric-rebalance.yml",
+      "forgenet-e2e.yml",
+      "forgenet-tick.yml",
+      "lora-tor-sync.yml"
+    ]
+  },
+  "catalogo_bibliotecas": {
+    "entradas_registro": 77,
+    "nota": "catálogo de referências em data/libraries.json — NÃO são bibliotecas instaladas nem dependências do build"
+  },
+  "claims_inflados_na_vitrine": {
+    "x122": {
+      "readme_ocorrencias": 15,
+      "package_json": false
+    },
+    "GPU descentralizada": {
+      "readme_ocorrencias": 1,
+      "package_json": false
+    },
+    "1 BTC autorizado": {
+      "readme_ocorrencias": 4,
+      "package_json": false
+    },
+    "engenharia reversa": {
+      "readme_ocorrencias": 5,
+      "package_json": false
+    },
+    "loop perpétuo": {
+      "readme_ocorrencias": 13,
+      "package_json": false
+    },
+    "força computacional": {
+      "readme_ocorrencias": 2,
+      "package_json": false
+    }
+  },
+  "nao_medido": [
+    "GPU descentralizada / rede ForgeNet com nós externos: nenhum nó externo medido neste checkout — protótipo local",
+    "multiplicador x122: nenhum benchmark comparativo reproduzível — simulação, não medição",
+    "reserva BTC / investimento 1 BTC: nenhum saldo ou custódia provados aqui — plano em código",
+    "F2 por prompt (pensou, criou) e vídeo nativo: capacidades futuras, não existentes",
+    "veredito F1 no moto g(100) de Lucas: pendente — olho e dedo dele decidem",
+    "cargo test local: toolchain Rust ausente neste ambiente; prova Rust é o CI (gates 1-9)"
+  ]
+}
