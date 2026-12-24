@@ -1,16 +1,27 @@
 // ZFORGE 3D — Vector store JSON (ZBRAIN/store)
 // Persistência simples e auditável: um arquivo, sem servidor, sem dependências.
 // W2 troca o backend por sqlite/pgvector sem alterar a interface.
+//
+// Fase B (estado da arte 2026): além do ranking denso (cosseno TF-IDF),
+// o store mantém um índice lexical BM25 e expõe `searchHybrid` — fundição
+// por Reciprocal Rank Fusion (RRF, k=60), o padrão validado (arXiv
+// 2604.01733: híbrido RRF domina denso puro e lexical puro; contextual
+// retrieval Anthropic: híbrido −49% de falhas de recall@20).
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { TextEmbedder, cosine } from './embed.js';
+import { Bm25Index } from './bm25.js';
+
+/** Constante k da Reciprocal Rank Fusion — padrão validado da literatura. */
+export const RRF_K = 60;
 
 export class VectorStore {
   constructor(path) {
     this.path = path;
     this.docs = []; // { id, text, meta, vec: number[] }
     this.embedder = new TextEmbedder();
+    this.bm25 = new Bm25Index();
     this._fitted = false;
   }
 
@@ -29,16 +40,58 @@ export class VectorStore {
       })),
     ];
     this._fitted = true;
+    this.bm25.fit(this.docs.map((d) => d.text));
     return this.docs.length;
   }
 
-  /** Busca por similaridade de cosseno. @returns [{id, score, meta, text}] */
+  /** Busca por similaridade de cosseno (ranking DENSO puro).
+   * @returns [{id, score, meta, text}] */
   search(query, k = 4) {
     if (this.size === 0) return [];
     const q = this.embedder.embed(query);
     return this.docs
       .map((d) => ({ id: d.id, score: +cosine(q, d.vec).toFixed(4), meta: d.meta, text: d.text }))
       .sort((a, b) => b.score - a.score)
+      .slice(0, Math.max(1, k | 0));
+  }
+
+  /** Ranking denso COMPLETO sobre ids posicionais (determinístico). */
+  _denseRank(query) {
+    const q = this.embedder.embed(query);
+    return this.docs
+      .map((d, pos) => ({ pos, score: cosine(q, d.vec) }))
+      .sort((a, b) => b.score - a.score || a.pos - b.pos);
+  }
+
+  /**
+   * Busca HÍBRIDA (Fase B): funde ranking denso (cosseno) + lexical (BM25)
+   * por RRF — score(d) = Σ 1/(rrfK + rank_i(d)) sobre os dois rankings.
+   * Determinístico: desempate por id (comparação por codepoint).
+   * @returns [{id, score(rrf), dense, lexical, meta, text}] — `dense`/`lexical`
+   *   são os scores brutos de cada signal (0 = não ranqueado naquela lista).
+   */
+  searchHybrid(query, k = 4, { rrfK = RRF_K } = {}) {
+    if (this.size === 0) return [];
+    const dense = this._denseRank(query);
+    const lexical = this.bm25.rank(query);
+    const entries = this.docs.map((d, pos) => ({
+      pos, id: d.id, denseRank: null, lexRank: null, denseScore: 0, lexScore: 0,
+      meta: d.meta, text: d.text,
+    }));
+    dense.forEach((r, i) => { if (r.score > 0) { entries[r.pos].denseRank = i + 1; entries[r.pos].denseScore = +r.score.toFixed(4); } });
+    lexical.forEach((r, i) => { if (r.score > 0) { entries[r.id].lexRank = i + 1; entries[r.id].lexScore = +r.score.toFixed(4); } });
+    return entries
+      .filter((e) => e.denseRank !== null || e.lexRank !== null)
+      .map((e) => ({
+        id: e.id,
+        score: +[e.denseRank, e.lexRank].filter(Boolean)
+          .reduce((s, r) => s + 1 / (rrfK + r), 0).toFixed(6),
+        dense: e.denseScore,
+        lexical: e.lexScore,
+        meta: e.meta,
+        text: e.text,
+      }))
+      .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       .slice(0, Math.max(1, k | 0));
   }
 
@@ -60,6 +113,7 @@ export class VectorStore {
       this.embedder = TextEmbedder.load(data.embedder);
       this.docs = data.docs.map((d) => ({ ...d, vec: Float32Array.from(d.vec) }));
       this._fitted = true;
+      this.bm25.fit(this.docs.map((d) => d.text));
     }
     return this;
   }

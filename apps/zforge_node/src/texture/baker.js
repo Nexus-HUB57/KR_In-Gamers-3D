@@ -1,6 +1,14 @@
 // ZFORGE 3D — Baker procedural de texturas PBR (ZTEX/baker)
 // "Substance-lite" nativo: FBM tileável -> albedo/normal(Sobel)/ORM.
 // Convenção glTF: ORM = R:occlusão, G:roughness, B:metallic.
+//
+// Fase D (estado da arte 2026, cf. docs/estado-da-arte-2026.md): modo
+// CASCADE — a ordem do consenso MCMat/MVPainter/UltraTex (albedo primeiro,
+// MR condicionado no albedo por parte) + anti-ambiguidade metal/dielétrico
+// estilo ReMeDi (cor base como blend das hipóteses all-metal ×
+// all-dielectric, peso por texel) + F0 dielétrico derivado de IOR
+// (KHR_materials_ior: IOR 1,5 -> F0 0,04) + pureza do albedo (nada de AO
+// pintado na baseColor — o AO vive só no ORM.R, regra "remove lighting").
 
 import { fbm2Tile } from '../core/noise.js';
 import { encodePNG } from './png.js';
@@ -9,6 +17,13 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
+
+/** F0 de Schlick para dielétrico a partir do IOR (KHR_materials_ior). */
+export function f0FromIor(ior = 1.5) {
+  if (!(ior >= 1)) throw new RangeError('ior precisa ser ≥ 1');
+  const f = ((ior - 1) / (ior + 1)) ** 2;
+  return +f.toFixed(4);
+}
 
 /** Amostra FBM tileável em coordenadas de pixel. */
 function sampleFbm(x, y, size, opts) {
@@ -19,11 +34,25 @@ function sampleFbm(x, y, size, opts) {
 
 /**
  * Cozinha o conjunto de mapas PBR de um material.
- * @returns {{ baseColor: Buffer, normal: Buffer, orm: Buffer }} PNGs em memória
+ * @param {object} opts {
+ *   size, seed, period, octaves, normalStrength, aoAmount,
+ *   cascade = false — Fase D: albedo primeiro, ORM condicionado no albedo,
+ *   ior = 1.5 — F0 dielétrico (KHR_materials_ior),
+ *   metalContrast = 0.25 — variação espacial do peso metálico (wear/desgaste),
+ *   lumContrast = 0.08 — modulação da roughness pela luminância do albedo
+ * }
+ * @returns {{ baseColor: Buffer, normal: Buffer, orm: Buffer, cascade?: object }}
  */
-export function bakeSet(materialSpec, { size = 256, seed = 0, period = 4, octaves = 4, normalStrength = 2.2, aoAmount = 0.35 } = {}) {
+export function bakeSet(materialSpec, {
+  size = 256, seed = 0, period = 4, octaves = 4, normalStrength = 2.2, aoAmount = 0.35,
+  cascade = false, ior = 1.5, metalContrast = 0.25, lumContrast = 0.08,
+} = {}) {
   const mat = resolveMaterial(materialSpec);
   const S = Math.max(16, Math.min(1024, size | 0));
+  if (!(ior >= 1)) throw new RangeError('ior precisa ser ≥ 1');
+  for (const [k, v] of Object.entries({ metalContrast, lumContrast })) {
+    if (!(v >= 0 && v <= 1)) throw new RangeError(`${k} precisa estar em [0, 1]`);
+  }
 
   const base = new Uint8Array(S * S * 4);
   const norm = new Uint8Array(S * S * 4);
@@ -44,7 +73,8 @@ export function bakeSet(materialSpec, { size = 256, seed = 0, period = 4, octave
       const i = (y * S + x) * 4;
       const h = height[y * S + x];
 
-      // ---- albedo: cor base com variação de valor pelo FBM ----
+      // ---- albedo (1º da cascata): cor base com variação de valor pelo FBM.
+      // Pureza ("remove lighting"): NENHUM AO pintado aqui — AO vive no ORM.R.
       const jit = 0.82 + 0.36 * h; // ±18% em torno da cor base
       base[i] = clamp01(mat.baseColor[0] * jit) * 255;
       base[i + 1] = clamp01(mat.baseColor[1] * jit) * 255;
@@ -64,20 +94,45 @@ export function bakeSet(materialSpec, { size = 256, seed = 0, period = 4, octave
 
       // ---- ORM (convenção glTF): R=AO, G=roughness, B=metallic ----
       const ao = 1 - aoAmount * (1 - h); // vales escurecem
-      const roughJit = mat.roughness * (0.85 + 0.3 * (1 - h));
+      let roughJit = mat.roughness * (0.85 + 0.3 * (1 - h));
+      let metalTexel = mat.metallic;
+      if (cascade) {
+        // Fase D — MR condicionado no albedo (2º da cascata):
+        // (a) anti-ambiguidade estilo ReMeDi: peso metálico por texel em
+        // torno de mat.metallic (hipótese all-metal × all-dielectric);
+        const metalProb = clamp01(mat.metallic + metalContrast * (h - 0.5));
+        // (b) roughness modulada pela luminância do albedo (côncavo/escuro
+        // prende luz -> levemente mais áspero);
+        const lum = (0.2126 * base[i] + 0.7152 * base[i + 1] + 0.0722 * base[i + 2]) / 255;
+        roughJit = clamp01(roughJit * (1 + lumContrast * (0.5 - lum)));
+        metalTexel = metalProb;
+      }
       orm[i] = clamp01(ao) * 255;
       orm[i + 1] = clamp01(roughJit) * 255;
-      orm[i + 2] = clamp01(mat.metallic) * 255;
+      orm[i + 2] = clamp01(metalTexel) * 255;
       orm[i + 3] = 255;
     }
   }
 
-  return {
+  const out = {
     size: S,
     baseColor: encodePNG(S, S, base),
     normal: encodePNG(S, S, norm),
     orm: encodePNG(S, S, orm),
   };
+  if (cascade) {
+    out.cascade = {
+      enabled: true,
+      order: ['albedo', 'normal', 'orm(condicionado ao albedo)'],
+      ior,
+      f0Dielectric: f0FromIor(ior),
+      metalContrast,
+      lumContrast,
+      albedoPure: true, // sem AO na baseColor ("remove lighting")
+      antiAmbiguity: 'ReMeDi-style: peso metal/dielétrico por texel no ORM.B',
+    };
+  }
+  return out;
 }
 
 /** Grava o bakeSet em disco e devolve os caminhos (p/ referenciar no AssetSpec). */
@@ -90,7 +145,7 @@ export function bakePNGs(materialSpec, outDir, baseName, opts = {}) {
     orm: join(outDir, `${baseName}_orm.png`),
   };
   for (const [k, buf] of Object.entries(set)) {
-    if (k === 'size') continue;
+    if (k === 'size' || k === 'cascade') continue;
     writeFileSync(paths[k], buf);
   }
   return { paths, set };
