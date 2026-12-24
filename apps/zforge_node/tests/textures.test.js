@@ -1,8 +1,8 @@
-// ZFORGE 3D — Testes: materiais PBR + texturas (PNG, baker)
+// ZFORGE 3D — Testes: materiais PBR + texturas (PNG, baker, cascade PBR)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encodePNG, decodePNG } from '../src/texture/png.js';
-import { bakeSet } from '../src/texture/baker.js';
+import { bakeSet, f0FromIor } from '../src/texture/baker.js';
 import { PRESETS, listPresets, resolveMaterial, hexToRGB } from '../src/materials/pbr.js';
 
 test('PNG: encode/decode roundtrip pixel a pixel', () => {
@@ -83,4 +83,56 @@ test('resolveMaterial: preset + override e inline', () => {
   const inline = resolveMaterial({ baseColor: '#102030', metallic: 0.5 });
   assert.deepEqual(inline.baseColor, hexToRGB('#102030'));
   assert.throws(() => resolveMaterial({ preset: 'naoexiste' }), /desconhecido/);
+});
+
+// ---------------------------------------------------------------------------
+// Fase D — cascade PBR (albedo primeiro, MR condicionado, anti-ambiguidade)
+// ---------------------------------------------------------------------------
+
+test('f0FromIor: Schlick do KHR_materials_ior (1,5 → 0,04)', () => {
+  assert.equal(f0FromIor(1.5), 0.04);
+  assert.equal(f0FromIor(2.0), 0.1111);
+  assert.throws(() => f0FromIor(0.5), /ior/);
+});
+
+test('cascade: albedo puro (idêntico ao bake padrão) e meta com ordem/F0', () => {
+  const plain = bakeSet({ preset: 'iron' }, { size: 32, seed: 5 });
+  const cascade = bakeSet({ preset: 'iron' }, { size: 32, seed: 5, cascade: true });
+  // pureza do albedo ("remove lighting"): mesmo bytes do bake não-cascade
+  assert.deepEqual(plain.baseColor, cascade.baseColor);
+  assert.equal(cascade.cascade.enabled, true);
+  assert.equal(cascade.cascade.f0Dielectric, 0.04);
+  assert.deepEqual(cascade.cascade.order, ['albedo', 'normal', 'orm(condicionado ao albedo)']);
+  assert.equal(cascade.cascade.albedoPure, true);
+});
+
+test('cascade: metalContrast=0 mantém ORM.B uniforme; >0 varia por texel', () => {
+  const mat = resolveMaterial({ preset: 'iron' });
+  const flat = decodePNG(bakeSet({ preset: 'iron' }, { size: 32, seed: 7, cascade: true, metalContrast: 0 }).orm);
+  const bsFlat = new Set();
+  for (let i = 0; i < flat.width * flat.height; i++) bsFlat.add(flat.rgba[i * 4 + 2]);
+  assert.equal(bsFlat.size, 1, 'metalContrast=0 deveria dar peso metálico uniforme');
+  assert.equal([...bsFlat][0], Math.round(mat.metallic * 255));
+
+  const worn = decodePNG(bakeSet({ preset: 'iron' }, { size: 32, seed: 7, cascade: true, metalContrast: 0.5 }).orm);
+  const bsWorn = new Set();
+  for (let i = 0; i < worn.width * worn.height; i++) bsWorn.add(worn.rgba[i * 4 + 2]);
+  assert.ok(bsWorn.size > 1, 'metalContrast>0 deveria variar o peso metálico por texel');
+});
+
+test('cascade: roughness condicionada ao albedo difere do bake plano e é determinística', () => {
+  const plain = decodePNG(bakeSet({ preset: 'stone' }, { size: 32, seed: 9 }).orm);
+  const casc = decodePNG(bakeSet({ preset: 'stone' }, { size: 32, seed: 9, cascade: true }).orm);
+  let sumPlain = 0, sumCasc = 0;
+  const n = plain.width * plain.height;
+  for (let i = 0; i < n; i++) { sumPlain += plain.rgba[i * 4 + 1]; sumCasc += casc.rgba[i * 4 + 1]; }
+  assert.notEqual(sumPlain, sumCasc, 'lumContrast deveria deslocar a roughness média');
+  const again = decodePNG(bakeSet({ preset: 'stone' }, { size: 32, seed: 9, cascade: true }).orm);
+  assert.deepEqual(Buffer.from(casc.rgba), Buffer.from(again.rgba));
+});
+
+test('cascade: parâmetros fora da faixa são rejeitados', () => {
+  assert.throws(() => bakeSet({ preset: 'moss' }, { size: 32, cascade: true, ior: 0.5 }), /ior/);
+  assert.throws(() => bakeSet({ preset: 'moss' }, { size: 32, cascade: true, metalContrast: 1.5 }), /metalContrast/);
+  assert.throws(() => bakeSet({ preset: 'moss' }, { size: 32, cascade: true, lumContrast: -1 }), /lumContrast/);
 });

@@ -15,9 +15,13 @@ const snaptrap = JSON.parse(readFileSync(fileURLToPath(new URL('../examples/snap
 const rpc = (method, params) => handleMessage({ jsonrpc: '2.0', id: 1, method, params }, ctx);
 const payload = (res) => JSON.parse(res.result.content[0].text);
 
-test('TOOLS exportadas: 8 ferramentas com inputSchema', () => {
-  assert.equal(TOOLS.length, 8);
-  for (const t of TOOLS) assert.ok(t.inputSchema && t.description && t.name.startsWith('zforge_'));
+test('TOOLS exportadas: 10 ferramentas com inputSchema', () => {
+  assert.equal(TOOLS.length, 10);
+  for (const t of TOOLS) {
+    assert.ok(t.inputSchema && t.description && t.name.startsWith('zforge_'));
+    // convenção MCP 2025-11-25: nome de tool em [A-Za-z0-9_-]
+    assert.match(t.name, /^[A-Za-z0-9_-]{1,128}$/);
+  }
 });
 
 test('initialize: protocolo MCP e serverInfo', async () => {
@@ -31,9 +35,9 @@ test('notifications: sem resposta (null)', async () => {
   assert.equal(await handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }, ctx), null);
 });
 
-test('tools/list: 8 ferramentas', async () => {
+test('tools/list: 10 ferramentas', async () => {
   const r = await rpc('tools/list', {});
-  assert.equal(r.result.tools.length, 8);
+  assert.equal(r.result.tools.length, 10);
 });
 
 test('tools/call zforge_validate: spec válida e inválida', async () => {
@@ -56,6 +60,56 @@ test('tools/call zforge_spec_compile: compila e grava GLB', async () => {
 
   const insp = await rpc('tools/call', { name: 'zforge_gltf_inspect', arguments: { path: 'out/snaptrap.glb' } });
   assert.equal(payload(insp).nodes, 25);
+});
+
+test('tools/call zforge_validate_gltf: asset nativo verde e lixo rejeitado', async () => {
+  const r = await rpc('tools/call', { name: 'zforge_validate_gltf', arguments: { path: 'out/snaptrap.glb' } });
+  const p = payload(r);
+  assert.equal(p.valid, true, `erros: ${JSON.stringify(p.errors)}`);
+  assert.ok(p.stats.tris > 0);
+
+  // arquivo corrompido: assinatura trocada
+  const { readFileSync: rf, writeFileSync: wf } = await import('node:fs');
+  const buf = rf(join(TMP, 'out/snaptrap.glb'));
+  buf.writeUInt32LE(0x00000000, 0);
+  wf(join(TMP, 'out/lixo.glb'), buf);
+  const bad = await rpc('tools/call', { name: 'zforge_validate_gltf', arguments: { path: 'out/lixo.glb' } });
+  const pb = payload(bad);
+  assert.equal(pb.valid, false);
+  assert.ok(pb.errors[0].includes('contêiner'));
+});
+
+test('tools/call zforge_optimize_gltf: relatório ACMR + gravação válida', async () => {
+  const r = await rpc('tools/call', {
+    name: 'zforge_optimize_gltf',
+    arguments: { path: 'out/snaptrap.glb', out: 'out/snaptrap-opt.glb' },
+  });
+  const p = payload(r);
+  assert.ok(p.primitivesConsidered > 0);
+  assert.equal(typeof p.primitivesOptimized, 'number');
+  assert.ok(p.saved);
+  assert.equal(p.bytesAfter, p.bytesBefore); // in-place: tamanho preservado
+
+  // saída continua válida
+  const v = await rpc('tools/call', { name: 'zforge_validate_gltf', arguments: { path: 'out/snaptrap-opt.glb' } });
+  assert.equal(payload(v).valid, true);
+
+  // saída continua inspecionável com os MESMOS contadores
+  const insp = await rpc('tools/call', { name: 'zforge_gltf_inspect', arguments: { path: 'out/snaptrap-opt.glb' } });
+  assert.equal(payload(insp).nodes, 25);
+  assert.equal(payload(insp).tris, payload(await rpc('tools/call', { name: 'zforge_gltf_inspect', arguments: { path: 'out/snaptrap.glb' } })).tris);
+});
+
+test('tools/call zforge_texture_bake: cascata PBR expõe meta F0/IOR', async () => {
+  const r = await rpc('tools/call', {
+    name: 'zforge_texture_bake',
+    arguments: { preset: 'iron', size: 32, cascade: true, ior: 1.5, out: 'dist/cascade' },
+  });
+  const p = payload(r);
+  assert.equal(p.baked, 3);
+  assert.equal(p.cascade.enabled, true);
+  assert.equal(p.cascade.f0Dielectric, 0.04);
+  assert.equal(p.cascade.ior, 1.5);
 });
 
 test('tools/call com erro interno: isError true, sem crash', async () => {

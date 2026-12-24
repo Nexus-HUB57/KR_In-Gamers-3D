@@ -1,12 +1,13 @@
-// ZFORGE 3D — Testes: RAG (embedder, store, pipeline, corpus nativo)
+// ZFORGE 3D — Testes: RAG (embedder, BM25, store denso+híbrido, pipeline, corpus nativo)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { tokenize, TextEmbedder, cosine } from '../src/rag/embed.js';
-import { VectorStore } from '../src/rag/store.js';
-import { chunkText, ensureKnowledgeIndexed, retrieveContext } from '../src/rag/pipeline.js';
+import { Bm25Index } from '../src/rag/bm25.js';
+import { VectorStore, RRF_K } from '../src/rag/store.js';
+import { chunkText, ensureKnowledgeIndexed, indexDirectory, retrieveContext } from '../src/rag/pipeline.js';
 
 const TMP = mkdtempSync(join(tmpdir(), 'zforge-rag-'));
 const KNOW = new URL('../knowledge/', import.meta.url).pathname;
@@ -93,6 +94,93 @@ test('RAG determinístico: dois stores independentes, mesmo top-1', () => {
   const qa = a.search('roughness musgo molhado', 3).map((h) => h.id);
   const qb = b.search('roughness musgo molhado', 3).map((h) => h.id);
   assert.deepEqual(qa, qb);
+});
+
+// ---------------------------------------------------------------------------
+// Fase B — BM25 + busca híbrida (RRF k=60) + header contextual
+// ---------------------------------------------------------------------------
+
+test('BM25: ranqueia por termos exatos, determinístico', () => {
+  const bm = new Bm25Index();
+  bm.fit([
+    'metallic roughness workflow do gltf',
+    'fbm gera texturas procedurais tileáveis',
+    'polos e T-junctions em retopologia',
+  ]);
+  const hits = bm.search('fbm texturas', 2);
+  assert.equal(hits[0].id, 1, `top1 bm25: ${hits[0].id}`);
+  assert.ok(hits[0].score > 0);
+  // termo fora do corpus: score 0, não ranqueado
+  assert.equal(bm.search('zebra inexistente', 3).length, 0);
+  // ranking completo é determinístico
+  const r1 = bm.rank('gltf metallic').map((r) => r.id);
+  const r2 = bm.rank('gltf metallic').map((r) => r.id);
+  assert.deepEqual(r1, r2);
+});
+
+test('searchHybrid: funde dense + lexical por RRF, doc presente nos dois sinais vence', () => {
+  const s = new VectorStore();
+  s.addDocs([
+    { id: 'exato', text: 'convenção ORM: R=AO, G=roughness, B=metallic no glTF', meta: { source: 'orm.md' } },
+    { id: 'vago', text: 'discussões vagas sobre cor, luz e material em geral', meta: { source: 'vago.md' } },
+  ]);
+  const hybrid = s.searchHybrid('ORM roughness gltf', 2);
+  assert.equal(hybrid[0].id, 'exato', `top1 híbrido: ${JSON.stringify(hybrid[0])}`);
+  // doc "exato" é top-1 nos DOIS rankings — RRF dele = 2/(k+1)
+  const rrfTop = +(2 / (RRF_K + 1)).toFixed(6);
+  assert.equal(hybrid[0].score, rrfTop, `score ${hybrid[0].score} ≠ ${rrfTop}`);
+  assert.ok(hybrid[0].dense > 0);
+  assert.ok(hybrid[0].lexical > 0);
+  // nenhum outro resultado supera o vencedor de dupla evidência
+  for (const h of hybrid.slice(1)) assert.ok(h.score < rrfTop, `${h.id} empatou/comprou o top1`);
+  // doc sem NENHUMA evidência (dense=0 e lexical=0) não entra na fusão
+  assert.ok(!hybrid.some((h) => h.id === 'vago'), 'doc sem evidência deveria ser filtrado');
+  // store vazio: [] determinístico
+  assert.deepEqual(new VectorStore().searchHybrid('qualquer', 3), []);
+});
+
+test('searchHybrid: determinístico e top-k honesto no corpus nativo', () => {
+  const a = new VectorStore(join(TMP, 'h1.json'));
+  const b = new VectorStore(join(TMP, 'h2.json'));
+  ensureKnowledgeIndexed(a, KNOW);
+  ensureKnowledgeIndexed(b, KNOW);
+  const qa = a.searchHybrid('roughness musgo molhado', 5).map((h) => h.id);
+  const qb = b.searchHybrid('roughness musgo molhado', 5).map((h) => h.id);
+  assert.deepEqual(qa, qb);
+  const q1 = a.searchHybrid('como funciona metallic e roughness no gltf convenção ORM', 2);
+  assert.ok(q1[0].meta.source.includes('pbr'), `top1 híbrido: ${q1[0].meta.source}`);
+});
+
+test('pipeline: header contextual (doc › seção) entra no texto e no meta', () => {
+  const doc = '# Guia de Ruído\n\n## FBM\n\nparágrafo sobre fbm tileável e oitavas.';
+  const dir = join(TMP, 'mini-knowledge');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'mini.md'), doc);
+  const s = new VectorStore();
+  const n = indexDirectory(dir, s);
+  assert.equal(n, 1);
+  const d = s.docs[0];
+  assert.equal(d.meta.docTitle, 'Guia de Ruído');
+  assert.equal(d.meta.heading, 'FBM');
+  assert.equal(d.meta.header, 'Guia de Ruído › FBM');
+  assert.ok(d.text.startsWith('Guia de Ruído › FBM'), `texto sem header: ${d.text.slice(0, 40)}`);
+  // busca híbrida bate no doc pelo termo do título também (efeito contextual)
+  assert.equal(s.searchHybrid('guia de ruído', 1)[0].id, 'mini.md#0');
+});
+
+test('retrieveContext: modo híbrido reporta rrf/dense/lexical', async () => {
+  const store = new VectorStore(join(TMP, 'ctx2.json'));
+  ensureKnowledgeIndexed(store, KNOW);
+  const { context, sources, mode } = retrieveContext('polos e T-junctions em retopologia', { store, k: 3 });
+  assert.equal(mode, 'hybrid');
+  assert.ok(context.startsWith('CONTEXTO RECUPERADO (RAG ZFORGE — modo hybrid)'));
+  assert.equal(sources.length, 3);
+  assert.ok(sources[0].score > 0);
+  assert.ok(sources[0].header || sources[0].header === '');
+  // modo denso continua disponível p/ comparação
+  const dens = retrieveContext('polos e T-junctions em retopologia', { store, k: 3, mode: 'dense' });
+  assert.equal(dens.mode, 'dense');
+  assert.ok(dens.context.startsWith('CONTEXTO RECUPERADO (RAG ZFORGE — modo dense)'));
 });
 
 test.after(() => { try { rmSync(TMP, { recursive: true, force: true }); } catch {} });
