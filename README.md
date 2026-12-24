@@ -1,8 +1,22 @@
 # KR_In-Gamers-3D
 
-**Repositório de Desenvolvimento e Modelagem 3D do Khaaos Run — aqui vive o cérebro do KR, agora com braço Forge3D,GPU descentralizada ForgeNet e tecido agêntico nativo de última onda.**
+**Motor procedural de assets 3D do Khaaos Run — receitas que geram GLB, núcleo Rust, painel de preview e camada Node de testes.**
 
-O universo Khaaos Run é uma plataforma battle royale viva, jogável em `gcodegames.top`, com cinco mundos (Barburhen, CIGKV, Priadus, Ckesalth e Arukheea). Este repositório é o braço de modelagem 3D desse universo — e, mais do que isso, é onde mora o **cérebro** que orquestra esse braço: um núcleo de agentes de IA inspirado na arquitetura funcional do cérebro humano, executado por **11 orquestradores nativos** em **grafos end-to-end**, com **força computacional de workflow x122**, **GPU descentralizada (ForgeNet)** e **loop perpétuo via GitHub Actions** — **sem depender de nenhum vendor externo de IA** (Gemini, Argon, Minimax, Claude, Grok, Manus, ChatGPT, Nano).
+## Estado real medido (2026-12-24)
+
+Missão de Lucas: *"corrigir o que está inflado e medir o que não for medido... quero real e genuíno"*. O estado abaixo é medido por `npm run measure` ([`scripts/measure-real.mjs`](scripts/measure-real.mjs) → [`panel/measured-status.json`](panel/measured-status.json)); o relatório completo, com o que **não** foi medido declarado, está em [`docs/REAL_E_GENUINO.md`](docs/REAL_E_GENUINO.md). A guarda `test/real-genuino.test.mjs` reprova no CI se a vitrine voltar a afirmar capacidade não medida como produção.
+
+| Camada | Classificação honesta | Prova |
+|---|---|---|
+| Assets GLB (barril, tanque, Hummer do CIGKV) | **Produção provada** — props low-poly (1.629–3.333 tris medidos), tanque/Hummer aprovados no jogo no moto g(100) | parse GLB + SHA-256 em `panel/measured-status.json` |
+| Núcleo Rust + gates | **Produção provada no CI** (gates 1–9; 10/11 declarados fora do runner) | `.github/workflows/ci.yml` |
+| Painel F1 / Studio | **Existe; veredito pendente** — girar os assets no G100 é decisão de Lucas | `panel/preview.html`, `panel/studio.html` |
+| ForgeNet, orquestração agêntica, economia/BAIT | **Protótipo local e simulação** — código determinístico testado, sem rede externa, GPU coletiva ou custódia medidas | `docs/REAL_E_GENUINO.md` § não medido |
+| F2 por prompt, vídeo nativo | **Visão futura** — não existem como capacidade | — |
+
+O restante deste README descreve a visão e o protótipo em detalhe. Onde o texto abaixo afirmar capacidade sem apontar medição, vale a classificação desta tabela: **simulação nomeada como simulação, nunca como produção**.
+
+O universo Khaaos Run é uma plataforma battle royale viva, jogável em `gcodegames.top`, com cinco mundos (Barburhen, CIGKV, Priadus, Ckesalth e Arukheea). Este repositório é o braço de modelagem 3D desse universo.
 
 O objetivo não é copiar o cérebro. É copiar **o que cada camada dele faz**.
 
