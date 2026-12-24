@@ -29,3 +29,7 @@ path = "src/bin/stress.rs"
 [[bin]]
 name = "forge_barrel"
 path = "src/bin/forge_barrel.rs"
+
+[[bin]]
+name = "forge_apache"
+path = "src/bin/forge_apache.rs"
