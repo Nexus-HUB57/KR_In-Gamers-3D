@@ -1,0 +1,76 @@
+# Dependabot — Forge3D (autorizado por Lucas em 2026-12-24)
+#
+# Finalidade: o GitHub vigia as dependências reais deste repo e abre PR
+# quando sai versão nova ou correção de segurança — em vez de a gente
+# descobrir uma vulnerabilidade (ex.: o caso axios no Khaaos Run) só
+# depois que o CI fica vermelho. Quem mergeia continua sendo o Lucas;
+# nada entra na main sozinho.
+#
+# Ecossistemas configurados = os que existem de verdade no repo:
+#   cargo           -> workspace Rust na raiz (Cargo.toml/Cargo.lock)
+#   github-actions  -> os 11 workflows em .github/workflows/
+#   npm             -> package.json da raiz e de apps/zforge_node/
+#                      (hoje com zero dependências externas; a vigia
+#                      fica pronta para quando a primeira entrar)
+#
+# Limites e agrupamento existem para não inundar a fila: no máximo
+# 5 PRs abertas por ecossistema, e updates minor/patch agrupados numa
+# PR só. Major continua individual, porque major pode quebrar build.
+#
+# Nota honesta: este arquivo liga os *version updates*. Os alertas de
+# vulnerabilidade e os *security updates* automáticos são chaves de
+# Settings > Code security do repositório — conferir/ligar lá também.
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      cargo-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/apps/zforge_node"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
