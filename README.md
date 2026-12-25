@@ -2,7 +2,7 @@
 
 **Motor procedural de assets 3D do Khaaos Run — receitas que geram GLB, núcleo Rust, painel de preview e camada Node de testes.**
 
-## Estado real medido (2026-12-24)
+## Estado real medido (2026-12-25)
 
 Missão de Lucas: *"corrigir o que está inflado e medir o que não for medido... quero real e genuíno"*. O estado abaixo é medido por `npm run measure` ([`scripts/measure-real.mjs`](scripts/measure-real.mjs) → [`panel/measured-status.json`](panel/measured-status.json)); o relatório completo, com o que **não** foi medido declarado, está em [`docs/REAL_E_GENUINO.md`](docs/REAL_E_GENUINO.md). A guarda `test/real-genuino.test.mjs` reprova no CI se a vitrine voltar a afirmar capacidade não medida como produção.
 
@@ -15,6 +15,26 @@ Missão de Lucas: *"corrigir o que está inflado e medir o que não for medido..
 | Painel F1 / Studio | **Existe; veredito pendente** — girar os assets no G100 é decisão de Lucas | `panel/preview.html`, `panel/studio.html` |
 | ForgeNet, orquestração agêntica, economia/BAIT | **Protótipo local e simulação** — código determinístico testado, sem rede externa, GPU coletiva ou custódia medidas | `docs/REAL_E_GENUINO.md` § não medido |
 | F2 por prompt, vídeo nativo | **Visão futura** — não existem como capacidade | — |
+
+### Linhas de código (medição 2026-12-25)
+
+Contagem real via API do GitHub (tree recursivo + blobs de texto, linhas físicas; PRs abertas fora), mains `e55ed59` (Forge) e `a057e9c` (Khaaos_Run): **Forge = 22.974 linhas de código+testes** (18.365 de código em 95 arquivos + 4.609 de testes em 31; JavaScript 14.974, Rust 6.801, Python 624, HTML 378, WGSL 136, Shell 61) e **Khaaos_Run = 409.443** — **total dos dois repos: 432.417 linhas** (340.602 de código + 91.815 de testes; sem linhas em branco, 386.124). Documentação à parte: 3.204 linhas aqui, 47.863 no jogo. Config/dados/lockfiles não contam como código. Número datado da medição, não promessa permanente.
+
+### Protocolo de Desenvolvimento Oficial
+
+1. **End to end**: receita → GLB medido (vértices/tris/hash, re-forja byte-idêntica) → preview → CI verde → merge de Lucas → veredito no G100 → só então atravessa ao jogo.
+2. **Nunca qualidade inferior à aceitável** e **sem alucinações**: provado × protótipo/simulação × visão futura sempre nomeados; a guarda `test/real-genuino.test.mjs` reprova vitrine inflada no CI.
+3. **Loop autônomo sob controle**: ticks persistem via branch + PR + CI `gates` verde antes do merge automático do próprio tick; CI vermelho deixa a PR aberta para Lucas. Dependabot ativo (minor/patch agrupados, major individual com prova de migração).
+4. **Repo público MIT até escalar** (decisão de Lucas, 2026-12-24); direção da frente com Ben57 AI; merges de Lucas.
+5. Cada família nova de asset exige receita própria — "pensou, criou" (F2 por prompt) é meta, não capacidade provada hoje; vídeo nativo é visão futura.
+
+### Pendências honestas (2026-12-25)
+
+- **Apache** forjado/medido, aguardando giro e veredito F1 de Lucas no G100; ainda não atravessou ao jogo.
+- **Zu Arukheea live-action**: só roteiro/spec (`video_present: false`); rota filmado/gerado/in-engine é decisão de Lucas.
+- **Preview F1**: veredito pendente de barril, tanque, Hummer e Apache no G100.
+- **Loop**: primeiro tick completo branch→PR→gates→merge automático ainda sem observação fechada; branch protection recomendada só depois dessa prova. Alertas de vulnerabilidade do Dependabot são chaves separadas em Settings → Code security, a confirmar.
+- **Não medido** (declarado em `docs/REAL_E_GENUINO.md`): nós GPU coletivos/externos, multiplicador x122, reserva BTC, F2 prompt→asset, vídeo nativo. Economia/BAIT é protótipo local/simulação sem custódia medida — nenhuma movimentação real é afirmada aqui.
 
 O restante deste README descreve a visão e o protótipo em detalhe. Onde o texto abaixo afirmar capacidade sem apontar medição, vale a classificação desta tabela: **simulação nomeada como simulação, nunca como produção**.
 
