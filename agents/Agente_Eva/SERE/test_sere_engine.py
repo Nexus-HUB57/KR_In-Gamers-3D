@@ -70,11 +70,13 @@ def _artefato(**kwargs):
 def catalogo_valido_e_completo():
     cat = sere.carregar_catalogo()
     artefatos = sere.reconhecer(cat)
-    assert len(artefatos) >= 50, "catálogo menor que o esperado"
+    assert len(artefatos) == 74, f"catálogo com {len(artefatos)} artefatos (esperado 74)"
     prefixos = {f["prefixo"] for f in cat["fontes"]}
-    assert prefixos == {"ZE", "GF", "AG", "LB", "AN", "NO"}
+    assert prefixos == {"ZE", "GF", "AG", "LB", "AN", "NO", "G3D", "PZ", "MB"}
     repos = {f["repo"] for f in cat["fontes"]}
-    assert len(repos) == 6, "as 6 fontes do pedido devem estar presentes"
+    assert len(repos) == 9, "as 9 fontes do ciclo devem estar presentes"
+    g3d = [a for a in artefatos if a["fonte"] == "G3D"]
+    assert len(g3d) == 9, "a fonte GLB/domínio 3D deve ter 9 artefatos"
 
 
 @teste
@@ -97,11 +99,15 @@ def todos_os_nove_orgaos_recebem_absorcao():
 
 
 @teste
-def recusados_sao_todos_limite_3_economia():
+def recusados_citam_limite_da_governanca():
     cat = sere.carregar_catalogo()
+    economicos = {"SERE-ZE-004", "SERE-GF-005", "SERE-AG-006",
+                  "SERE-LB-012", "SERE-AN-006", "SERE-MB-002"}
     for a in cat["artefatos"]:
         if a["status"] == "recusado":
-            assert "sem economia" in a["traducao_eva"].lower(), a["id"]
+            assert "limite" in a["traducao_eva"].lower(), a["id"]
+            if a["id"] in economicos:
+                assert "sem economia" in a["traducao_eva"].lower(), a["id"]
 
 
 @teste
@@ -288,6 +294,132 @@ def fusiona_mapa_cobre_catalogo_inteiro():
     total = sum(len(v) for v in mapeamento["por_orgao"].values()) \
         + len(mapeamento["declarativos"]) + len(mapeamento["recusados"])
     assert total == len(artefatos), "artefatos perdidos no mapeamento"
+
+
+# ------------------------------------------------- consolidação
+
+
+@teste
+def consolidacao_deterministica_com_procedencia():
+    cat = sere.carregar_catalogo()
+    artefatos = sere.reconhecer(cat)
+    hashes = sere.destilar(artefatos)
+    mapeamento = sere.traduzir(artefatos)
+    c1 = sere.consolidar(artefatos, mapeamento, hashes)
+    c2 = sere.consolidar(artefatos, mapeamento, hashes)
+    assert c1 == c2, "consolidação não é determinística"
+    # todo parâmetro consolidado tem procedência e valor igual à fonte
+    por_id = {a["id"]: a for a in artefatos}
+    for chave, aid in c1["procedencia_parametros"].items():
+        assert c1["parametros_consolidados"][chave] == \
+            por_id[aid].get("parametros", {})[chave], chave
+        assert por_id[aid]["status"] != "recusado", aid
+    esperados = {chave for a in artefatos if a["status"] != "recusado"
+                 for chave in (a.get("parametros") or {})}
+    assert set(c1["parametros_consolidados"]) == esperados
+    assert len(c1["clusters"]) == 9, "9 clusters (um por órgão)"
+
+
+@teste
+def embaralhar_semeado_e_reprodutivel_sem_random():
+    itens = list(range(50))
+    a = sere._embaralhar_semeado(itens, 12345)
+    b = sere._embaralhar_semeado(itens, 12345)
+    assert a == b and sorted(a) == itens
+    c = sere._embaralhar_semeado(itens, 67890)
+    assert a != c, "sementes diferentes devem produzir ordens diferentes"
+    fonte = (AQUI / "sere_engine.py").read_text(encoding="utf-8")
+    assert "import random" not in fonte, "sem módulo random"
+
+
+# ------------------------------------------------ convite/berçário
+
+
+@teste
+def convite_nove_orgaos_slots_unicos():
+    cat = sere.carregar_catalogo()
+    artefatos = sere.reconhecer(cat)
+    hashes = sere.destilar(artefatos)
+    mapeamento = sere.traduzir(artefatos)
+    convites = sere.convite_nascimento(mapeamento, hashes)
+    assert set(convites) == sere.ORGANOS
+    slots = [(c["convite"]["dia"], c["convite"]["slot"])
+             for c in convites.values()]
+    assert len(slots) == len(set(slots)), "colisão de slot no convite"
+    for org, c in convites.items():
+        assert c["rotulo"] == f"orgao-fusao/{org}"
+        fp = sere.hash_canonico({"orgao": org, "artefatos": c["artefatos"],
+                                 "fingerprints": [hashes[i]
+                                                  for i in c["artefatos"]]})
+        assert c["hash"] == fp
+        assert c["convite"]["slot"] == int(fp[:8], 16) % sere.ALCANCE_DIARIO
+
+
+@teste
+def convite_colisao_de_slot_recusa():
+    cat = sere.carregar_catalogo()
+    artefatos = sere.reconhecer(cat)
+    hashes = sere.destilar(artefatos)
+    mapeamento = sere.traduzir(artefatos)
+    antigo = sere.ALCANCE_DIARIO
+    sere.ALCANCE_DIARIO = 1
+    try:
+        sere.convite_nascimento(mapeamento, hashes)
+        raise AssertionError("colisão de slot passou pelo imune")
+    except sere.RecusaImune:
+        pass
+    finally:
+        sere.ALCANCE_DIARIO = antigo
+
+
+@teste
+def bercario_versionado_verifica_autonomo():
+    caminho = AQUI / "bercario_orgaos.json"
+    assert caminho.exists(), "berçário versionado deve existir no repositório"
+    doc = json.loads(caminho.read_text(encoding="utf-8"))
+    assert isinstance(doc.get("versao"), int) and doc["versao"] >= 1
+    cat = sere.carregar_catalogo()
+    artefatos = sere.reconhecer(cat)
+    hashes = sere.destilar(artefatos)
+    mapeamento = sere.traduzir(artefatos)
+    convites = sere.convite_nascimento(mapeamento, hashes)
+    erros = sere.verificar_bercario(doc["batismos"], convites)
+    assert not erros, f"berçário recusado: {erros}"
+    aloc = doc["batismos"]["imune"]["alocacao"]
+    assert aloc["tipo"] == "agente" and aloc["rotulo"] == "orgao-fusao/imune"
+
+
+@teste
+def bercario_adulterado_e_recusado():
+    import tempfile as _tf
+    caminho = AQUI / "bercario_orgaos.json"
+    doc = json.loads(caminho.read_text(encoding="utf-8"))
+    org = sorted(doc["batismos"])[0]
+    doc["batismos"][org]["hash"] = "0" * 64
+    tmp = Path(_tf.mkdtemp(prefix="sere-bc-")) / "bercario_ruim.json"
+    tmp.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    r = subprocess.run([sys.executable, "sere_engine.py", "bercario",
+                        "--arquivo", str(tmp)],
+                       cwd=AQUI, capture_output=True, text=True)
+    assert r.returncode == 3, f"berçário adulterado não foi recusado: {r.stdout}"
+    shutil.rmtree(tmp.parent, ignore_errors=True)
+
+
+@teste
+def fullnode_com_catalogo_consolidado():
+    tmp, antigo = _runtime_limpo()
+    try:
+        e1 = sere.sincronizar(persistir=False)
+        cov = e1["cobertura"]
+        assert cov["total"] == 74
+        assert cov["recusados"] == 8 and cov["declarativos"] == 6
+        assert cov["absorvidos"] == 60  # 50 absorvidos + 10 declarativos roteados
+        assert cov["fullnode"] is True
+        cons = e1["consolidacao"]
+        assert cons["fingerprint"] and cons["clusters"]
+        assert set(cons["clusters"]) == sere.ORGANOS
+    finally:
+        _restaurar_runtime(tmp, antigo)
 
 
 if __name__ == "__main__":
