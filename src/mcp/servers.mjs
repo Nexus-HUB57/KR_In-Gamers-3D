@@ -7,8 +7,8 @@
 //   forge-validate-mcp — convenções, orçamento G100 e execução de skills
 // Zero vendor, zero rede: tudo roda no que já existe no repo.
 
-import { readFileSync, existsSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { readFileSync, existsSync, realpathSync } from 'node:fs';
+import { join, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createMcpServer } from './server.mjs';
 import { listSkills, readSkill, runSkill, STUDIO_SKILLS } from '../studio/skills.mjs';
@@ -23,12 +23,18 @@ const VERSION = '1.0.0';
 
 const ok = (obj) => ({ content: [{ type: 'text', text: JSON.stringify(obj, null, 2) }] });
 
+// Degrau 0 (auditoria 2026-12-25): asset só de dentro do repo. Antes,
+// qualquer caminho existente fora do repo era lido (path traversal).
+// realpath fecha também symlink apontando para fora.
 function resolveAssetPath(p, ctx) {
   const cwd = ctx?.cwd ?? process.cwd();
   const abs = resolve(cwd, String(p));
-  if (!abs.startsWith(REPO_ROOT) && !existsSync(abs)) throw new Error(`arquivo não encontrado: ${p}`);
+  const inside = (x) => x === REPO_ROOT || x.startsWith(REPO_ROOT + sep);
+  if (!inside(abs)) throw new Error(`caminho fora do repo recusado: ${p}`);
   if (!existsSync(abs)) throw new Error(`arquivo não encontrado dentro do repo: ${p}`);
-  return abs;
+  const real = realpathSync(abs);
+  if (!inside(real)) throw new Error(`caminho fora do repo recusado (symlink): ${p}`);
+  return real;
 }
 
 function readLocalJson(rel) {
