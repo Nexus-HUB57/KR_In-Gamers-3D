@@ -187,6 +187,10 @@ def render(pos, nor, uv, idx, tex, width=1100, height=700, yaw=0.75, pitch=0.23)
     hx, hz = 3.7, 5.8
     feet = project(np.array([[hx, 0.0, hz]]))[0]
     head = project(np.array([[hx, 1.8, hz]]))[0]
+    if feet[1] <= head[1]:
+        # Asset pequeno: a silhueta fixa cai atras da camera e projeta
+        # invertida. Sem silhueta e melhor que crash (ossadas 2026-12-25).
+        return out
     draw.ellipse(
         [feet[0] - 26, feet[1] - 5, feet[0] + 26, feet[1] + 6], fill=(104, 96, 78)
     )
