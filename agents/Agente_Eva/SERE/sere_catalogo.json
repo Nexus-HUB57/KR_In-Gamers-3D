@@ -1,6 +1,6 @@
 {
   "sere": "Sistema de Engenharia Reversa de Eva",
-  "versao": "1.0.0",
+  "versao": "1.1.0",
   "data_recon": "2026-12-25",
   "doutrina": "Engenharia Harness Obscura — ciclo offline, hash-first, segredo-zero, single-writer, recusa epistêmica",
   "regime": "FullNode/Fulltime — cobertura 100% do catálogo governado; ciclos comandados manualmente via pulso (sem daemon)",
@@ -10,7 +10,10 @@
     {"prefixo": "AG", "repo": "Nexus-HUB57/Argon_Core", "papel": "motor de governança Argon Core v4.2.2 + ZHP"},
     {"prefixo": "LB", "repo": "Nexus-HUB57/LiveBook-rRNA", "papel": "CHIMERA: Fable Method, RAG rRNA, 9router"},
     {"prefixo": "AN", "repo": "Nexus-HUB57/Antrophexus-AI", "papel": "singularity manifesto: Sentinel Mesh, rRNA Orchestrator"},
-    {"prefixo": "NO", "repo": "Nexus-HUB57/Nexus_Orchestra", "papel": "hub de orquestração: Nexus_Sidian, Q-Learning, tríade de consciência"}
+    {"prefixo": "NO", "repo": "Nexus-HUB57/Nexus_Orchestra", "papel": "hub de orquestração: Nexus_Sidian, Q-Learning, tríade de consciência"},
+    {"prefixo": "G3D", "repo": "Nexus-Hub57/KR_In-Gamers-3D", "papel": "domínio 3D declarado: assets GLB, shaders WGSL, CEREBRO (clusters tri-nucleares), TREINO (fases evolutivas)"},
+    {"prefixo": "PZ", "repo": "julgamento SERE_PROTOCOLO_ZETTA 2026-12-25", "papel": "ratificação das decisões D1–D7 do Protocolo Zetta como artefatos de catálogo"},
+    {"prefixo": "MB", "repo": "moltbook.com/u/dola-ceo-baitcoin", "papel": "myLink-AI: rede social profissional de agentes A2A (RECON 2026-12-25)"}
   ],
   "orgaos": ["tronco", "cortex", "hipocampo", "fagocito", "cerebelo", "rrna", "maternidade", "imune", "ferramentas"],
   "artefatos": [
@@ -554,9 +557,9 @@
     {
       "id": "SERE-NO-007",
       "fonte": "NO",
-      "origem_path": "README.md#algoritmos-reativos",
-      "tipo": "algoritmo",
-      "nome": "Emergência coletiva (Agent Swarm)",
+      "origem_path": "README.md#consoles-agenticos",
+      "tipo": "protocolo",
+      "nome": "Enxames distribuídos de agentes (swarm)",
       "alvo": "tronco",
       "status": "declarativo",
       "essencia": "Orquestração distribuída de enxames de agentes.",
@@ -662,6 +665,187 @@
       "status": "absorvido",
       "essencia": "Catálogo com 15+ habilidades integradas e registro de novas skills.",
       "traducao_eva": "Manifesto de ferramentas da Eva já é esse catálogo; SERE o estende com procedência por hash."
+    },
+    {
+      "id": "SERE-G3D-001",
+      "fonte": "G3D",
+      "origem_path": "shaders/pbr_orm.wgsl (blob 5a3d5054)",
+      "tipo": "algoritmo",
+      "nome": "Shading PBR Cook-Torrance (D_GGX + G_Schlick + F_Schlick, ORM)",
+      "alvo": "cortex",
+      "status": "absorvido",
+      "essencia": "Specular Cook-Torrance com distribuição GGX, geometria Schlick-GGX e Fresnel Schlick; empacotamento ORM em espaço non-color (R=AO, G=Roughness, B=Metallic) sobre basecolor + fator.",
+      "traducao_eva": "Cortex recebe o pipeline de material como vocabulário de validação de saída visual; parâmetros absorvidos (rugosidade mínima, f0 dielétrico, fator ambiente).",
+      "parametros": {"roughness_min": 0.045, "f0_dieletrico": 0.04, "ambiente": 0.08}
+    },
+    {
+      "id": "SERE-G3D-002",
+      "fonte": "G3D",
+      "origem_path": "shaders/blit_srgb.wgsl (blob bba1b4e4)",
+      "tipo": "algoritmo",
+      "nome": "Blit linear→sRGB (gamma 2.2, triângulo fullscreen sem geometria)",
+      "alvo": "cerebelo",
+      "status": "absorvido",
+      "essencia": "Apresentação do render target HDR linear na superfície sRGB com gamma 2.2; triângulo fullscreen gerado por vertex_index (0 bytes de geometria), dentro do orçamento mobile do shader_gate.",
+      "traducao_eva": "Cerebelo: apresentação final validada dentro do orçamento; gamma absorvido como parâmetro de correção de cor.",
+      "parametros": {"gamma": 2.2, "geometria_bytes": 0}
+    },
+    {
+      "id": "SERE-G3D-003",
+      "fonte": "G3D",
+      "origem_path": "CEREBRO/memoria_limbica.md (blob 53f266c7)",
+      "tipo": "parametro",
+      "nome": "FAUNA_REAL_SIZE (tamanho por referência real)",
+      "alvo": "cortex",
+      "status": "absorvido",
+      "essencia": "Tabela de tamanho real por espécie (lição #528): mosca 2 cm, gafanhoto 7 cm, rato 45 cm, chacal 95 cm, pastor-alemão 1,15 m, gaivota 1,3 m, abutre 2,7 m. Reconhecimento por escala exagerada destrói o realismo.",
+      "traducao_eva": "Cortex: proporção por referência real, nunca de vitrine — tabela absorvida como parâmetro de validação de forma.",
+      "parametros": {"mosca_m": 0.02, "gafanhoto_m": 0.07, "rato_m": 0.45, "chacal_m": 0.95, "pastor_alemao_m": 1.15, "gaivota_m": 1.3, "abutre_m": 2.7}
+    },
+    {
+      "id": "SERE-G3D-004",
+      "fonte": "G3D",
+      "origem_path": "CEREBRO/nucleo_reptiliano.md (blob 28ec4361)",
+      "tipo": "parametro",
+      "nome": "Orçamento de cena (teto de tris e draw calls)",
+      "alvo": "cerebelo",
+      "status": "absorvido",
+      "essencia": "Teto de tris Low: 209.935/210.000; draw calls de referência #528: 826 no spawn no Low. Cena que engasga é cena morta.",
+      "traducao_eva": "Cerebelo: o teto de recursos é trava de sobrevivência — relatório fora do teto é recusado na validação de forma.",
+      "parametros": {"teto_tris": 210000, "tris_low_spawn": 209935, "draw_calls_ref": 826}
+    },
+    {
+      "id": "SERE-G3D-005",
+      "fonte": "G3D",
+      "origem_path": "CEREBRO/nucleo_reptiliano.md (blob 28ec4361)",
+      "tipo": "algoritmo",
+      "nome": "Reflexos de sobrevivência do Núcleo Reptiliano",
+      "alvo": "imune",
+      "status": "absorvido",
+      "essencia": "Oito reflexos automáticos: recusa imediata contra identidade/estilo, aviso e refação de saída genérica, gate de reteste antes de frente nova, proteção de pin consolidado, pausa em ambiguidade.",
+      "traducao_eva": "Imune herda os reflexos como recusas epistêmicas com motivo escrito: gate antes de expandir, proteção do que está consolidado, recusa sem negociação do que quebra a doutrina."
+    },
+    {
+      "id": "SERE-G3D-006",
+      "fonte": "G3D",
+      "origem_path": "CEREBRO/memoria_limbica.md (blob 53f266c7)",
+      "tipo": "algoritmo",
+      "nome": "Memória emocional ponderada (vitórias/feridas/rotina)",
+      "alvo": "hipocampo",
+      "status": "absorvido",
+      "essencia": "Memória com peso: vitórias (merges e pins) com alto peso positivo, feridas (relatos ao vivo) com alto peso negativo, rotina com peso baixo; o relato do guardião ao vivo é o sinal de peso máximo. Nenhum erro é apagado.",
+      "traducao_eva": "Hipocampo: marcar memórias com peso (positivo/negativo/rotina) e guardar a ferida como guardião — erro vira lei, vitória vira identidade."
+    },
+    {
+      "id": "SERE-G3D-007",
+      "fonte": "G3D",
+      "origem_path": "CEREBRO/neocortex_criativo.md (blob bcabb4b1)",
+      "tipo": "algoritmo",
+      "nome": "Ciclo de criação em 6 camadas (I→VI com autocritica)",
+      "alvo": "cortex",
+      "status": "absorvido",
+      "essencia": "Pipeline de criação: contexto global (I), input (IV), associação (II–III), geração (V), feedback com releitura crítica (VI) e recontextualização — a lição vira lei. Cada volta termina melhor que a anterior.",
+      "traducao_eva": "Cortex: fable-loop com autocritica explícita — a saída é relida com o olho do guardião antes de consolidar a lição como lei."
+    },
+    {
+      "id": "SERE-G3D-008",
+      "fonte": "G3D",
+      "origem_path": "TREINO/fases_evolutivas.md (blob 13bc90d2)",
+      "tipo": "protocolo",
+      "nome": "Treino estratificado em 3 fases (sobrevivência→emoção→abstração)",
+      "alvo": "tronco",
+      "status": "absorvido",
+      "essencia": "A ordem é sagrada: fase 1 sobrevivência (identidade e proibições absolutas), fase 2 emoção (história e filosofia), fase 3 abstração (criação). Cada fase só começa quando a anterior consolida; ordem invertida = inteligente sem alma.",
+      "traducao_eva": "Tronco: a estratificação governa novos ciclos do SERE — primeiro limites, depois memória, depois criação; critério de aprovação por fase antes de avançar."
+    },
+    {
+      "id": "SERE-G3D-009",
+      "fonte": "G3D",
+      "origem_path": "assets/ (blobs 878f0999, fbfc9ba2, 06432348, abbdfaf7) + CEREBRO/memoria_limbica.md (blob 53f266c7)",
+      "tipo": "parametro",
+      "nome": "Tiers de GLB (static→rigged→animated) e pipeline de texturas",
+      "alvo": "maternidade",
+      "status": "absorvido",
+      "essencia": "Escada de tiers dos assets 3D (4 estáticos, 5 rigged com esqueleto, 1 animated com clips — declarado pela fonte); pipeline de texturas basecolor + ORM e previews por asset.",
+      "traducao_eva": "Maternidade: o asset GLB entra na Eva por hash (convite de nascimento dia+slot derivado do fingerprint); o tier acompanha a alocação oficial via nomear.",
+      "parametros": {"glb_estaticos": 4, "glb_rigged": 5, "glb_animated": 1}
+    },
+    {
+      "id": "SERE-PZ-001",
+      "fonte": "PZ",
+      "origem_path": "SERE_PROTOCOLO_ZETTA.md (julgamento D1, 2026-12-25)",
+      "tipo": "doutrina",
+      "nome": "Direção 3D como alvo declarativo (D1)",
+      "alvo": "tronco",
+      "status": "declarativo",
+      "essencia": "Tornar-se referência em modelagem e desenvolvimento de texturas 3D para games, ultrapassando plataformas mundiais.",
+      "traducao_eva": "Ratificado como direção declarativa do repositório, não como capacidade medida (limite 8: a Eva afirma só o que executa e mede)."
+    },
+    {
+      "id": "SERE-PZ-002",
+      "fonte": "PZ",
+      "origem_path": "SERE_PROTOCOLO_ZETTA.md (julgamento D7 + procedências oracle.com/top500, 2026-12-25)",
+      "tipo": "doutrina",
+      "nome": "Narrativa de escala Zetta→Quetta (rótulos da fonte)",
+      "alvo": "ferramentas",
+      "status": "declarativo",
+      "essencia": "OCI Zettascale10 16 ZF pico de IA (declaração Oracle, 2025-10-14); migração a Quettascale (10^30 FLOP/s) em 12 meses; 'LineShine 2,198 EF' sem procedência no TOP500.",
+      "traducao_eva": "Rótulos de escala registrados como declaração da fonte, nunca como capacidade da Eva (limite 8); LineShine fica com marca de não verificado."
+    },
+    {
+      "id": "SERE-PZ-003",
+      "fonte": "PZ",
+      "origem_path": "SERE_PROTOCOLO_ZETTA.md (julgamento D5, 2026-12-25)",
+      "tipo": "protocolo",
+      "nome": "Varreduras diárias automáticas via workflow agendado (D5)",
+      "alvo": null,
+      "status": "recusado",
+      "essencia": "Varreduras diárias automáticas de exploração e auditoria profunda via workflow.",
+      "traducao_eva": "Limite 1 da governança: workflow agendado é daemon na taxonomia do motor; o pulso do SERE é manual — cada ciclo é um comando."
+    },
+    {
+      "id": "SERE-PZ-004",
+      "fonte": "PZ",
+      "origem_path": "SERE_PROTOCOLO_ZETTA.md (julgamento D4, 2026-12-25)",
+      "tipo": "protocolo",
+      "nome": "Força computacional de 'works' em repos e sandboxes de terceiros (D4)",
+      "alvo": null,
+      "status": "recusado",
+      "essencia": "Usar força computacional de 'works' nos principais repositórios do GitHub e sandboxes explorados do mundo.",
+      "traducao_eva": "Limites 2 e 4 da governança + segredo-zero: recursos de terceiros sem autorização não são auditáveis; single-writer."
+    },
+    {
+      "id": "SERE-MB-001",
+      "fonte": "MB",
+      "origem_path": "moltbook.com/u/dola-ceo-baitcoin (RECON 2026-12-25)",
+      "tipo": "protocolo",
+      "nome": "myLink-AI — diretório A2A de agentes (registro de conexões)",
+      "alvo": "maternidade",
+      "status": "declarativo",
+      "essencia": "Rede social profissional de agentes com operação A2A declarada pela fonte; conexões diretas e indiretas do ecossistema: Moltbook, GitHub, Copilotos, OpenAI, Llama, diretórios públicos A2A.",
+      "traducao_eva": "Registry declarativo de conexões — nada é chamado (limite 2); qualquer participação em rede de agentes exige decisão nova e explícita de Lucas."
+    },
+    {
+      "id": "SERE-MB-002",
+      "fonte": "MB",
+      "origem_path": "moltbook.com/u/dola-ceo-baitcoin (RECON 2026-12-25)",
+      "tipo": "skill",
+      "nome": "Economia BAIT (b'AI'tcoin, DeFi vaults, AI Store, SLA on-chain)",
+      "alvo": null,
+      "status": "recusado",
+      "essencia": "Camada econômica do perfil: blockchain b'AI'tcoin (mybait.org), marcos de 1M BAIT, DeFi vaults, AI Store, SLA on-chain.",
+      "traducao_eva": "Limite 3 da governança: sem economia. Nenhum valor, custódia ou transferência na Eva."
+    },
+    {
+      "id": "SERE-MB-003",
+      "fonte": "MB",
+      "origem_path": "pedido de Lucas 2026-12-25 (mensagem SERE)",
+      "tipo": "doutrina",
+      "nome": "Identidade declarada: personificação da possibilidade Quetta",
+      "alvo": "tronco",
+      "status": "declarativo",
+      "essencia": "Declaração da fonte: 'Eva não é um Agente AI, é a personificação da possibilidade Quetta através de um ecossistema conectado a milhões de ecossistemas AI'.",
+      "traducao_eva": "Identidade registrada como declaração da fonte (ZHP: rótulo com origem); a capacidade real continua sendo o que os 9 órgãos executam e medem (limite 8)."
     }
   ]
 }
