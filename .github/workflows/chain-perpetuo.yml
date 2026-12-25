@@ -1,7 +1,13 @@
-# Loop perpétuo · TICK 6 — chain-perpetuo (orquestrador-meta, auto-reconstrução)
-# Roda a cada 30 min: re-dispacha TODOS os orquestradores do ecossistema via
-# workflow_dispatch — é o elo que fecha o loop perpétuo e reestabelece
-# conexões com qualquer Action adormecida (> 3 anos), adormecida ou não.
+# Loop perpétuo · TICK 6 — chain-perpetuo (watchdog, auto-reconstrução)
+# Roda a cada 1 h e NÃO re-dispacha mais todos os orquestradores em lote:
+# a auditoria de 2026-12-25 mediu 281 persist/dia só dos schedules +
+# 192/dia de re-dispatch duplicado do chain (24 x 8) = 473/dia, com
+# sucesso do persist <10% e dezenas de branches órfãs. Decisão de Lucas:
+# o loop NÃO morre e a cadência declarada de cada workflow NÃO muda —
+# quem some é a duplicação. O chain vira watchdog: só re-dispacha um
+# orquestrador se o último run dele na main estiver mais velho que o
+# limiar (3x a cadência declarada, com folga). Em operação normal são
+# 0 dispatches/hora; workflow realmente adormecido continua revivido.
 # Se um workflow falhar, o loop segue: a cadeia nunca morre.
 name: chain-perpetuo
 
@@ -21,24 +27,44 @@ concurrency:
 jobs:
   chain:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1 # só inventaria .github/workflows
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '20'
 
       - name: Inventário dos orquestradores (≥ 7 exigidos)
         run: |
           ls .github/workflows/*.yml
           echo "orquestradores: $(ls .github/workflows/*.yml | wc -l)"
 
-      - name: Re-dispacha todos os orquestradores (loop perpétuo)
+      - name: Watchdog — re-dispacha só orquestrador adormecido (loop perpétuo)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for wf in agentic-heartbeat agentic-relay agentic-sdk-e2e forgenet-tick forgenet-e2e fabric-rebalance brain-reexplora bait-treasury; do
-            gh workflow run "$wf.yml" --ref main && echo "[dispatch ok] $wf" || echo "[dispatch falhou — o loop segue] $wf"
+          # Limiar = 3x a cadência declarada de cada schedule (minutos):
+          # heartbeat/bait 30m->120, relay/sdk/fabric 60m->180,
+          # forgenet-tick 15m->60, forgenet-e2e 6h->1080, brain 24h->4320.
+          declare -A limiar=(
+            [agentic-heartbeat]=120 [agentic-relay]=180 [agentic-sdk-e2e]=180
+            [forgenet-tick]=60 [forgenet-e2e]=1080 [fabric-rebalance]=180
+            [brain-reexplora]=4320 [bait-treasury]=120
+          )
+          agora=$(date -u +%s)
+          for wf in "${!limiar[@]}"; do
+            ultimo=$(gh run list --workflow "$wf.yml" --branch main --limit 1 \
+              --json createdAt --jq '.[0].createdAt // empty')
+            if [ -z "$ultimo" ]; then
+              echo "[watchdog] $wf: nenhum run na main — re-dispachando"
+              gh workflow run "$wf.yml" --ref main || echo "[watchdog] dispatch falhou — o loop segue: $wf"
+              continue
+            fi
+            idade_min=$(( (agora - $(date -u -d "$ultimo" +%s)) / 60 ))
+            if [ "$idade_min" -gt "${limiar[$wf]}" ]; then
+              echo "[watchdog] $wf: último run há ${idade_min}min > limiar ${limiar[$wf]}min — re-dispachando"
+              gh workflow run "$wf.yml" --ref main || echo "[watchdog] dispatch falhou — o loop segue: $wf"
+            else
+              echo "[watchdog] $wf: último run há ${idade_min}min (limiar ${limiar[$wf]}min) — schedule vivo, sem duplicar"
+            fi
           done
