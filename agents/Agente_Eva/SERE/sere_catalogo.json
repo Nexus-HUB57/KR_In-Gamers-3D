@@ -557,9 +557,9 @@
     {
       "id": "SERE-NO-007",
       "fonte": "NO",
-      "origem_path": "README.md#consoles-agenticos",
-      "tipo": "protocolo",
-      "nome": "Enxames distribuídos de agentes (swarm)",
+      "origem_path": "README.md#algoritmos-reativos",
+      "tipo": "algoritmo",
+      "nome": "Emergência coletiva (Agent Swarm)",
       "alvo": "tronco",
       "status": "declarativo",
       "essencia": "Orquestração distribuída de enxames de agentes.",
@@ -849,3 +849,4 @@
     }
   ]
 }
+
