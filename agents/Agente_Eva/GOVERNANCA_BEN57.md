@@ -51,10 +51,17 @@ código está errado até ser corrigido.
 ## Próximos passos (cada um exige autorização do Ben57 e, quando mudar
 ## comportamento visível, decisão de Lucas)
 
-1. Usar `nomear` de verdade para nomear assets/jobs do Forge3D a partir
+1. ~~Usar `nomear` de verdade para nomear assets/jobs do Forge3D a partir
    do pipeline (primeiro consumidor real, com berçário versionado fora
-   do git e backup definido).
-2. Exibir a sugestão EVA no painel Studio (hoje ela só existe no feed).
+   do git e backup definido).~~ Cumprido na PR do primeiro uso real
+   (2026-12-25): `scripts/eva-primeiro-uso.mjs` aloca 4 assets + 12 jobs,
+   berçário fora do git (`.eva-bercario.db`, gitignored), backup =
+   `panel/eva-registro.json` versionado; idempotência e reprodução em
+   berçário novo provadas em `test/eva-primeiro-uso.test.mjs`.
+2. ~~Exibir a sugestão EVA no painel Studio (hoje ela só existe no feed).~~
+   Cumprido na mesma PR: aba ForgeNet do Studio exibe nome oficial do
+   asset/job e a tabela do registro EVA; feed executa job `eva.name`
+   real por asset (12/12 jobs).
 3. Se um dia houver demanda: API de rede ou sharding do berçário — só
    com desenho, limites e decisão explícita; nada disso está autorizado
    por este documento.
