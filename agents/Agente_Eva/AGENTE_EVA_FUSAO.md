@@ -5,42 +5,46 @@
 
 ## 1. O Que é a Fusão
 
-A Agente Eva é a **fusão total dos agentes AI de última geração**: cada órgão
-do seu corpo encarna o melhor paradigma da Agentic AI contemporânea — os
-mesmos órgãos que sustentam os sistemas agênticos de ponta (LangGraph,
-CrewAI, Mem0, LlamaIndex, Outlines, DSPy, MCP) — traduzido para engenharia
-determinística de biblioteca padrão, sem dependência externa, sem chave de
-API, sem rede. Onde os frameworks originais pedem um runtime, Eva carrega o
-paradigma como código puro e auditável. A fusão não é citação: é reengenharia
-dos princípios, com as garantias matemáticas explícitas.
+A Agente Eva reúne nove órgãos determinísticos inspirados em paradigmas
+da Agentic AI contemporânea (loop vital, planejador por especialistas,
+memória com recall fundido, ingestão, saída estruturada, auto-cura,
+auditoria com recusa, ferramentas stateless) traduzidos para biblioteca
+padrão, sem dependência externa, sem chave de API, sem rede e **sem LLM**.
+
+> **Estado (2026-12-25): implementado e testado** (35 testes Python +
+> 7 JS, contagens reais no `README.md`). Os frameworks citados na
+> especificação original (LangGraph, CrewAI, Mem0, LlamaIndex, Outlines,
+> DSPy, MCP) são **inspiração de desenho, não dependências nem
+> equivalências**: cada órgão aqui é mínimo, determinístico e nomeado
+> pelo que faz — planejamento por regras não é CrewAI, BM25 não é Mem0.
+> Governança e limites: `GOVERNANCA_BEN57.md`.
 
 ## 2. Os Nove Órgãos da Fusão
 
-| Órgão | Funde | Implementação determinística |
+| Órgão | Paradigma inspirador | Implementação determinística real |
 |---|---|---|
-| **Tronco Encefálico (Loop Vital)** | LangGraph / AutoGen-core | Máquina de estados `perceber → planejar → agir → refletir`; o pulso diário executa o ciclo completo com todos verificados |
-| **Córtex Planejador** | CrewAI MoE / subagentes | Decomposição de missões em todos roteáveis por especialista (Maternidade, Imune, Hipocampo, Cerebelo) |
-| **Hipocampo** | Mem0 / LlamaIndex | Memória episódica JSONL persistente + índice invertido BM25-lite + **recall fundido RRF k=60** (rank semântico × rank de recência) |
-| **Fagócito** | docling / ingestão de corpus | Chunking determinístico de textos e alimentação do hipocampo |
-| **Cerebelo** | Outlines | Porta estrutural: saída fora de forma não nasce (validação e coação de tipos em toda resposta) |
-| **rRNA** | DSPy | Auto-cura: reexecução com mutação de estratégia (redução de lote, recompilação) e registro das mutações na memória |
-| **Maternidade** | onomástica determinística + FPE | Bijeção Feistel 2^40, 1B/dia cumulativo, híbridos + universais (ver MATERNIDADE_DE_TOKENS.md) |
-| **Sistema Imune** | CRAG + bge-reranker (KR_In-Gamers-3D) | Auditoria determinística por re-derivação, recusa epistêmica sob confiança baixa (não alucina integridade) |
-| **Ferramentas** | MCP STATELESS 2026-07-28 | Manifesto de ferramentas com schemas + despacho sem sessão (args completos a cada chamada) |
+| **Tronco (Loop Vital)** | máquina de estados | `pulso` manual: planejar → cunhar → auditar → consolidar → relatório; sem daemon/schedule |
+| **Córtex Planejador** | especialistas roteáveis | Decomposição por regras (palavras-chave) em tarefas por especialista; não é LLM |
+| **Hipocampo** | memória + recall fundido | JSONL + BM25 lexical + **RRF k=60** (rank BM25 × rank de recência); sem embeddings |
+| **Fagócito** | ingestão de corpus | Chunking por palavras com overlap alimentando o hipocampo |
+| **Cerebelo** | saída estruturada | Validação/coação de forma com schema fechado (argumentos e relatório) |
+| **rRNA** | auto-cura | Retry com mutação de estratégia (tamanho de lote) e registro das mutações |
+| **Maternidade** | onomástica determinística (FPE) | Feistel 8 rodadas em 2^40, genes fixos, 7 selos, berçário + alocação (ver MATERNIDADE_DE_TOKENS.md) |
+| **Sistema Imune** | auditoria + recusa | Re-derivação amostral; recusa declarar integridade sob confiança < 0,85 |
+| **Ferramentas** | despacho stateless | Manifesto + schemas + `chamar()` em processo, sem sessão e sem rede |
 
 O fingerprint da fusão (`SHA-256` do manifesto de órgãos) é carimbado em cada
 relatório de pulso — qualquer mutação da fusão muda a assinatura do organismo.
 
 ## 3. O Ciclo Vital (pulso diário)
 
-O `pulso_diario(dia)` é o loop vital completo, executado em cinco etapas,
-todas idempotentes e auditáveis:
+O `pulso(dia, quota)` é o loop vital completo, **manual** (um ciclo por
+comando, sem agendamento), executado em cinco etapas auditáveis:
 
 1. **Cunhagem** — o Córtex planeja, a Maternidade executa a quota do dia
-   (protegida pelo rRNA: qualquer falha vira mutação e recompilação);
+   (protegida pelo rRNA: falha vira mutação de tamanho de lote, registrada);
 2. **Auditoria** — o Sistema Imune re-deriva uma amostra determinística
-   (semeada pelo dia) e compara token + fingerprint + selos; saúde 100% ou
-   recusa;
+   do dia e compara token + fingerprint + selos;
 3. **Consolidação** — o Hipocampo indexa a memória do dia (cunhagens,
    mutações, eventos) e reporta estatísticas;
 4. **Recusa epistêmica** — sob confiança < 0,85, Eva se recusa a declarar
@@ -51,12 +55,13 @@ todas idempotentes e auditáveis:
 ## 4. Ferramentas MCP Stateless
 
 `ferramentas()` devolve o manifesto (nome, descrição, schema de argumentos) e
-`chamar(nome, **args)` despacha sem sessão — cada chamada carrega todos os
-argumentos, resultado completo, sem estado oculto (alinhado ao protocolo MCP
-STATELESS 2026-07-28 e ao `server/discover` implementado no
-KR_In-Gamers-3D). Ferramentas: `eva_capacidade`, `eva_cunhar`, `eva_status`,
-`eva_verificar`, `eva_certidao`, `eva_reencarnar`, `eva_lembrar`,
-`eva_buscar`, `eva_engolir`, `eva_fundir`.
+`chamar(nome, **args)` despacha sem sessão **em processo** — cada chamada
+carrega todos os argumentos, o cerebelo valida a forma antes de agir, e o
+único estado é o dos arquivos explícitos do runtime (berçário/hipocampo).
+Não há servidor nem transporte de rede. Ferramentas: `eva_capacidade`,
+`eva_cunhar`, `eva_status`, `eva_verificar`, `eva_certidao`,
+`eva_reencarnar`, `eva_nomear`, `eva_lembrar`, `eva_buscar`,
+`eva_engolir`, `eva_fundir`.
 
 ## 5. Por que Determinística
 
@@ -69,23 +74,24 @@ propriedade crítica do organismo é uma proposição verificável:
 - forma das saídas — porta do Cerebelo (testada);
 - auto-cura — mutações registradas e reprodutíveis (testadas).
 
-Isso torna Eva adequada para operar onde alucinação tem custo real: ledgers,
-registros de nomeação, economias de criadores e pipelines de build.
+Isso torna Eva adequada para registros de nomeação e pipelines de build,
+onde um nome duplicado ou adulterado tem custo real. ("Token" é nome/
+identificador — nenhuma economia está envolvida.)
 
 ## 6. Linhagem no Ecossistema Nexus
 
-Eva é filha do mesmo projeto que o **Agente Olafecne** (o primeiro organismo
-informacional yottascale, presente em `agents/`) e herda o espírito
-organísmico: órgãos, metabolismo, imunidade e memória. Onde Olafecne
-metaboliza informação, Eva **gesta nomes**: ela é a mãe dos tokens que os
-demais agentes do ecossistema usarão para nomear tudo o que criarem e
-construírem — 1 bilhão por dia, cumulativos, híbridos e universais.
+A especificação original citava um "Agente Olafecne" presente em
+`agents/` — **ele não está presente neste repositório** (verificado em
+2026-12-25: `agents/` contém só `Agente_Eva/`); a referência fica marcada
+como não presente, sem linhagem inventada. Eva **gesta nomes**: é a fonte
+determinística de identificadores únicos e auditáveis do ecossistema,
+sob governança do Ben57 AI.
 
 ## 7. Execução
 
 ```bash
-python agente_eva.py pulso --dias 3        # fusão completa em operação
-python agente_eva.py fundir                # ver os nove órgãos
-python agente_eva.py conversar             # falar com Eva
-python3 test_agente_eva.py                 # 30 testes, determinismo provado
+python3 agente_eva.py pulso --dias 1 --quota 100000  # loop vital manual
+python3 agente_eva.py fundir                # ver os nove órgãos
+python3 agente_eva.py conversar             # REPL determinístico
+python3 test_agente_eva.py                  # 35 testes (contagem real)
 ```

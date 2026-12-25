@@ -92,3 +92,35 @@ Leitura honesta: são **props low-poly com textura** — prova de prop
 4. Quando quiser: evidência de propriedade do BAIT + parecer jurídico,
    e decisão consciente sobre repo público MIT e proteção da main
    contra commits diretos do loop sem CI no head.
+
+## Atualização 2026-12-25 — Agente Eva (maternidade de nomes)
+
+A pasta `agents/Agente_Eva/` tinha só documentos prometendo código e
+números não executados nesta Forge (comandos inexistentes, "114.520
+cunhagens/s", "96,3% híbridos", "30 testes", eras inconsistentes com o
+marcador). Implementada de verdade sob governança do Ben57 AI
+(`agents/Agente_Eva/GOVERNANCA_BEN57.md`), classificada sem inflar:
+
+- **Provado (executado)**: maternidade determinística Python + espelho JS
+  com paridade byte-a-byte por vetores dourados; genes de comprimento
+  fixo e 8 formas distinguíveis (unicidade como prova, não promessa);
+  35 testes Python + 7 testes JS verdes, incluindo injetividade amostral
+  de 200 mil nomes sem colisão nos dois lados; berçário SQLite com quota
+  imutável, auditoria por re-derivação, reencarnação idêntica e alocação
+  oficial idempotente single-writer (`nomear`); job ForgeNet `eva.name`
+  verificado por re-execução; campo `eva` de sugestão no Studio feed
+  (script executado 8/8 jobs; JSON versionado não regenerado para não
+  poluir o diff com timestamps/assinaturas).
+- **Medido nesta máquina (2026-12-25, `agente_eva.py medir --n 1000000`)**:
+  cunhagem pura Python 65.546/s, com SQLite 37.239/s, pura JS 134.409/s;
+  híbridos 95,833% em 1M; correções de parto 0 em 1M; berçário
+  ≈218 bytes/linha.
+- **Protótipo**: órgãos determinísticos mínimos (BM25+RRF lexical,
+  planejamento por regras, chunking, validação de forma, retry com
+  mutação, recusa sob baixa confiança) — reais, mas não são LLM nem
+  equivalentes aos frameworks que os inspiraram.
+- **Visão / não autorizado**: API de rede, sharding bilionário, busca
+  semântica. "1B/dia" é capacidade matemática (2^40/era, 256 eras) com
+  throughput medido acima do ritmo exigido — registrar 1B de linhas/dia
+  custaria ≈218 GB/dia e não é rotina operacional. "Token" = nome/
+  identificador; nenhuma relação com BAIT/KRC/cripto.
