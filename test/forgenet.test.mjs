@@ -140,3 +140,18 @@ test('fullnode: sincroniza cadeia mais longa válida', () => {
   a.ledger.chain[1].tasks[0].payload.q = 'hacked';
   assert.equal(b.syncFrom(a), false);
 });
+
+test('scheduler LPT: makespan menor que cota por contagem em custo desigual', async () => {
+  const { makespanMs } = await import('../src/forgenet/scheduler.mjs');
+  const tasks = [{id:'big',costFlops:1000},...Array.from({length:9},(_,i)=>({id:'s'+i,costFlops:10}))];
+  const nodes=[{id:'fast',flops:100},{id:'slow',flops:10}];
+  const plan=schedule(tasks,nodes);
+  assert.ok(plan.find(p=>p.node==='fast').tasks.includes('big'));
+  assert.ok(makespanMs(plan) <= 10000, String(makespanMs(plan)));
+});
+test('ledger: tasksRoot detecta adulteração e PoW usa header', async () => {
+  const { tasksRoot } = await import('../src/forgenet/ledger.mjs');
+  const l=new ForgeLedger({difficulty:2}); l.submitTask({type:'r',payload:{a:1}}); const b=l.mineBlock('n');
+  const root=tasksRoot(b.tasks); b.tasks[0].payload.a=2;
+  assert.notEqual(tasksRoot(b.tasks),root); assert.equal(l.validate(),false);
+});

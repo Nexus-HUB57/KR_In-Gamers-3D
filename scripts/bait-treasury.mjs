@@ -289,9 +289,31 @@ export async function claimFaucet(agentId, address) {
 export async function faucetBalance(agentId) {
   const r = await apiGet(`${API_ROOT}/faucet/balance/${encodeURIComponent(agentId)}`);
   if (r.ok && r.body && r.body.balance_bait != null) {
-    return { ok: true, balance_bait: r.body.balance_bait, status: r.body.status || '', txid: r.body.txid || '' };
+    return { ok: true, balance_bait: r.body.balance_bait, status: r.body.status || '', txid: r.body.txid || '', last_claim: Number(r.body.last_claim) || 0 };
   }
-  return { ok: false, balance_bait: null };
+  return { ok: false, balance_bait: null, last_claim: 0 };
+}
+
+// Reconciliação on-chain (fonte da verdade = mainnet, não o ledger local).
+// Se um tick pagou mas a persistência falhou (branch órfã, PR não criada),
+// o próximo tick adota txid/status/last_claim do servidor em vez de tentar
+// claim de novo e colidir com o cooldown — pagamento confirmado só com
+// status 'mined' vindo da mainnet; 'queued_broadcast' nunca vira 'pago'.
+export function reconcileAgent(st, server) {
+  if (!server || !server.ok || !server.txid) return { reconciled: false, confirmed: st.last_status === 'mined' };
+  const serverClaim = Math.floor(Number(server.last_claim) || 0);
+  let reconciled = false;
+  if (server.txid !== st.last_txid && serverClaim > (st.last_claim || 0)) {
+    st.balance_bait = (Number(st.balance_bait) || 0) + DAILY_RATE_BAIT;
+    st.last_claim = serverClaim;
+    st.last_txid = server.txid;
+    reconciled = true;
+  }
+  if (server.txid === st.last_txid && server.status && st.last_status !== server.status) {
+    st.last_status = server.status;
+    reconciled = true;
+  }
+  return { reconciled, confirmed: st.last_status === 'mined' };
 }
 
 // ── Ciclo completo do TICK 8 ───────────────────────────────────────────────
@@ -314,8 +336,14 @@ export async function tickBaitTreasury(opts = {}) {
   const nowS = Math.floor(Date.now() / 1000);
   for (const a of ROSTER) {
     const st = ledger.agents[a.id];
-    const elapsed = nowS - (st.last_claim || 0);
     const entry = { agent_id: a.id, address: st.address, action: 'skip', amount_bait: 0 };
+    if (net.reachable && doClaim && !dry) {
+      const rec = reconcileAgent(st, await faucetBalance(a.id));
+      entry.reconciled = rec.reconciled;
+      entry.confirmed_mined = rec.confirmed;
+      if (st.last_txid) { entry.txid = st.last_txid; entry.status = st.last_status; }
+    }
+    const elapsed = nowS - (st.last_claim || 0);
     if (!doClaim || dry) {
       entry.action = dry ? 'dry-run' : 'disabled';
     } else if (net.reachable && elapsed >= COOLDOWN_S) {
@@ -393,6 +421,8 @@ export async function tickBaitTreasury(opts = {}) {
     ROSTER.map((a) => [a.id, ledger.agents[a.id]?.balance_bait ?? 0])
   );
   summary.paid_this_tick = paid;
+  summary.confirmed_mined = summary.payroll.filter((p) => p.confirmed_mined).length;
+  summary.daily_rate_bait = DAILY_RATE_BAIT;
   summary.total_balance_bait = Object.values(balances).reduce((x, y) => x + Number(y), 0);
 
   console.log(JSON.stringify(summary, null, 2));
