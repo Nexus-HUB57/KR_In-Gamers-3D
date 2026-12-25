@@ -9,20 +9,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1 # gates não leem histórico; loop workflows mantêm 0 (persist empurra branch)
       - uses: dtolnay/rust-toolchain@stable
+      # Cache cargo (auditoria 2026-12-25): registry/git/target reusados
+      # entre runs; chave pelo Cargo.lock, restore parcial por prefixo.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      # Gates viáveis no CI: 1-9 do harness (build, testes, shader_gate
-      # desktop+mobile, smoke, stress, RAG index+query, nomenclatura).
-      # Declarados NÃO viáveis no CI hoje:
-      #   gate 10 (W1 Node): apps/zforge_node/tests/ não está versionado —
-      #     0 testes no repo; volta ao CI quando os testes entrarem.
+      # Gates viáveis no CI: 1-10 do harness (build, testes, shader_gate
+      # desktop+mobile, smoke, stress, RAG index+query, nomenclatura e
+      # gate 10 W1 Node — apps/zforge_node/tests/ ESTÁ versionado:
+      # 123 testes, ~3,6 s medidos localmente em 2026-12-25; a justificativa
+      # antiga de pular o gate 10 venceu e ele volta ao CI).
+      # Declarado NÃO viável no CI hoje:
       #   gate 11 (workspace_full/viewport_wgpu): exige libs gráficas de
       #     janela (eframe/wgpu) ausentes no runner; prova local.
       #   gate 12 é a escrita do panel/status.json pelo próprio harness.
-      - name: Harness gates 1-9 (status real do painel)
-        run: python3 tools/e2e_harness.py --out panel/status.json --skip 10,11
+      - name: Harness gates 1-10 (status real do painel)
+        run: python3 tools/e2e_harness.py --out panel/status.json --skip 11
       - name: Publicar status gerado
         if: always()
         uses: actions/upload-artifact@v7
