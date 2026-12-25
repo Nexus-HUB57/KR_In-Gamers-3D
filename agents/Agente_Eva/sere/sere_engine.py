@@ -194,7 +194,7 @@ def absorver(catalogo: dict, mapeamento: dict, estado: dict) -> dict:
             for chave, valor in (artefatos[aid].get("parametros") or {}).items():
                 parametros[chave] = valor
     estado["orgaos"] = {org: len(ids) for org, ids in
-                        mapeamento["por_orgao"].items() if ids}
+                         mapeamento["por_orgao"].items() if ids}
     estado["parametros"] = parametros
     estado["declarativos"] = mapeamento["declarativos"]
     estado["recusados"] = mapeamento["recusados"]
