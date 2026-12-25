@@ -114,6 +114,30 @@ operacional recomendada.
   (8/8 jobs done, campo presente) e o campo aparece na próxima geração.
 - **Espelho JS** (`src/eva/eva.mjs`): cunhagem pura idêntica ao Python.
 
+## SERE — Sistema de Engenharia Reversa de Eva (`SERE/`)
+
+Desde 2026-12-25 a Eva tem um harness de engenharia reversa: o SERE revisa
+os repositórios-fonte do ecossistema (Zettascale, GenesisFlow, Argon_Core,
+LiveBook-rRNA, Antrophexus-AI, Nexus_Orchestra), destila Skills, RAG, LLMs,
+algoritmos e parâmetros em um catálogo de 58 artefatos e os absorve — um
+ciclo manual por comando — nos órgãos existentes, selando cada absorção na
+Maternidade (convite de nascimento dia+slot derivado do hash; derivação
+pura não reserva nome). Decisões finas: 41 absorvidos, 12 declarativos
+(camada declarativa de LLMs, nada chamado), 5 recusados com motivo (todos
+limite 3: sem economia) — **FullNode = SIM** (nenhuma recusa fora do
+conjunto governado). Doutrina do Harness Obscura, mapa de fusão por órgão
+e medições: `SERE/SERE_FUSAO.md`.
+
+```bash
+cd agents/Agente_Eva/SERE
+
+python3 sere_engine.py verificar     # auditoria seca (nada persiste)
+python3 sere_engine.py sincronizar   # 1 ciclo completo (Fulltime, manual)
+python3 sere_engine.py status        # estado sincronizado (JSON)
+python3 sere_engine.py certidao --id SERE-LB-001  # convite de nascimento
+python3 test_sere_engine.py          # 19 testes (contagem real, 2026-12-25)
+```
+
 ## O que a Eva NÃO é
 
 - Não é LLM nem agente autônomo: planejamento é por regras, memória é
@@ -122,6 +146,9 @@ operacional recomendada.
 - Não cunha "tokens" econômicos: nenhum valor, custódia ou transferência.
 - Nomes não carregam significado: são morfemas pronunciáveis únicos e
   auditáveis, não palavras de dicionário.
+- Não é autônoma: nem o SERE roda sozinho — cada ciclo de engenharia
+  reversa é um comando manual, e a camada declarativa de LLMs nunca é
+  chamada.
 
 ## Arquivos
 
@@ -130,7 +157,14 @@ operacional recomendada.
 - `MATERNIDADE_DE_TOKENS.md` — especificação, com marcações
   especificação × implementado × medido;
 - `AGENTE_EVA_FUSAO.md` — desenho dos órgãos, idem;
-- `GOVERNANCA_BEN57.md` — controle, limites e próximos passos.
+- `GOVERNANCA_BEN57.md` — controle, limites e próximos passos;
+- `SERE/SERE_FUSAO.md` — SERE: engenharia reversa, catálogo de 58
+  artefatos e regime FullNode/Fulltime;
+- `SERE/sere_catalogo.json` — catálogo de absorção (procedência
+  hash-first: fonte + origem_path por artefato);
+- `SERE/sere_engine.py` — motor do SERE (6 estágios + Sistema Imune,
+  stdlib Python 3);
+- `SERE/test_sere_engine.py` — suíte standalone do SERE (19 testes).
 
 Runtime (berçário, hipocampo, relatórios) vive em `.runtime/` — ignorado
 pelo git e reencarnável a partir da fórmula.

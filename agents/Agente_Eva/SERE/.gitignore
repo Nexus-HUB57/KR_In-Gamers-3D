@@ -1,0 +1,4 @@
+# Runtime do SERE (estado e relatórios são reencarnáveis da fórmula + catálogo)
+.runtime/
+__pycache__/
+*.pyc
