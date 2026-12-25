@@ -124,3 +124,14 @@ marcador). Implementada de verdade sob governança do Ben57 AI
   throughput medido acima do ritmo exigido — registrar 1B de linhas/dia
   custaria ≈218 GB/dia e não é rotina operacional. "Token" = nome/
   identificador; nenhuma relação com BAIT/KRC/cripto.
+
+- **Correção + primeiro uso real (2026-12-25, PR sem merge)**: a #53 foi
+  mergeada depois da #54 e sobrescreveu `agente_eva.py`/`test_agente_eva.py`
+  governados com a versão original — com docstring não fechada
+  (`SyntaxError`, gates vermelhos na main e nas PRs de loop #55–#60) e
+  sem `nomear`. A PR do primeiro uso restaura os arquivos governados da
+  #54 byte a byte e executa os próximos passos 1–2 da governança:
+  `scripts/eva-primeiro-uso.mjs` alocou 16 nomes oficiais (4 assets +
+  12 jobs, únicos, idempotentes) em berçário fora do git, exportados em
+  `panel/eva-registro.json`; o Studio feed passou a executar job
+  `eva.name` por asset (12/12) e a aba ForgeNet exibe os nomes oficiais.

@@ -19,3 +19,6 @@ __pycache__/
 
 # Deploy local do painel
 .zcode-site/
+
+# Berçário EVA (single-writer, fora do git; backup = panel/eva-registro.json)
+.eva-bercario.db*
