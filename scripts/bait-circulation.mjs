@@ -30,6 +30,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { API_ROOT, DAILY_RATE_BAIT, ROSTER, loadLedger } from './bait-treasury.mjs';
+import { killSwitchOn, loadJsonStrict } from './bait-guard.mjs';
 
 export const SATS_PER_BAIT = 100_000_000;
 export const DAILY_SPEND_CAP_BAIT = 3; // 30% do salário de 10 BAIT/dia
@@ -148,13 +149,18 @@ export function emptyState() {
   return { version: 1, purchases: [], blocked_last: null, updated_at: null };
 }
 
-export function loadState() {
-  try {
-    const raw = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
-    if (raw && Array.isArray(raw.purchases)) return raw;
-  } catch { /* estado novo */ }
-  return emptyState();
+// Ausente → estado novo. Presente mas corrompido → backup + erro visível:
+// nunca vira estado vazio silencioso (perderia o registro de compras e a
+// idempotência de 1 compra/agente/dia) — auditoria 2026-12-25.
+export function loadState(filePath = STATE_PATH) {
+  const raw = loadJsonStrict(filePath, {
+    label: 'bait-circulation',
+    validate: (v) => Boolean(v && Array.isArray(v.purchases)),
+  });
+  return raw || emptyState();
 }
+
+export { killSwitchOn };
 
 export function saveState(state) {
   state.updated_at = new Date().toISOString();
@@ -184,14 +190,26 @@ export async function tickCirculation(opts = {}) {
   const dry = !!opts.dryRun;
   const fetchImpl = opts.fetchImpl || fetch;
   const day = opts.day || new Date().toISOString().slice(0, 10);
-  const state = opts.state || loadState();
-  const ledger = opts.ledger || loadLedger();
   const summary = {
     tick: 'bait-circulation', loop: 'perpetuo', day,
     daily_rate_bait: DAILY_RATE_BAIT, spend_cap_bait: DAILY_SPEND_CAP_BAIT,
     reserve_bait: RESERVE_BAIT, planned: [], purchased: [], blocked: null,
-    settled_total_sats: state.purchases.reduce((s, p) => s + (p.amount_sats || 0), 0),
+    kill_switch: false, settled_total_sats: 0,
   };
+
+  // Kill-switch defensivo (padrão DESLIGADO = comportamento atual):
+  // acionado, para antes de ler estado, fetch/compra e escrita.
+  if (opts.killSwitch ?? killSwitchOn(opts.env)) {
+    summary.kill_switch = true;
+    summary.blocked = 'kill_switch';
+    console.log(JSON.stringify(summary, null, 2));
+    return summary;
+  }
+
+  // Estado corrompido aborta aqui (backup + erro), antes de qualquer POST.
+  const state = opts.state || loadState();
+  const ledger = opts.ledger || loadLedger();
+  summary.settled_total_sats = state.purchases.reduce((s, p) => s + (p.amount_sats || 0), 0);
 
   const stats = await api(fetchImpl, 'GET', `${API_ROOT}/marketplace`);
   if (!stats.ok) {
@@ -250,6 +268,7 @@ export async function tickCirculation(opts = {}) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   tickCirculation({ dryRun: process.argv.includes('--dry-run') }).catch((e) => {
     console.error(JSON.stringify({ tick: 'bait-circulation', fatal: String(e?.stack || e) }));
-    process.exit(0); // o loop perpétuo nunca morre
+    // Fatal é falha visível (exit 1) — ver bait-treasury.mjs.
+    process.exit(1);
   });
 }
