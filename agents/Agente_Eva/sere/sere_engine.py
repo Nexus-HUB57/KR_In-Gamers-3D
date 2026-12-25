@@ -85,7 +85,7 @@ def hash_canonico(obj) -> str:
 
 
 def _negado(texto: str, pos: int) -> bool:
-    """Match imediatamente negado ("sem daemon", "não reserva") não é violação."""
+    """Match imediatamente negado (\"sem daemon\", \"não reserva\") não é violação."""
     janela = texto[max(0, pos - 15):pos].lower()
     return ("sem " in janela) or ("não " in janela) or ("nao " in janela)
 
