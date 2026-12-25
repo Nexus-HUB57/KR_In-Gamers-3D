@@ -94,3 +94,38 @@ módulo passar a falar com a rede.
   Rust — gate com 0 testes não é PASS.
 - `cargo build` e `cargo test` do núcleo sem regressão.
 - Merge é de Lucas; nada disto está ao vivo com a flag ligada.
+
+## Reconciliação Fase 0 × treasury/circulação (2026-12-25, auditoria)
+
+Este documento e o `bait-treasury` pareciam se contradizer; o estado real,
+sem afirmar autorização que não existe:
+
+- **Fase 0** (`src/bait/credits.mjs`): créditos internos sem valor, flag
+  `FORGE_BAIT_CREDITS` desligada. Continua assim. A Fase 0 **não**
+  autorizou payroll mainnet nem circulação na AI Store.
+- **Treasury/circulação** (`scripts/bait-treasury.mjs`,
+  `scripts/bait-circulation.mjs`, workflow `bait-treasury` 48×/dia):
+  camada separada, posterior, que roda por decisão vigente de Lucas de
+  deixar o sistema autônomo rodando (2026-12-23). Esta reconciliação não
+  relitiga essa decisão; registra o risco e o freio.
+- **Risco conhecido**: identidade pública e derivável
+  (`pubkey = sha256(agent_id)`, roster no repo público) e claim/compra
+  por POST sem assinatura — qualquer um pode agir como qualquer agente
+  perante o faucet/loja. A compra automática só dispara se a própria
+  loja declarar `settlement_proof` (flag da contraparte, sem aprovação
+  humana por compra), teto 3 BAIT/agente/dia na circulação.
+- **Kill-switch defensivo** (2026-12-25): `BAIT_KILL_SWITCH=1` — no
+  GitHub Actions, variável do repo `vars.BAIT_KILL_SWITCH` repassada
+  pelo workflow — para treasury e circulação **antes** de rede,
+  claim/compra e escrita de estado, com log nomeado e exit 0 (parada
+  intencional). Ausente/`0` mantém o comportamento atual; nada foi
+  desligado por esta correção.
+- **Estado corrompido não vira vazio**: ledger/circulação ilegíveis
+  geram backup `.corrupt-<timestamp>`, erro visível e abortam o tick
+  antes de qualquer POST. Fatal sai com exit 1 (run vermelho no
+  Actions); antes saía 0 e a falha era invisível.
+- **Idempotência provada em teste** (servidor falso, zero rede real):
+  2 ticks de payroll no mesmo dia = 1 claim/agente (cooldown +
+  reconciliação); 2 ticks de circulação = 1 compra/agente/dia
+  (chave de idempotência + registro). O POST de claim em si não leva
+  chave de idempotência — o servidor não a documenta; não foi inventada.
