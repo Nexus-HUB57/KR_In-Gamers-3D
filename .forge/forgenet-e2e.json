@@ -113,7 +113,7 @@
     ],
     "valid": true,
     "converged": true,
-    "tipHash": "00005b193a55c9f43fe69b86b78ed990b355bf384dc231821dab5560db3d05f3"
+    "tipHash": "00002d1e36709ac7edb84f182732312ca2d56b6f148ffb057c7f469bdf30717e"
   },
   "schedule": {
     "tasks": 77,
@@ -121,55 +121,55 @@
     "plan": [
       {
         "node": "baseline-01",
-        "tasks": 1
+        "tasks": 0
       },
       {
         "node": "baseline-02",
-        "tasks": 1
+        "tasks": 0
       },
       {
         "node": "baseline-03",
-        "tasks": 1
+        "tasks": 0
       },
       {
         "node": "baseline-04",
-        "tasks": 1
+        "tasks": 0
       },
       {
         "node": "baseline-05",
-        "tasks": 1
+        "tasks": 0
       },
       {
         "node": "baseline-06",
-        "tasks": 1
+        "tasks": 0
       },
       {
         "node": "baseline-07",
-        "tasks": 1
+        "tasks": 0
       },
       {
         "node": "baseline-08",
-        "tasks": 1
+        "tasks": 0
       },
       {
         "node": "gpu-forja-01",
-        "tasks": 13
+        "tasks": 14
       },
       {
         "node": "gpu-forja-02",
-        "tasks": 13
+        "tasks": 14
       },
       {
         "node": "gpu-forja-03",
-        "tasks": 13
+        "tasks": 14
       },
       {
         "node": "gpu-forja-04",
-        "tasks": 13
+        "tasks": 14
       },
       {
         "node": "gpu-lora-treino",
-        "tasks": 13
+        "tasks": 14
       },
       {
         "node": "fullnode-01",
@@ -181,15 +181,15 @@
       },
       {
         "node": "fullnode-03",
-        "tasks": 0
+        "tasks": 2
       },
       {
         "node": "relay-onion-01",
-        "tasks": 0
+        "tasks": 1
       }
     ],
-    "heavyTasks": 13,
-    "lightTasks": 1,
+    "heavyTasks": 14,
+    "lightTasks": 0,
     "ok": true
   },
   "shards": {
@@ -271,5 +271,5 @@
     "ai2ai": true
   },
   "ok": true,
-  "at": "2026-12-24T09:20:19.899Z"
+  "at": "2026-12-25T07:04:03.688Z"
 }
