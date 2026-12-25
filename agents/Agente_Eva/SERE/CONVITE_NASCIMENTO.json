@@ -1,0 +1,158 @@
+{
+ "batismos": {
+  "cerebelo": {
+   "artefatos": [
+    "SERE-G3D-002",
+    "SERE-G3D-004",
+    "SERE-GF-007",
+    "SERE-LB-011"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 99375888
+   },
+   "hash": "f588b010e3f313cb8dd4c4535dfe00695276c9eb2bf23ebdb7b176049b0a58e9",
+   "rotulo": "orgao-fusao/cerebelo"
+  },
+  "cortex": {
+   "artefatos": [
+    "SERE-G3D-001",
+    "SERE-G3D-003",
+    "SERE-G3D-007",
+    "SERE-LB-001",
+    "SERE-LB-007",
+    "SERE-NO-003",
+    "SERE-NO-014"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 723523521
+   },
+   "hash": "ded5578106b8008aea7e89c8ed5b85469e32d339f4b974252bdbae580b52e0e2",
+   "rotulo": "orgao-fusao/cortex"
+  },
+  "fagocito": {
+   "artefatos": [
+    "SERE-GF-006",
+    "SERE-LB-004",
+    "SERE-NO-005",
+    "SERE-NO-011",
+    "SERE-ZE-006"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 203433367
+   },
+   "hash": "83ee5017e3de99bc84e97aa1e6208e58e2b73fc722c3e609916984d7e8a726cd",
+   "rotulo": "orgao-fusao/fagocito"
+  },
+  "ferramentas": {
+   "artefatos": [
+    "SERE-AG-007",
+    "SERE-NO-016",
+    "SERE-PZ-002"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 197686204
+   },
+   "hash": "83969e3ce872634d60d963cc078037b3185aa6d2a61a1901e9b86a76e2983e3a",
+   "rotulo": "orgao-fusao/ferramentas"
+  },
+  "hipocampo": {
+   "artefatos": [
+    "SERE-G3D-006",
+    "SERE-LB-005",
+    "SERE-LB-009",
+    "SERE-NO-001",
+    "SERE-ZE-003"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 435668926
+   },
+   "hash": "19f7c7be6bcd3745426961c6865948070920e2ef7ba64b587dde079b6b11fc59",
+   "rotulo": "orgao-fusao/hipocampo"
+  },
+  "imune": {
+   "artefatos": [
+    "SERE-AG-001",
+    "SERE-AG-004",
+    "SERE-G3D-005",
+    "SERE-LB-003",
+    "SERE-NO-010",
+    "SERE-NO-012",
+    "SERE-ZE-005"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 963746531
+   },
+   "hash": "ed26daa34670333956bfff2646840cccc9411a96042d0652ca3776bb75fcf037",
+   "rotulo": "orgao-fusao/imune"
+  },
+  "maternidade": {
+   "artefatos": [
+    "SERE-AN-005",
+    "SERE-G3D-009",
+    "SERE-MB-001",
+    "SERE-NO-009",
+    "SERE-ZE-002"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 796786915
+   },
+   "hash": "6b6516234f93587c6c52240b7ebb392813e81ed918f802f8e2bf1c571e793365",
+   "rotulo": "orgao-fusao/maternidade"
+  },
+  "rrna": {
+   "artefatos": [
+    "SERE-AN-002",
+    "SERE-AN-003",
+    "SERE-GF-002",
+    "SERE-GF-004",
+    "SERE-LB-008",
+    "SERE-NO-004"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 994498413
+   },
+   "hash": "eefc172d090cc9420b9ca8f4e15724e5dd396d94488a02bd1807d3c4ed24b358",
+   "rotulo": "orgao-fusao/rrna"
+  },
+  "tronco": {
+   "artefatos": [
+    "SERE-AG-002",
+    "SERE-AG-005",
+    "SERE-AN-001",
+    "SERE-AN-007",
+    "SERE-G3D-008",
+    "SERE-GF-001",
+    "SERE-GF-003",
+    "SERE-GF-009",
+    "SERE-LB-002",
+    "SERE-LB-010",
+    "SERE-MB-003",
+    "SERE-NO-002",
+    "SERE-NO-006",
+    "SERE-NO-007",
+    "SERE-NO-008",
+    "SERE-PZ-001",
+    "SERE-ZE-001",
+    "SERE-ZE-007"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 705569188
+   },
+   "hash": "65f536e4f54e66ae6bb726c5b9381103ba8f0ebd056302d159a723895444da97",
+   "rotulo": "orgao-fusao/tronco"
+  }
+ },
+ "data_recon": "2026-12-25",
+ "hashes_catalogo": "986f48f5eba936118d3b9e9b75b946407920cd3174e216a6ff6a782f1588f58a",
+ "nota": "derivação pura — NÃO reserva nome; batismo oficial é só via agente_eva.py nomear (single-writer, decisão de Lucas/Ben57)",
+ "sistema": "convite de nascimento dos 9 órgãos-fusão (SERE)"
+}
