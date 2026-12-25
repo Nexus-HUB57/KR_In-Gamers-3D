@@ -30,6 +30,11 @@
   .badge { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 11px; border: 1px solid var(--line); }
   .foot { color: var(--dim); font-size: 11.5px; margin-top: 18px; }
   @media (max-width: 640px) { th, td { white-space: normal; } }
+  .fn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin-top: 12px; }
+  .fn-card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-wrap: anywhere; }
+  .fn-card h3 { font-size: 12px; color: var(--dim); font-weight: 600; margin-bottom: 6px; }
+  .fn-big { font-size: clamp(1.1rem, 5vw, 1.5rem); color: var(--fg); }
+  @media (max-width: 640px) { table { min-width: 0; } nav button { flex: 1 1 40%; } }
 </style>
 </head>
 <body>
@@ -41,6 +46,7 @@
   <button role="tab" aria-selected="false" data-tab="blueprint">/blueprint</button>
   <button role="tab" aria-selected="false" data-tab="handwritten">/handwritten</button>
   <button role="tab" aria-selected="false" data-tab="auditoria">auditoria</button>
+  <button role="tab" aria-selected="false" data-tab="forgenet">ForgeNet</button>
 </nav>
 
 <!-- STATUS -->
@@ -78,15 +84,26 @@
   <p class="foot">Fonte: <code>reports/audit_report.json</code> (gerado por <code>npm run audit</code>).</p>
 </section>
 
+<!-- FORGENET -->
+<section class="card" id="tab-forgenet">
+  <p class="dim">ForgeNet — jobs do Studio executados por workers com recibo assinado e verificação por re-execução. Coordenador central hoje; nó externo entra via <code>scripts/forgenet-node.mjs worker</code>.</p>
+  <div class="fn-grid" id="fnGrid"><div class="fn-card"><h3>estado</h3><div class="fn-big dim">carregando…</div></div></div>
+  <div class="tblwrap"><table id="fnTable"><thead><tr><th>asset</th><th>job</th><th>nó</th><th>exec</th><th>resultado</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot">Fonte: <code>panel/forgenet-studio-feed.json</code> (gerado por <code>node scripts/forgenet-studio-feed.mjs</code>). Bench: <code>node scripts/forgenet-bench.mjs</code>.</p>
+</section>
+
 <p class="foot">Forge3D Studio · regra nativa genuína: <code>fetch</code> proibido no caminho crítico do grafo — esta página só lê artefatos versionados gerados pelo harness.</p>
 
 <script>
 // troca de abas
 const tabs = document.querySelectorAll('nav [data-tab]');
-tabs.forEach((b) => b.addEventListener('click', () => {
-  tabs.forEach((x) => x.setAttribute('aria-selected', x === b));
-  document.querySelectorAll('section.card').forEach((s) => s.classList.toggle('active', s.id === 'tab-' + b.dataset.tab));
-}));
+function showTab(name) {
+  tabs.forEach((x) => x.setAttribute('aria-selected', x.dataset.tab === name));
+  document.querySelectorAll('section.card').forEach((s) => s.classList.toggle('active', s.id === 'tab-' + name));
+}
+tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+const initialTab = new URLSearchParams(location.search).get('tab');
+if (initialTab && document.getElementById('tab-' + initialTab)) showTab(initialTab);
 
 async function readJson(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
 async function readText(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }
@@ -116,6 +133,21 @@ readJson('../reports/audit_report.json').then((rep) => {
 // /handwritten
 readText('../hardwriten/conventions.md').then((t) => { document.getElementById('hwOut').textContent = t; })
   .catch(() => { document.getElementById('hwOut').textContent = 'abra esta página via http (ex.: python3 -m http.server -d panel) para ler as convenções.'; });
+
+// ForgeNet — feed de jobs do Studio
+readJson('forgenet-studio-feed.json').then((feed) => {
+  const nodes = feed.stats?.nodes ?? [];
+  const done = feed.stats?.jobs?.done ?? 0;
+  document.getElementById('fnGrid').innerHTML =
+    `<div class="fn-card"><h3>jobs concluídos</h3><div class="fn-big ok">${done}</div></div>` +
+    `<div class="fn-card"><h3>nós registrados</h3><div class="fn-big">${nodes.length}</div></div>` +
+    nodes.map((n) => `<div class="fn-card"><h3>${n.nodeId}</h3><div>${n.jobsDone} jobs · ${n.jobsRejected} rejeitados</div><div class="dim">capacidade medida: ${n.capacity.hashPerSec.toLocaleString('pt-BR')} hash/s</div></div>`).join('');
+  document.querySelector('#fnTable tbody').innerHTML = (feed.results ?? []).map((r) => {
+    const res = r.result?.triangles != null ? r.result.triangles.toLocaleString('pt-BR') + ' tris'
+      : r.result?.withinBudget != null ? (r.result.withinBudget ? 'dentro do orçamento' : 'FORA do orçamento') : '—';
+    return `<tr><td>${r.file}</td><td>${r.type}</td><td>${r.nodeId}</td><td>${r.execMs} ms</td><td class="${r.status === 'done' ? 'ok' : 'warn'}">${r.status} · ${res}</td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="dim">sem resultados — rode o feed</td></tr>';
+}).catch(() => { document.getElementById('fnGrid').innerHTML = '<div class="fn-card"><h3>estado</h3><div class="warn">feed ausente — rode node scripts/forgenet-studio-feed.mjs</div></div>'; });
 
 // /blueprint — monta o contrato declarativo (determinismo é garantido pelo executor nativo)
 document.getElementById('bpGo').addEventListener('click', () => {
