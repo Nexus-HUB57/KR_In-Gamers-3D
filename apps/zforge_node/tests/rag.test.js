@@ -184,3 +184,165 @@ test('retrieveContext: modo híbrido reporta rrf/dense/lexical', async () => {
 });
 
 test.after(() => { try { rmSync(TMP, { recursive: true, force: true }); } catch {} });
+
+// ---------------------------------------------------------------------------
+// W1 — rerank cross-encoder (Provider HTTP / TEI, plug point RerankProvider)
+// ---------------------------------------------------------------------------
+
+import { NoopReranker, HttpReranker, validateAndSortRerank, RERANK_MODEL, RERANK_RETRIEVE_K } from '../src/rag/rerank.js';
+import { quantize, dequantize, cosineInt8, QuantizedStore, QUANT_SCHEMA_VERSION } from '../src/rag/quant.js';
+import { SearchMode, HnswIndex, HNSW_MIN_VECTORS, HNSW_M, HNSW_EF_CONSTRUCT } from '../src/rag/ann.js';
+import { retrieveContextRerank } from '../src/rag/pipeline.js';
+
+/** Reranker scriptado: prefere candidatos que contêm a agulha (score 1). */
+class NeedleReranker {
+  constructor(needle) { this.needle = needle; }
+  get model() { return 'needle-test'; }
+  async rerank(_query, texts) {
+    return texts.map((t, i) => ({ index: i, score: t.includes(this.needle) ? 1 : 0 }));
+  }
+}
+
+test('rerank: contrato de permutação completa + ordem estável', () => {
+  assert.throws(() => validateAndSortRerank([{ index: 0, score: 1 }, { index: 1, score: 0.5 }], 3), /2 scores para 3/);
+  assert.throws(() => validateAndSortRerank([{ index: 0, score: 1 }, { index: 0, score: 0.5 }], 2), /duplicado/);
+  assert.throws(() => validateAndSortRerank([{ index: 5, score: 1 }], 1), /inválido/);
+  const ok = validateAndSortRerank([{ index: 1, score: 0.9 }, { index: 0, score: 0.9 }], 2);
+  assert.deepEqual(ok.map((r) => r.index), [0, 1], 'empate de score: índice ascendente');
+});
+
+test('NoopReranker: preserva a ordem de entrada (pipeline auditável)', async () => {
+  const r = await new NoopReranker().rerank('q', ['a', 'b', 'c']);
+  assert.deepEqual(r.map((x) => x.index), [0, 1, 2]);
+  assert.ok(r[0].score > r[1].score && r[1].score > r[2].score);
+});
+
+test('HttpReranker: só http://, endpoint /rerank normalizado, modelo padrão', () => {
+  assert.throws(() => new HttpReranker({ url: 'https://tei.local' }), /http:\/\//, 'https deve falhar explícito');
+  assert.equal(new HttpReranker({ url: 'http://127.0.0.1:8080/' }).endpoint, 'http://127.0.0.1:8080/rerank');
+  assert.equal(new HttpReranker({ url: 'http://127.0.0.1:8080/rerank' }).endpoint, 'http://127.0.0.1:8080/rerank');
+  assert.equal(RERANK_MODEL, 'bge-reranker-v2-m3');
+  assert.equal(RERANK_RETRIEVE_K, 50);
+});
+
+test('store.searchRerank: cross-encoder reordena os candidatos (score principal = rerank)', async () => {
+  const s = new VectorStore();
+  s.addDocs([
+    { id: 'orm', text: 'convenção ORM: R=AO, G=roughness, B=metallic no glTF', meta: { source: 'orm.md' } },
+    { id: 'notas', text: 'notas de reconciliação da reunião sobre o glTF', meta: { source: 'notas.md' } },
+  ]);
+  const broad = s.searchHybrid('convenção ORM roughness gltf', 5);
+  assert.equal(broad[0].id, 'orm', 'sanity: híbrido vence o doc técnico');
+  const hits = await s.searchRerank('convenção ORM roughness gltf', 2, new NeedleReranker('reconciliação'));
+  assert.equal(hits[0].id, 'notas', `cross-encoder promove notas: ${hits.map((h) => h.id)}`);
+  assert.equal(hits[0].rerank, 1);
+  assert.equal(hits[0].score, 1);
+  assert.ok(hits[0].dense > 0 && hits[0].lexical > 0, 'dense/lexical preservados p/ auditoria');
+  // sem reranker: erro explícito (nada de rerank silencioso)
+  await assert.rejects(() => s.searchRerank('q', 2), /reranker obrigatório/);
+  // store vazio: []
+  assert.deepEqual(await new VectorStore().searchRerank('q', 2, new NeedleReranker('x')), []);
+});
+
+test('retrieveContextRerank: modo rerank empacota contexto com score do cross-encoder', async () => {
+  const store = new VectorStore(join(TMP, 'ctx3.json'));
+  ensureKnowledgeIndexed(store, KNOW);
+  const { context, sources, mode } = await retrieveContextRerank(
+    'polos e T-junctions em retopologia',
+    { store, k: 3, reranker: new NoopReranker() },
+  );
+  assert.equal(mode, 'rerank');
+  assert.ok(context.includes('modo rerank'));
+  assert.equal(sources.length, 3);
+  assert.ok(sources.every((x) => typeof x.rerank === 'number'));
+});
+
+// ---------------------------------------------------------------------------
+// W2 — quantização int8 (semântica sqlite-vec)
+// ---------------------------------------------------------------------------
+
+test('quant.js (W2): int8 simétrico — round-trip, paridade de ranking e store', () => {
+  const v = [0.5, -0.25, 0.125, -1.0, 0.0, 0.75];
+  const qv = quantize(v);
+  assert.equal(qv.q.length, v.length);
+  const rec = dequantize(qv);
+  v.forEach((a, i) => assert.ok(Math.abs(a - rec[i]) <= qv.scale / 2 + 1e-6, `${a} vs ${rec[i]}`));
+  // paridade de ranking: cosseno int8 preserva a ordem do f32
+  const qa = quantize([0.9, 0.1, 0.0, 0.0]);
+  const qb = quantize([0.8, 0.2, 0.1, 0.0]);
+  const qc = quantize([-0.5, 0.0, 0.5, 0.9]);
+  assert.ok(cosineInt8(qa, qb) > cosineInt8(qa, qc));
+  assert.ok(cosineInt8(qa, qb) > 0);
+  assert.ok(cosineInt8(qa, qc) < 0.5);
+  // determinístico: mesma entrada -> mesmos bytes
+  assert.deepEqual([...quantize(v).q], [...qv.q]);
+});
+
+test('QuantizedStore (W2): top-1 paridade com o f32 + híbrido int8 + round-trip', () => {
+  const src = new VectorStore(join(TMP, 'q-src.json'));
+  ensureKnowledgeIndexed(src, KNOW);
+  const qs = QuantizedStore.fromVectorStore(src, join(TMP, 'q-store.json'));
+  assert.equal(QUANT_SCHEMA_VERSION, 1);
+  assert.equal(qs.size, src.size);
+  const q1 = 'como funciona metallic e roughness no gltf convenção ORM';
+  assert.equal(src.search(q1, 1)[0].id, qs.search(q1, 1)[0].id, 'paridade do top-1 denso');
+  const hyb = qs.searchHybrid(q1, 2);
+  assert.ok(hyb.length > 0);
+  assert.ok(hyb[0].meta.source.includes('pbr'), `top-1 híbrido int8: ${hyb[0].meta.source}`);
+  assert.ok(hyb[0].dense > 0);
+  // round-trip de bytes: save/load/save -> mesmo ranking
+  qs.save();
+  const qs2 = new QuantizedStore(qs.path).load();
+  assert.equal(qs2.size, qs.size);
+  assert.deepEqual(
+    qs2.searchHybrid('ruído fbm tileável', 3).map((h) => h.id),
+    qs.searchHybrid('ruído fbm tileável', 3).map((h) => h.id),
+  );
+});
+
+// ---------------------------------------------------------------------------
+// Fase 3 — gate de escala (HNSW só >~50k) + HNSW determinístico
+// ---------------------------------------------------------------------------
+
+test('ann.js (Fase 3): gate de escala — HNSW só acima de ~50k vetores', () => {
+  assert.equal(SearchMode.forScale(0), 'bruteforce');
+  assert.equal(SearchMode.forScale(999), 'bruteforce');
+  assert.equal(SearchMode.forScale(HNSW_MIN_VECTORS - 1), 'bruteforce');
+  assert.equal(SearchMode.forScale(HNSW_MIN_VECTORS), 'hnsw');
+  assert.equal(SearchMode.forScale(150_000), 'hnsw');
+  assert.equal(HNSW_MIN_VECTORS, 50_000);
+  assert.equal(HNSW_M, 16);
+  assert.equal(HNSW_EF_CONSTRUCT, 100);
+});
+
+test('ann.js: HNSW determinístico e recupera vizinho exato', () => {
+  const n = 256, dim = 8;
+  const ids = [], vecs = [];
+  for (let i = 0; i < n; i++) {
+    ids.push(`v${i}`);
+    vecs.push(Array.from({ length: dim }, (_, j) => {
+      let s = (BigInt(i) << 32n) ^ BigInt(j);
+      s = (s * 0x9e3779b97f4a7c15n) & 0xffffffffffffffffn;
+      s ^= s >> 29n;
+      const x = Number((s >> 11n) & ((1n << 20n) - 1n)) / (1 << 20);
+      return (x - 0.5) * 2;
+    }));
+  }
+  const a = new HnswIndex(ids, vecs);
+  const b = new HnswIndex(ids, vecs);
+  assert.equal(a.size, n);
+  assert.equal(a.adjacencySnapshot(), b.adjacencySnapshot(), 'mesma entrada -> mesmo grafo byte-a-byte');
+  const hits = a.search(vecs[100], 5);
+  assert.equal(hits[0][0], 100, `self-retrieval: ${JSON.stringify(hits[0])}`);
+  assert.ok(hits[0][1] < 1e-6, `distância do próprio nó ~0 (${hits[0][1]})`);
+  assert.ok(hits.every((h, i) => i === 0 || hits[i - 1][1] <= h[1]), 'distâncias ascendentes');
+});
+
+test('store.searchHybridScaled: abaixo de 50k devolve exatamente o híbrido exato', () => {
+  const s = new VectorStore(join(TMP, 'scaled.json'));
+  ensureKnowledgeIndexed(s, KNOW);
+  assert.equal(SearchMode.forScale(s.size), 'bruteforce');
+  const a = s.searchHybrid('roughness musgo molhado', 5);
+  const b = s.searchHybridScaled('roughness musgo molhado', 5);
+  assert.deepEqual(a, b, 'gate abaixo de 50k: scaled == exato (recall 100%)');
+});

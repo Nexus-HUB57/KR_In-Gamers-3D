@@ -12,6 +12,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { TextEmbedder, cosine } from './embed.js';
 import { Bm25Index } from './bm25.js';
+import { validateAndSortRerank, RERANK_RETRIEVE_K } from './rerank.js';
+import { SearchMode, HnswIndex } from './ann.js';
 
 /** Constante k da Reciprocal Rank Fusion — padrão validado da literatura. */
 export const RRF_K = 60;
@@ -72,8 +74,14 @@ export class VectorStore {
    */
   searchHybrid(query, k = 4, { rrfK = RRF_K } = {}) {
     if (this.size === 0) return [];
-    const dense = this._denseRank(query);
-    const lexical = this.bm25.rank(query);
+    return this._fuseRRF(this._denseRank(query), this.bm25.rank(query), rrfK, k);
+  }
+
+  /** Fusão RRF compartilhada pelos modos exato (Fase B) e escalado (Fase 3):
+   * score(d) = Σ 1/(rrfK + rank_i(d)); evidência zero em AMBOS os sinais
+   * não entra na fusão; desempate por id. `dense` = [{pos, score}] completo;
+   * `lexical` = [{id, score}] completo (id = posição no corpus). */
+  _fuseRRF(dense, lexical, rrfK, k) {
     const entries = this.docs.map((d, pos) => ({
       pos, id: d.id, denseRank: null, lexRank: null, denseScore: 0, lexScore: 0,
       meta: d.meta, text: d.text,
@@ -93,6 +101,50 @@ export class VectorStore {
       }))
       .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       .slice(0, Math.max(1, k | 0));
+  }
+
+  /**
+   * W1 (prescrição: "rerank é o ganho mais barato") — recupera AMPLO
+   * (hybrid top-retrieveK, default 50) e rerankeia para top-k com um
+   * cross-encoder REAL via Provider HTTP (bge-reranker-v2-m3 no endpoint
+   * /rerank do TEI). Plug point: objeto com `rerank(query, texts)` e
+   * `model` (HttpReranker p/ cross-encoder real, NoopReranker p/ ordem de
+   * entrada). O score principal passa a ser o do cross-encoder; dense/
+   * lexical são preservados para auditoria. Determinístico: permutação
+   * completa validada, desc por score, desempate por índice ascendente.
+   */
+  async searchRerank(query, k = 10, reranker, { retrieveK = RERANK_RETRIEVE_K } = {}) {
+    if (this.size === 0) return [];
+    if (!reranker || typeof reranker.rerank !== 'function') {
+      throw new Error('searchRerank: reranker obrigatório (HttpReranker p/ cross-encoder real, NoopReranker p/ ordem de entrada)');
+    }
+    const broad = this.searchHybrid(query, Math.max(retrieveK | 0, k | 0));
+    if (!broad.length) return [];
+    const order = validateAndSortRerank(await reranker.rerank(query, broad.map((h) => h.text)), broad.length);
+    return order
+      .slice(0, Math.max(1, k | 0))
+      .map((r) => ({ ...broad[r.index], score: +r.score.toFixed(4), rerank: +r.score.toFixed(4) }))
+      .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }
+
+  /**
+   * Fase 3 — híbrido com GATE DE ESCALA (prescrição: ANN/HNSW só acima de
+   * ~50 mil vetores): abaixo do limite delega para searchHybrid (varredura
+   * exata, recall 100%); acima, o canal denso vem do grafo HNSW
+   * determinístico (m=16, ef_construct=100, ef_search=64) e o lexical segue
+   * BM25 exato — fundição RRF idêntica ao modo exato.
+   */
+  searchHybridScaled(query, k = 4, { rrfK = RRF_K } = {}) {
+    if (this.size === 0) return [];
+    if (SearchMode.forScale(this.size) === SearchMode.BruteForce) {
+      return this.searchHybrid(query, k, { rrfK });
+    }
+    const retrieve = Math.max(RERANK_RETRIEVE_K, k | 0);
+    const hnsw = new HnswIndex(this.docs.map((d) => d.id), this.docs.map((d) => [...d.vec]));
+    const dense = hnsw.search([...this.embedder.embed(query)], retrieve)
+      .map(([pos, dist]) => ({ pos, score: 1 - dist }))
+      .filter((r) => r.score > 0);
+    return this._fuseRRF(dense, this.bm25.rank(query), rrfK, k);
   }
 
   save() {

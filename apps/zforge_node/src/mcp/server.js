@@ -15,7 +15,8 @@ import { optimizeGLB } from '../export/optimize.js';
 import { listPresets } from '../materials/pbr.js';
 import { bakePNGs } from '../texture/baker.js';
 import { VectorStore } from '../rag/store.js';
-import { indexDirectory, retrieveContext, ensureKnowledgeIndexed } from '../rag/pipeline.js';
+import { indexDirectory, retrieveContext, retrieveContextRerank, ensureKnowledgeIndexed } from '../rag/pipeline.js';
+import { HttpReranker } from '../rag/rerank.js';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -66,8 +67,16 @@ export const TOOLS = [
   },
   {
     name: 'zforge_rag_query',
-    description: 'Consulta RAG sobre o corpus de conhecimento (PBR, glTF, topologia, ruído, rig).',
-    inputSchema: { type: 'object', required: ['query'], properties: { query: { type: 'string' }, k: { type: 'integer', default: 4 } } },
+    description: 'Consulta RAG sobre o corpus de conhecimento (PBR, glTF, topologia, ruído, rig). Modo híbrido (dense+BM25 via RRF) por padrão; rerankUrl pluga o cross-encoder real bge-reranker-v2-m3 via API /rerank do TEI (W1 — recupera amplo top-50 e rerankeia, −67% de falhas de recall@20).',
+    inputSchema: {
+      type: 'object', required: ['query'],
+      properties: {
+        query: { type: 'string' },
+        k: { type: 'integer', default: 4 },
+        rerankUrl: { type: 'string', description: 'base do provider de rerank http:// (TEI /rerank); default: env ZFORGE_RERANK_URL' },
+        rerankModel: { type: 'string', description: 'modelo do provider (default bge-reranker-v2-m3)' },
+      },
+    },
   },
   {
     name: 'zforge_rag_index',
@@ -157,6 +166,15 @@ async function callTool(name, args, ctx) {
     }
     case 'zforge_rag_query': {
       const store = ctx.ragStore();
+      // W1 opt-in: args.rerankUrl (ou env ZFORGE_RERANK_URL) pluga o
+      // cross-encoder REAL (bge-reranker-v2-m3 via TEI /rerank); sem URL, a
+      // resposta segue no modo híbrido determinístico (dense+BM25 via RRF).
+      const rerankUrl = args.rerankUrl ?? process.env.ZFORGE_RERANK_URL;
+      if (rerankUrl) {
+        const reranker = new HttpReranker({ url: rerankUrl, model: args.rerankModel });
+        const r = await retrieveContextRerank(args.query, { store, k: args.k ?? 4, reranker });
+        return ok({ ...r, chunks: store.size });
+      }
       const { context, sources } = retrieveContext(args.query, { store, k: args.k ?? 4 });
       return ok({ context, sources, chunks: store.size });
     }

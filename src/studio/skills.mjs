@@ -103,7 +103,7 @@ export function listSkills({ dir = SKILLS_DIR } = {}) {
   });
 }
 
-// ── Implementações nativas das skills ────────────────────────────────────
+// ── Implementações nativas das skills ────────────────────────────────────────
 
 // blueprint-to-scene: blueprint declarativo → cena nativa → GLB (LOD0 na
 // cena, plano LOD completo — mesmo contrato do exportador nativo glb_export).
