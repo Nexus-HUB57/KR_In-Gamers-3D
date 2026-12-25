@@ -346,3 +346,72 @@ test('store.searchHybridScaled: abaixo de 50k devolve exatamente o híbrido exat
   const b = s.searchHybridScaled('roughness musgo molhado', 5);
   assert.deepEqual(a, b, 'gate abaixo de 50k: scaled == exato (recall 100%)');
 });
+
+// ---------------------------------------------------------------------------
+// Próxima onda — CRAG gate, MRL truncate, prefixo de tarefa assimétrico
+// ---------------------------------------------------------------------------
+import { needsRetrieval, SPEC_VOCABULARY, applyTaskPrefix, TASK_PREFIXES } from '../src/rag/pipeline.js';
+import { truncateMRL } from '../src/rag/quant.js';
+// NoopReranker já importado no bloco W1 (rerank) acima
+
+test('CRAG gate: pergunta de vocabulário da spec NÃO precisa de retrieval', () => {
+  assert.equal(needsRetrieval('roughness metallic basecolor'), false, 'todos os termos são vocabulário da spec');
+  assert.equal(needsRetrieval('assetspec shape box twist'), false, '100% vocabulário da spec');
+  // pergunta fora do vocabulário → retrieval necessário
+  assert.equal(needsRetrieval('como otimizar ACMR no vertex cache'), true);
+  // sem termos significativos → deixa o retriever decidir (true)
+  assert.equal(needsRetrieval('e a?'), true);
+  // vocabulário custom (injeção p/ outros domínios)
+  assert.equal(needsRetrieval('foo bar baz', { specTerms: ['foo', 'bar', 'baz'] }), false);
+});
+
+test('CRAG corrective: sinal fraco (nenhum rank-1) marca fallback auditável', () => {
+  const store = new VectorStore('mem:crag');
+  store.addDocs([
+    { id: 'd1', text: 'roughness metallic basecolor do preset gold' },
+    { id: 'd2', text: 'orm occlusion roughness metallic convenção glTF' },
+  ]);
+  const r = retrieveContext('roughness metallic', { store, k: 2 });
+  assert.ok(r.sources.length > 0);
+  assert.equal(typeof r.corrective, 'undefined', 'sinal forte (rank-1 em canal) → sem corrective');
+  // pergunta sem relação nenhuma com o corpus → corrective auditável
+  const r2 = retrieveContext('zigota quanticada zafazfaz', { store, k: 2 });
+  if (r2.sources.length === 0 || r2.sources[0].score < 0.0164) {
+    assert.ok(r2.corrective?.triggered, 'fallback CRAG marcado');
+    assert.ok(r2.corrective.reason);
+  }
+});
+
+test('truncateMRL: prefixo renormalizado, norma 1, prefixo de qualidade preservado', () => {
+  const v = [0.3, 0.4, 0, 0, 0.8, 0, 0, 0];
+  const t = truncateMRL(v, 2);
+  assert.equal(t.length, 2);
+  const n = Math.hypot(...t);
+  assert.ok(Math.abs(n - 1) < 1e-12, `norma L2 = 1 (got ${n})`);
+  // direção preservada: proporcional ao prefixo original
+  assert.ok(Math.abs(t[0] / t[1] - 0.3 / 0.4) < 1e-12);
+  // vetor zero tratado sem NaN
+  const z = truncateMRL([0, 0, 0, 0], 2);
+  assert.deepEqual(z, [0, 0]);
+  // dims inválidas
+  assert.throws(() => truncateMRL(v, 0), /dims/);
+  assert.throws(() => truncateMRL(v, 99), /dims/);
+});
+
+test('prefixo de tarefa assimétrico: query ≠ passage por família (plug point BGE/jina)', () => {
+  assert.equal(applyTaskPrefix('orm map', 'query', 'bge'), 'orm map', 'BGE query sem prefixo');
+  assert.ok(applyTaskPrefix('orm map', 'passage', 'bge').startsWith('Represent this sentence'));
+  assert.ok(applyTaskPrefix('orm map', 'query', 'jina').startsWith('Query: '));
+  assert.ok(applyTaskPrefix('orm map', 'passage', 'jina').startsWith('Passage: '));
+  assert.throws(() => applyTaskPrefix('x', 'juju', 'bge'), /desconhecidos/);
+  assert.throws(() => applyTaskPrefix('x', 'query', 'openai'), /desconhecidos/);
+  assert.ok(TASK_PREFIXES.bge.passage.length > 0);
+});
+
+test('retrieveContextRerank: corrective no canal rerank (NoopReranker com corpus vazio)', async () => {
+  const empty = new VectorStore('mem:crag-rerank');
+  const r = await retrieveContextRerank('qualquer coisa', { store: empty, k: 2, reranker: new NoopReranker() });
+  assert.equal(r.sources.length, 0);
+  assert.ok(r.corrective?.triggered, 'corpus vazio → fallback corretivo');
+  assert.ok(r.mode, 'rerank');
+});

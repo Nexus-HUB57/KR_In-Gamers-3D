@@ -2,16 +2,23 @@
 // Model Context Protocol sobre stdio (JSON-RPC 2.0, newline-delimited).
 // 10 ferramentas: validate, spec_compile, gltf_inspect, material_presets,
 // texture_bake, rag_query, rag_index, primitives_catalog, validate_gltf,
-// optimize_gltf (Fase C — QA nativa de GLB, cf. docs/estado-da-arte-2026.md).
+// optimize_gltf (Fase C — QA nativa de GLB + fetch reorder da próxima onda).
 // Recursos: schema, presets, knowledge. Prompts: asset-authoring.
 // Convenção MCP (2025-11-25+): erro de validação de input é Tool Execution
 // Error — o modelo se auto-corrige; nomes de tools em [A-Za-z0-9_-].
+// ONDA 2026 (spec STATELESS 2026-07-28, cf. docs/estado-da-arte-2026.md §6):
+// - `server/discover` — descoberta em UMA viagem (sem sessão/estado);
+// - negociação de protocolVersion (2024-11-05 → 2026-07-28);
+// - listas com ttlMs + cacheScope (clientes podem cachear por versão);
+// - MRTR: elicitação via `input_required` no RESULTADO da tool (server-
+//   initiated requests removidos) — continuação STATELESS por `$input`
+//   no novo call (a própria requisição carrega o estado, zero sessão).
 
 import { validateSpec, specSchemaText, SHAPES } from '../spec/schema.js';
 import { compileSpecToGLB } from '../spec/compiler.js';
 import { inspectGLB } from '../import/gltf.js';
 import { validateGLB } from '../import/validate.js';
-import { optimizeGLB } from '../export/optimize.js';
+import { optimizeVertexFetchGLB } from '../export/optimize.js';
 import { listPresets } from '../materials/pbr.js';
 import { bakePNGs } from '../texture/baker.js';
 import { VectorStore } from '../rag/store.js';
@@ -25,6 +32,23 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 export const KNOWLEDGE_DIR = resolve(__dirname, '../../knowledge');
 const VERSION = '0.1.0';
 
+/** Protocolo vigente (STATELESS 2026-07-28) e versões negociáveis. */
+export const PROTOCOL_LATEST = '2026-07-28';
+export const PROTOCOL_SUPPORTED = ['2026-07-28', '2025-11-25', '2024-11-05'];
+
+/** Cache de listas (spec 2026-07-28: ttlMs/cacheScope em vez de sessão). */
+export const LIST_CACHE = { ttlMs: 300000, cacheScope: `zforge3d@${VERSION}` };
+
+/** MRTR — elicitação STATELESS: a tool devolve `input_required` no resultado
+ * (não é erro) e o cliente re-chama com `arguments.$input` resolvido. */
+export class InputRequiredError extends Error {
+  constructor({ prompt, schema, tool }) {
+    super(prompt);
+    this.name = 'InputRequiredError';
+    this.inputRequired = { prompt, schema, tool };
+  }
+}
+
 export const TOOLS = [
   {
     name: 'zforge_validate',
@@ -33,11 +57,12 @@ export const TOOLS = [
   },
   {
     name: 'zforge_spec_compile',
-    description: 'Compila AssetSpec em GLB (glTF 2.0) determinístico e grava em disco.',
+    description: 'Compila AssetSpec em GLB (glTF 2.0) determinístico e grava em disco. Sem spec, devolve input_required (MRTR) com o schema; re-chame com arguments.$input contendo o AssetSpec.',
     inputSchema: {
       type: 'object', required: ['spec'],
       properties: {
         spec: { type: 'object' },
+        $input: { type: 'object', description: 'MRTR: continuação stateless do input_required anterior (o AssetSpec resolvido)' },
         out: { type: 'string', description: 'caminho de saída .glb (relativo ao cwd)' },
         embedTextures: { type: 'boolean', default: true },
       },
@@ -95,13 +120,14 @@ export const TOOLS = [
   },
   {
     name: 'zforge_optimize_gltf',
-    description: 'Otimização nativa de GLB: reordena índices por cache de vértices (Tipsify, cache FIFO 32) in-place — só aplica se o ACMR melhorar no simulador. Determinístico, zero dependências.',
+    description: 'Otimização nativa de GLB: reordena índices por cache de vértices (Tipsify, cache FIFO 32) e remapeia vértices em ordem de primeira referência (fetch reorder) in-place — só aplica se o ACMR e a localidade de fetch melhorarem no simulador. Determinístico, zero dependências.',
     inputSchema: {
       type: 'object', required: ['path'],
       properties: {
         path: { type: 'string' },
         out: { type: 'string', description: 'caminho de saída .glb (relativo ao cwd); sem out, só o relatório' },
         vertexCacheSize: { type: 'integer', default: 32 },
+        vertexFetch: { type: 'boolean', default: true, description: 'remap first-use dos vértices pós-Tipsify (próxima onda)' },
       },
     },
   },
@@ -145,7 +171,19 @@ async function callTool(name, args, ctx) {
       return ok(r);
     }
     case 'zforge_spec_compile': {
-      const r = compileSpecToGLB(args.spec, {
+      // MRTR stateless: sem spec → input_required (com schema) para o modelo
+      // resolver; a continuação vem em arguments.$input (a requisição CARREGA
+      // o estado — nenhum estado de sessão no servidor).
+      const specIn = args.spec ?? args.$input;
+      if (!specIn) {
+        const { specSchemaText: schemaText } = await import('../spec/schema.js');
+        throw new InputRequiredError({
+          prompt: 'Envie o AssetSpec v1 completo (JSON com id, parts[].shape.type, materials).',
+          schema: JSON.parse(schemaText()),
+          tool: 'zforge_spec_compile',
+        });
+      }
+      const r = compileSpecToGLB(specIn, {
         out: args.out ? resolve(ctx.cwd, args.out) : undefined,
         embedTextures: args.embedTextures !== false,
         texDir: ctx.cwd,
@@ -193,7 +231,10 @@ async function callTool(name, args, ctx) {
     }
     case 'zforge_optimize_gltf': {
       const buf = readFileSync(resolve(ctx.cwd, args.path));
-      const { glb, report } = optimizeGLB(buf, { vertexCacheSize: args.vertexCacheSize ?? 32 });
+      const { glb, report } = optimizeVertexFetchGLB(buf, {
+        vertexCacheSize: args.vertexCacheSize ?? 32,
+        vertexFetch: args.vertexFetch !== false,
+      });
       const out = { ...report, saved: null };
       if (args.out) {
         const target = resolve(ctx.cwd, args.out);
@@ -208,10 +249,10 @@ async function callTool(name, args, ctx) {
   }
 }
 
-/**
- * Manipula UMA mensagem JSON-RPC. Notificações (sem id) retornam null.
- * Puro/testável: injeção via (msg, ctx).
- */
+/** Manipula UMA mensagem JSON-RPC. Notificações (sem id) retornam null.
+ * Puro/testável: injeção via (msg, ctx). Sem estado de sessão — STATELESS
+ * 2026-07-28: descoberta única via `server/discover`, continuação de tool
+ * via `$input` (MRTR), cache de listas via ttlMs/cacheScope. */
 export async function handleMessage(msg, ctx) {
   if (!msg || typeof msg !== 'object') {
     return { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'requisição inválida' } };
@@ -221,11 +262,27 @@ export async function handleMessage(msg, ctx) {
   const fail = (code, message) => id === undefined || id === null ? null : { jsonrpc: '2.0', id, error: { code, message } };
 
   switch (method) {
-    case 'initialize':
+    case 'initialize': {
+      // Negociação de protocolo: ecoa a versão do cliente se suportada;
+      // sem pedido (ou pedido desconhecido) → a vigente (2026-07-28).
+      const requested = params.protocolVersion;
+      const pv = PROTOCOL_SUPPORTED.includes(requested) ? requested : PROTOCOL_LATEST;
       return reply({
-        protocolVersion: '2024-11-05',
-        capabilities: { tools: {}, resources: {}, prompts: {} },
+        protocolVersion: pv,
+        capabilities: { tools: { listChanged: false }, resources: {}, prompts: {} },
         serverInfo: { name: 'zforge3d', version: VERSION },
+      });
+    }
+    case 'server/discover':
+      // STATELESS 2026-07-28: TUDO em uma viagem — serverInfo + capabilities
+      // + listas com ttlMs/cacheScope (o cliente cacheia por versão do server).
+      return reply({
+        protocolVersion: PROTOCOL_LATEST,
+        serverInfo: { name: 'zforge3d', version: VERSION },
+        capabilities: { tools: { listChanged: false }, resources: {}, prompts: {} },
+        tools: { items: TOOLS, ttlMs: LIST_CACHE.ttlMs, cacheScope: LIST_CACHE.cacheScope },
+        resources: { items: RESOURCES, ttlMs: LIST_CACHE.ttlMs, cacheScope: LIST_CACHE.cacheScope },
+        prompts: { items: PROMPTS, ttlMs: LIST_CACHE.ttlMs, cacheScope: LIST_CACHE.cacheScope },
       });
     case 'notifications/initialized':
     case 'notifications/cancelled':
@@ -233,17 +290,20 @@ export async function handleMessage(msg, ctx) {
     case 'ping':
       return reply({});
     case 'tools/list':
-      return reply({ tools: TOOLS });
+      return reply({ tools: TOOLS, ttlMs: LIST_CACHE.ttlMs, cacheScope: LIST_CACHE.cacheScope });
     case 'tools/call': {
       try {
         const r = await callTool(params.name, params.arguments ?? {}, ctx);
         return reply(r);
       } catch (err) {
+        // MRTR: elicitação STATELESS — input_required é RESULTADO normal
+        // (não é isError); o modelo resolve e re-chama com arguments.$input.
+        if (err?.inputRequired) return reply({ inputRequired: err.inputRequired });
         return reply(toolError(err.message ?? err));
       }
     }
     case 'resources/list':
-      return reply({ resources: RESOURCES });
+      return reply({ resources: RESOURCES, ttlMs: LIST_CACHE.ttlMs, cacheScope: LIST_CACHE.cacheScope });
     case 'resources/read': {
       const uri = String(params.uri ?? '');
       if (uri === 'zforge://schema') {
@@ -264,7 +324,7 @@ export async function handleMessage(msg, ctx) {
       return fail(-32602, `recurso desconhecido: ${uri}`);
     }
     case 'prompts/list':
-      return reply({ prompts: PROMPTS });
+      return reply({ prompts: PROMPTS, ttlMs: LIST_CACHE.ttlMs, cacheScope: LIST_CACHE.cacheScope });
     case 'prompts/get': {
       const name = params.name;
       if (name === 'asset-authoring') {

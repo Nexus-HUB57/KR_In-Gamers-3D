@@ -136,3 +136,52 @@ test('cascade: parâmetros fora da faixa são rejeitados', () => {
   assert.throws(() => bakeSet({ preset: 'moss' }, { size: 32, cascade: true, metalContrast: 1.5 }), /metalContrast/);
   assert.throws(() => bakeSet({ preset: 'moss' }, { size: 32, cascade: true, lumContrast: -1 }), /lumContrast/);
 });
+
+// ---------------------------------------------------------------------------
+// Próxima onda — cascade PBR POR PARTES (MVPainter: segmentação condiciona o MR)
+// ---------------------------------------------------------------------------
+import { bakeParts, hashPartId } from '../src/texture/baker.js';
+
+test('hashPartId: FNV-1a determinístico, sensível ao partId', () => {
+  assert.equal(hashPartId('hull'), hashPartId('hull'));
+  assert.notEqual(hashPartId('hull'), hashPartId('turret'));
+  assert.equal(typeof hashPartId(42), 'number');
+});
+
+test('bakeParts: cascade por parte com seed determinística por partId', () => {
+  const parts = [
+    { partId: 'hull', preset: 'gold' },
+    { partId: 'turret', preset: 'gold' },
+  ];
+  const r1 = bakeParts(parts, { size: 32, seedBase: 7 });
+  const r2 = bakeParts(parts, { size: 32, seedBase: 7 });
+  assert.equal(r1.parts.length, 2);
+  assert.equal(r1.report.parts, 2);
+  // mesmos partIds + seedBase → mesmos seeds E mesmos bytes (determinismo)
+  for (let i = 0; i < 2; i++) {
+    assert.equal(r1.parts[i].seedUsed, r2.parts[i].seedUsed);
+    assert.equal(r1.parts[i].seedUsed, (7 + hashPartId(parts[i].partId)) >>> 0);
+    assert.deepEqual(Buffer.from(r1.parts[i].set.baseColor), Buffer.from(r2.parts[i].set.baseColor));
+    assert.equal(r1.parts[i].set.cascade.partAware, true);
+    assert.equal(r1.parts[i].set.cascade.partId, parts[i].partId);
+  }
+  // partes distintas → seeds distintas → texturas distintas (mesmo preset)
+  assert.notEqual(r1.parts[0].seedUsed, r1.parts[1].seedUsed);
+  assert.notDeepEqual(Buffer.from(r1.parts[0].set.baseColor), Buffer.from(r1.parts[1].set.baseColor));
+});
+
+test('bakeParts: overrides por parte condicionam o MR ANTES da cascata (ReMeDi por parte)', () => {
+  const base = bakeParts([{ partId: 'a', preset: 'gold' }], { size: 32 });
+  const mod = bakeParts([{ partId: 'a', preset: 'gold', overrides: { roughness: 1.0 } }], { size: 32 });
+  // mesmo partId, mesmo seed — mas o override muda o material → bytes divergem
+  assert.equal(base.parts[0].seedUsed, mod.parts[0].seedUsed);
+  assert.notDeepEqual(Buffer.from(base.parts[0].set.orm), Buffer.from(mod.parts[0].set.orm));
+  // cascata continua ativa nas duas
+  assert.equal(mod.parts[0].set.cascade.enabled, true);
+});
+
+test('bakeParts: rejeita lista vazia e parte sem partId', () => {
+  assert.throws(() => bakeParts([], {}), /não vazia/);
+  assert.throws(() => bakeParts([{ preset: 'gold' }], {}), /partId/);
+  assert.throws(() => bakeParts([{ partId: '', preset: 'gold' }], {}), /partId/);
+});

@@ -158,3 +158,31 @@ export class QuantizedStore {
     return this;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Próxima onda — Matryoshka/MRL (dimensões truncáveis)
+// ---------------------------------------------------------------------------
+
+/**
+ * Truncamento MRL (Matryoshka Representation Learning — cf.
+ * estado-da-arte §4 e knowledge/rag-retrieval-optimization.md): recorta o
+ * vetor para as primeiras `dims` dimensões e RENORMALIZA (o embedding
+ * Matryoshka mantém qualidade nas dimensões iniciais — 3072 → 1024/256
+ * no padrão da indústria; emulação client-side vale para QUALQUER vetor
+ * denso, inclusive o nativo). Determinístico, zero dependência.
+ * @param {number[]|Float32Array} vec vetor denso
+ * @param {number} dims dimensão alvo (1 ≤ dims ≤ vec.length)
+ * @returns {number[]} vetor truncado e renormalizado (norma L2 = 1)
+ */
+export function truncateMRL(vec, dims) {
+  if (!Number.isInteger(dims) || dims < 1 || dims > vec.length) {
+    throw new RangeError(`dims precisa ser inteiro em [1, ${vec.length}]`);
+  }
+  const out = new Array(dims);
+  let norm = 0;
+  for (let i = 0; i < dims; i++) { out[i] = vec[i]; norm += vec[i] * vec[i]; }
+  norm = Math.sqrt(norm);
+  if (norm === 0) return out; // vetor zero: devolve como está (contrato do nativo)
+  for (let i = 0; i < dims; i++) out[i] = out[i] / norm;
+  return out;
+}
