@@ -26,12 +26,28 @@ const submitted = [];
 // arquivo. É sugestão, não alocação — alocação oficial é só via registro
 // EVA (agents/Agente_Eva/agente_eva.py nomear, single-writer).
 const evaPorArquivo = new Map();
+// Registro oficial EVA (primeiro uso real): nomes alocados via nomear
+// por scripts/eva-primeiro-uso.mjs, exportados em panel/eva-registro.json.
+// Sem registro, o feed diz isso (null) — sugestão nunca vira oficial.
+const registroPath = join(root, 'panel', 'eva-registro.json');
+const evaRegistro = existsSync(registroPath)
+  ? JSON.parse(readFileSync(registroPath, 'utf8')) : null;
+const oficialAsset = new Map();
+const oficialJob = new Map();
+for (const a of evaRegistro?.registro ?? []) {
+  if (a.tipo === 'asset') oficialAsset.set(a.file, a);
+  if (a.tipo === 'job') oficialJob.set(`${a.file}:${a.jobType}`, a);
+}
 for (const file of glbs) {
   const bytes = readFileSync(join(assetsDir, file));
-  evaPorArquivo.set(file, sugestaoParaHash(sha256(bytes)));
+  const sugestao = sugestaoParaHash(sha256(bytes));
+  evaPorArquivo.set(file, sugestao);
   const dataB64 = bytes.toString('base64');
   submitted.push({ file, job: coordinator.submit({ type: 'asset.measure', payload: { file, dataB64 } }) });
   submitted.push({ file, job: coordinator.submit({ type: 'asset.budget', payload: { file, dataB64, budgetTriangles: budget } }) });
+  // Job eva.name real por asset: deriva a certidão da sugestão
+  // (dia/slot do hash) com recibo assinado + re-execução, como os demais.
+  submitted.push({ file, job: coordinator.submit({ type: 'eva.name', payload: { dia: sugestao.dia, slot: sugestao.slot } }) });
 }
 const pool = Array.from({ length: workers }, () => new JobWorker().register(coordinator));
 const pubByNode = new Map(pool.map((w) => [w.identity.nodeId, w.identity.publicKeyPem]));
@@ -42,6 +58,8 @@ while (progress) { progress = false; for (const w of pool) { if (w.workOnce(coor
 const results = submitted.map(({ file, job }) => ({
   file, type: job.type, status: job.status,
   eva: evaPorArquivo.get(file) ?? null,
+  evaOficialAsset: oficialAsset.get(file) ?? null,
+  evaOficialJob: oficialJob.get(`${file}:${job.type}`) ?? null,
   nodeId: job.receipt?.nodeId ?? null, execMs: job.receipt?.execMs ?? null,
   resultHash: job.receipt?.resultHash ?? null, result: job.receipt?.result ?? null,
   // assinatura não é mais descartada: recibo completo + chave p/ verificar
@@ -58,6 +76,10 @@ const feed = {
   scope: 'local', externalNodes: 0,
   honest: 'local · 0 nós externos medidos — coordenador + workers neste processo; nó externo entra via scripts/forgenet-node.mjs worker --coordinator <url> com FORGENET_TOKEN',
   budgetTriangles: budget, budgetBasis: 'LOD0 (trianglesLod0), não a soma dos LODs',
+  evaRegistro: evaRegistro ? {
+    generatedAt: evaRegistro.generatedAt, alocacoes: evaRegistro.alocacoes,
+    registro: evaRegistro.registro,
+  } : null,
   assets: glbs.length, jobs: results.length,
   stats: coordinator.stats(), results,
 };
