@@ -14,12 +14,18 @@ export function sha256(data) {
 export function tasksRoot(tasks) {
   return sha256(JSON.stringify((tasks || []).map((t) => t.id + ':' + sha256(JSON.stringify(t.payload)))));
 }
-// PoW sobre header fixo + tasksRoot: nonce não re-serializa todas as tarefas
-// a cada tentativa (antes: JSON.stringify do bloco inteiro por nonce).
-export function blockHash(block) {
+// PoW sobre header fixo + tasksRoot. O root é calculado UMA vez por bloco
+// minerado e reusado em todas as tentativas de nonce (antes: tasksRoot —
+// 1 sha256 por tarefa + serialização — era recalculado a cada nonce, ~98%
+// do custo da suíte; auditoria 2026-12-25). Sem cache entre blocos nem
+// WeakMap por array de tarefas: adulterar payload depois continua mudando
+// o root e derrubando validate() (tamper check intacto).
+// `root` opcional só para o loop de mineração; blockHash(block) sem root
+// produz exatamente o mesmo hash de antes (compatível com cadeias salvas).
+export function blockHash(block, root = tasksRoot(block.tasks)) {
   return sha256(JSON.stringify({
     index: block.index, prevHash: block.prevHash, timestamp: block.timestamp,
-    tasksRoot: tasksRoot(block.tasks), nonce: block.nonce, miner: block.miner, reward: block.reward,
+    tasksRoot: root, nonce: block.nonce, miner: block.miner, reward: block.reward,
   }));
 }
 
@@ -64,19 +70,21 @@ export class ForgeLedger {
     const tasks = this.mempool.splice(0, maxTasks);
     const prev = this.chain[this.chain.length - 1];
     const target = '0'.repeat(this.difficulty);
+    const root = tasksRoot(tasks); // 1× por bloco, não 1× por nonce
+    const timestamp = Date.now(); // fixo no bloco (não muda por tentativa)
     let nonce = 0;
     let block;
     for (;;) {
       block = {
         index: prev.index + 1,
         prevHash: prev.hash,
-        timestamp: Date.now(),
+        timestamp,
         tasks,
         nonce,
         miner,
         reward: tasks.length * FTOK_PER_TASK,
       };
-      const h = blockHash(block);
+      const h = blockHash(block, root);
       if (h.startsWith(target)) {
         block.hash = h;
         break;
