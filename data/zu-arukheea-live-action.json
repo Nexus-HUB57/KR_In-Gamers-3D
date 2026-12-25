@@ -1,0 +1,88 @@
+{
+    "canon": {
+        "death": "Game Over",
+        "player_is_protagonist": false,
+        "plays": "uma vez por mundo, pulavel com toque apos a primeira vez",
+        "transport": "comboio (caminhoes de guerra), nao trem, nao portal",
+        "voice_language": "en (Marechal grave, A Voz do Caos)",
+        "zheers": "genericos, ninguem olha para a camera",
+        "zu_event_varies_per_ring": true
+    },
+    "deliverables_when_video_exists": [
+        "zu_arukheea_intro.mp4 (H.264 1080p master)",
+        "encode mobile 720p <= 12 MB",
+        "poster JPG do quadro 1",
+        "legendas EN/PT WebVTT",
+        "audio -14 LUFS com voz real do Marechal em ingles",
+        "manifesto atualizado: video_present=true, SHA-256 por arquivo, rota A/B/C, direitos/consentimentos"
+    ],
+    "ground_contact_acceptance": {
+        "camera_never_reveals_gap": true,
+        "contact_shadow_required": true,
+        "note": "veredito Lucas 2026-12-24: caminhoes flutuavam sobre o mar; geometria da via/mundo e frente do Ben2, este manifesto define o aceite",
+        "sea_only_beyond_road_edge": true,
+        "suspension_settled_under_load": true,
+        "tire_gap_at_rest_max_m": 0.02
+    },
+    "missing": [
+        "decisao de Lucas da rota A/B/C (e da ferramenta, se B)",
+        "o video em si: filmagem ou geracao, edicao, color, mixagem",
+        "audio real do Marechal para as falas (hoje so texto)",
+        "direitos/consentimentos se houver pessoas reais (rota A)",
+        "integracao no Khaaos_Run (outro repo) + reteste no moto g(100) de Lucas"
+    ],
+    "production_route": null,
+    "production_routes": {
+        "A_filmed": "atores/locacao/chroma, com consentimento e direitos de imagem",
+        "B_generated": "video gerado com manifesto de prompt/seed/modelo e revisao humana; rotular como gerado",
+        "C_in_engine": "cinematico in-engine; NAO e live-action e deve ser nomeado como cinematico"
+    },
+    "schema_version": 1,
+    "script": {
+        "duration_s_approx": 50,
+        "shots": [
+            {
+                "action": "mar, via de acesso, comboio em coluna, prisao de Arukheea ao fundo (sem paineis solares/horta)",
+                "n": 1,
+                "shot": "aereo amplo, amanhecer nublado",
+                "t": "0-6s"
+            },
+            {
+                "action": "pneus em contato com via molhada, spray na borda, suspensao trabalhando, Zheers na cacamba",
+                "n": 2,
+                "shot": "travelling lateral baixo, altura do pneu",
+                "t": "6-14s"
+            },
+            {
+                "action": "Zheers conferindo equipamento; jogador nao e protagonista",
+                "n": 3,
+                "shot": "interior da cacamba, camera na mao",
+                "t": "14-22s"
+            },
+            {
+                "action": "evento do Zu da abertura a frente da coluna; comboio freia (variante do ring e gameplay)",
+                "n": 4,
+                "shot": "plano-sequencia externo",
+                "t": "22-32s"
+            },
+            {
+                "action": "portoes abrem, Zheers desembarcam correndo; Apaches cruzam alto ao fundo",
+                "n": 5,
+                "shot": "camera baixa atras do ultimo caminhao",
+                "t": "32-44s"
+            },
+            {
+                "action": "corte seco para o spawn, sem residuo de comboio na cena",
+                "n": 6,
+                "shot": "fade para o primeiro quadro jogavel",
+                "t": "44-50s"
+            }
+        ]
+    },
+    "spec_doc": "docs/ZU_ARUKHEEA_LIVE_ACTION.md",
+    "status": "spec_only",
+    "subject": "Zu live-action intro (comboio)",
+    "video_files": [],
+    "video_present": false,
+    "world": "Arukheea"
+}

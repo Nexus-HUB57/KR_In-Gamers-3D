@@ -42,7 +42,10 @@ const ASSETS=[
   {id:'barril', nome:'Barril CIGKV', url:'../assets/SM_Barril_CIGKV.glb'},
   {id:'tanque', nome:'Tanque CIGKV', url:'../assets/SM_Tanque_CIGKV.glb'},
   {id:'hummer', nome:'Hummer CIGKV', url:'../assets/SM_Hummer_CIGKV.glb'},
+  {id:'apache', nome:'Apache de guerra', url:'../assets/SM_Apache.glb', gateTris:3500},
 ];
+/* Teto de prop repetido: 2000 tris. Aeronave hero (max 2 instancias):
+   gate proprio declarado no asset, sem afrouxar o teto dos props. */
 const GATE={tris:2000, materiais:1, textura:512};
 const canvas=document.getElementById('gl'), hud=document.getElementById('hud');
 const gl=canvas.getContext('webgl',{antialias:true});
@@ -83,9 +86,9 @@ function medir(g){
   });
   return {lods,materiais:(g.json.materials||[]).length,imagens:(g.json.images||[]).length};
 }
-function gate(m,texPx){
+function gate(m,texPx,gateTris){
   const checks=[
-    ['tris LOD0 '+m.lods[0].tris+' ≤ '+GATE.tris,m.lods[0].tris<=GATE.tris],
+    ['tris LOD0 '+m.lods[0].tris+' ≤ '+gateTris,m.lods[0].tris<=gateTris],
     ['materiais '+m.materiais+' = '+GATE.materiais,m.materiais===GATE.materiais],
     ['textura '+texPx+'px ≤ '+GATE.textura+'px',texPx<=GATE.textura],
     ['pivo na base (y≈0)',Math.abs(m.lods[0].min[1])<0.05],
@@ -173,7 +176,7 @@ async function carregar(asset){
   raio=Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]);
   dist=raio*2.1+1.5;
   document.getElementById('lod').textContent='LOD0 · '+medida.lods[0].tris+' tris';
-  const g=gate(medida,t.px);
+  const g=gate(medida,t.px,asset.gateTris||GATE.tris);
   const dim=[0,1,2].map(i=>(mx[i]-mn[i]).toFixed(2)).join(' × ');
   hud.innerHTML='<b>'+asset.nome+'</b> · '+dim+' m · LODs '+
     medida.lods.map(l=>l.tris).join(' / ')+' tris<br>Gate G100: '+
@@ -233,7 +236,7 @@ document.getElementById('lod').onclick=e=>{if(!glb)return;lod=(lod+1)%medida.lod
   atual=subir(glb,lod);e.target.textContent='LOD'+lod+' · '+medida.lods[lod].tris+' tris';};
 document.getElementById('wire').onclick=e=>{wire=!wire;e.target.classList.toggle('on',wire);};
 document.getElementById('human').onclick=e=>{showHuman=!showHuman;e.target.classList.toggle('on',showHuman);};
-carregar(ASSETS[1]).catch(e=>hud.innerHTML='<span class="bad">Erro: '+e.message+'</span>');
+carregar(ASSETS[3]).catch(e=>hud.innerHTML='<span class="bad">Erro: '+e.message+'</span>');
 requestAnimationFrame(frame);
 </script>
 </body>

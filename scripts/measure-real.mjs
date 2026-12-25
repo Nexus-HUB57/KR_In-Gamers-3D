@@ -129,8 +129,8 @@ const medicao = {
     'multiplicador x122: nenhum benchmark comparativo reproduzível — simulação, não medição',
     'reserva BTC / investimento 1 BTC: nenhum saldo ou custódia provados aqui — plano em código',
     'F2 por prompt (pensou, criou) e vídeo nativo: capacidades futuras, não existentes',
-    'veredito F1 no moto g(100) de Lucas: pendente — olho e dedo dele decidem',
-    'cargo test local: toolchain Rust ausente neste ambiente; prova Rust é o CI (gates 1-9)',
+    'veredito F1 no moto g(100) de Lucas: pendente — olho e dedo dele decidem (inclui o Apache)',
+    'Zu Arukheea live-action: roteiro/spec em docs/ZU_ARUKHEEA_LIVE_ACTION.md, video_present=false — nenhum video existe ainda',
   ],
 };
 

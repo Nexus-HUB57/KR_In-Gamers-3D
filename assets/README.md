@@ -26,3 +26,37 @@ Aprendizados do ciclo:
   a razão alvo nem sempre é atingida em malha fechada com costura UV.
 - Textura com grão fino estoura o PNG (370 KB); quantizar cor e reduzir
   grão levou a 133 KB sem leitura "pintada".
+
+## SM_Apache — helicóptero de guerra (2026-12-24)
+
+Apache (AH-64) forjado como família nova após o veredito de Lucas
+("helicóptero falso, brinquedo"): receita
+`crates/glb_export/src/bin/forge_apache.rs`
+(`cargo run -p glb_export --bin forge_apache -- --out assets`),
+determinística com seed 57 — mesmos bytes em qualquer máquina,
+provado por dupla forja no próprio binário.
+
+- Fuselagem loftada por estações com normais suaves (laterais planas,
+  dorso angular), cockpit tandem escalonado com vidros e molduras,
+  naceles com admissão/escape, stub wings com pods de foguetes
+  (face com 19 tubos) e 4 Hellfire em trilhos, canhão M230 de queixo
+  com calha de munição, sensores TADS/PNVS, rotor principal de 4 pás
+  afiladas com droop e faixa de ponta, rotor de cauda em X,
+  estabilizador, trem de pouso com sponsons, cortadores de fio,
+  chaff/flare, antenas
+- Atlas baseColor 512² por zonas (oliva de guerra desgastado,
+  painéis/rebites, fuligem, poeira, stencil KR-57/DANGER), 1 material
+  PBR (metallic 0.28, roughness 0.64)
+- Orçamento hero G100 declarado: LOD0 3.454 tris (teto 3.500, máx. 2
+  instâncias simultâneas — classe distinta dos props de 2.000 tris),
+  LODs 3.454 / 1.695 / 827 / 374, 1 draw call por instância
+- Escala real: rotor Ø14,6 m (projetado 14,07 m nas pás a 17°),
+  fuselagem ~15 m, altura 4,35 m, pivô na base (rodas em y=0),
+  frente +Z
+- GLB 411.740 bytes, SHA-256 em `panel/measured-status.json`
+  (`npm run measure`); preview offline por
+  `tools/render_preview.py` em `SM_Apache_preview.png`
+
+Destino: atravessa para o Khaaos_Run só após o veredito F1 de Lucas
+no moto g(100) (`panel/preview.html`, asset "Apache de guerra") —
+forjado e medido não é aprovado.

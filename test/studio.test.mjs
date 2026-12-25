@@ -104,10 +104,13 @@ test('audit: barril passa no orçamento G100 completo (espelho do teste do jogo)
   assert.deepEqual(r.stats.lods, ['SM_Barril_CIGKV_LOD0', 'SM_Barril_CIGKV_LOD1', 'SM_Barril_CIGKV_LOD2', 'SM_Barril_CIGKV_LOD3']);
 });
 
-test('audit: lote dos 3 assets verdes com WARN honesto no hummer (pivô 2.7 cm)', () => {
+test('audit: lote dos 4 assets verdes com WARN honesto no hummer (pivô 2.7 cm)', () => {
   const { report } = auditPath(join(root, 'assets'));
-  assert.equal(report.audited, 3);
-  assert.equal(report.failed, 0);
+  assert.equal(report.audited, 4);
+  assert.equal(report.failed, 0, JSON.stringify(report.results.filter((r) => !r.ok)));
+  const apache = report.results.find((r) => r.name.includes('Apache'));
+  assert.ok(apache.ok, `Apache fora do contrato: ${apache.errors.join('; ')}`);
+  assert.ok(apache.stats.trisByLod[0] <= 3500, 'Apache acima do teto hero declarado');
   const hummer = report.results.find((r) => r.name.includes('Hummer'));
   assert.ok(hummer.warns.some((w) => w.includes('pivô')), 'desvio de pivô deve virar WARN');
 });

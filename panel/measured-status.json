@@ -1,8 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T11:17:45.304Z",
+  "generated_at": "2026-12-24T22:56:51.573Z",
   "metodo": "scripts/measure-real.mjs — parse GLB real, SHA-256, contagem de código versionado; sem estimativas",
   "assets_glb": [
+    {
+      "arquivo": "assets/SM_Apache.glb",
+      "bytes": 411740,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 4940,
+      "triangulos": 6350,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d",
+      "deterministico": true,
+      "parse_ms_mediana": 0.028
+    },
     {
       "arquivo": "assets/SM_Barril_CIGKV.glb",
       "bytes": 233656,
@@ -15,7 +29,7 @@
       "animacoes": 0,
       "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4",
       "deterministico": true,
-      "parse_ms_mediana": 0.033
+      "parse_ms_mediana": 0.027
     },
     {
       "arquivo": "assets/SM_Hummer_CIGKV.glb",
@@ -29,7 +43,7 @@
       "animacoes": 0,
       "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e",
       "deterministico": true,
-      "parse_ms_mediana": 0.023
+      "parse_ms_mediana": 0.02
     },
     {
       "arquivo": "assets/SM_Tanque_CIGKV.glb",
@@ -43,19 +57,19 @@
       "animacoes": 0,
       "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
       "deterministico": true,
-      "parse_ms_mediana": 0.023
+      "parse_ms_mediana": 0.021
     }
   ],
   "codigo": {
     "rust": {
-      "arquivos": 16,
-      "linhas": 5092
+      "arquivos": 17,
+      "linhas": 6818
     },
     "node_src": {
       "arquivos": 31,
-      "linhas": 5624
+      "linhas": 5742
     },
-    "testes_node_arquivos": 13
+    "testes_node_arquivos": 15
   },
   "workflows": {
     "total": 11,
@@ -108,7 +122,7 @@
     "multiplicador x122: nenhum benchmark comparativo reproduzível — simulação, não medição",
     "reserva BTC / investimento 1 BTC: nenhum saldo ou custódia provados aqui — plano em código",
     "F2 por prompt (pensou, criou) e vídeo nativo: capacidades futuras, não existentes",
-    "veredito F1 no moto g(100) de Lucas: pendente — olho e dedo dele decidem",
-    "cargo test local: toolchain Rust ausente neste ambiente; prova Rust é o CI (gates 1-9)"
+    "veredito F1 no moto g(100) de Lucas: pendente — olho e dedo dele decidem (inclui o Apache)",
+    "Zu Arukheea live-action: roteiro/spec em docs/ZU_ARUKHEEA_LIVE_ACTION.md, video_present=false — nenhum video existe ainda"
   ]
 }

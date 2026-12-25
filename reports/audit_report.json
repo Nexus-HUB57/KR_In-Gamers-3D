@@ -1,9 +1,39 @@
 {
-  "audited": 3,
-  "passed": 3,
+  "audited": 4,
+  "passed": 4,
   "failed": 0,
   "warnings": 1,
   "results": [
+    {
+      "name": "SM_Apache.glb",
+      "ok": true,
+      "errors": [],
+      "warns": [],
+      "stats": {
+        "generator": "forge3d-glb-export",
+        "materials": [
+          "M_Apache"
+        ],
+        "texture": {
+          "width": 512,
+          "height": 512
+        },
+        "trisByLod": [
+          3454,
+          1695,
+          827,
+          374
+        ],
+        "lods": [
+          "SM_Apache_LOD0",
+          "SM_Apache_LOD1",
+          "SM_Apache_LOD2",
+          "SM_Apache_LOD3"
+        ],
+        "pivotDeviationY": 0,
+        "bytes": 411740
+      }
+    },
     {
       "name": "SM_Barril_CIGKV.glb",
       "ok": true,

@@ -9,6 +9,8 @@ Missão de Lucas: *"corrigir o que está inflado e medir o que não for medido..
 | Camada | Classificação honesta | Prova |
 |---|---|---|
 | Assets GLB (barril, tanque, Hummer do CIGKV) | **Produção provada** — props low-poly (1.629–3.333 tris medidos), tanque/Hummer aprovados no jogo no moto g(100) | parse GLB + SHA-256 em `panel/measured-status.json` |
+| Apache de guerra (`SM_Apache.glb`, 2026-12-24) | **Forjado e medido, veredito pendente** — família nova (tandem, pods, M230, TADS/PNVS), LOD0 3.454 tris no teto hero de 3.500 (máx. 2 instâncias); aprovação é do olho de Lucas no G100 | receita `forge_apache` + preview F1 + SHA-256 medido |
+| Zu Arukheea live-action | **Roteiro/spec apenas** — `video_present: false`, nenhum vídeo existe; aceite anti-flutuação do comboio definido | `docs/ZU_ARUKHEEA_LIVE_ACTION.md` + manifesto em `data/` |
 | Núcleo Rust + gates | **Produção provada no CI** (gates 1–9; 10/11 declarados fora do runner) | `.github/workflows/ci.yml` |
 | Painel F1 / Studio | **Existe; veredito pendente** — girar os assets no G100 é decisão de Lucas | `panel/preview.html`, `panel/studio.html` |
 | ForgeNet, orquestração agêntica, economia/BAIT | **Protótipo local e simulação** — código determinístico testado, sem rede externa, GPU coletiva ou custódia medidas | `docs/REAL_E_GENUINO.md` § não medido |
