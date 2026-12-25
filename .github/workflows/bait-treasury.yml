@@ -16,10 +16,17 @@
 #      caminho crítico), a regra de cobertura por obrigação (fila ≤ 8 = 1 dia
 #      de payroll) e a fiação live do tick — artefato .forge/btc-fallback.json.
 #
-# Nota de escopo: distinto da Fase 0 (src/bait/credits.mjs, flag FORGE_BAIT_CREDITS
-# DESLIGADA — créditos internos sem valor). O bait-treasury é a camada de payroll
-# autorizada por Lucas (2026-12-22): faucet público da mainnet (mint, sem custódia,
-# sem chaves, sem compra/venda/troca) + registro sha256.
+# Nota de escopo (reconciliada 2026-12-25, auditoria): distinto da Fase 0
+# (src/bait/credits.mjs, flag FORGE_BAIT_CREDITS DESLIGADA — créditos internos
+# sem valor), e a Fase 0 NÃO autorizou esta camada. O bait-treasury é a camada
+# de payroll via faucet público da mainnet (mint, sem custódia, sem chaves) +
+# registro sha256, que roda por decisão vigente de Lucas de deixar o sistema
+# autônomo rodando (2026-12-23). Risco conhecido e registrado: identidade
+# pública sha256(agent_id), claim/compra POST sem assinatura — ver
+# docs/BAIT_FORGE_FASE0.md § Reconciliação. Freio de emergência:
+# variável do repo BAIT_KILL_SWITCH=1 (Settings > Secrets and variables >
+# Actions > Variables) para payroll+circulação antes de rede/escrita;
+# ausente/0 mantém o comportamento atual.
 name: bait-treasury
 
 on:
@@ -39,6 +46,10 @@ concurrency:
 jobs:
   treasury:
     runs-on: ubuntu-latest
+    timeout-minutes: 60 # teto explícito (auditoria 2026-12-25); persist espera CI até 40 min + merge
+    env:
+      # Kill-switch defensivo: padrão vazio = comportamento atual.
+      BAIT_KILL_SWITCH: ${{ vars.BAIT_KILL_SWITCH }}
     steps:
       - uses: actions/checkout@v7
         with:
