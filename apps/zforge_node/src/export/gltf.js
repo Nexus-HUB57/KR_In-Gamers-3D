@@ -222,9 +222,13 @@ export function sceneToGLB(scene, { embedTextures = true, texDir = '.' } = {}) {
   json.buffers = [{ byteLength: binBuf.byteLength }];
 
   let jsonStr = JSON.stringify(json);
-  const jsonPad = (4 - (jsonStr.length % 4)) % 4;
-  jsonStr += ' '.repeat(jsonPad);
-  const jsonBuf = Buffer.from(jsonStr, 'utf8');
+  // Padding do chunk JSON a múltiplo de 4 (glTF 2.0, § JSON chunk) — tem que
+  // ser por BYTES UTF-8 (com acentos, bytes > chars; pad por chars deixava o
+  // chunk BIN começando em offset não alinhado — bug latente corrigido na
+  // onda 2026 ao ler POSITION via Float32Array).
+  let jsonBuf = Buffer.from(jsonStr, 'utf8');
+  const jsonPad = (4 - (jsonBuf.length % 4)) % 4;
+  if (jsonPad > 0) jsonBuf = Buffer.from(jsonStr + ' '.repeat(jsonPad), 'utf8');
 
   const total = 12 + 8 + jsonBuf.length + 8 + binBuf.byteLength;
   const glb = Buffer.alloc(total);

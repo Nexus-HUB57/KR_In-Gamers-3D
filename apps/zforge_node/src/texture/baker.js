@@ -150,3 +150,50 @@ export function bakePNGs(materialSpec, outDir, baseName, opts = {}) {
   }
   return { paths, set };
 }
+
+// ---------------------------------------------------------------------------
+// Próxima onda — cascade PBR POR PARTES (MVPainter, cf. estado-da-arte §1/§6)
+// ---------------------------------------------------------------------------
+
+/** FNV-1a 32-bit — derivação determinística de seed por partId. */
+export function hashPartId(partId) {
+  let h = 0x811c9dc5;
+  const s = String(partId);
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+/**
+ * Cascade PBR por partes (a segmentação nativa zero-dependência): cada parte
+ * do asset (primitiva/material no glTF) é cozida em cascata COMPLETA com
+ * (a) seed derivada deterministicamente de `partId` (FNV-1a + base seed) —
+ * texturas distintas por parte sem colisão e reprodutíveis byte-a-byte;
+ * (b) MR condicionado À PARTE: overrides por parte (metallic/roughness/
+ * baseColor) entram ANTES da cascata, então o ReMeDi por texel e a
+ * modulação por luminância operam sobre o material já condicionado —
+ * exatamente a ordem do consenso MVPainter/MCMat (segmentação por partes
+ * condiciona o MR, nunca o contrário).
+ * @param {Array<{partId: string|number, preset: object|string, overrides?: object}>} parts
+ * @param {object} opts opts do bakeSet + { seedBase = 0 }
+ * @returns {{ parts: [{partId, seedUsed, set}], report }}
+ */
+export function bakeParts(parts, opts = {}) {
+  if (!Array.isArray(parts) || parts.length === 0) {
+    throw new RangeError('parts precisa ser uma lista não vazia de {partId, preset}');
+  }
+  const { seedBase = 0, ...bakeOpts } = opts;
+  const out = { parts: [], report: { parts: parts.length, seedDerivation: 'fnv1a32(partId) + seedBase', cascadeOrder: ['albedo', 'normal', 'orm(condicionado por parte)'] } };
+  for (const p of parts) {
+    if (p == null || (p.partId ?? '') === '' ) throw new RangeError('cada parte precisa de partId');
+    const spec = { ...(typeof p.preset === 'string' ? { preset: p.preset } : p.preset), ...p.overrides };
+    const seedUsed = (seedBase + hashPartId(p.partId)) >>> 0;
+    const set = bakeSet(spec, { ...bakeOpts, seed: seedUsed, cascade: true });
+    set.cascade.partId = String(p.partId);
+    set.cascade.partAware = true;
+    out.parts.push({ partId: p.partId, seedUsed, set });
+  }
+  return out;
+}

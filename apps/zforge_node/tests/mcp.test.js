@@ -24,11 +24,54 @@ test('TOOLS exportadas: 10 ferramentas com inputSchema', () => {
   }
 });
 
-test('initialize: protocolo MCP e serverInfo', async () => {
+test('initialize: negociação de protocolo — sem pedido → vigente; com pedido suportado → ecoa', async () => {
   const r = await rpc('initialize', {});
   assert.equal(r.result.serverInfo.name, 'zforge3d');
-  assert.equal(r.result.protocolVersion, '2024-11-05');
-  assert.ok(r.result.capabilities.tools);
+  // STATELESS 2026-07-28 é o default; cliente antigo continua suportado
+  assert.equal(r.result.protocolVersion, '2026-07-28');
+  const old = await rpc('initialize', { protocolVersion: '2024-11-05' });
+  assert.equal(old.result.protocolVersion, '2024-11-05', 'compat 2024-11-05 preservada');
+  const mid = await rpc('initialize', { protocolVersion: '2025-11-25' });
+  assert.equal(mid.result.protocolVersion, '2025-11-25');
+  assert.ok(old.result.capabilities.tools);
+});
+
+test('server/discover: descoberta STATELESS em uma viagem (tools/resources/prompts + ttlMs/cacheScope)', async () => {
+  const r = await rpc('server/discover', {});
+  const d = r.result;
+  assert.equal(d.protocolVersion, '2026-07-28');
+  assert.equal(d.serverInfo.name, 'zforge3d');
+  assert.equal(d.tools.items.length, 10);
+  assert.equal(d.resources.items.length, 3);
+  assert.equal(d.prompts.items.length, 1);
+  for (const k of ['tools', 'resources', 'prompts']) {
+    assert.equal(typeof d[k].ttlMs, 'number');
+    assert.equal(typeof d[k].cacheScope, 'string');
+    assert.ok(d[k].cacheScope.startsWith('zforge3d@'));
+  }
+});
+
+test('listas: ttlMs + cacheScope no tools/list, resources/list e prompts/list (cache por versão)', async () => {
+  for (const m of ['tools/list', 'resources/list', 'prompts/list']) {
+    const r = await rpc(m, {});
+    assert.equal(typeof r.result.ttlMs, 'number', m);
+    assert.equal(typeof r.result.cacheScope, 'string', m);
+  }
+});
+
+test('MRTR: spec_compile sem spec → input_required (não isError); re-call com $input compila', async () => {
+  const r1 = await rpc('tools/call', { name: 'zforge_spec_compile', arguments: {} });
+  const ir = r1.result.inputRequired;
+  assert.ok(ir, 'input_required presente no RESULTADO');
+  assert.equal(ir.tool, 'zforge_spec_compile');
+  assert.ok(ir.prompt);
+  assert.equal(ir.schema.type, 'object');
+  assert.equal(r1.result.isError, undefined, 'não é Tool Execution Error');
+  // continuação STATELESS: a própria requisição carrega o estado via $input
+  const r2 = await rpc('tools/call', { name: 'zforge_spec_compile', arguments: { $input: snaptrap, out: 'dist/mrtr.glb' } });
+  const out = payload(r2);
+  assert.equal(out.saved, true);
+  assert.ok(out.stats.tris > 0);
 });
 
 test('notifications: sem resposta (null)', async () => {
