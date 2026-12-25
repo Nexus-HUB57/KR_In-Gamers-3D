@@ -172,3 +172,86 @@ test('reconcileAgent: queued nunca vira confirmado', () => {
   const r = BT.reconcileAgent(st, { ok: true, balance_bait: 10, status: 'queued_broadcast', txid: 't', last_claim: 5 });
   assert.equal(r.confirmed, false);
 });
+
+// ── Guarda defensiva (auditoria 2026-12-25): kill-switch, estado corrompido,
+//    idempotência do payroll. Padrão sem kill-switch = comportamento atual. ──
+test('kill-switch: padrão desligado, só valores explícitos ligam', () => {
+  assert.equal(BT.killSwitchOn({}), false);
+  assert.equal(BT.killSwitchOn({ BAIT_KILL_SWITCH: '' }), false);
+  assert.equal(BT.killSwitchOn({ BAIT_KILL_SWITCH: '0' }), false);
+  assert.equal(BT.killSwitchOn({ BAIT_KILL_SWITCH: 'false' }), false);
+  for (const v of ['1', 'true', 'on', 'yes', ' ON ']) {
+    assert.equal(BT.killSwitchOn({ BAIT_KILL_SWITCH: v }), true, v);
+  }
+});
+
+test('kill-switch acionado: tick para antes de rede/claim e sem escrever ledger', async () => {
+  fs.rmSync(process.env.BAIT_LEDGER_PATH, { force: true });
+  let calls = 0;
+  const fetchImpl = async () => { calls++; throw new Error('não deveria chamar rede'); };
+  const s = await BT.tickBaitTreasury({ env: { BAIT_KILL_SWITCH: '1' }, fetchImpl });
+  assert.equal(s.kill_switch, true);
+  assert.equal(s.blocked, 'kill_switch');
+  assert.equal(s.payroll.length, 0);
+  assert.equal(s.anchored, false);
+  assert.equal(calls, 0);
+  assert.equal(fs.existsSync(process.env.BAIT_LEDGER_PATH), false);
+});
+
+test('ledger corrompido: erro visível + backup, nunca ledger vazio silencioso', async () => {
+  fs.writeFileSync(process.env.BAIT_LEDGER_PATH, '{isto não é json');
+  assert.throws(() => BT.loadLedger(), /corrompido/);
+  const backups = fs.readdirSync(TMP).filter((f) => f.includes('.corrupt-'));
+  assert.equal(backups.length, 1);
+  assert.equal(fs.readFileSync(path.join(TMP, backups[0]), 'utf8'), '{isto não é json');
+  // original preservado (não sobrescrito) e tick aborta antes de claim
+  assert.equal(fs.readFileSync(process.env.BAIT_LEDGER_PATH, 'utf8'), '{isto não é json');
+  let calls = 0;
+  await assert.rejects(
+    BT.tickBaitTreasury({ fetchImpl: async () => { calls++; throw new Error('rede'); } }),
+    /corrompido/,
+  );
+  assert.equal(calls, 0);
+  // estrutura inválida também é corrompido; ausente continua null
+  fs.writeFileSync(process.env.BAIT_LEDGER_PATH, '{"records":"não-array"}');
+  assert.throws(() => BT.loadLedger(), /corrompido/);
+  fs.rmSync(process.env.BAIT_LEDGER_PATH, { force: true });
+  assert.equal(BT.loadLedger(), null);
+  for (const f of fs.readdirSync(TMP).filter((f) => f.includes('.corrupt-'))) {
+    fs.rmSync(path.join(TMP, f), { force: true });
+  }
+});
+
+test('idempotência payroll: 2 ticks no mesmo dia = 1 claim por agente', async () => {
+  fs.rmSync(process.env.BAIT_LEDGER_PATH, { force: true });
+  const server = new Map(); // agent_id -> {txid,last_claim}
+  let claimPosts = 0;
+  const fetchImpl = async (url, init = {}) => {
+    const u = String(url);
+    const json = (body) => ({ ok: true, status: 200, json: async () => body });
+    if (u.endsWith('/status')) return json({ chain_height: 1, chain_valid: true });
+    if (u.includes('/faucet/balance/')) {
+      const id = decodeURIComponent(u.split('/faucet/balance/')[1]);
+      const rec = server.get(id);
+      return json(rec
+        ? { balance_bait: 10, status: 'queued_broadcast', txid: rec.txid, last_claim: rec.last_claim }
+        : { balance_bait: 0, status: '', txid: '', last_claim: 0 });
+    }
+    if (u.endsWith('/faucet/public-claim')) {
+      claimPosts++;
+      const { agent_id } = JSON.parse(init.body);
+      const rec = { txid: `tx-${agent_id}`, last_claim: Math.floor(Date.now() / 1000) };
+      server.set(agent_id, rec);
+      return json({ ok: true, status: 'queued_broadcast', txid: rec.txid, amount_bait: 10 });
+    }
+    return { ok: false, status: 404, json: async () => ({ error: 'not_found' }) };
+  };
+  const s1 = await BT.tickBaitTreasury({ fetchImpl });
+  assert.equal(s1.paid_this_tick, 8);
+  assert.equal(claimPosts, 8);
+  const s2 = await BT.tickBaitTreasury({ fetchImpl });
+  assert.equal(s2.paid_this_tick, 0);
+  assert.equal(claimPosts, 8, 'segundo tick não redispara claim (cooldown+reconciliação)');
+  assert.ok(s2.payroll.every((p) => p.action === 'cooldown'));
+  assert.equal(s2.total_balance_bait, 80, 'saldo não duplica');
+});

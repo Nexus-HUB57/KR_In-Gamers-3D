@@ -258,7 +258,7 @@ npm run forgenet:e2e   # cadeia nativa completa numa passada + parâmetros sist�
 
 O gate consolidado (TICK 9 do loop perpétuo) executa, numa única passada sobre a frota de 17 nós: **5 blocos PoW** (77 tarefas úteis → FTOK 77), rejeição de payload adulterado, convergência do trio de fullnodes (`3/1/1 → 3/3/3`, tip único, reorg honesto), escalonamento ponderado 77/77 em 17 lanes, **122 shards** com desvio ≤ 1, **9 lanes × 3 saltos**, 3 deltas LoRA byte a byte e o envelope AI↔AI (290B, IV de 12B, tamper rejeitado) — duas execuções produzem o **mesmo relatório estrutural** (12 testes dedicados, incluindo o teste de determinismo).
 
-> **Honestidade intelectual:** FTOK é crédito de computação nativo do ForgeNet — não é criptomoeda de mercado nem tem valor financeiro; o valor econômico real do payroll é BAIT, pago na mainnet b'AI'tcoin live (adaptador periférico opt-in autorizado em 22/12/2026 — ver `docs/baitcoin-integration.md`). A camada de lanes onion v3 é nativa in-process (doutrina zero rede): nenhum socket externo é aberto por construção.
+> **Honestidade intelectual:** FTOK é crédito de computação nativo do ForgeNet — não é criptomoeda de mercado nem tem valor financeiro; o valor econômico real do payroll é BAIT, pago na mainnet b'AI'tcoin live (camada separada da Fase 0 gated; decisão vigente de Lucas de deixar o sistema autônomo rodando, risco de identidade pública e kill-switch registrados em `docs/BAIT_FORGE_FASE0.md` § Reconciliação — ver também `docs/baitcoin-integration.md`). A camada de lanes onion v3 é nativa in-process (doutrina zero rede): nenhum socket externo é aberto por construção.
 
 ### Fundo BTC como fallback da tesouraria (TICK 10, end to end)
 

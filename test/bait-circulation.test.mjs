@@ -146,3 +146,60 @@ test('manifesto de venda: serviços reais do roster, preço positivo', () => {
     assert.ok(BC.USEFUL_CATEGORIES.has(s.category));
   }
 });
+
+// ── Guarda defensiva (auditoria 2026-12-25) ────────────────────────────────
+test('kill-switch acionado: zero fetch, zero compra, estado não escrito', async () => {
+  const calls = [];
+  const summary = await BC.tickCirculation({
+    day: '2026-12-25', env: { BAIT_KILL_SWITCH: '1' },
+    fetchImpl: fakeFetch([], calls),
+  });
+  assert.equal(summary.kill_switch, true);
+  assert.equal(summary.blocked, 'kill_switch');
+  assert.equal(summary.purchased.length, 0);
+  assert.equal(calls.length, 0);
+  assert.equal(BC.killSwitchOn({}), false, 'padrão desligado = comportamento atual');
+});
+
+test('estado corrompido: erro visível + backup, nunca vazio silencioso', async () => {
+  fs.writeFileSync(process.env.BAIT_CIRCULATION_PATH, '###lixo');
+  assert.throws(() => BC.loadState(), /corrompido/);
+  const backups = fs.readdirSync(tmp).filter((f) => f.includes('.corrupt-'));
+  assert.equal(backups.length, 1);
+  const calls = [];
+  await assert.rejects(
+    BC.tickCirculation({ day: '2026-12-25', fetchImpl: fakeFetch([], calls) }),
+    /corrompido/,
+  );
+  assert.equal(calls.length, 0, 'nenhum POST com estado corrompido');
+  fs.rmSync(process.env.BAIT_CIRCULATION_PATH, { force: true });
+  assert.deepEqual(BC.loadState().purchases, [], 'ausente = estado novo legítimo');
+  for (const f of backups) fs.rmSync(path.join(tmp, f), { force: true });
+});
+
+test('idempotência circulação: 2 ticks no mesmo dia = 1 compra por agente', async () => {
+  const calls = [];
+  const state = BC.emptyState();
+  const opts = {
+    day: '2026-12-25', ledger: ledgerWith(50), state,
+    fetchImpl: fakeFetch([
+      ['/marketplace/purchase', {
+        status: 200,
+        body: {
+          ok: true, purchase_id: 'pur_1', status: 'settled',
+          amount_saitoshis: 100_000_000, settlement_txid: 'd'.repeat(64),
+        },
+      }],
+      ['/marketplace/products', { status: 200, body: { products: [product()] } }],
+      ['/marketplace', { status: 200, body: { ok: true, settlement_proof: true } }],
+    ], calls),
+  };
+  const s1 = await BC.tickCirculation(opts);
+  assert.equal(s1.purchased.length, BT.ROSTER.length);
+  const postsAfterFirst = calls.filter((c) => c.method === 'POST').length;
+  const s2 = await BC.tickCirculation(opts);
+  assert.equal(s2.purchased.length, 0);
+  assert.equal(calls.filter((c) => c.method === 'POST').length, postsAfterFirst,
+    'segundo tick não redispara compra');
+  assert.equal(state.purchases.length, BT.ROSTER.length, 'registro não duplica');
+});
