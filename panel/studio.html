@@ -93,8 +93,11 @@
   <p class="dim">ForgeNet — jobs do Studio executados por workers com recibo assinado e verificação por re-execução. Coordenador central hoje; nó externo entra via <code>scripts/forgenet-node.mjs worker</code>.</p>
   <div class="fn-grid" id="fnGrid"><div class="fn-card"><h3>estado</h3><div class="fn-big dim">carregando…</div></div></div>
   <p><span class="badge warn" id="fnSeal">local · 0 nós externos medidos</span> <span class="dim" id="fnDate"></span></p>
-  <div class="tblwrap"><table id="fnTable"><thead><tr><th>asset</th><th>job</th><th>nó</th><th>exec</th><th>resultado (LOD0)</th><th>assinatura</th></tr></thead><tbody></tbody></table></div>
-  <p class="foot">Fonte: <code>panel/forgenet-studio-feed.json</code> (gerado por <code>node scripts/forgenet-studio-feed.mjs</code>). Bench: <code>node scripts/forgenet-bench.mjs</code>.</p>
+  <div class="tblwrap"><table id="fnTable"><thead><tr><th>asset</th><th>job</th><th>nome EVA do job (oficial)</th><th>nó</th><th>exec</th><th>resultado (LOD0)</th><th>assinatura</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:18px;font-size:13px;color:var(--dim)">EVA · nomes oficiais (primeiro uso real do <code>nomear</code>)</h3>
+  <p class="dim" id="evaDate">registro EVA: carregando…</p>
+  <div class="tblwrap"><table id="evaTable"><thead><tr><th>tipo</th><th>rótulo</th><th>nome oficial EVA</th><th>dia/slot</th><th>fingerprint</th></tr></thead><tbody></tbody></table></div>
+  <p class="foot">Fonte: <code>panel/forgenet-studio-feed.json</code> (gerado por <code>node scripts/forgenet-studio-feed.mjs</code>). Bench: <code>node scripts/forgenet-bench.mjs</code>. Nomes oficiais vêm de <code>panel/eva-registro.json</code> (<code>node scripts/eva-primeiro-uso.mjs</code>, alocação single-writer no berçário fora do git); a sugestão derivada do hash não é alocação. Token = nome/identificador, sem relação com BAIT/KRC.</p>
 </section>
 
 <p class="foot">Forge3D Studio · regra nativa genuína: <code>fetch</code> proibido no caminho crítico do grafo — esta página só lê artefatos versionados gerados pelo harness.</p>
@@ -156,17 +159,31 @@ readJson('forgenet-studio-feed.json').then((feed) => {
     `<div class="fn-card"><h3>nós registrados (neste processo)</h3><div class="fn-big">${esc(nodes.length)}</div></div>` +
     nodes.map((n) => `<div class="fn-card"><h3>${esc(n.nodeId)}</h3><div>${esc(n.jobsDone)} jobs · ${esc(n.jobsRejected)} rejeitados · ${esc(n.jobsFailed ?? 0)} falhas</div><div class="dim">capacidade medida: ${esc(n.capacity?.hashPerSec != null ? Number(n.capacity.hashPerSec).toLocaleString('pt-BR') + ' hash/s' : 'não medida')}</div></div>`).join('');
   document.querySelector('#fnTable tbody').innerHTML = (feed.results ?? []).map((r) => {
-    const res = r.result?.trianglesLod0 != null && r.type === 'asset.budget'
+    const res = r.type === 'eva.name' && r.result?.nome
+      ? `certidão ${r.result.nome} (derivação; oficial é o registro EVA)`
+      : r.result?.trianglesLod0 != null && r.type === 'asset.budget'
       ? `LOD0 ${Number(r.result.trianglesLod0).toLocaleString('pt-BR')} tris · ${r.result.withinBudget ? 'dentro do orçamento' : 'FORA do orçamento'} (soma LODs ${Number(r.result.trianglesTotalLods).toLocaleString('pt-BR')})`
       : r.result?.triangles != null ? `LOD0 ${Number(r.result.trianglesLod0 ?? r.result.triangles).toLocaleString('pt-BR')} tris · soma LODs ${Number(r.result.triangles).toLocaleString('pt-BR')}` : '—';
     const sig = r.signature ? String(r.signature).slice(0, 16) + '…' : 'sem assinatura';
-    return `<tr><td>${esc(r.file)}</td><td>${esc(r.type)}</td><td>${esc(r.nodeId)}</td><td>${esc(r.execMs)} ms</td><td class="${esc(r.status === 'done' ? 'ok' : 'warn')}">${esc(r.status)} · ${esc(res)}</td><td class="dim">${esc(sig)}</td></tr>`;
-  }).join('') || '<tr><td colspan="6" class="dim">sem resultados — rode node scripts/forgenet-studio-feed.mjs</td></tr>';
+    const nomeJob = r.evaOficialJob?.nome ?? 'sem registro oficial';
+    const nomeAsset = r.evaOficialAsset?.nome ? ` · EVA: ${r.evaOficialAsset.nome}` : '';
+    return `<tr><td>${esc(r.file)}${esc(nomeAsset)}</td><td>${esc(r.type)}</td><td>${esc(nomeJob)}</td><td>${esc(r.nodeId)}</td><td>${esc(r.execMs)} ms</td><td class="${esc(r.status === 'done' ? 'ok' : 'warn')}">${esc(r.status)} · ${esc(res)}</td><td class="dim">${esc(sig)}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="dim">sem resultados — rode node scripts/forgenet-studio-feed.mjs</td></tr>';
+  // EVA — registro oficial exportado (nomear); sem registro, vazio honesto.
+  const reg = feed.evaRegistro?.registro ?? [];
+  document.getElementById('evaDate').textContent = reg.length
+    ? `registro gerado em ${feed.evaRegistro.generatedAt} · ${reg.length} alocações oficiais (assets + jobs)`
+    : 'sem registro oficial no feed — rode node scripts/eva-primeiro-uso.mjs e regenere o feed';
+  document.querySelector('#evaTable tbody').innerHTML = reg.map((a) =>
+    `<tr><td>${esc(a.tipo)}</td><td>${esc(a.rotulo)}</td><td>${esc(a.nome)}</td><td>${esc(a.dia)}/${esc(a.slot)}</td><td class="dim">${esc(String(a.fingerprint).slice(0, 16))}…</td></tr>`).join('')
+    || '<tr><td colspan="5" class="dim">nenhum nome oficial alocado ainda</td></tr>';
 }).catch(() => {
   // Estado vazio honesto: sem feed, nada de número inventado.
   document.getElementById('fnDate').textContent = 'feed ausente — nenhum número para mostrar';
   document.getElementById('fnGrid').innerHTML = '<div class="fn-card"><h3>estado</h3><div class="warn">feed ausente — gere com: node scripts/forgenet-studio-feed.mjs (execução local, 0 nós externos)</div></div>';
-  document.querySelector('#fnTable tbody').innerHTML = '<tr><td colspan="6" class="dim">sem feed — aba vazia por honestidade, não por erro silencioso</td></tr>';
+  document.querySelector('#fnTable tbody').innerHTML = '<tr><td colspan="7" class="dim">sem feed — aba vazia por honestidade, não por erro silencioso</td></tr>';
+  document.getElementById('evaDate').textContent = 'registro EVA indisponível sem feed';
+  document.querySelector('#evaTable tbody').innerHTML = '<tr><td colspan="5" class="dim">sem feed — nenhum nome oficial para mostrar</td></tr>';
 });
 
 // /blueprint — monta o contrato declarativo (determinismo é garantido pelo executor nativo)
