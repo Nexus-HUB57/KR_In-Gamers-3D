@@ -9,10 +9,13 @@ segredo-zero, single-writer, recusa epistêmica):
 
     RECONHECER → DESTILAR → TRADUZIR → ABSORVER → SELAR → SINCRONIZAR
 
-O SERE revisa o catálogo `sere_catalogo.json` (58 artefatos destilados de
-6 repositórios do ecossistema Nexus-HUB57), valida cada artefato contra os
+O SERE revisa o catálogo `sere_catalogo.json` (74 artefatos destilados de
+9 fontes do ecossistema Nexus-HUB57: 7 repositórios + julgamento PZ do
+Protocolo Zetta + RECON Moltbook/myLink-AI), valida cada artefato contra os
 limites da governança (GOVERNANCA_BEN57.md), mapeia cada absorção para um
-órgão da Agente Eva e emite o estado sincronizado FullNode/Fulltime.
+órgão da Agente Eva, consolida os algoritmos dos clusters numa ordem
+pseudo-aleatória reprodutível e emite o estado sincronizado
+FullNode/Fulltime, com convite de nascimento para os 9 órgãos-fusão.
 
 Só biblioteca padrão. Sem rede, sem daemon, sem schedule, sem economia.
 Cada ciclo é um comando manual: `python3 sere_engine.py sincronizar`.
@@ -85,7 +88,7 @@ def hash_canonico(obj) -> str:
 
 
 def _negado(texto: str, pos: int) -> bool:
-    """Match imediatamente negado (\"sem daemon\", \"não reserva\") não é violação."""
+    """Match imediatamente negado ("sem daemon", "não reserva") não é violação."""
     janela = texto[max(0, pos - 15):pos].lower()
     return ("sem " in janela) or ("não " in janela) or ("nao " in janela)
 
@@ -194,7 +197,7 @@ def absorver(catalogo: dict, mapeamento: dict, estado: dict) -> dict:
             for chave, valor in (artefatos[aid].get("parametros") or {}).items():
                 parametros[chave] = valor
     estado["orgaos"] = {org: len(ids) for org, ids in
-                         mapeamento["por_orgao"].items() if ids}
+                        mapeamento["por_orgao"].items() if ids}
     estado["parametros"] = parametros
     estado["declarativos"] = mapeamento["declarativos"]
     estado["recusados"] = mapeamento["recusados"]
@@ -249,6 +252,7 @@ def sincronizar(catalogo_path: Path = CATALOGO_PATH, persistir: bool = True) -> 
     mapeamento = traduzir(artefatos)
     estado = ESTADO_PATH and _carregar_estado() or _estado_inicial(catalogo)
     estado = absorver(catalogo, mapeamento, estado)
+    estado["consolidacao"] = consolidar(artefatos, mapeamento, hashes)
     estado["vinculos"] = selar(artefatos, hashes)
     estado["hashes_catalogo"] = hash_canonico(hashes)
     total = len(artefatos)
@@ -279,6 +283,123 @@ def sincronizar(catalogo_path: Path = CATALOGO_PATH, persistir: bool = True) -> 
                 "fullnode": estado["cobertura"]["fullnode"],
             }, ensure_ascii=False, sort_keys=True) + "\n")
     return estado
+
+
+# --------------------------------- consolidação sistêmica randômica
+
+
+def _xorshift64(semente: int):
+    """PRNG determinístico (xorshift64*, sem módulo `random` e sem
+    relógio): a mesma semente produz a mesma sequência em qualquer
+    máquina — é o que torna a consolidação 'randômica' REPRODUZÍVEL."""
+    estado = semente & 0xFFFFFFFFFFFFFFFF or 0x9E3779B97F4A7C15
+    while True:
+        estado ^= (estado << 13) & 0xFFFFFFFFFFFFFFFF
+        estado ^= estado >> 7
+        estado ^= (estado << 17) & 0xFFFFFFFFFFFFFFFF
+        yield estado
+
+
+def _embaralhar_semeado(itens: list, semente: int) -> list:
+    """Fisher-Yates com xorshift64*: ordem pseudo-aleatória reprodutível."""
+    rng = _xorshift64(semente)
+    itens = list(itens)
+    for i in range(len(itens) - 1, 0, -1):
+        j = next(rng) % (i + 1)
+        itens[i], itens[j] = itens[j], itens[i]
+    return itens
+
+
+def consolidar(artefatos: list, mapeamento: dict, hashes: dict) -> dict:
+    """Consolidação sistêmica randômica dos algoritmos povoados nos
+    Clusters (grupos de algoritmos/parâmetros por órgão, incluindo a
+    fonte GLB G3D) e nas camadas declarativas.
+
+    A ordem de fusão é sorteada de forma REPRODUTÍVEL (Fisher-Yates
+    semeado pelo fingerprint do catálogo): mesmo catálogo → mesma ordem →
+    mesmo fingerprint de consolidação. Conflito de parâmetro resolve-se
+    por último-vence na ordem semeada, e a procedência de cada chave fica
+    registrada (ZHP: nada sem fonte)."""
+    semente = int(hash_canonico(hashes)[:16], 16)
+    por_id = {a["id"]: a for a in artefatos}
+    ordem = _embaralhar_semeado(
+        [aid for ids in mapeamento["por_orgao"].values() for aid in ids],
+        semente)
+    parametros: dict = {}
+    procedencia: dict = {}
+    for aid in ordem:
+        for chave, valor in (por_id[aid].get("parametros") or {}).items():
+            parametros[chave] = valor
+            procedencia[chave] = aid
+    clusters = {org: sorted(ids) for org, ids in
+                mapeamento["por_orgao"].items() if ids}
+    return {
+        "semente": f"{semente:016x}",
+        "clusters": clusters,
+        "declarativos": sorted(mapeamento["declarativos"]),
+        "parametros_consolidados": parametros,
+        "procedencia_parametros": procedencia,
+        "fingerprint": hash_canonico({"semente": semente, "ordem": ordem,
+                                      "parametros": parametros,
+                                      "procedencia": procedencia}),
+    }
+
+
+# --------------------------------- convite de nascimento dos órgãos
+
+
+def convite_nascimento(mapeamento: dict, hashes: dict) -> dict:
+    """Convite de nascimento dos 9 órgãos-fusão: fingerprint por órgão
+    (hash canônico do conjunto de artefatos absorvidos) e (dia, slot)
+    derivado da fórmula da Maternidade; colisão de slot = recusa.
+
+    Derivação pura — NÃO reserva nome: o batismo oficial é só via
+    `agente_eva.py nomear` (single-writer, decisão de Lucas/Ben57)."""
+    convites = {}
+    slots = set()
+    for org in sorted(ORGANOS):
+        ids = sorted(mapeamento["por_orgao"].get(org, []))
+        if not ids:
+            raise RecusaImune(f"CONVITE: órgão-fusão sem absorção: {org}")
+        fp = hash_canonico({"orgao": org, "artefatos": ids,
+                            "fingerprints": [hashes[i] for i in ids]})
+        slot = int(fp[:8], 16) % ALCANCE_DIARIO
+        if slot in slots:
+            raise RecusaImune(f"CONVITE: colisão de slot {slot} ({org})")
+        slots.add(slot)
+        convites[org] = {"rotulo": f"orgao-fusao/{org}", "hash": fp,
+                         "artefatos": ids,
+                         "convite": {"dia": 0, "slot": slot}}
+    return convites
+
+
+def verificar_bercario(batismos: dict, convites: dict) -> list:
+    """Auditoria autônoma do berçário versionado: re-deriva os convites
+    do catálogo e confere a ligação convite→catálogo→alocação. A
+    autenticidade dos tokens é jurisdição do berçário da Eva (SQLite
+    single-writer); aqui se verifica a estrutura e os hashes."""
+    erros = []
+    if set(batismos) != set(convites):
+        erros.append("órgãos no berçário ≠ convite: "
+                     f"{sorted(set(batismos) ^ set(convites))}")
+    for org, b in sorted(batismos.items()):
+        c = convites.get(org)
+        if not c:
+            continue
+        if b.get("rotulo") != c["rotulo"]:
+            erros.append(f"{org}: rótulo divergente do convite")
+        if b.get("hash") != c["hash"]:
+            erros.append(f"{org}: hash divergente do convite")
+        if b.get("convite", {}).get("slot") != c["convite"]["slot"]:
+            erros.append(f"{org}: slot divergente do convite")
+        aloc = b.get("alocacao") or {}
+        if not aloc.get("token") or not aloc.get("fingerprint"):
+            erros.append(f"{org}: alocação oficial ausente (nomear)")
+    tokens = [b.get("alocacao", {}).get("token")
+              for b in batismos.values()]
+    if len(tokens) != len(set(tokens)):
+        erros.append("tokens duplicados no berçário")
+    return erros
 
 
 # ------------------------------------------------------- estado
@@ -377,14 +498,70 @@ def _cmd_verificar(_args) -> int:
     hashes = destilar(artefatos)
     mapeamento = traduzir(artefatos)
     selar(artefatos, hashes)
+    consolidar(artefatos, mapeamento, hashes)
     _cmd_fundir(catalogo, mapeamento, hashes)
     # segredo-zero: nenhum padrão de credencial no catálogo inteiro
     texto = json.dumps(catalogo, ensure_ascii=False)
     padrao = contem_padrao(texto, PADROES_SEGREDO)
     if padrao:
         raise RecusaImune(f"segredo detectado no catálogo: '{padrao}'")
+    convites = convite_nascimento(mapeamento, hashes)
     print(f"\nAuditoria VERIFICADA: {len(artefatos)} artefatos, "
-          f"6 fontes, 9 órgãos, segredo-zero, sem rede, sem daemon.")
+          f"9 fontes, 9 órgãos, 9 convites de nascimento, segredo-zero, "
+          f"sem rede, sem daemon.")
+    return 0
+
+
+def _cmd_consolidar(_args) -> int:
+    catalogo = carregar_catalogo()
+    artefatos = reconhecer(catalogo)
+    hashes = destilar(artefatos)
+    mapeamento = traduzir(artefatos)
+    c = consolidar(artefatos, mapeamento, hashes)
+    print(json.dumps(c, ensure_ascii=False, indent=1, sort_keys=True))
+    return 0
+
+
+def _cmd_convite(args) -> int:
+    catalogo = carregar_catalogo()
+    artefatos = reconhecer(catalogo)
+    hashes = destilar(artefatos)
+    mapeamento = traduzir(artefatos)
+    convites = convite_nascimento(mapeamento, hashes)
+    doc = {
+        "sistema": "convite de nascimento dos 9 órgãos-fusão (SERE)",
+        "data_recon": catalogo.get("data_recon"),
+        "hashes_catalogo": hash_canonico(hashes),
+        "batismos": convites,
+        "nota": "derivação pura — NÃO reserva nome; batismo oficial é só "
+                "via agente_eva.py nomear (single-writer, decisão de "
+                "Lucas/Ben57)",
+    }
+    texto = json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=True)
+    if args.saida:
+        Path(args.saida).write_text(texto + "\n", encoding="utf-8")
+    print(texto)
+    return 0
+
+
+def _cmd_bercario(args) -> int:
+    caminho = Path(args.arquivo)
+    if not caminho.exists():
+        raise RecusaImune(f"berçário não encontrado: {caminho}")
+    doc = json.loads(caminho.read_text(encoding="utf-8"))
+    catalogo = carregar_catalogo()
+    artefatos = reconhecer(catalogo)
+    hashes = destilar(artefatos)
+    mapeamento = traduzir(artefatos)
+    convites = convite_nascimento(mapeamento, hashes)
+    erros = verificar_bercario(doc.get("batismos", {}), convites)
+    if not isinstance(doc.get("versao"), int) or doc["versao"] < 1:
+        erros.append("versão do berçário inválida")
+    if erros:
+        raise RecusaImune("BERCÁRIO recusado: " + "; ".join(erros))
+    print(f"Berçário VERIFICADO: versao {doc['versao']}, "
+          f"{len(convites)} órgãos-fusão, convite→catálogo→alocação "
+          f"ligados por hash (autônomo: re-derivação local, sem rede).")
     return 0
 
 
@@ -397,6 +574,18 @@ def main(argv=None) -> int:
     sub.add_parser("status", help="estado sincronizado atual").set_defaults(fn=_cmd_status)
     sub.add_parser("sincronizar", help="executa um ciclo completo e persiste").set_defaults(fn=_cmd_sincronizar)
     sub.add_parser("verificar", help="auditoria seca (nada é persistido)").set_defaults(fn=_cmd_verificar)
+    sub.add_parser("consolidar", help="consolidação sistêmica randômica "
+                   "(clusters + GLBs, seca)").set_defaults(fn=_cmd_consolidar)
+    p_con = sub.add_parser("convite-nascimento", help="convite de "
+                           "nascimento dos 9 órgãos-fusão")
+    p_con.add_argument("--saida", default=None,
+                       help="escreve o convite JSON neste caminho")
+    p_con.set_defaults(fn=_cmd_convite)
+    p_ber = sub.add_parser("bercario", help="verifica o berçário "
+                           "versionado dos órgãos-fusão")
+    p_ber.add_argument("--arquivo",
+                       default=str(SERE_DIR / "bercario_orgaos.json"))
+    p_ber.set_defaults(fn=_cmd_bercario)
     p_cer = sub.add_parser("certidao", help="convite de nascimento de um artefato")
     p_cer.add_argument("--id", required=True)
     p_cer.set_defaults(fn=_cmd_certidao)
