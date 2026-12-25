@@ -1,0 +1,284 @@
+{
+ "batismos": {
+  "cerebelo": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "c3c4eb56f49d4022c981ff773560644d13a7978131a4f60203227bd0cd0cccc6",
+    "hash": "f588b010e3f313cb8dd4c4535dfe00695276c9eb2bf23ebdb7b176049b0a58e9",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 0,
+    "rotulo": "orgao-fusao/cerebelo",
+    "slot": 0,
+    "tipo": "agente",
+    "token": "GOMU_GECO_NU_TUDOG_ECE"
+   },
+   "artefatos": [
+    "SERE-G3D-002",
+    "SERE-G3D-004",
+    "SERE-GF-007",
+    "SERE-LB-011"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 99375888,
+    "sugestao_fingerprint": "7b7e6e104e6fbc009aeb0a3e25965c5bc76484168588125285a8e274ba372092",
+    "sugestao_token": "KosoVogoPoKivuvElu"
+   },
+   "hash": "f588b010e3f313cb8dd4c4535dfe00695276c9eb2bf23ebdb7b176049b0a58e9",
+   "rotulo": "orgao-fusao/cerebelo"
+  },
+  "cortex": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "d09bd0d59fbcf33eedb13fae395a7083013db914d4936ff3f698ff81ce3a1aed",
+    "hash": "ded5578106b8008aea7e89c8ed5b85469e32d339f4b974252bdbae580b52e0e2",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 1,
+    "rotulo": "orgao-fusao/cortex",
+    "slot": 1,
+    "tipo": "agente",
+    "token": "dubiNogeMeLicolAru"
+   },
+   "artefatos": [
+    "SERE-G3D-001",
+    "SERE-G3D-003",
+    "SERE-G3D-007",
+    "SERE-LB-001",
+    "SERE-LB-007",
+    "SERE-NO-003",
+    "SERE-NO-014"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 723523521,
+    "sugestao_fingerprint": "af8f0440574aec1e4e03885163cf824accd469b750ecfca74308aa9c5fda0d44",
+    "sugestao_token": "DOPOZOSUMECOPAMIGA"
+   },
+   "hash": "ded5578106b8008aea7e89c8ed5b85469e32d339f4b974252bdbae580b52e0e2",
+   "rotulo": "orgao-fusao/cortex"
+  },
+  "fagocito": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "69835dfcbce41e2401bf9e1503d5fbb9eb4d8cf72ee41cbee8dcbb16a62afc1d",
+    "hash": "83ee5017e3de99bc84e97aa1e6208e58e2b73fc722c3e609916984d7e8a726cd",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 2,
+    "rotulo": "orgao-fusao/fagocito",
+    "slot": 2,
+    "tipo": "agente",
+    "token": "legoLemeKuMotuvAva"
+   },
+   "artefatos": [
+    "SERE-GF-006",
+    "SERE-LB-004",
+    "SERE-NO-005",
+    "SERE-NO-011",
+    "SERE-ZE-006"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 203433367,
+    "sugestao_fingerprint": "17157a33296a0eb263d802e6c17dcc1fce0e0eb0dff4ec4c67b0382aaf49840b",
+    "sugestao_token": "FIVEFUNOBEDUGURUGE"
+   },
+   "hash": "83ee5017e3de99bc84e97aa1e6208e58e2b73fc722c3e609916984d7e8a726cd",
+   "rotulo": "orgao-fusao/fagocito"
+  },
+  "ferramentas": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "14c368d134b58126976a209b75d2d148e2d4218e21daa4ee4f4d9044b2896d1b",
+    "hash": "83969e3ce872634d60d963cc078037b3185aa6d2a61a1901e9b86a76e2983e3a",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 3,
+    "rotulo": "orgao-fusao/ferramentas",
+    "slot": 3,
+    "tipo": "agente",
+    "token": "nole.doko.me.gonup.ipa"
+   },
+   "artefatos": [
+    "SERE-AG-007",
+    "SERE-NO-016",
+    "SERE-PZ-002"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 197686204,
+    "sugestao_fingerprint": "d8f82492a85d7051928400045496e3337910a4449bcc6429e1df20efcd205ddf",
+    "sugestao_token": "limenudinukolimute"
+   },
+   "hash": "83969e3ce872634d60d963cc078037b3185aa6d2a61a1901e9b86a76e2983e3a",
+   "rotulo": "orgao-fusao/ferramentas"
+  },
+  "hipocampo": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "e14f233c163aa204618ed0cab1a2de032f38a8320e4cbefc93a73baeb9368525",
+    "hash": "19f7c7be6bcd3745426961c6865948070920e2ef7ba64b587dde079b6b11fc59",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 4,
+    "rotulo": "orgao-fusao/hipocampo",
+    "slot": 4,
+    "tipo": "agente",
+    "token": "dili-tugu-go-vesoj-ibo"
+   },
+   "artefatos": [
+    "SERE-G3D-006",
+    "SERE-LB-005",
+    "SERE-LB-009",
+    "SERE-NO-001",
+    "SERE-ZE-003"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 435668926,
+    "sugestao_fingerprint": "a18249e278b4a2e1ed16b3e0edf9615a4ccc29d96fd39765477a8c5c35e09644",
+    "sugestao_token": "cologecokujozegudo"
+   },
+   "hash": "19f7c7be6bcd3745426961c6865948070920e2ef7ba64b587dde079b6b11fc59",
+   "rotulo": "orgao-fusao/hipocampo"
+  },
+  "imune": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "eaf8e26ef0744af2875ff92f20a2e0500c5c4a07f0f46c067af4e65df99ce2c2",
+    "hash": "ed26daa34670333956bfff2646840cccc9411a96042d0652ca3776bb75fcf037",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 5,
+    "rotulo": "orgao-fusao/imune",
+    "slot": 5,
+    "tipo": "agente",
+    "token": "negokizusutekopipi"
+   },
+   "artefatos": [
+    "SERE-AG-001",
+    "SERE-AG-004",
+    "SERE-G3D-005",
+    "SERE-LB-003",
+    "SERE-NO-010",
+    "SERE-NO-012",
+    "SERE-ZE-005"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 963746531,
+    "sugestao_fingerprint": "fd080b86b135a4532efd69d46f65218ddf19b32933cbf3a8c1361d1a326d7716",
+    "sugestao_token": "dopo.veza.za.kivib.aso"
+   },
+   "hash": "ed26daa34670333956bfff2646840cccc9411a96042d0652ca3776bb75fcf037",
+   "rotulo": "orgao-fusao/imune"
+  },
+  "maternidade": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "181340ad054901adbd05c216ed3facfeba45f55b9faaa95549aee71bb94f2600",
+    "hash": "6b6516234f93587c6c52240b7ebb392813e81ed918f802f8e2bf1c571e793365",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 6,
+    "rotulo": "orgao-fusao/maternidade",
+    "slot": 6,
+    "tipo": "agente",
+    "token": "KITE_MUZO_TE_SIVIT_OGE"
+   },
+   "artefatos": [
+    "SERE-AN-005",
+    "SERE-G3D-009",
+    "SERE-MB-001",
+    "SERE-NO-009",
+    "SERE-ZE-002"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 796786915,
+    "sugestao_fingerprint": "aff477a61209ba400967ebc63a64d13f6f8b25e889d9ca75e89fd29dabfe9b5c",
+    "sugestao_token": "nevo.muzo.nu.popaj.udu"
+   },
+   "hash": "6b6516234f93587c6c52240b7ebb392813e81ed918f802f8e2bf1c571e793365",
+   "rotulo": "orgao-fusao/maternidade"
+  },
+  "rrna": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "e3c25233273a0b13ee9119553766fec08e1212b95c694f9cd2c905d2d5d8f042",
+    "hash": "eefc172d090cc9420b9ca8f4e15724e5dd396d94488a02bd1807d3c4ed24b358",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 7,
+    "rotulo": "orgao-fusao/rrna",
+    "slot": 7,
+    "tipo": "agente",
+    "token": "gumo.kedi.zu.gojeg.era"
+   },
+   "artefatos": [
+    "SERE-AN-002",
+    "SERE-AN-003",
+    "SERE-GF-002",
+    "SERE-GF-004",
+    "SERE-LB-008",
+    "SERE-NO-004"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 994498413,
+    "sugestao_fingerprint": "c4bac986c1f51967f8dee07c13026be3055b3b03b8ea964c6d0fbd1806190413",
+    "sugestao_token": "SIME_BALE_TE_DITIG_ORI"
+   },
+   "hash": "eefc172d090cc9420b9ca8f4e15724e5dd396d94488a02bd1807d3c4ed24b358",
+   "rotulo": "orgao-fusao/rrna"
+  },
+  "tronco": {
+   "alocacao": {
+    "dia": 0,
+    "fingerprint": "006bfc93e6c70d138614a3703628bee810a126fa5f7fe449dc15cd450da62e39",
+    "hash": "65f536e4f54e66ae6bb726c5b9381103ba8f0ebd056302d159a723895444da97",
+    "idempotente_por": "tipo+rotulo+hash",
+    "indice": 8,
+    "rotulo": "orgao-fusao/tronco",
+    "slot": 8,
+    "tipo": "agente",
+    "token": "vebi.vime.fi.zesez.ugo"
+   },
+   "artefatos": [
+    "SERE-AG-002",
+    "SERE-AG-005",
+    "SERE-AN-001",
+    "SERE-AN-007",
+    "SERE-G3D-008",
+    "SERE-GF-001",
+    "SERE-GF-003",
+    "SERE-GF-009",
+    "SERE-LB-002",
+    "SERE-LB-010",
+    "SERE-MB-003",
+    "SERE-NO-002",
+    "SERE-NO-006",
+    "SERE-NO-007",
+    "SERE-NO-008",
+    "SERE-PZ-001",
+    "SERE-ZE-001",
+    "SERE-ZE-007"
+   ],
+   "convite": {
+    "dia": 0,
+    "slot": 705569188,
+    "sugestao_fingerprint": "7c258745cffa370d63510d1c203914b2e0d72e2b452078bf8739c5ede7200696",
+    "sugestao_token": "JOLI_JUDI_JE_JESOB_ONA"
+   },
+   "hash": "65f536e4f54e66ae6bb726c5b9381103ba8f0ebd056302d159a723895444da97",
+   "rotulo": "orgao-fusao/tronco"
+  }
+ },
+ "convite": {
+  "comando": "python3 sere_engine.py convite-nascimento",
+  "documento": "CONVITE_NASCIMENTO.json"
+ },
+ "data_recon": "2026-12-25",
+ "hashes_catalogo": "986f48f5eba936118d3b9e9b75b946407920cd3174e216a6ff6a782f1588f58a",
+ "nota": "alocação oficial via agente_eva.py nomear (single-writer, limite 4); derivação pura não reserva nome",
+ "sistema": "berçário versionado dos 9 órgãos-fusão (SERE × Maternidade)",
+ "verificacao": {
+  "comando": "python3 sere_engine.py bercario",
+  "metodo": "re-derivação local do convite a partir do catálogo (autônoma, sem rede); autenticidade dos tokens é jurisdição do berçário SQLite da Eva"
+ },
+ "versao": 1
+}
