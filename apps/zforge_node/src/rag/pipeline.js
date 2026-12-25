@@ -105,3 +105,28 @@ export function retrieveContext(query, { store, k = 4, mode = 'hybrid' } = {}) {
     : '(nenhum contexto relevante encontrado no corpus)';
   return { context, sources, mode };
 }
+
+/**
+ * Recupera contexto com RERANK cross-encoder (W1 — opt-in, async):
+ * recupera amplo (top-50 híbrido denso+lexical) e rerankeia para top-k com
+ * um `HttpReranker` (bge-reranker-v2-m3 via API /rerank do TEI) ou
+ * `NoopReranker`. O score principal passa a ser o do cross-encoder
+ * (−67% de falhas de recall@20 — contextual retrieval, Anthropic).
+ * @returns {{ context: string, sources: [{id, score, rerank, dense, lexical, source, heading, header}], mode: 'rerank' }}
+ */
+export async function retrieveContextRerank(query, { store, k = 4, reranker, retrieveK } = {}) {
+  const hits = await store.searchRerank(query, k, reranker, { retrieveK });
+  const sources = hits.map((h) => ({
+    id: h.id, score: h.score, rerank: h.rerank, dense: h.dense, lexical: h.lexical,
+    source: h.meta?.source, heading: h.meta?.heading, header: h.meta?.header,
+  }));
+  const model = reranker?.model ?? 'rerank';
+  const context = hits.length
+    ? [
+        `CONTEXTO RECUPERADO (RAG ZFORGE — modo rerank · ${model}):`,
+        ...hits.map((h, i) =>
+          `[${i + 1}] ${h.meta?.source ?? '?'} ${h.meta?.heading ? '· ' + h.meta.heading : ''} (rerank ${h.score} · dense ${h.dense} · bm25 ${h.lexical})\n${h.text}`),
+      ].join('\n\n')
+    : '(nenhum contexto relevante encontrado no corpus)';
+  return { context, sources, mode: 'rerank' };
+}
