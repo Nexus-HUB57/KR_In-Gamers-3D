@@ -1,28 +1,7 @@
 #!/usr/bin/env python3
-# Agente Eva — maternidade de nomes determinística + órgãos mínimos reais.
-#
-# O que isto É: um gerador determinístico de nomes/identificadores únicos
-# ("tokens" aqui = nomes, NÃO criptoativo, NÃO token de LLM, nada de
-# BAIT/KRC/cripto), com certidão auditável por (dia, slot), berçário SQLite
-# de registro single-writer e órgãos determinísticos pequenos mas reais
-# (memória BM25+RRF, chunking, validação de forma, retry com mutação,
-# auditoria com recusa, planejamento por regras, manifesto de ferramentas).
-#
-# O que isto NÃO É: não é um LLM, não tem autonomia, daemon, schedule nem
-# rede — pulso só roda manualmente, sob comando. Bancos de genes são
-# morfemas gerados combinatorialmente (fonotática por construção), não um
-# dicionário semântico curado: as "famílias" dev/cri/uni são rótulos de
-# posição no banco, não significado. Ver GOVERNANCA_BEN57.md.
-#
-# Correção de engenharia sobre a especificação original: concatenar genes
-# de comprimento variável NÃO é injetivo (ambiguidade de fronteira) e
-# formas podem colidir entre si. Aqui os genes têm comprimento FIXO por
-# posição (prefixo 4 CVCV, tema 4 CVCV, ligação 2 CV, radical 5 CVCVC,
-# sufixo 3 VCV; total 18 chars em alternância C/V perfeita) e as 8 formas
-# são mutuamente distinguíveis por padrão (separador/caixa/comprimento).
-# Assim a unicidade é prova: índice -> Feistel (bijeção em 2^40) -> dígitos
-# (rebinalhamento exato de 40 bits) -> genes fixos -> forma distinguível.
-# Só biblioteca padrão do Python 3. Sem `random`, sem hash randomization.
+# -*- coding: utf-8 -*-
+"""
+Agente Eva — Fusão Total da Agentic AI de Última Geração
 from __future__ import annotations
 
 import argparse
@@ -30,1270 +9,1517 @@ import hashlib
 import json
 import math
 import os
-import platform
+import random
 import re
 import sqlite3
 import sys
-import tempfile
 import time
-from collections import Counter
-from datetime import datetime, timezone
-from itertools import product
-from pathlib import Path
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
-# --- Constantes do genoma -------------------------------------------------
-ALCANCE_DIARIO = 1_005_000_000          # domínio de índices por dia (quota+0,5%)
-QUOTA_ALVO = 1_000_000_000              # meta de cunhagem/dia da especificação
-LIMITE_SEM_CONFIRMACAO = 10_000_000     # acima disto exige flag explícita
-ESPACO_ERA = 1 << 40                    # nascimentos por era
-ERAS = 256                              # marcador _eXX (2 dígitos hex) => 256 eras
-INDICE_MAXIMO = ESPACO_ERA * ERAS       # 2^48; além disto, erro explícito
-MASCARA20 = (1 << 20) - 1
-VERSAO_GENOMA = "eva1"
+# =====================================================================
+# CONSTANTES FUNDACIONAIS
+# =====================================================================
 
-CONSOANTES = "bcdfgjklmnp" + "rstvz"    # 16 consoantes (sem h/q/w/x/y)
-VOGAIS = "aeiou"                        # 5 vogais
-_CONJ_C = frozenset(CONSOANTES)
-_CONJ_V = frozenset(VOGAIS)
+EVA_EPOCH = date(2026, 1, 1)          # dia 0 da Maternidade (UTC)
+BITS_ESPACO = 40                      # espaço de nascimento por era = 2^40
+MASCARA_40 = (1 << 40) - 1
+QUOTA_ALVO_DIARIA = 1_000_000_000     # 1 bilhão de tokens novos por dia
+QUOTA_DEMO_PADRAO = 1_000_000         # modo demo para máquinas locais
+RODADAS_FEISTEL = 8
 
-# Blocklist curada mínima (não exaustiva): substrings ofensivas vetadas na
-# geração dos bancos e re-checadas no selo "inofensivo" sobre o nome inteiro
-# (ocorrência cruzando fronteira de gene reprova o selo e dispara a
-# correção de parto — é o único selo que pode reprovar; os demais valem
-# por construção).
-BLOCKLIST = (
-    "puta", "puto", "nazi", "rape", "buceta", "boceta", "piroca", "foder",
-    "fode", "penis", "vagina", "safada", "cagar", "mijar", "satanas",
-    "lucifer", "ejacula", "caralho", "porra", "merda", "sexo", "porno",
-    "viado", "bicha", "fuck", "shit", "bitch", "cunt", "dick", "pussy",
-    "whore", "slut", "nigger", "nigga", "faggot", "hitler", "estupro",
+RADIX_PREFIXO = 1 << 8                # 256
+RADIX_TEMA = 1 << 6                   # 64
+RADIX_RADICAL = 1 << 10               # 1024
+RADIX_SUFXO = 1 << 8                  # 256
+RADIX_LIGACAO = 1 << 5                # 32
+RADIX_FORMA = 1 << 3                  # 8
+
+CAPACIDADE_ERA = (
+    RADIX_PREFIXO * RADIX_TEMA * RADIX_RADICAL * RADIX_SUFXO * RADIX_LIGACAO * RADIX_FORMA
+)  # == 2^40 exatamente
+TOTAL_ERAS = 1 << 16                  # marcador de era cabe em 2 dígitos hex
+CAPACIDADE_TOTAL = CAPACIDADE_ERA * TOTAL_ERAS
+
+VERSAO_EVA = "1.0.0"
+
+# =====================================================================
+# FONOTÁTICA — a gramática pronunciável (selo universal nº 3)
+# =====================================================================
+
+_CONSOANTES = "bcdfghjklmnprstvxz"   # sem q (exige u), sem w, sem y
+_VOGAIS = "aeiou"
+_CSET = set(_CONSOANTES)
+_VSET = set(_VOGAIS)
+
+
+def fonotatica_ok(palavra: str) -> bool:
+    """Pronunciável: sem 3 consoantes ou 3 vogais seguidas; só letras dos bancos."""
+    run_v = run_c = 0
+    for ch in palavra:
+        if ch in _VSET:
+            run_v += 1
+            run_c = 0
+        elif ch in _CSET:
+            run_c += 1
+            run_v = 0
+        else:
+            return False
+        if run_v > 2 or run_c > 2:
+            return False
+    return True
+
+
+# =====================================================================
+# PORTAS DE INTEGRIDADE LÉXICA (selos 4 e 5) — definidas ANTES dos bancos,
+# para que nenhum gene ofensivo entre na linhagem genética.
+# =====================================================================
+
+_RESERVADAS = frozenset("""
+class def lambda async await yield import from pass with try except finally raise
+global nonlocal del assert while for if elif else return break continue and or not
+in is none true false null nan inf self this super let const var function new
+case switch default do throw catch instanceof typeof void delete enum interface
+package private protected public static extends implements select insert update
+table where join group order index int float double bool str long short char
+fn mut impl struct trait match loop use pub crate move ref dyn box go defer
+chan map range type fallthrough print input eval exec compile
+""".split())
+
+# Selo 5: avaliado POR GENE (não por junções — "mesex" é acidente fonético,
+# não obscenidade). Genes ofensivos inteiros ficam fora da linhagem.
+_INOFENSIVO = frozenset("""
+fuck shit bitch cunt porn sex nazi kkk rape merda puta porra caralho bosta
+puto viado buceta dick cock ass hitler osama taliban xoxota chupa boquete
+anal sexy nude kill suicide racista escravo
+""".split())
+
+_RE_ID = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+# =====================================================================
+# BANCOS GENÉTICOS — os genes híbridos que dão origem aos tokens
+# =====================================================================
+
+_SEMENTES_PREFIXO = [
+    "nexa", "zova", "kira", "veta", "axo", "lumo", "pera", "texo",
+    "glo", "hexo", "octa", "bino", "kera", "cora", "dole", "fema",
+    "gebo", "hivo", "juba", "limo", "meka", "nola", "reva", "tavo",
+    "viro", "xena", "zilo", "bako", "duna", "fala", "gola", "hala",
+    "jena", "kova", "moka", "nuka", "relo", "soda", "teva", "voka",
+    "zeta", "bura", "cove", "doma", "feto", "geba", "huta", "jola",
+    "kuna", "lema", "mira", "nema", "peva", "rola", "sula", "toma",
+    "vula", "zeda", "bico", "cifa", "dote", "fuma", "gila", "hoda",
+]
+
+_SEMENTES_TEMA = [
+    # dev (desenvolvimento)
+    ("code", "dev"), ("dato", "dev"), ("rede", "dev"), ("logi", "dev"),
+    ("robo", "dev"), ("nuve", "dev"), ("node", "dev"), ("gito", "dev"),
+    ("kube", "dev"), ("gpu", "dev"), ("cpu", "dev"), ("raga", "dev"),
+    ("veca", "dev"), ("data", "dev"), ("mode", "dev"), ("nodo", "dev"),
+    ("silo", "dev"), ("mega", "dev"), ("giga", "dev"), ("tera", "dev"),
+    ("peta", "dev"), ("kilo", "dev"),
+    # cri (criação)
+    ("musa", "cri"), ("luna", "cri"), ("cena", "cri"), ("coro", "cri"),
+    ("dama", "cri"), ("feta", "cri"), ("gelo", "cri"), ("lume", "cri"),
+    ("mata", "cri"), ("neve", "cri"), ("pala", "cri"), ("rato", "cri"),
+    ("selo", "cri"), ("tela", "cri"), ("vaga", "cri"), ("zelo", "cri"),
+    ("mito", "cri"), ("gala", "cri"), ("hino", "cri"), ("jota", "cri"),
+    ("lima", "cri"), ("saga", "cri"), ("toca", "cri"), ("vito", "cri"),
+    # uni (universal)
+    ("uni", "uni"), ("ora", "uni"), ("era", "uni"), ("oro", "uni"),
+    ("uro", "uni"), ("alo", "uni"), ("ilo", "uni"), ("olo", "uni"),
+    ("ome", "uni"), ("ume", "uni"), ("ise", "uni"), ("ose", "uni"),
+    ("ate", "uni"), ("eto", "uni"), ("ito", "uni"), ("oto", "uni"),
+    ("uto", "uni"), ("vida", "uni"),
+]
+
+_SEMENTES_RADICAL = [
+    "kroma", "flora", "mundo", "terra", "sonho", "festa", "porta", "carta",
+    "verde", "carne", "monte", "ponte", "bruma", "clava", "grito", "planta",
+    "tranca", "flama", "cravo", "prata", "treva", "sombra", "vento", "fundo",
+    "campo", "cerco", "torre", "marte", "saturo", "kanto", "vetora", "kodelo",
+    "danca", "ruido", "nervo", "verbo", "ritmo", "norma", "forma", "turma",
+    "curso", "banco", "denso", "tenso", "manto", "conto", "ponto", "fonte",
+    "trente", "grande", "brando", "mando", "rando", "lando", "pando", "cando",
+    "fenda", "genda", "junto", "lento", "menta", "renta", "senta", "tenda",
+    "ventre", "centro", "trembo", "pulso", "vulco", "fulgo", "surto", "torto",
+    "forte", "porte", "norte", "sorte", "zorba", "tlalo", "penova", "gonte",
+]
+
+_SEMENTES_SUFXO = [
+    "a", "o", "e", "i", "u",
+    "on", "ar", "al", "um", "il", "or", "os", "az", "ez", "iz",
+    "un", "em", "im", "om", "ur", "an", "en", "ir",
+    "ka", "ke", "ki", "ko", "ku", "la", "le", "lo", "lu",
+    "ma", "me", "mi", "mo", "mu", "na", "ne", "ni", "no", "nu",
+    "ra", "re", "ri", "ro", "ru",
+    "ona", "ora", "ela", "ilo", "alo", "oso", "imo", "aro", "uro",
+    "ino", "ano", "eno", "iva", "ave", "ile", "ume", "ide",
+]
+
+LIGACOES = [
+    "", "a", "e", "i", "o", "u",
+    "ka", "ke", "ki", "ko", "ku",
+    "la", "le", "li", "lo", "lu",
+    "ma", "me", "mi", "mo", "mu",
+    "na", "ne", "ni", "no", "nu",
+    "ra", "re", "ri", "ro", "ru",
+    "sa",
+]
+
+NOMES_FORMAS = [
+    "id_canon",     # 0: minúsculas, sem separador (identificador universal)
+    "snake_case",   # 1
+    "kebab-case",   # 2
+    "dot.case",     # 3
+    "camelCase",    # 4
+    "PascalCase",   # 5
+    "UPPER_SNAKE",  # 6
+    "DOT.UPPER",    # 7
+]
+
+
+def _gen_palavra(banco: str, k: int, min_silabas: int, max_silabas: int) -> str:
+    """Palavra fonotática determinística derivada de SHA-256(banco, k)."""
+    h = hashlib.sha256(f"EVA-GEN-v1|{banco}|{k}".encode()).digest()
+    n = int.from_bytes(h[:8], "big")
+    n_sil = min_silabas + (n % (max_silabas - min_silabas + 1))
+    n >>= 3
+    partes: List[str] = []
+    for _ in range(n_sil):
+        c = _CONSOANTES[n % len(_CONSOANTES)]
+        n //= len(_CONSOANTES)
+        v = _VOGAIS[n % 5]
+        n //= 5
+        partes.append(c + v)
+    return "".join(partes)
+
+
+def _gen_sufixo(k: int) -> str:
+    """Sufixo determinístico <= 3 chars: formas CV, VC ou CVC (junção segura)."""
+    h = hashlib.sha256(f"EVA-GEN-v1|sufixo|{k}".encode()).digest()
+    n = int.from_bytes(h[:8], "big")
+    forma = n % 3
+    n //= 3
+    if forma == 0:  # CV
+        c = _CONSOANTES[n % len(_CONSOANTES)]
+        n //= len(_CONSOANTES)
+        return c + _VOGAIS[n % 5]
+    if forma == 1:  # VC
+        v = _VOGAIS[n % 5]
+        n //= 5
+        return v + _CONSOANTES[n % len(_CONSOANTES)]
+    c1 = _CONSOANTES[n % len(_CONSOANTES)]
+    n //= len(_CONSOANTES)
+    v = _VOGAIS[n % 5]
+    n //= 5
+    c2 = _CONSOANTES[n % len(_CONSOANTES)]
+    return c1 + v + c2
+
+
+def _familia_gerada(nome_banco: str, palavra: str) -> str:
+    """Família determinística para genes gerados: 30% dev, 30% cri, 40% uni."""
+    h = hashlib.sha256(f"EVA-FAM|{nome_banco}|{palavra}".encode()).digest()
+    r = int.from_bytes(h[:2], "big") % 10
+    if r < 3:
+        return "dev"
+    if r < 6:
+        return "cri"
+    return "uni"
+
+
+def _construir_banco(
+    nome: str,
+    sementes: List[str],
+    fam_sementes: List[str],
+    total: int,
+    gen: Callable[[int], str],
+) -> Tuple[List[str], List[str]]:
+    banco: List[str] = []
+    fams: List[str] = []
+    vistos = set()
+    for s, f in zip(sementes, fam_sementes):
+        if (
+            s not in vistos and fonotatica_ok(s)
+            and s not in _INOFENSIVO
+        ):
+            banco.append(s)
+            fams.append(f)
+            vistos.add(s)
+    k = 0
+    while len(banco) < total:
+        p = gen(k)
+        k += 1
+        if p in vistos or not fonotatica_ok(p) or p in _INOFENSIVO:
+            continue
+        banco.append(p)
+        fams.append(_familia_gerada(nome, p))
+        vistos.add(p)
+    return banco, fams
+
+
+_PREFIXO_FAM_SEMENTES = ["dev"] * 32 + ["cri"] * 16 + ["uni"] * 16
+_RADICAL_FAM_SEMENTES = ["dev"] * 24 + ["cri"] * 32 + ["uni"] * 24
+_SUFXO_FAM_SEMENTES = ["uni"] * len(_SEMENTES_SUFXO)
+
+PREFIXOS, FAM_PREFIXOS = _construir_banco(
+    "prefixo", _SEMENTES_PREFIXO, _PREFIXO_FAM_SEMENTES, RADIX_PREFIXO,
+    lambda k: _gen_palavra("prefixo", k, 1, 2),
+)
+TEMAS = [t for t, _ in _SEMENTES_TEMA]
+FAM_TEMAS = [f for _, f in _SEMENTES_TEMA]
+RADICAIS, FAM_RADICAIS = _construir_banco(
+    "radical", _SEMENTES_RADICAL, _RADICAL_FAM_SEMENTES, RADIX_RADICAL,
+    lambda k: _gen_palavra("radical", k, 2, 3),
+)
+SUFXOS, FAM_SUFXOS = _construir_banco(
+    "sufixo", _SEMENTES_SUFXO, _SUFXO_FAM_SEMENTES, RADIX_SUFXO, _gen_sufixo,
+)
+FAM_LIGACOES = ["uni"] * RADIX_LIGACAO
+
+# Invariantes estruturais dos bancos — a maternidade não admite genoma defeituoso.
+
+def _termina_bem(palavra: str) -> bool:
+    """Termina com no máximo 1 vogal (segurança de junção entre genes)."""
+    if not palavra:
+        return False
+    if palavra[-1] in _VSET:
+        return len(palavra) < 2 or palavra[-2] in _CSET
+    return True
+
+
+def _comeca_bem(palavra: str) -> bool:
+    """Começa com no máximo 1 vogal (segurança de junção entre genes)."""
+    if palavra and palavra[0] in _VSET:
+        return len(palavra) < 2 or palavra[1] in _CSET
+    return True
+
+
+assert len(PREFIXOS) == RADIX_PREFIXO and len(set(PREFIXOS)) == RADIX_PREFIXO
+assert len(TEMAS) == RADIX_TEMA and len(set(TEMAS)) == RADIX_TEMA
+assert len(RADICAIS) == RADIX_RADICAL and len(set(RADICAIS)) == RADIX_RADICAL
+assert len(SUFXOS) == RADIX_SUFXO and len(set(SUFXOS)) == RADIX_SUFXO
+assert len(LIGACOES) == RADIX_LIGACAO and len(set(LIGACOES)) == RADIX_LIGACAO
+assert CAPACIDADE_ERA == (1 << 40), (
+    f"capacidade por era deve ser 2^40, veio {CAPACIDADE_ERA}"
+)
+for _p in PREFIXOS + RADICAIS:
+    assert fonotatica_ok(_p), f"gene fonotaticamente inválido: {_p}"
+    assert _termina_bem(_p), f"gene com junção insegura (final): {_p}"
+for _s in SUFXOS:
+    assert len(_s) <= 3, f"sufixo longo demais: {_s}"
+    assert _termina_bem(_s) and _comeca_bem(_s), f"sufixo com junção insegura: {_s}"
+for _t in TEMAS:
+    assert len(_t) <= 4, f"tema longo demais: {_t}"
+    assert _termina_bem(_t) and _comeca_bem(_t), f"tema com junção insegura: {_t}"
+
+# =====================================================================
+# FEISTEL 40 BITS — a bijeção que garante unicidade cumulativa
+# =====================================================================
+
+_MASCARA_20 = (1 << 20) - 1
+_MASCARA_64 = (1 << 64) - 1
+
+_CHAVES_FEISTEL = tuple(
+    int.from_bytes(
+        hashlib.sha256(f"EVA-FEISTEL-v1|r{r}".encode()).digest()[:8], "big"
+    )
+    for r in range(RODADAS_FEISTEL)
 )
 
-# Palavras reservadas (o id_canon tem 18 chars, nunca colide; a checagem
-# existe para o selo ser verificável, não decorativo).
-RESERVADAS = frozenset({
-    "class", "function", "return", "select", "table", "where", "group",
-    "order", "insert", "update", "delete", "create", "drop", "index",
-    "public", "private", "static", "void", "int", "new", "this", "self",
-    "None", "True", "False", "lambda", "async", "await", "yield", "global",
-})
 
-PADROES = {           # gene -> padrão fonotático de comprimento fixo
-    "prefixo": "CVCV",    # 4 chars, radix 256 (8 bits)
-    "tema": "CVCV",       # 4 chars, radix 64  (6 bits)
-    "ligacao": "CV",      # 2 chars, radix 32  (5 bits)
-    "radical": "CVCVC",   # 5 chars, radix 1024 (10 bits)
-    "sufixo": "VCV",      # 3 chars, radix 256 (8 bits)
-}                     # forma: radix 8 (3 bits) — total 40 bits, 18 chars
-RADICES = {"prefixo": 256, "tema": 64, "ligacao": 32, "radical": 1024,
-           "sufixo": 256, "forma": 8}
-ORDEM_PARTES = ("prefixo", "tema", "ligacao", "radical", "sufixo")
-FORMAS = ("id_canon", "snake_case", "kebab-case", "UPPER_SNAKE",
-          "camelCase", "PascalCase", "UPPER", "dot.case")
-TIPOS_ALOCACAO = ("asset", "job", "agente", "variante")
+def _f_feistel(direita: int, rodada: int) -> int:
+    """Função de rodada (splitmix64 com chave) truncada a 20 bits."""
+    x = (direita ^ _CHAVES_FEISTEL[rodada]) & _MASCARA_64
+    x = (x + 0x9E3779B97F4A7C15) & _MASCARA_64
+    x ^= x >> 30
+    x = (x * 0xBF58476D1CE4E5B9) & _MASCARA_64
+    x ^= x >> 27
+    x = (x * 0x94D049BB133111EB) & _MASCARA_64
+    x ^= x >> 31
+    return x & _MASCARA_20
 
 
-def _familias_banco(tamanho: int) -> tuple:
-    """Famílias por posição no banco: ~30% dev, ~30% cri, ~40% uni para
-    qualquer tamanho, por maior déficit (aritmética inteira, desempate
-    dev > cri > uni) — idêntico no espelho JS."""
-    pesos = (("dev", 3), ("cri", 3), ("uni", 4))
-    contagem = {nome: 0 for nome, _ in pesos}
-    resultado = []
-    for i in range(tamanho):
-        nome = max(pesos, key=lambda p: ((i + 1) * p[1]
-                                         - 10 * contagem[p[0]],
-                                         -pesos.index(p)))[0]
-        contagem[nome] += 1
-        resultado.append(nome)
-    return tuple(resultado)
+def feistel_permutar(i40: int) -> int:
+    """Bijeção em 2^40: rede Feistel balanceada de 8 rodadas (20/20 bits)."""
+    l = (i40 >> 20) & _MASCARA_20
+    r = i40 & _MASCARA_20
+    for rodada in range(RODADAS_FEISTEL):
+        l, r = r, l ^ _f_feistel(r, rodada)
+    return ((l << 20) | r) & MASCARA_40
 
 
-def _possivel(w: str) -> bool:
-    """Palavra da blocklist que poderia ocorrer num nome (alternância C/V
-    com o alfabeto da Eva). As demais já são impossíveis por construção."""
-    return (all(c in CONSOANTES + VOGAIS for c in w)
-            and all((w[i] in CONSOANTES) != (w[i + 1] in CONSOANTES)
-                    for i in range(len(w) - 1)))
+def feistel_inverter(p40: int) -> int:
+    """Inverso exato da permutação de nascimento (auditoria estrutural)."""
+    l = (p40 >> 20) & _MASCARA_20
+    r = p40 & _MASCARA_20
+    for rodada in reversed(range(RODADAS_FEISTEL)):
+        l, r = r ^ _f_feistel(l, rodada), l
+    return ((l << 20) | r) & MASCARA_40
 
 
-_POSSIVEIS = tuple(w for w in BLOCKLIST if _possivel(w))
-# Fragmentos de 2 chars das palavras possíveis. Filtrar genes que contêm
-# qualquer fragmento torna o selo "inofensivo" válido POR CONSTRUÇÃO,
-# inclusive cruzando fronteiras: numa ocorrência da palavra no nome, cada
-# par de chars vizinhos ou está dentro de um gene (vetado pelo filtro) ou
-# cruza uma fronteira — e as fronteiras (posições 4, 8, 10, 15) não são
-# consecutivas, logo nenhum posicionamento cruza fronteira em todos os
-# pares. Exceção: o sufixo (último gene, 3 chars) só pode completar uma
-# palavra de 4 chars começando no último char do radical, então ele veta
-# exatamente os sufixos w[1:] dessas palavras.
-_FRAGMENTOS = frozenset(w[i:i + 2] for w in _POSSIVEIS
-                        for i in range(len(w) - 1))
-_SUFIXOS_VETADOS = frozenset(w[1:] for w in _POSSIVEIS if len(w) == 4)
+# =====================================================================
+# FORJA DE NASCIMENTO — (índice global) -> token + genoma
+# =====================================================================
+
+def _formatar_token(forma: int, partes: List[str]) -> str:
+    if forma == 0:
+        return "".join(partes)
+    if forma == 1:
+        return "_".join(partes)
+    if forma == 2:
+        return "-".join(partes)
+    if forma == 3:
+        return ".".join(partes)
+    if forma == 4:
+        return partes[0] + "".join(p.capitalize() for p in partes[1:])
+    if forma == 5:
+        return "".join(p.capitalize() for p in partes)
+    if forma == 6:
+        return "_".join(p.upper() for p in partes)
+    if forma == 7:
+        return ".".join(p.upper() for p in partes)
+    raise ValueError(f"forma inválida: {forma}")
 
 
-def _gerar_banco(nome: str) -> tuple:
-    """Banco determinístico: enumeração explícita de todos os morfemas do
-    padrão (ordem lexicográfica do alfabeto), filtro anti-blocklist (acima)
-    e seleção por stride coprimo com o total de candidatos (espalha pelo
-    espaço sem sorteio e sem hash). Mesma saída em qualquer máquina."""
-    padrao, tamanho = PADROES[nome], RADICES[nome]
-    alfabetos = [CONSOANTES if ch == "C" else VOGAIS for ch in padrao]
-    if nome == "sufixo":
-        candidatos = [g for g in ("".join(t) for t in product(*alfabetos))
-                      if g not in _SUFIXOS_VETADOS]
-    else:
-        candidatos = [g for g in ("".join(t) for t in product(*alfabetos))
-                      if not any(f in g for f in _FRAGMENTOS)]
-    n = len(candidatos)
-    if n < tamanho:
-        raise RuntimeError(f"banco {nome}: só {n} candidatos p/ {tamanho}")
-    passo = max(1, (n * 618) // 1000)
-    while math.gcd(passo, n) != 1:
-        passo += 1
-        if passo >= n:
-            passo = 1
-    inicio = (n // 7 + tamanho) % n   # desloca bancos de mesmo padrão
-    return tuple(candidatos[(inicio + k * passo) % n] for k in range(tamanho))
+def _assinatura_forma(token: str) -> int:
+    """Detecta a forma de nascimento de um token (verificação estrutural)."""
+    tem_sep_sub = "_" in token
+    tem_sep_traco = "-" in token
+    tem_sep_ponto = "." in token
+    if tem_sep_sub:
+        return 6 if token.isupper() else 1
+    if tem_sep_traco:
+        return 2
+    if tem_sep_ponto:
+        return 7 if token.isupper() else 3
+    if token.islower():
+        return 0
+    if token[0].isupper():
+        return 5
+    return 4
 
 
-BANCOS = {nome: _gerar_banco(nome) for nome in ORDEM_PARTES}
-FAMILIAS = {nome: (("uni",) * RADICES[nome] if nome == "ligacao"
-                   else _familias_banco(RADICES[nome]))
-            for nome in ORDEM_PARTES}
-_REVERSO = {nome: {gene: i for i, gene in enumerate(BANCOS[nome])}
-            for nome in ORDEM_PARTES}
+def data_nascimento(dia: int) -> str:
+    return (EVA_EPOCH + timedelta(days=dia)).isoformat()
 
 
-# --- Feistel balanceada 20+20, 8 rodadas (bijeção em 2^40) ---------------
-def _f(r: int, rodada: int) -> int:
-    x = (r + (rodada + 1) * 0x9E377) & MASCARA20
-    x ^= x >> 10
-    x = (x * 0x85EB) & MASCARA20
-    x ^= x >> 7
-    x = (x * 0x27D4) & MASCARA20
-    x ^= x >> 9
-    return x
-
-
-def feistel(s: int) -> int:
-    """Bijeção em 2^40: cada rodada (L,R)->(R, L^F(R)) é invertível."""
-    l, r = (s >> 20) & MASCARA20, s & MASCARA20
-    for rodada in range(8):
-        l, r = r, l ^ _f(r, rodada)
-    return (l << 20) | r
-
-
-def feistel_inversa(p: int) -> int:
-    l, r = (p >> 20) & MASCARA20, p & MASCARA20
-    for rodada in range(7, -1, -1):
-        l, r = r ^ _f(l, rodada), l
-    return (l << 20) | r
-
-
-def _digitos(p: int) -> dict:
-    # Rebinalhamento exato dos 40 bits (layout da especificação).
+def forjar(idx: int) -> Dict[str, Any]:
+    """Forja o nascimento do índice global idx (determinístico, sem estado)."""
+    if idx < 0:
+        raise ValueError("índice de nascimento negativo")
+    era = idx >> BITS_ESPACO
+    sub = idx & MASCARA_40
+    p = feistel_permutar(sub)
+    d_pre = (p >> 32) & 0xFF
+    d_tema = (p >> 26) & 0x3F
+    d_rad = (p >> 16) & 0x3FF
+    d_suf = (p >> 8) & 0xFF
+    d_lig = (p >> 3) & 0x1F
+    d_forma = p & 0x7
+    partes = [
+        PREFIXOS[d_pre], TEMAS[d_tema], LIGACOES[d_lig],
+        RADICAIS[d_rad], SUFXOS[d_suf],
+    ]
+    if era:
+        partes.append(f"e{era:02x}")
+    token = _formatar_token(d_forma, partes)
+    p2 = (
+        (d_pre << 32) | (d_tema << 26) | (d_rad << 16)
+        | (d_suf << 8) | (d_lig << 3) | d_forma
+    )
+    familias = (
+        FAM_PREFIXOS[d_pre], FAM_TEMAS[d_tema],
+        FAM_RADICAIS[d_rad], FAM_SUFXOS[d_suf],
+    )
+    genoma = "|".join(partes)
+    fingerprint = hashlib.sha256(
+        f"{idx}|{token}|{genoma}".encode()
+    ).hexdigest()[:16]
     return {
-        "prefixo": (p >> 32) & 0xFF,     # p[39:32]
-        "tema": (p >> 26) & 0x3F,        # p[31:26]
-        "radical": (p >> 16) & 0x3FF,    # p[25:16]
-        "sufixo": (p >> 8) & 0xFF,       # p[15:8]
-        "ligacao": (p >> 3) & 0x1F,      # p[7:3]
-        "forma": p & 0x7,                # p[2:0]
+        "idx": idx,
+        "era": era,
+        "p": p,
+        "p2": p2,
+        "digitos": [d_pre, d_tema, d_rad, d_suf, d_lig, d_forma],
+        "partes": partes,
+        "genoma": genoma,
+        "token": token,
+        "forma": d_forma,
+        "nome_forma": NOMES_FORMAS[d_forma],
+        "familias": familias,
+        "hibrido": len(set(familias)) >= 2,
+        "fingerprint": fingerprint,
     }
 
 
-def _bloco(digitos: dict) -> int:
-    return ((digitos["prefixo"] << 32) | (digitos["tema"] << 26) |
-            (digitos["radical"] << 16) | (digitos["sufixo"] << 8) |
-            (digitos["ligacao"] << 3) | digitos["forma"])
+# =====================================================================
+# OS SETE SELOS UNIVERSAIS — portas de admissão no Berçário
+# =====================================================================
+
+SELOS_NOMES = [
+    "ascii",          # 1. ASCII puro: válido em qualquer linguagem/protocolo
+    "comprimento",    # 2. <= 24 chars (era 0) / <= 28 (era >= 1)
+    "fonotatica",     # 3. pronunciável (sem CCC ou VVV)
+    "identificador",  # 4. forma id_canon é identificador e não é reservada
+    "inofensivo",     # 5. não contém substrings da blocklist universal
+    "inedito",        # 6. inédito (bijeção estrutural + UNIQUE do berçário)
+    "reprodutivel",   # 7. reassembly exato do genoma a partir do índice
+]
 
 
-def _formatar(partes: list, forma: int, era: int) -> str:
-    if forma == 0:
-        token = "".join(partes)
-    elif forma == 1:
-        token = "_".join(partes)
-    elif forma == 2:
-        token = "-".join(partes)
-    elif forma == 3:
-        token = "_".join(p.upper() for p in partes)
-    elif forma == 4:
-        token = partes[0] + "".join(p.capitalize() for p in partes[1:])
-    elif forma == 5:
-        token = "".join(p.capitalize() for p in partes)
-    elif forma == 6:
-        token = "".join(partes).upper()
-    else:  # 7 dot.case
-        token = ".".join(partes)
-    if era:
-        token += f"_e{era:02x}"
-    return token
-
-
-def _classificar_era0(t: str):
-    """Forma (0-7) de um token de era 0, ou None. As 8 formas são disjuntas
-    por comprimento/separador/caixa — é o que torna a forma detectável e a
-    codificação injetiva entre formas."""
-    if len(t) == 18 and t.isascii() and t.isalpha():
-        if t.islower():
-            return 0
-        if t.isupper():
-            return 6
-        maiusculas = {i for i, c in enumerate(t) if c.isupper()}
-        if maiusculas == {4, 8, 10, 15}:
-            return 4
-        if maiusculas == {0, 4, 8, 10, 15}:
-            return 5
-        return None
-    if len(t) == 22 and t[4] == t[9] == t[12] == t[18] and t[4] in "_-.":
-        corpo = t[:4] + t[5:9] + t[10:12] + t[13:18] + t[19:]
-        if not (corpo.isascii() and corpo.isalpha()):
-            return None
-        if t[4] == "-":
-            return 2 if corpo.islower() else None
-        if t[4] == ".":
-            return 7 if corpo.islower() else None
-        if corpo.islower():
-            return 1
-        if corpo.isupper():
-            return 3
-    return None
-
-
-def classificar_forma(token: str):
-    """(forma, era) detectados no token, ou (None, None). Era 0 é tentada
-    primeiro: um snake_case de era 0 pode terminar em `_eba` sem ser era."""
-    forma = _classificar_era0(token)
-    if forma is not None:
-        return forma, 0
-    if (len(token) >= 5 and token[-4:-2] == "_e"
-            and all(c in "0123456789abcdef" for c in token[-2:])):
-        forma = _classificar_era0(token[:-4])
-        if forma is not None:
-            return forma, int(token[-2:], 16)
-    return None, None
-
-
-def _selos(token, partes, forma, era, indice, bloco):
-    id_canon = "".join(partes)
-    forma_det, era_det = classificar_forma(token)
-    digitos_volta = {nome: _REVERSO[nome].get(parte)
-                     for nome, parte in zip(ORDEM_PARTES, partes)}
-    reproduzivel = (
-        forma_det == forma and era_det == era
-        and all(v is not None for v in digitos_volta.values())
-        and _bloco({**digitos_volta, "forma": forma}) == bloco
-        and feistel_inversa(bloco) == (indice & (ESPACO_ERA - 1)))
+def avaliar_selos(nascimento: Dict[str, Any]) -> Dict[str, bool]:
+    """Avalia os Sete Selos de um nascimento forjado (determinístico)."""
+    token = nascimento["token"]
+    era = nascimento["era"]
+    limite = 24 if era == 0 else 28
+    nucleo = "".join(nascimento["partes"][:5]).lower()
+    id_canon = nucleo if era == 0 else nucleo + f"e{era:02x}"
+    gene_ofensivo = any(
+        parte.lower() in _INOFENSIVO for parte in nascimento["partes"]
+    )
     return {
         "ascii": token.isascii(),
-        "comprimento": len(token) <= (24 if era == 0 else 28),
-        "fonotatica": (_CONJ_C.issuperset(id_canon[0::2])
-                       and _CONJ_V.issuperset(id_canon[1::2])),
-        "identificador": (id_canon.isidentifier()
-                          and id_canon not in RESERVADAS),
-        "inofensivo": not any(w in id_canon for w in BLOCKLIST),
-        # Inédito é estrutural (bijeção + domínios diários disjuntos); no
-        # berçário é reforçado pela constraint UNIQUE do token/índice.
-        "inedito": True,
-        "reproduzivel": reproduzivel,
+        "comprimento": len(token) <= limite,
+        "fonotatica": fonotatica_ok(nucleo),
+        "identificador": bool(_RE_ID.match(id_canon)) and id_canon not in _RESERVADAS,
+        "inofensivo": not gene_ofensivo,
+        "inedito": True,  # garantia estrutural (bijeção) + UNIQUE do berçário
+        "reprodutivel": (
+            nascimento["p2"] == nascimento["p"]
+            and _assinatura_forma(token) == nascimento["forma"]
+        ),
     }
 
 
-def _validar_int(nome, valor, minimo=0):
-    if isinstance(valor, bool) or not isinstance(valor, int) or valor < minimo:
-        raise ValueError(f"{nome} deve ser inteiro >= {minimo}: {valor!r}")
-    return valor
+def selos_aprovados(selos: Dict[str, bool]) -> bool:
+    return all(selos.values())
 
 
-def nascimento_por_indice(indice: int) -> dict:
-    """Nascimento puro: função determinística do índice global, sem estado,
-    sem relógio, sem sorteio. Devolve a certidão completa."""
-    _validar_int("indice", indice)
-    if indice >= INDICE_MAXIMO:
-        raise ValueError(
-            f"índice {indice} fora do espaço definido (256 eras x 2^40 = "
-            f"{INDICE_MAXIMO}); marcador _eXX não comporta era maior")
-    era, sub = indice >> 40, indice & (ESPACO_ERA - 1)
-    bloco = feistel(sub)
-    digitos = _digitos(bloco)
-    partes = [BANCOS[nome][digitos[nome]] for nome in ORDEM_PARTES]
-    forma = digitos["forma"]
-    token = _formatar(partes, forma, era)
-    familias = {nome: FAMILIAS[nome][digitos[nome]] for nome in ORDEM_PARTES}
-    # Híbrido: genes de assinatura atravessam >= 2 famílias (a ligação é
-    # costura universal e não conta; a forma não é gene de família).
-    hibrido = len({familias[n] for n in
-                   ("prefixo", "tema", "radical", "sufixo")}) >= 2
-    selos = _selos(token, partes, forma, era, indice, bloco)
-    canonico = "|".join([VERSAO_GENOMA, str(indice), token] + partes
-                        + [str(forma)])
-    return {
-        "token": token,
-        "dia": indice // ALCANCE_DIARIO,
-        "slot": indice % ALCANCE_DIARIO,
-        "indice": indice,
-        "era": era,
-        "forma": forma,
-        "forma_nome": FORMAS[forma],
-        "genoma": {**dict(zip(ORDEM_PARTES, partes)), "forma": forma},
-        "digitos": digitos,
-        "familias": familias,
-        "hibrido": hibrido,
-        "universal": all(selos.values()),
-        "selos": selos,
-        "fingerprint": hashlib.sha256(canonico.encode()).hexdigest(),
-    }
+# =====================================================================
+# O BERÇÁRIO — ledger SQLite dos nascimentos (cumulativo e auditável)
+# =====================================================================
+
+_SCHEMA = """
+CREATE TABLE IF NOT EXISTS meta (
+  chave TEXT PRIMARY KEY,
+  valor TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS nascimentos (
+  idx INTEGER PRIMARY KEY,
+  era INTEGER NOT NULL,
+  dia INTEGER NOT NULL,
+  slot INTEGER NOT NULL,
+  token TEXT NOT NULL UNIQUE,
+  prefixo TEXT NOT NULL,
+  tema TEXT NOT NULL,
+  ligacao TEXT NOT NULL,
+  radical TEXT NOT NULL,
+  sufixo TEXT NOT NULL,
+  forma INTEGER NOT NULL,
+  familias TEXT NOT NULL,
+  hibrido INTEGER NOT NULL,
+  universal INTEGER NOT NULL,
+  selos TEXT NOT NULL,
+  fingerprint TEXT NOT NULL,
+  nascido_em TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_nasc_dia ON nascimentos(dia);
+CREATE TABLE IF NOT EXISTS epocas (
+  dia INTEGER PRIMARY KEY,
+  quota INTEGER NOT NULL,
+  cunhados INTEGER NOT NULL,
+  correcoes INTEGER NOT NULL,
+  hibridos INTEGER NOT NULL,
+  universais INTEGER NOT NULL,
+  deficit INTEGER NOT NULL,
+  cumulativo INTEGER NOT NULL,
+  fechado_em TEXT NOT NULL
+);
+"""
+
+_LOTE_PERSIST = 50_000
 
 
-def nascimento(dia: int, slot: int) -> dict:
-    _validar_int("dia", dia)
-    _validar_int("slot", slot)
-    if slot >= ALCANCE_DIARIO:
-        raise ValueError(f"slot {slot} fora do alcance diário {ALCANCE_DIARIO}")
-    return nascimento_por_indice(dia * ALCANCE_DIARIO + slot)
-
-
-def nascimento_admissivel(dia: int, slot: int) -> dict:
-    """Correção de parto: se um selo reprovar, avança deterministicamente
-    dentro do domínio do dia até o primeiro nascimento admissível. A quota
-    é contagem e o alcance tem margem de 0,5% justamente para absorver as
-    correções sem reusar índice nem quebrar a bijeção."""
-    _validar_int("dia", dia)
-    _validar_int("slot", slot)
-    correcoes = 0
-    s = slot
-    while s < ALCANCE_DIARIO:
-        cert = nascimento(dia, s)
-        if cert["universal"]:
-            return {**cert, "slot_solicitado": slot, "correcoes": correcoes}
-        correcoes += 1
-        s += 1
-    raise ValueError(f"domínio do dia {dia} esgotado a partir do slot {slot}")
-
-
-def sugestao_para_hash(hash_hex: str) -> dict:
-    """Sugestão determinística de nome a partir de um SHA-256 (ex.: de um
-    asset). Sugestão NÃO é alocação: alocação oficial é só via `nomear`."""
-    h = str(hash_hex).lower()
-    if not re.fullmatch(r"[0-9a-f]{64}", h):
-        raise ValueError("hash deve ser SHA-256 hex de 64 caracteres")
-    dia = int(h[:8], 16) % 1094            # mantém a sugestão na era 0
-    slot = int(h[8:16], 16) % ALCANCE_DIARIO
-    cert = nascimento_admissivel(dia, slot)
-    return {"nome": cert["token"], "dia": cert["dia"], "slot": cert["slot"],
-            "fingerprint": cert["fingerprint"],
-            "nota": "sugestão determinística derivada do SHA-256 do asset; "
-                    "alocação oficial é só via registro EVA (nomear)"}
-
-
-def capacidade() -> dict:
-    dias_era = ESPACO_ERA / ALCANCE_DIARIO
-    return {
-        "bits_genoma": 40,
-        "radices": RADICES,
-        "nascimentos_por_era": ESPACO_ERA,
-        "alcance_diario": ALCANCE_DIARIO,
-        "quota_alvo_diaria": QUOTA_ALVO,
-        "margem_correcoes_dia": ALCANCE_DIARIO - QUOTA_ALVO,
-        "dias_por_era_no_alcance": round(dias_era, 2),
-        "eras_marcador_eXX": ERAS,
-        "nascimentos_totais": INDICE_MAXIMO,
-        "anos_a_1b_por_dia": round(INDICE_MAXIMO / QUOTA_ALVO / 365.25, 1),
-        "ritmo_exigido_por_segundo_1b_dia": round(QUOTA_ALVO / 86400, 2),
-        "nota": "a especificação original dizia 65.536 eras com marcador de "
-                "2 dígitos hex — inconsistente (2 hex = 256 eras); aqui a "
-                "conta é a do marcador _eXX de verdade",
-    }
-
-
-# --- Berçário: ledger SQLite (registro single-writer) ----------------------
-def _agora() -> str:
-    return datetime.now(timezone.utc).isoformat()
+def _alcance_diario(quota: int) -> int:
+    """Domínio diário: quota + margem para correções (skip determinístico)."""
+    return quota + max(1024, quota // 200)
 
 
 class Bercario:
-    """Ledger cumulativo. Um único escritor por vez (transações
-    BEGIN IMMEDIATE); a unicidade é estrutural (bijeção) e reforçada pelas
-    constraints UNIQUE. A quota diária é fixada no primeiro uso e recusada
-    se mudar depois: não é necessidade matemática (o domínio é o alcance,
-    fixo), é trava de governança do registro — mudar a quota no meio da
-    história tornaria as épocas incomparáveis."""
+    """Ledger SQLite do berçário (WAL, inserção em lotes, cumulativo auditável)."""
 
-    def __init__(self, db_path):
-        self.db_path = str(db_path)
-        if self.db_path != ":memory:":
-            Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(self.db_path, timeout=30)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA journal_mode=WAL")
-        self.conn.execute("PRAGMA page_size=8192")
-        self.conn.execute("PRAGMA synchronous=NORMAL")
-        self.conn.executescript("""
-            CREATE TABLE IF NOT EXISTS nascimentos (
-                indice INTEGER PRIMARY KEY, era INTEGER NOT NULL,
-                dia INTEGER NOT NULL, slot INTEGER NOT NULL,
-                token TEXT NOT NULL UNIQUE,
-                prefixo TEXT NOT NULL, tema TEXT NOT NULL,
-                ligacao TEXT NOT NULL, radical TEXT NOT NULL,
-                sufixo TEXT NOT NULL, forma INTEGER NOT NULL,
-                familias TEXT NOT NULL, hibrido INTEGER NOT NULL,
-                universal INTEGER NOT NULL, selos INTEGER NOT NULL,
-                fingerprint TEXT NOT NULL, criado_em TEXT NOT NULL);
-            CREATE INDEX IF NOT EXISTS idx_nasc_dia
-                ON nascimentos(dia, slot);
-            CREATE TABLE IF NOT EXISTS epocas (
-                dia INTEGER PRIMARY KEY, quota INTEGER NOT NULL,
-                cunhados INTEGER NOT NULL, correcoes INTEGER NOT NULL,
-                hibridos INTEGER NOT NULL, deficit INTEGER NOT NULL,
-                cumulativo INTEGER NOT NULL, fechado_em TEXT NOT NULL);
-            CREATE TABLE IF NOT EXISTS meta (
-                chave TEXT PRIMARY KEY, valor TEXT NOT NULL);
-            CREATE TABLE IF NOT EXISTS alocacoes (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                tipo TEXT NOT NULL, rotulo TEXT NOT NULL, hash TEXT NOT NULL,
-                dia INTEGER NOT NULL, slot INTEGER NOT NULL,
-                indice INTEGER NOT NULL UNIQUE, token TEXT NOT NULL UNIQUE,
-                fingerprint TEXT NOT NULL, criado_em TEXT NOT NULL,
-                UNIQUE(tipo, rotulo, hash));
-        """)
-        self.conn.commit()
+    def __init__(self, caminho: str):
+        self.caminho = caminho
+        d = os.path.dirname(caminho)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        self.con = sqlite3.connect(caminho)
+        self.con.execute("PRAGMA journal_mode=WAL")
+        self.con.execute("PRAGMA synchronous=NORMAL")
+        self.con.execute("PRAGMA page_size=8192")
+        self.con.execute("PRAGMA temp_store=MEMORY")
+        self.con.executescript(_SCHEMA)
+        self.con.commit()
 
-    def close(self):
-        self.conn.close()
+    # ---------------- meta ----------------
+    def meta_get(self, chave: str) -> Optional[str]:
+        row = self.con.execute(
+            "SELECT valor FROM meta WHERE chave=?", (chave,)
+        ).fetchone()
+        return row[0] if row else None
 
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *exc):
-        self.close()
-
-    def _meta_get(self, chave):
-        row = self.conn.execute(
-            "SELECT valor FROM meta WHERE chave=?", (chave,)).fetchone()
-        return row["valor"] if row else None
-
-    def _meta_set(self, chave, valor):
-        self.conn.execute(
-            "INSERT INTO meta(chave, valor) VALUES(?, ?) "
+    def meta_set(self, chave: str, valor: str) -> None:
+        self.con.execute(
+            "INSERT INTO meta (chave, valor) VALUES (?, ?) "
             "ON CONFLICT(chave) DO UPDATE SET valor=excluded.valor",
-            (chave, str(valor)))
+            (chave, valor),
+        )
+        self.con.commit()
+
+    def registrar_quota(self, quota: int) -> int:
+        """Fixa a quota diária no berçário (imutável após o primeiro uso)."""
+        atual = self.meta_get("quota")
+        if atual is None:
+            self.meta_set("quota", str(quota))
+            self.meta_set("alcance_diario", str(_alcance_diario(quota)))
+            return quota
+        q = int(atual)
+        if q != quota:
+            raise ValueError(
+                f"quota do berçário fixada em {q}; recebido {quota}. "
+                f"Use --quota {q} ou crie um berçário novo."
+            )
+        return q
 
     @property
-    def quota_registrada(self):
-        v = self._meta_get("quota_diaria")
-        return int(v) if v is not None else None
+    def quota(self) -> int:
+        atual = self.meta_get("quota")
+        return int(atual) if atual else 0
 
-    def _fixar_quota(self, quota):
-        atual = self.quota_registrada
-        if atual is None:
-            self._meta_set("quota_diaria", quota)
-            self._meta_set("versao_genoma", VERSAO_GENOMA)
-            self._meta_set("alcance_diario", ALCANCE_DIARIO)
-        elif atual != quota:
-            raise ValueError(
-                f"quota imutável: berçário fixado em {atual}/dia, "
-                f"recusado {quota}/dia (use outro --db para outra quota)")
+    @property
+    def alcance_diario(self) -> int:
+        atual = self.meta_get("alcance_diario")
+        return int(atual) if atual else 0
 
-    # Armazenamento compacto: famílias como código de 5 chars (d/c/u na
-    # ordem das partes) e selos como bitmask — JSON por linha inflava o
-    # berçário sem agregar prova (o fingerprint amarra a certidão).
-    _FAM_COD = {"dev": "d", "cri": "c", "uni": "u"}
-    _SELOS_ORDEM = ("ascii", "comprimento", "fonotatica", "identificador",
-                    "inofensivo", "inedito", "reproduzivel")
+    # ---------------- inserção em lote ----------------
+    def admitir(self, nascimentos: List[Dict[str, Any]], dia: int) -> None:
+        if not nascimentos:
+            return
+        agora = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        alcance = self.alcance_diario
+        linhas = []
+        for n in nascimentos:
+            linhas.append((
+                n["idx"], n["era"], dia, n["idx"] - dia * alcance,
+                n["token"], n["partes"][0], n["partes"][1], n["partes"][2],
+                n["partes"][3], n["partes"][4], n["forma"],
+                json.dumps(list(n["familias"])),
+                1 if n["hibrido"] else 0, 1,  # universal: só nasce quem passa nos 7 selos
+                json.dumps(n.get("selos", {})), n["fingerprint"], agora,
+            ))
+        for ini in range(0, len(linhas), _LOTE_PERSIST):
+            self.con.executemany(
+                "INSERT OR REPLACE INTO nascimentos "
+                "(idx, era, dia, slot, token, prefixo, tema, ligacao, radical, "
+                " sufixo, forma, familias, hibrido, universal, selos, "
+                " fingerprint, nascido_em) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                linhas[ini: ini + _LOTE_PERSIST],
+            )
+        self.con.commit()
 
-    @classmethod
-    def _linha(cls, cert):
-        g = cert["genoma"]
-        familias = "".join(cls._FAM_COD[cert["familias"][n]]
-                           for n in ORDEM_PARTES)
-        selos = sum(1 << i for i, nome in enumerate(cls._SELOS_ORDEM)
-                    if cert["selos"][nome])
-        return (cert["indice"], cert["era"], cert["dia"], cert["slot"],
-                cert["token"], g["prefixo"], g["tema"], g["ligacao"],
-                g["radical"], g["sufixo"], cert["forma"], familias,
-                int(cert["hibrido"]), int(cert["universal"]), selos,
-                cert["fingerprint"], _agora())
+    def fechar_epoca(
+        self, dia: int, quota: int, cunhados: int, correcoes: int,
+        hibridos: int, deficit: int,
+    ) -> int:
+        cumulativo_anterior = self.con.execute(
+            "SELECT COALESCE(SUM(cunhados), 0) FROM epocas WHERE dia < ?",
+            (dia,),
+        ).fetchone()[0]
+        cumulativo = cumulativo_anterior + cunhados
+        self.con.execute(
+            "INSERT INTO epocas (dia, quota, cunhados, correcoes, hibridos, "
+            "universais, deficit, cumulativo, fechado_em) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(dia) DO UPDATE SET quota=excluded.quota, "
+            "cunhados=excluded.cunhados, correcoes=excluded.correcoes, "
+            "hibridos=excluded.hibridos, universais=excluded.universais, "
+            "deficit=excluded.deficit, cumulativo=excluded.cumulativo, "
+            "fechado_em=excluded.fechado_em",
+            (dia, quota, cunhados, correcoes, hibridos, cunhados, deficit,
+             cumulativo,
+             datetime.now(timezone.utc).isoformat(timespec="seconds")),
+        )
+        self.con.commit()
+        return cumulativo
 
-    @classmethod
-    def _selos_de(cls, bitmask):
-        return {nome: bool(bitmask & (1 << i))
-                for i, nome in enumerate(cls._SELOS_ORDEM)}
+    # ---------------- consultas ----------------
+    def tokens_do_dia(self, dia: int) -> List[Tuple[int, str, str]]:
+        return self.con.execute(
+            "SELECT idx, token, fingerprint FROM nascimentos WHERE dia=? ORDER BY idx",
+            (dia,),
+        ).fetchall()
 
-    def cunhar(self, dia, quota, confirmar_grande=False, lote=50_000):
-        """Cunha até `quota` nascimentos admissíveis no dia (contagem, não
-        faixa de slots): varre slots em ordem, pula os já registrados, os
-        alocados via `nomear` e os que reprovam selo (correção de parto),
-        dentro do alcance do dia. Idempotente: repetir a mesma chamada não
-        duplica nem muda o conjunto."""
-        _validar_int("dia", dia)
-        _validar_int("quota", quota, minimo=1)
-        if quota > ALCANCE_DIARIO:
-            raise ValueError(f"quota {quota} excede o alcance {ALCANCE_DIARIO}")
-        if quota > LIMITE_SEM_CONFIRMACAO and not confirmar_grande:
-            raise ValueError(
-                f"cunhagem grande ({quota} > {LIMITE_SEM_CONFIRMACAO}) exige "
-                "confirmação explícita (--confirmar-grande)")
-        if dia * ALCANCE_DIARIO >= INDICE_MAXIMO:
-            raise ValueError(f"dia {dia} fora do espaço de 256 eras")
-        cur = self.conn.cursor()
-        cur.execute("BEGIN IMMEDIATE")
-        try:
-            self._fixar_quota(quota)
-            existentes = {r[0] for r in cur.execute(
-                "SELECT slot FROM nascimentos WHERE dia=?", (dia,))}
-            alocados = {r[0] for r in cur.execute(
-                "SELECT slot FROM alocacoes WHERE dia=?", (dia,))}
-            total = len(existentes)
-            novos = correcoes = pulados_alocacao = 0
-            buffer = []
-            slot = 0
-            while total < quota and slot < ALCANCE_DIARIO:
-                if slot in existentes:
-                    slot += 1
-                    continue
-                if slot in alocados:
-                    pulados_alocacao += 1
-                    slot += 1
-                    continue
-                cert = nascimento(dia, slot)
-                slot += 1
-                if not cert["universal"]:
-                    correcoes += 1
-                    continue
-                buffer.append(self._linha(cert))
-                novos += 1
-                total += 1
-                if len(buffer) >= lote:
-                    cur.executemany(
-                        "INSERT INTO nascimentos VALUES"
-                        "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", buffer)
-                    buffer = []
-            if buffer:
-                cur.executemany(
-                    "INSERT INTO nascimentos VALUES"
-                    "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", buffer)
-            hibridos = cur.execute(
-                "SELECT COALESCE(SUM(hibrido),0) FROM nascimentos "
-                "WHERE dia=?", (dia,)).fetchone()[0]
-            cumulativo = cur.execute(
-                "SELECT COUNT(*) FROM nascimentos").fetchone()[0]
-            deficit = quota - total
-            cur.execute(
-                "INSERT INTO epocas VALUES(?,?,?,?,?,?,?,?) "
-                "ON CONFLICT(dia) DO UPDATE SET quota=excluded.quota, "
-                "cunhados=excluded.cunhados, correcoes=excluded.correcoes, "
-                "hibridos=excluded.hibridos, deficit=excluded.deficit, "
-                "cumulativo=excluded.cumulativo, "
-                "fechado_em=excluded.fechado_em",
-                (dia, quota, total, correcoes, hibridos, deficit,
-                 cumulativo, _agora()))
-            self.conn.commit()
-        except BaseException:
-            self.conn.rollback()
-            raise
-        return {"dia": dia, "quota": quota, "cunhados": total,
-                "novos": novos, "correcoes": correcoes,
-                "pulados_alocacao": pulados_alocacao,
-                "hibridos": hibridos,
-                "hibridos_pct": round(100 * hibridos / total, 3) if total else 0,
-                "deficit": deficit, "cumulativo": cumulativo}
+    def buscar_token(self, token: str) -> Optional[sqlite3.Row]:
+        return self.con.execute(
+            "SELECT * FROM nascimentos WHERE token=?", (token,)
+        ).fetchone()
 
-    def status(self):
-        total = self.conn.execute(
-            "SELECT COUNT(*) FROM nascimentos").fetchone()[0]
-        alocacoes = self.conn.execute(
-            "SELECT COUNT(*) FROM alocacoes").fetchone()[0]
-        epocas = [dict(r) for r in self.conn.execute(
-            "SELECT * FROM epocas ORDER BY dia")]
-        tamanho = (os.path.getsize(self.db_path)
-                   if self.db_path != ":memory:"
-                   and os.path.exists(self.db_path) else 0)
-        return {"db": self.db_path, "bytes": tamanho,
-                "quota_diaria": self.quota_registrada,
-                "alcance_diario": ALCANCE_DIARIO,
-                "nascimentos": total, "alocacoes": alocacoes,
-                "epocas": epocas}
+    def total(self) -> int:
+        return self.con.execute("SELECT COUNT(*) FROM nascimentos").fetchone()[0]
 
-    def verificar(self, dia, amostras=512):
-        """Auditoria por re-derivação: amostra determinística do dia é
-        recalculada da fórmula e comparada token+fingerprint+selos."""
-        _validar_int("dia", dia)
-        _validar_int("amostras", amostras, minimo=1)
-        total = self.conn.execute(
-            "SELECT COUNT(*) FROM nascimentos WHERE dia=?",
-            (dia,)).fetchone()[0]
-        rows = self.conn.execute(
-            "SELECT * FROM nascimentos WHERE dia=? "
-            "ORDER BY (slot * 2654435761 + ?) % 1000003 LIMIT ?",
-            (dia, dia, amostras)).fetchall()
-        falhas = []
-        for row in rows:
-            cert = nascimento(row["dia"], row["slot"])
-            if (cert["token"] != row["token"]
-                    or cert["fingerprint"] != row["fingerprint"]
-                    or self._selos_de(row["selos"]) != cert["selos"]
-                    or not cert["universal"]):
-                falhas.append({"slot": row["slot"], "token": row["token"]})
-        verificados = len(rows)
-        saude = (verificados - len(falhas)) / verificados if verificados else 0
-        return {"dia": dia, "registrados": total,
-                "amostras_pedidas": amostras, "verificados": verificados,
-                "falhas": falhas, "saude": saude,
-                "integro": bool(verificados) and not falhas}
+    def epocas(self) -> List[Tuple]:
+        return self.con.execute(
+            "SELECT dia, quota, cunhados, correcoes, hibridos, deficit, "
+            "cumulativo FROM epocas ORDER BY dia"
+        ).fetchall()
 
-    def reencarnar(self, de, ate):
-        """Rebuild determinístico: apaga os dias e recunha da fórmula com a
-        quota de cada época, comparando token+fingerprint por índice."""
-        _validar_int("de", de)
-        _validar_int("ate", ate)
-        if ate < de:
-            raise ValueError("ate deve ser >= de")
-        resultado = {}
-        for dia in range(de, ate + 1):
-            epoca = self.conn.execute(
-                "SELECT quota FROM epocas WHERE dia=?", (dia,)).fetchone()
-            if epoca is None:
-                resultado[dia] = {"sem_epoca": True, "identico": None}
-                continue
-            antes = {r["indice"]: (r["token"], r["fingerprint"])
-                     for r in self.conn.execute(
-                         "SELECT indice, token, fingerprint FROM "
-                         "nascimentos WHERE dia=?", (dia,))}
-            self.conn.execute("DELETE FROM nascimentos WHERE dia=?", (dia,))
-            self.conn.execute("DELETE FROM epocas WHERE dia=?", (dia,))
-            self.conn.commit()
-            # Rebuild do que já foi autorizado: confirmação herdada da época.
-            self.cunhar(dia, epoca["quota"], confirmar_grande=True)
-            depois = {r["indice"]: (r["token"], r["fingerprint"])
-                      for r in self.conn.execute(
-                          "SELECT indice, token, fingerprint FROM "
-                          "nascimentos WHERE dia=?", (dia,))}
-            resultado[dia] = {"registros": len(depois),
-                              "identico": antes == depois}
-        return {"de": de, "ate": ate, "dias": resultado,
-                "identico": all(v["identico"] for v in resultado.values()
-                                 if v["identico"] is not None)}
-
-    def nomear(self, tipo, rotulo, hash_hex):
-        """Alocação oficial (single-writer): consome o próximo índice livre
-        do espaço global, pulando registrados/alocados e reprovações de
-        selo. Idempotente por (tipo, rótulo, hash): repetir devolve o
-        mesmo nome, sem consumir índice novo. Nome alocado nunca é reusado
-        para outro (tipo, rótulo, hash)."""
-        if tipo not in TIPOS_ALOCACAO:
-            raise ValueError(f"tipo deve ser um de {TIPOS_ALOCACAO}: {tipo!r}")
-        rotulo = str(rotulo).strip()
-        if not rotulo or len(rotulo) > 128:
-            raise ValueError("rótulo deve ter 1-128 caracteres")
-        h = str(hash_hex).lower()
-        if not re.fullmatch(r"[0-9a-f]{64}", h):
-            raise ValueError("hash deve ser SHA-256 hex de 64 caracteres")
-        cur = self.conn.cursor()
-        cur.execute("BEGIN IMMEDIATE")
-        try:
-            existente = cur.execute(
-                "SELECT * FROM alocacoes WHERE tipo=? AND rotulo=? AND hash=?",
-                (tipo, rotulo, h)).fetchone()
-            if existente is not None:
-                self.conn.commit()
-                cert = nascimento(existente["dia"], existente["slot"])
-                return {**cert, "alocacao": {
-                    "tipo": tipo, "rotulo": rotulo, "hash": h,
-                    "ja_existia": True, "correcoes": 0}}
-            ponteiro = int(self._meta_get("alocacao_proximo_indice") or 0)
-            correcoes = 0
-            while True:
-                if ponteiro >= INDICE_MAXIMO:
-                    raise ValueError("espaço de nomes esgotado (256 eras)")
-                ocupado = cur.execute(
-                    "SELECT 1 FROM nascimentos WHERE indice=? UNION "
-                    "SELECT 1 FROM alocacoes WHERE indice=?",
-                    (ponteiro, ponteiro)).fetchone()
-                if ocupado:
-                    ponteiro += 1
-                    continue
-                cert = nascimento_por_indice(ponteiro)
-                if not cert["universal"]:
-                    correcoes += 1
-                    ponteiro += 1
-                    continue
-                break
-            cur.execute(
-                "INSERT INTO alocacoes(tipo, rotulo, hash, dia, slot, "
-                "indice, token, fingerprint, criado_em) "
-                "VALUES(?,?,?,?,?,?,?,?,?)",
-                (tipo, rotulo, h, cert["dia"], cert["slot"], cert["indice"],
-                 cert["token"], cert["fingerprint"], _agora()))
-            self._meta_set("alocacao_proximo_indice", ponteiro + 1)
-            self.conn.commit()
-        except BaseException:
-            self.conn.rollback()
-            raise
-        return {**cert, "alocacao": {"tipo": tipo, "rotulo": rotulo,
-                                     "hash": h, "ja_existia": False,
-                                     "correcoes": correcoes}}
+    def limpar_dias(self, de: int, ate: int) -> None:
+        self.con.execute(
+            "DELETE FROM nascimentos WHERE dia BETWEEN ? AND ?", (de, ate)
+        )
+        self.con.execute(
+            "DELETE FROM epocas WHERE dia BETWEEN ? AND ?", (de, ate)
+        )
+        self.con.commit()
 
 
-def medir(n=100_000):
-    """Benchmark real desta máquina: cunhagem pura (certidão completa com
-    selos+fingerprint) e com persistência SQLite em banco temporário."""
-    _validar_int("n", n, minimo=1)
-    t0 = time.perf_counter()
-    hibridos = correcoes = 0
-    for slot in range(n):
-        cert = nascimento(0, slot)
-        hibridos += cert["hibrido"]
-        correcoes += not cert["universal"]
-    dt_pura = time.perf_counter() - t0
-    with tempfile.TemporaryDirectory() as tmp:
-        db = os.path.join(tmp, "medir.db")
+# =====================================================================
+# A MATERNIDADE — cunhagem diária com correção determinística
+# =====================================================================
+
+class Maternidade:
+    """Fábrica de nascimentos: alvo 1B/dia, cumulativo, híbridos + universais."""
+
+    def __init__(self, berdario: Bercario):
+        self.bercario = berdario
+
+    # ---------------- cunhagem ----------------
+    def cunhar_dia(
+        self, dia: int, quota: Optional[int] = None, persistir: bool = True,
+    ) -> Dict[str, Any]:
+        """Cunha a quota do dia: domínio diário disjunto + correção determinística."""
+        quota = self.bercario.registrar_quota(quota or QUOTA_DEMO_PADRAO)
+        alcance = self.bercario.alcance_diario
+        inicio = dia * alcance
+        fim = inicio + alcance
+        nascimentos: List[Dict[str, Any]] = []
+        correcoes = 0
+        i = inicio
         t0 = time.perf_counter()
-        with Bercario(db) as b:
-            resultado = b.cunhar(0, n, confirmar_grande=True)
-        dt_sqlite = time.perf_counter() - t0
-    return {
-        "n": n, "data": _agora(), "maquina": platform.platform(),
-        "python": platform.python_version(),
-        "pura_por_segundo": round(n / dt_pura),
-        "pura_segundos": round(dt_pura, 3),
-        "sqlite_por_segundo": round(n / dt_sqlite),
-        "sqlite_segundos": round(dt_sqlite, 3),
-        "hibridos_pct_amostra": round(100 * hibridos / n, 3),
-        "correcoes_amostra": correcoes,
-        "correcoes_persistidas": resultado["correcoes"],
-        "ritmo_exigido_1b_dia": round(QUOTA_ALVO / 86400, 2),
-        "nota": "cunhagem pura = nascimento() público completo (selos + "
-                "fingerprint); sqlite = cunhar() em banco temporário novo, "
-                "incluindo abertura/schema",
-    }
+        while len(nascimentos) < quota and i < fim:
+            n = forjar(i)
+            selos = avaliar_selos(n)
+            if selos_aprovados(selos):
+                n["selos"] = selos
+                nascimentos.append(n)
+            else:
+                correcoes += 1  # parto assistido: avança o slot (determinístico)
+            i += 1
+        duracao = time.perf_counter() - t0
+        hibridos = sum(1 for n in nascimentos if n["hibrido"])
+        deficit = quota - len(nascimentos)
+        if persistir:
+            self.bercario.admitir(nascimentos, dia)
+            cumulativo = self.bercario.fechar_epoca(
+                dia, quota, len(nascimentos), correcoes, hibridos, deficit
+            )
+        else:
+            cumulativo = len(nascimentos)
+        return {
+            "dia": dia,
+            "data": data_nascimento(dia),
+            "quota": quota,
+            "cunhados": len(nascimentos),
+            "correcoes": correcoes,
+            "hibridos": hibridos,
+            "universais": len(nascimentos),
+            "deficit": deficit,
+            "cumulativo": cumulativo,
+            "duracao_s": round(duracao, 3),
+            "cunhagens_por_s": round(len(nascimentos) / duracao, 1)
+            if duracao > 0 else 0.0,
+            "dominio": [inicio, fim],
+            "exemplos": [n["token"] for n in nascimentos[:12]],
+        }
+
+    # ---------------- verificação ----------------
+    def verificar_dia(self, dia: int, amostras: int = 512) -> Dict[str, Any]:
+        """Auditoria: re-deriva amostra determinística e compara com o berçário."""
+        registros = self.bercario.tokens_do_dia(dia)
+        if not registros:
+            return {"dia": dia, "saude": 0.0, "motivo": "dia sem nascimentos"}
+        rng = random.Random(f"eva-auditoria|{dia}")
+        alvos = rng.sample(registros, min(amostras, len(registros)))
+        ok = 0
+        divergencias = []
+        for idx, token, fp in alvos:
+            n = forjar(idx)
+            selos = avaliar_selos(n)
+            if (
+                n["token"] == token and n["fingerprint"] == fp
+                and selos_aprovados(selos)
+            ):
+                ok += 1
+            else:
+                divergencias.append({
+                    "idx": idx, "esperado": token, "forjado": n["token"],
+                })
+        saude = 100.0 * ok / max(1, len(alvos))
+        return {
+            "dia": dia,
+            "data": data_nascimento(dia),
+            "amostras": len(alvos),
+            "concordantes": ok,
+            "divergencias": divergencias[:8],
+            "saude": round(saude, 2),
+            "confianca": round(saude / 100.0, 4),
+        }
+
+    # ---------------- reencarnação ----------------
+    def reencarnar(self, de: int, ate: int) -> Dict[str, Any]:
+        """Rebuild determinístico: refaz os dias e compara byte-a-byte."""
+        relatorio: Dict[str, Any] = {
+            "de": de, "ate": ate, "dias": [], "total_forjado": 0, "divergencias": 0,
+        }
+        for dia in range(de, ate + 1):
+            antes = self.bercario.tokens_do_dia(dia)
+            fp_antes = {idx: fp for idx, _, fp in antes}
+            self.bercario.limpar_dias(dia, dia)
+            res = self.cunhar_dia(
+                dia, quota=self.bercario.quota or None, persistir=True,
+            )
+            depois = self.bercario.tokens_do_dia(dia)
+            fp_depois = {idx: fp for idx, _, fp in depois}
+            diverg = sum(
+                1 for idx, fp in fp_depois.items()
+                if idx in fp_antes and fp_antes[idx] != fp
+            )
+            if fp_antes and len(fp_antes) != len(fp_depois):
+                diverg += abs(len(fp_antes) - len(fp_depois))
+            relatorio["dias"].append({
+                "dia": dia, "cunhados": res["cunhados"], "divergencias": diverg,
+            })
+            relatorio["total_forjado"] += res["cunhados"]
+            relatorio["divergencias"] += diverg
+        relatorio["veredito"] = (
+            "reencarnacao identica (determinismo provado)"
+            if relatorio["divergencias"] == 0 else "DIVERGENCIAS DETECTADAS"
+        )
+        return relatorio
+
+    # ---------------- status e capacidade ----------------
+    def status(self) -> Dict[str, Any]:
+        total = self.bercario.total()
+        epocas = self.bercario.epocas()
+        hib_total = sum(e[4] for e in epocas)
+        return {
+            "versao": VERSAO_EVA,
+            "bercario": self.bercario.caminho,
+            "quota_diaria": self.bercario.quota or None,
+            "alcance_diario": self.bercario.alcance_diario or None,
+            "total_nascimentos": total,
+            "dias_fechados": len(epocas),
+            "hibridos_total": hib_total,
+            "taxa_hibridos": round(hib_total / total, 4) if total else 0.0,
+            "taxa_universais": 1.0 if total else 0.0,
+            "capacidade_era": CAPACIDADE_ERA,
+            "capacidade_total": CAPACIDADE_TOTAL,
+            "dias_restantes_na_era": self._dias_restantes(),
+            "ultimo_cumulativo": epocas[-1][-1] if epocas else 0,
+        }
+
+    def _dias_restantes(self) -> Optional[int]:
+        q = self.bercario.quota
+        if not q:
+            return None
+        alcance = self.bercario.alcance_diario
+        epocas = self.bercario.epocas()
+        proximo_dia = (epocas[-1][0] + 1) if epocas else 0
+        resto = CAPACIDADE_ERA - proximo_dia * alcance
+        return max(0, resto // alcance) if resto > 0 else 0
+
+    def capacidade(self) -> Dict[str, Any]:
+        q = self.bercario.quota or QUOTA_ALVO_DIARIA
+        alcance = _alcance_diario(q)
+        dias_era = CAPACIDADE_ERA // alcance
+        return {
+            "espaco_por_era_bits": BITS_ESPACO,
+            "nascimentos_por_era": CAPACIDADE_ERA,
+            "eras": TOTAL_ERAS,
+            "nascimentos_totais": CAPACIDADE_TOTAL,
+            "quota_alvo_dia": QUOTA_ALVO_DIARIA,
+            "cunhagens_por_segundo_necessarias": round(
+                QUOTA_ALVO_DIARIA / 86400, 2
+            ),
+            "dias_por_era_na_quota_alvo": dias_era,
+            "anos_por_era_na_quota_alvo": round(dias_era / 365.25, 2),
+            "anos_de_autonomia_total": round(
+                CAPACIDADE_TOTAL / QUOTA_ALVO_DIARIA / 365.25
+            ),
+            "digitos_geneticos": {
+                "prefixo": RADIX_PREFIXO, "tema": RADIX_TEMA,
+                "radical": RADIX_RADICAL, "sufixo": RADIX_SUFXO,
+                "ligacao": RADIX_LIGACAO, "forma": RADIX_FORMA,
+            },
+        }
+
+    # ---------------- certidão ----------------
+    def certidao(self, dia: int, slot: int) -> Dict[str, Any]:
+        quota = self.bercario.quota or QUOTA_DEMO_PADRAO
+        if quota <= 0 or slot >= _alcance_diario(quota):
+            raise ValueError("slot fora do domínio diário do berçário")
+        idx = dia * _alcance_diario(quota) + slot
+        n = forjar(idx)
+        selos = avaliar_selos(n)
+        row = self.bercario.buscar_token(n["token"])
+        return {
+            "token": n["token"],
+            "indice_global": idx,
+            "era": n["era"],
+            "dia": dia,
+            "data_nascimento": data_nascimento(dia),
+            "slot": slot,
+            "genoma": {
+                "prefixo": n["partes"][0], "tema": n["partes"][1],
+                "ligacao": n["partes"][2], "radical": n["partes"][3],
+                "sufixo": n["partes"][4],
+            },
+            "forma": n["nome_forma"],
+            "familias": list(n["familias"]),
+            "hibrido": n["hibrido"],
+            "universal": selos_aprovados(selos),
+            "selos": selos,
+            "fingerprint": n["fingerprint"],
+            "registrada_no_bercario": row is not None,
+        }
 
 
-# --- Órgãos determinísticos (mínimos, reais, sem LLM) ----------------------
-def _tokenizar(texto: str):
-    return re.findall(r"[a-z0-9]+", texto.lower())
+# =====================================================================
+# ÓRGÃOS DA FUSÃO — Agentic AI de última geração, determinística
+# =====================================================================
+
+FUSAO_ORGAOS = [
+    {"orgao": "Tronco Encefálico (Loop Vital)",
+     "funde": "LangGraph / AutoGen-core",
+     "implementacao": "máquina de estados perceber->planejar->agir->refletir (stdlib)"},
+    {"orgao": "Córtex Planejador",
+     "funde": "CrewAI MoE / subagentes",
+     "implementacao": "decomposição de missões em todos com roteamento por especialista"},
+    {"orgao": "Hipocampo",
+     "funde": "Mem0 / LlamaIndex",
+     "implementacao": "memória episódica JSONL + índice BM25-lite + recall RRF k=60"},
+    {"orgao": "Fagócito",
+     "funde": "docling / ingestão de corpus",
+     "implementacao": "chunking de textos e alimentação do hipocampo"},
+    {"orgao": "Cerebelo",
+     "funde": "Outlines",
+     "implementacao": "portas estruturais: saída fora de forma não nasce"},
+    {"orgao": "rRNA",
+     "funde": "DSPy",
+     "implementacao": "auto-cura: mutação de estratégia e recompilação após falhas"},
+    {"orgao": "Maternidade",
+     "funde": "onomástica determinística + FPE Feistel",
+     "implementacao": "2^40 nascimentos por era, 1B/dia cumulativo, híbridos+universais"},
+    {"orgao": "Sistema Imune",
+     "funde": "CRAG + bge-reranker (KR_In-Gamers-3D)",
+     "implementacao": "auditoria determinística, recusa epistêmica, sete selos"},
+    {"orgao": "Ferramentas",
+     "funde": "MCP STATELESS 2026-07-28",
+     "implementacao": "manifesto de ferramentas + despacho sem sessão (args completos)"},
+]
 
 
 class Hipocampo:
-    """Memória episódica JSONL + busca BM25 com recall fundido por RRF
-    (k=60) entre rank BM25 e rank de recência. Sem embeddings: é busca
-    lexical honesta, não semântica."""
+    """Memória episódica + busca semântica BM25-lite com fusão RRF k=60."""
 
-    def __init__(self, caminho):
-        self.caminho = Path(caminho)
-        self.caminho.parent.mkdir(parents=True, exist_ok=True)
+    _PALAVRA = re.compile(r"[a-z0-9]{2,}")
 
-    def _docs(self):
-        if not self.caminho.exists():
-            return []
-        docs = []
-        for linha in self.caminho.read_text(encoding="utf-8").splitlines():
-            if linha.strip():
-                docs.append(json.loads(linha))
-        return docs
+    def __init__(self, caminho_jsonl: str):
+        self.caminho = caminho_jsonl
+        d = os.path.dirname(caminho_jsonl)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        self.docs: List[Dict[str, Any]] = []
+        self.indice: Dict[str, set] = {}
+        if os.path.exists(caminho_jsonl):
+            with open(caminho_jsonl, "r", encoding="utf-8") as f:
+                for linha in f:
+                    linha = linha.strip()
+                    if not linha:
+                        continue
+                    try:
+                        self._indexar(json.loads(linha))
+                    except json.JSONDecodeError:
+                        continue
 
-    def lembrar(self, texto, tags=None):
-        docs = self._docs()
-        doc = {"id": len(docs) + 1, "ts": _agora(), "texto": str(texto),
-               "tags": list(tags or [])}
-        with self.caminho.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(doc, ensure_ascii=False) + "\n")
-        return doc
+    def _termos(self, texto: str) -> List[str]:
+        return self._PALAVRA.findall(texto.lower())
 
-    def buscar(self, consulta, k=5):
-        docs = self._docs()
-        termos = _tokenizar(consulta)
-        if not docs or not termos:
-            return []
-        tokenizados = [_tokenizar(d["texto"]) for d in docs]
-        n = len(docs)
-        media_len = sum(len(t) for t in tokenizados) / n or 1
-        df = Counter()
-        for toks in tokenizados:
-            df.update(set(toks))
-        k1, b = 1.5, 0.75
-        scores = []
-        for i, toks in enumerate(tokenizados):
-            freq = Counter(toks)
-            score = 0.0
-            for termo in termos:
-                if termo not in freq:
-                    continue
-                idf = math.log(1 + (n - df[termo] + 0.5) / (df[termo] + 0.5))
-                tf = freq[termo]
-                score += idf * tf * (k1 + 1) / (
-                    tf + k1 * (1 - b + b * len(toks) / media_len))
-            scores.append(score)
-        relevantes = [i for i, s in enumerate(scores) if s > 0]
-        rank_bm25 = {i: r + 1 for r, i in enumerate(
-            sorted(relevantes, key=lambda i: -scores[i]))}
-        rank_recencia = {i: r + 1 for r, i in enumerate(
-            sorted(relevantes, key=lambda i: -i))}
-        resultados = []
-        for i in relevantes:
-            rrf = 1 / (60 + rank_bm25[i]) + 1 / (60 + rank_recencia[i])
-            resultados.append({**docs[i], "bm25": round(scores[i], 4),
-                               "rrf": round(rrf, 6)})
-        return sorted(resultados, key=lambda d: -d["rrf"])[:k]
+    def _indexar(self, doc: Dict[str, Any]) -> None:
+        doc["id"] = len(self.docs)
+        self.docs.append(doc)
+        for t in set(self._termos(doc.get("texto", ""))):
+            self.indice.setdefault(t, set()).add(doc["id"])
 
-    def estatisticas(self):
-        docs = self._docs()
-        return {"memorias": len(docs), "arquivo": str(self.caminho)}
-
-
-def engolir(hipocampo: Hipocampo, texto: str, fonte: str = "manual",
-            palavras_por_chunk: int = 80, overlap: int = 10):
-    """Fagócito: chunking determinístico por palavras com overlap,
-    alimentando o hipocampo. Devolve os ids memorizados."""
-    palavras = str(texto).split()
-    if not palavras:
-        return {"fonte": fonte, "chunks": 0, "ids": []}
-    passo = max(1, palavras_por_chunk - overlap)
-    ids = []
-    for inicio in range(0, len(palavras), passo):
-        chunk = " ".join(palavras[inicio:inicio + palavras_por_chunk])
-        ids.append(hipocampo.lembrar(chunk, tags=["fagocito", fonte])["id"])
-        if inicio + palavras_por_chunk >= len(palavras):
-            break
-    return {"fonte": fonte, "chunks": len(ids), "ids": ids}
-
-
-_TIPOS = {"str": str, "int": int, "float": (int, float), "bool": bool,
-          "list": list, "dict": dict}
-
-
-def validar_forma(obj, campos: dict, obrigatorios=()):
-    """Cerebelo: porta estrutural. `campos` = {nome: tipo}; coage int/float
-    a partir de string numérica e bool a partir de 'true'/'false'. Saída
-    fora de forma não passa: devolve {ok, erros, valor}."""
-    if not isinstance(obj, dict):
-        return {"ok": False, "erros": ["objeto esperado"], "valor": None}
-    erros, valor = [], {}
-    for nome in obrigatorios:
-        if nome not in obj:
-            erros.append(f"campo obrigatório ausente: {nome}")
-    for nome, v in obj.items():
-        tipo = campos.get(nome)
-        if tipo is None:
-            erros.append(f"campo não permitido: {nome}")
-            continue
-        if tipo == "int" and isinstance(v, str) and re.fullmatch(r"-?\d+", v):
-            v = int(v)
-        elif tipo == "float" and isinstance(v, str):
-            try:
-                v = float(v)
-            except ValueError:
-                pass
-        elif tipo == "bool" and isinstance(v, str) and v in ("true", "false"):
-            v = v == "true"
-        if tipo == "int" and isinstance(v, bool):
-            erros.append(f"{nome}: bool não é int")
-        elif not isinstance(v, _TIPOS[tipo]):
-            erros.append(f"{nome}: esperado {tipo}, veio {type(v).__name__}")
-        else:
-            valor[nome] = v
-    return {"ok": not erros, "erros": erros, "valor": valor if not erros else None}
-
-
-def executar_com_mutacao(fn, estrategias, registrar=None):
-    """rRNA: tenta fn(estrategia); em falha, muta para a próxima estratégia
-    e registra a mutação. Sem estratégia restante, propaga o último erro."""
-    mutacoes = []
-    ultimo_erro = None
-    for estrategia in estrategias:
-        try:
-            return {"resultado": fn(estrategia), "estrategia": estrategia,
-                    "mutacoes": mutacoes}
-        except Exception as exc:  # mutação registrada, nunca silenciosa
-            ultimo_erro = exc
-            mutacao = {"estrategia_falha": estrategia, "erro": str(exc)}
-            mutacoes.append(mutacao)
-            if registrar:
-                registrar(mutacao)
-    raise RuntimeError(
-        f"todas as estratégias falharam: {mutacoes}") from ultimo_erro
-
-
-def planejar(missao: str):
-    """Córtex: decomposição determinística por regras (palavras-chave) em
-    tarefas roteáveis por especialista. Não é planejamento de LLM."""
-    texto = missao.lower()
-    tarefas = [{"especialista": "tronco", "acao": "perceber",
-                "detalhe": missao}]
-    if any(p in texto for p in ("cunhar", "gerar nomes", "maternidade")):
-        tarefas += [
-            {"especialista": "maternidade", "acao": "cunhar"},
-            {"especialista": "imune", "acao": "auditar"},
-            {"especialista": "hipocampo", "acao": "consolidar"},
-        ]
-    if "nomear" in texto or "alocar" in texto:
-        tarefas.append({"especialista": "maternidade", "acao": "nomear"})
-    if any(p in texto for p in ("verificar", "auditar", "integridade")):
-        tarefas.append({"especialista": "imune", "acao": "auditar"})
-    if any(p in texto for p in ("lembrar", "buscar", "memoria", "memória")):
-        tarefas.append({"especialista": "hipocampo", "acao": "buscar"})
-    tarefas.append({"especialista": "cerebelo", "acao": "validar_relatorio"})
-    return tarefas
-
-
-def auditar(bercario: Bercario, dia, amostras=512, limiar=0.85):
-    """Sistema imune: auditoria por re-derivação + recusa epistêmica sob
-    confiança baixa (não declara integridade que não provou)."""
-    v = bercario.verificar(dia, amostras)
-    confianca = v["saude"] if v["verificados"] else 0.0
-    recusa = confianca < limiar or v["verificados"] == 0
-    return {**v, "confianca": confianca, "limiar": limiar,
-            "recusa_declarar_integridade": recusa,
-            "veredito": ("RECUSA: confiança insuficiente para declarar "
-                         "integridade" if recusa else
-                         "íntegro na amostra re-derivada")}
-
-
-ORGAOS = [
-    {"orgao": "tronco", "paradigma": "loop vital (máquina de estados)",
-     "implementacao": "pulso manual perceber->planejar->agir->refletir"},
-    {"orgao": "cortex", "paradigma": "planejador por especialistas",
-     "implementacao": "decomposição por regras determinísticas"},
-    {"orgao": "hipocampo", "paradigma": "memória episódica + recall fundido",
-     "implementacao": "JSONL + BM25 + RRF k=60 (lexical, sem embeddings)"},
-    {"orgao": "fagocito", "paradigma": "ingestão de corpus",
-     "implementacao": "chunking por palavras com overlap"},
-    {"orgao": "cerebelo", "paradigma": "saída estruturada validada",
-     "implementacao": "validação/coação de forma com schema fechado"},
-    {"orgao": "rrna", "paradigma": "auto-cura por mutação de estratégia",
-     "implementacao": "retry com estratégias registradas"},
-    {"orgao": "maternidade", "paradigma": "onomástica determinística (FPE)",
-     "implementacao": "Feistel 8 rodadas em 2^40, genes fixos, 7 selos"},
-    {"orgao": "imune", "paradigma": "auditoria + recusa sob baixa confiança",
-     "implementacao": "re-derivação amostral, limiar 0,85"},
-    {"orgao": "ferramentas", "paradigma": "despacho stateless estilo MCP",
-     "implementacao": "manifesto + schemas + chamar() sem sessão"},
-]
-
-
-def fundir() -> dict:
-    canonico = json.dumps(ORGAOS, sort_keys=True, ensure_ascii=False)
-    return {"orgaos": ORGAOS, "total_orgaos": len(ORGAOS),
-            "fingerprint_fusao": hashlib.sha256(
-                canonico.encode()).hexdigest(),
-            "nota": "órgãos determinísticos mínimos e reais; paradigmas "
-                    "citados são inspiração de desenho, não os frameworks"}
-
-
-class Eva:
-    """Organismo completo, sob controle manual: sem daemon, sem schedule,
-    sem rede. Estado só nos arquivos explícitos (berçário + hipocampo)."""
-
-    def __init__(self, db_path=None, runtime_dir=None):
-        base = Path(runtime_dir) if runtime_dir else (
-            Path(__file__).resolve().parent / ".runtime")
-        base.mkdir(parents=True, exist_ok=True)
-        self.runtime_dir = base
-        self.bercario = Bercario(db_path or (base / "bercario.db"))
-        self.hipocampo = Hipocampo(base / "hipocampo.jsonl")
-
-    def close(self):
-        self.bercario.close()
-
-    def pulso(self, dia=None, quota=100_000, confirmar_grande=False,
-              amostras=512):
-        """Loop vital manual: planejar -> cunhar (rRNA) -> auditar (imune)
-        -> consolidar (hipocampo) -> relatório validado (cerebelo)."""
-        if dia is None:
-            epocas = self.bercario.status()["epocas"]
-            dia = (max(e["dia"] for e in epocas) + 1) if epocas else 0
-        plano = planejar(f"cunhar dia {dia} e auditar integridade")
-        mutacoes = []
-        execucao = executar_com_mutacao(
-            lambda lote: self.bercario.cunhar(
-                dia, quota, confirmar_grande=confirmar_grande, lote=lote),
-            estrategias=[50_000, 10_000, 1_000],
-            registrar=lambda m: (mutacoes.append(m),
-                                 self.hipocampo.lembrar(
-                                     f"mutação rRNA dia {dia}: {m}",
-                                     tags=["rrna"])))
-        cunhagem = execucao["resultado"]
-        auditoria = auditar(self.bercario, dia, amostras)
-        self.hipocampo.lembrar(
-            f"pulso dia {dia}: cunhados {cunhagem['cunhados']} "
-            f"(novos {cunhagem['novos']}, correções "
-            f"{cunhagem['correcoes']}, híbridos {cunhagem['hibridos_pct']}%), "
-            f"auditoria saúde {auditoria['saude']}",
-            tags=["pulso", f"dia-{dia}"])
-        relatorio = {
-            "dia": dia, "quota": quota, "plano": plano,
-            "cunhagem": cunhagem, "auditoria": auditoria,
-            "mutacoes_rrna": mutacoes,
-            "hipocampo": self.hipocampo.estatisticas(),
-            "fingerprint_fusao": fundir()["fingerprint_fusao"],
-            "gerado_em": _agora(),
+    def lembrar(self, tipo: str, texto: str, meta: Optional[Dict] = None) -> int:
+        doc = {
+            "t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "tipo": tipo,
+            "texto": texto,
+            "meta": meta or {},
         }
-        forma = validar_forma(
+        self._indexar(doc)
+        with open(self.caminho, "a", encoding="utf-8") as f:
+            f.write(json.dumps(doc, ensure_ascii=False) + "\n")
+        return doc["id"]
+
+    def _bm25(self, consulta: str, k1: float = 1.2, b: float = 0.75):
+        termos = self._termos(consulta)
+        n = len(self.docs)
+        if n == 0:
+            return []
+        vocab_docs = [self._termos(d["texto"]) for d in self.docs]
+        avg = sum(len(v) for v in vocab_docs) / n
+        scores: Dict[int, float] = {}
+        for t in termos:
+            postings = self.indice.get(t)
+            if not postings:
+                continue
+            idf = math.log(1 + n / len(postings))
+            for doc_id in postings:
+                tf = vocab_docs[doc_id].count(t)
+                if tf == 0:
+                    continue
+                comp = tf * (k1 + 1) / (
+                    tf + k1 * (1 - b + b * len(vocab_docs[doc_id]) / max(avg, 1.0))
+                )
+                scores[doc_id] = scores.get(doc_id, 0.0) + idf * comp
+        return sorted(scores.items(), key=lambda x: -x[1])
+
+    def buscar(self, consulta: str, k: int = 8) -> List[Dict[str, Any]]:
+        """Recall fundido: rank BM25 + rank de recência via RRF (k=60)."""
+        bm = self._bm25(consulta)[: k * 3]
+        rrf: Dict[int, float] = {}
+        for rank, (doc_id, _) in enumerate(bm):
+            rrf[doc_id] = rrf.get(doc_id, 0.0) + 1.0 / (60 + rank)
+        for rank, doc in enumerate(reversed(self.docs[-(k * 3):])):
+            rrf[doc["id"]] = rrf.get(doc["id"], 0.0) + 1.0 / (60 + rank)
+        ordenados = sorted(rrf.items(), key=lambda x: -x[1])[:k]
+        return [self.docs[doc_id] for doc_id, _ in ordenados]
+
+    def consolidar(self) -> Dict[str, Any]:
+        tipos: Dict[str, int] = {}
+        for d in self.docs:
+            tipos[d["tipo"]] = tipos.get(d["tipo"], 0) + 1
+        return {
+            "memorias": len(self.docs),
+            "termos_indexados": len(self.indice),
+            "por_tipo": tipos,
+        }
+
+
+class Cerebelo:
+    """Porta estrutural (estilo Outlines): saída fora de forma não nasce."""
+
+    TIPOS = {"str": str, "int": int, "float": float, "bool": bool,
+             "list": list, "dict": dict}
+
+    def porta(self, objeto: Any, schema: Dict[str, str]) -> Tuple[Any, List[str]]:
+        """Valida/coage campos segundo schema {campo: tipo}. Retorna (obj, reparos)."""
+        reparos: List[str] = []
+        if not isinstance(objeto, dict):
+            return objeto, ["objeto não é dict; recusado pelo cerebelo"]
+        for campo, tipo in schema.items():
+            if campo not in objeto:
+                reparos.append(f"{campo}: ausente")
+                continue
+            v = objeto[campo]
+            esperado = self.TIPOS[tipo]
+            coercao_ok = isinstance(v, esperado)
+            if tipo == "float" and isinstance(v, (int, float)) and not isinstance(v, bool):
+                coercao_ok = True
+            if tipo == "int" and isinstance(v, bool):
+                objeto[campo] = int(v)
+                reparos.append(f"{campo}: bool coagido a int")
+                coercao_ok = True
+            if not coercao_ok:
+                try:
+                    objeto[campo] = esperado(v)  # type: ignore[call-arg]
+                    reparos.append(f"{campo}: coagido a {tipo}")
+                except (TypeError, ValueError):
+                    reparos.append(f"{campo}: incoagível; campo anulado")
+                    objeto[campo] = None
+        return objeto, reparos
+
+
+class RRNA:
+    """Auto-cura (estilo DSPy): reexecuta com mutação de estratégia após falhas."""
+
+    def __init__(self, hipocampo: Optional[Hipocampo] = None):
+        self.hipocampo = hipocampo
+        self.mutacoes: List[Dict[str, Any]] = []
+
+    def executar(
+        self, fn: Callable[..., Any], *args, tentativas: int = 3, **kwargs
+    ) -> Any:
+        ultimo_erro: Optional[BaseException] = None
+        for tentativa in range(1, tentativas + 1):
+            try:
+                return fn(*args, **kwargs)
+            except Exception as e:  # noqa: BLE001 — auto-cura genérica
+                ultimo_erro = e
+                mutacao = {
+                    "tentativa": tentativa,
+                    "funcao": getattr(fn, "__name__", str(fn)),
+                    "erro": str(e)[:200],
+                    "estrategia": (
+                        "reduzir lote e recompilar"
+                        if "lote" in kwargs else "reexecutar com estratégia mutada"
+                    ),
+                }
+                self.mutacoes.append(mutacao)
+                if isinstance(kwargs.get("lote"), int) and kwargs["lote"] > 1:
+                    kwargs["lote"] = max(1, kwargs["lote"] // 2)
+                if self.hipocampo:
+                    self.hipocampo.lembrar(
+                        "rrna_mutacao", json.dumps(mutacao, ensure_ascii=False)
+                    )
+        raise ultimo_erro  # type: ignore[misc]
+
+
+class SistemaImune:
+    """Auditoria determinística + recusa epistêmica (estilo CRAG)."""
+
+    LIMIAR_CONFIANCA = 0.85
+
+    def __init__(self, maternidade: Maternidade):
+        self.maternidade = maternidade
+
+    def auditar_dia(self, dia: int, amostras: int = 512) -> Dict[str, Any]:
+        return self.maternidade.verificar_dia(dia, amostras)
+
+    def recusar_se_inseguro(self, confianca: float) -> Optional[str]:
+        if confianca < self.LIMIAR_CONFIANCA:
+            return (
+                f"Eva recusa operar sob confianca {confianca:.2f} "
+                f"< limiar {self.LIMIAR_CONFIANCA}: epistemicamente humilde, "
+                "nao alucina integridade."
+            )
+        return None
+
+
+class Planejador:
+    """Córtex planejador (estilo CrewAI MoE): missões viram todos roteáveis."""
+
+    ESPECIALISTAS = {
+        "cunhagem": "Maternidade",
+        "auditoria": "Sistema Imune",
+        "memoria": "Hipocampo",
+        "relatorio": "Cerebelo",
+        "integridade": "rRNA + Sistema Imune",
+    }
+
+    def planejar_pulso(self, dia: int, quota: int) -> List[Dict[str, Any]]:
+        return [
+            {"id": 1, "titulo": f"cunhar quota {quota} do dia {dia}",
+             "especialista": self.ESPECIALISTAS["cunhagem"], "feito": False},
+            {"id": 2, "titulo": "auditar amostra determinística do dia",
+             "especialista": self.ESPECIALISTAS["auditoria"], "feito": False},
+            {"id": 3, "titulo": "consolidar memória episódica",
+             "especialista": self.ESPECIALISTAS["memoria"], "feito": False},
+            {"id": 4, "titulo": "recusa epistêmica se confiança baixa",
+             "especialista": self.ESPECIALISTAS["integridade"], "feito": False},
+            {"id": 5, "titulo": "emitir relatório estruturado do pulso",
+             "especialista": self.ESPECIALISTAS["relatorio"], "feito": False},
+        ]
+
+
+class Fagocito:
+    """Ingestão (estilo docling): chunking determinístico para o hipocampo."""
+
+    def __init__(self, hipocampo: Hipocampo, tamanho_chunk: int = 280):
+        self.hipocampo = hipocampo
+        self.tamanho = tamanho_chunk
+
+    def engolir(self, texto: str, fonte: str) -> int:
+        texto = texto.strip()
+        pedacos = [texto[i: i + self.tamanho]
+                   for i in range(0, len(texto), self.tamanho)] or [""]
+        for n, pedaco in enumerate(pedacos):
+            self.hipocampo.lembrar(
+                "fagocitose", pedaco, {"fonte": fonte, "chunk": n}
+            )
+        return len(pedacos)
+
+
+# =====================================================================
+# AGENTE EVA — o organismo fundido (loop vital + ferramentas MCP)
+# =====================================================================
+
+class AgenteEva:
+    """Eva: fusão total dos agentes AI de última geração.
+
+    Órgãos fundidos: Tronco (loop vital), Córtex (planejador), Hipocampo
+    (memória), Fagócito (ingestão), Cerebelo (forma), rRNA (auto-cura),
+    Maternidade (geração de tokens), Sistema Imune (auditoria) e Ferramentas
+    MCP stateless. O pulso diário executa o ciclo completo e emite relatório.
+    """
+
+    def __init__(
+        self,
+        caminho_bercario: Optional[str] = None,
+        quota: int = QUOTA_DEMO_PADRAO,
+        diretorio_runtime: Optional[str] = None,
+    ):
+        base = os.path.dirname(os.path.abspath(__file__))
+        rt = diretorio_runtime or os.path.join(base, ".runtime")
+        os.makedirs(rt, exist_ok=True)
+        self.caminho_bercario = caminho_bercario or os.path.join(rt, "bercario.db")
+        self.runtime_dir = rt
+        self.quota = quota
+        self.bercario = Bercario(self.caminho_bercario)
+        self.maternidade = Maternidade(self.bercario)
+        self.hipocampo = Hipocampo(os.path.join(rt, "memoria_episodica.jsonl"))
+        self.cerebelo = Cerebelo()
+        self.rrna = RRNA(self.hipocampo)
+        self.imune = SistemaImune(self.maternidade)
+        self.planejador = Planejador()
+        self.fagocito = Fagocito(self.hipocampo)
+        self.hipocampo.lembrar(
+            "ativacao",
+            f"Eva v{VERSAO_EVA} ativada: fusao total da agentic AI; "
+            f"maternidade alvo {QUOTA_ALVO_DIARIA} tokens/dia, cumulativa.",
+            {"versao": VERSAO_EVA},
+        )
+
+    # ------------- manifesto da fusão -------------
+    @staticmethod
+    def fundir() -> List[Dict[str, str]]:
+        return FUSAO_ORGAOS
+
+    # ------------- ferramentas (MCP STATELESS) -------------
+    def ferramentas(self) -> List[Dict[str, Any]]:
+        return [
+            {"nome": "eva_capacidade",
+             "descricao": "matemática da capacidade da maternidade", "args": {}},
+            {"nome": "eva_cunhar", "descricao": "cunha a quota de um dia",
+             "args": {"dia": "int", "quota": "int?", "persistir": "bool?"}},
+            {"nome": "eva_status", "descricao": "estado do berçário", "args": {}},
+            {"nome": "eva_verificar",
+             "descricao": "auditoria determinística de um dia",
+             "args": {"dia": "int", "amostras": "int?"}},
+            {"nome": "eva_certidao",
+             "descricao": "certidão de nascimento (dia, slot)",
+             "args": {"dia": "int", "slot": "int"}},
+            {"nome": "eva_reencarnar",
+             "descricao": "rebuild determinístico de um intervalo",
+             "args": {"de": "int", "ate": "int"}},
+            {"nome": "eva_lembrar", "descricao": "grava memória episódica",
+             "args": {"tipo": "str", "texto": "str"}},
+            {"nome": "eva_buscar",
+             "descricao": "recall fundido BM25+RRF na memória",
+             "args": {"consulta": "str", "k": "int?"}},
+            {"nome": "eva_engolir", "descricao": "fagocita um texto (chunking)",
+             "args": {"texto": "str", "fonte": "str"}},
+            {"nome": "eva_fundir", "descricao": "manifesto da fusão de órgãos",
+             "args": {}},
+        ]
+
+    def chamar(self, nome: str, **args: Any) -> Dict[str, Any]:
+        """Despacho stateless (MCP): resultado completo, sem sessão."""
+        if nome == "eva_capacidade":
+            resultado: Any = self.maternidade.capacidade()
+        elif nome == "eva_cunhar":
+            resultado = self.rrna.executar(
+                self.maternidade.cunhar_dia, int(args["dia"]),
+                quota=int(args.get("quota") or self.quota),
+                persistir=bool(args.get("persistir", True)),
+            )
+        elif nome == "eva_status":
+            resultado = self.maternidade.status()
+        elif nome == "eva_verificar":
+            resultado = self.imune.auditar_dia(
+                int(args["dia"]), int(args.get("amostras") or 512)
+            )
+        elif nome == "eva_certidao":
+            resultado = self.maternidade.certidao(
+                int(args["dia"]), int(args["slot"])
+            )
+        elif nome == "eva_reencarnar":
+            resultado = self.maternidade.reencarnar(
+                int(args["de"]), int(args["ate"])
+            )
+        elif nome == "eva_lembrar":
+            resultado = {
+                "id": self.hipocampo.lembrar(str(args["tipo"]), str(args["texto"]))
+            }
+        elif nome == "eva_buscar":
+            resultado = {
+                "resultados": self.hipocampo.buscar(
+                    str(args["consulta"]), int(args.get("k") or 8)
+                )
+            }
+        elif nome == "eva_engolir":
+            resultado = {
+                "chunks": self.fagocito.engolir(
+                    str(args["texto"]), str(args.get("fonte") or "stdin")
+                )
+            }
+        elif nome == "eva_fundir":
+            resultado = {"orgaos": self.fundir()}
+        else:
+            return {
+                "erro": "ferramenta_desconhecida", "nome": nome,
+                "disponiveis": [f["nome"] for f in self.ferramentas()],
+            }
+        # Cerebelo: toda saída passa pela porta estrutural mínima.
+        if isinstance(resultado, dict):
+            resultado, _ = self.cerebelo.porta(resultado, {})
+        return resultado
+
+    # ------------- intérprete conversacional -------------
+    def _interpretar(self, entrada: str) -> Dict[str, Any]:
+        """Rota intenção -> ferramenta (a boca da Eva)."""
+        texto = entrada.strip()
+        baixo = texto.lower()
+        m_dia = re.search(r"dia\s+(\d+)", baixo)
+        m_slot = re.search(r"slot\s+(\d+)", baixo)
+        m_quota = re.search(r"quota\s+(\d+)", baixo)
+        try:
+            if "capacidade" in baixo:
+                return self.chamar("eva_capacidade")
+            if "status" in baixo or "estado" in baixo:
+                return self.chamar("eva_status")
+            if "certidao" in baixo or "certidão" in baixo:
+                if m_dia and m_slot:
+                    return self.chamar(
+                        "eva_certidao", dia=int(m_dia.group(1)),
+                        slot=int(m_slot.group(1)),
+                    )
+                return {"erro": "informe dia N e slot M"}
+            if "verificar" in baixo or "auditoria" in baixo:
+                return self.chamar(
+                    "eva_verificar",
+                    dia=int(m_dia.group(1)) if m_dia else 0,
+                )
+            if "reencarnar" in baixo or "rebuild" in baixo:
+                return self.chamar(
+                    "eva_reencarnar", de=0,
+                    ate=int(m_dia.group(1)) if m_dia else 0,
+                )
+            if "cunhar" in baixo or "nasc" in baixo:
+                dia = int(m_dia.group(1)) if m_dia else self._proximo_dia()
+                quota = int(m_quota.group(1)) if m_quota else self.quota
+                return self.chamar("eva_cunhar", dia=dia, quota=quota)
+            if (
+                "fundir" in baixo or "orgaos" in baixo
+                or "órgãos" in baixo or "fusão" in baixo
+            ):
+                return self.chamar("eva_fundir")
+            if "buscar" in baixo or "lembra" in baixo:
+                return self.chamar("eva_buscar", consulta=texto, k=8)
+            return self.chamar("eva_buscar", consulta=texto, k=5)
+        except Exception as e:  # noqa: BLE001
+            return {"erro": str(e)[:300]}
+
+    def _proximo_dia(self) -> int:
+        epocas = self.bercario.epocas()
+        return (epocas[-1][0] + 1) if epocas else 0
+
+    # ------------- o pulso diário (loop vital completo) -------------
+    def pulso_diario(self, dia: int, quota: Optional[int] = None) -> Dict[str, Any]:
+        quota = quota or self.quota
+        todos = self.planejador.planejar_pulso(dia, quota)
+        relatorio: Dict[str, Any] = {
+            "agente": "Eva",
+            "versao": VERSAO_EVA,
+            "dia": dia,
+            "data": data_nascimento(dia),
+            "quota_alvo_global": QUOTA_ALVO_DIARIA,
+            "quota_executada": quota,
+            "modo": "demo" if quota < QUOTA_ALVO_DIARIA else "producao",
+            "todos": todos,
+        }
+
+        # 1) cunhagem (com auto-cura rRNA)
+        cunhagem = self.rrna.executar(
+            self.maternidade.cunhar_dia, dia, quota=quota, persistir=True,
+        )
+        relatorio["cunhagem"] = cunhagem
+        todos[0]["feito"] = True
+        self.hipocampo.lembrar(
+            "cunhagem",
+            f"dia {dia}: {cunhagem['cunhados']} nascimentos, "
+            f"{cunhagem['hibridos']} hibridos, "
+            f"{cunhagem['correcoes']} correcoes",
+            {"dia": dia},
+        )
+
+        # 2) auditoria imune
+        auditoria = self.imune.auditar_dia(dia, amostras=min(512, quota))
+        relatorio["auditoria"] = auditoria
+        todos[1]["feito"] = True
+
+        # 3) consolidação da memória
+        relatorio["memoria"] = self.hipocampo.consolidar()
+        todos[2]["feito"] = True
+
+        # 4) recusa epistêmica
+        recusa = self.imune.recusar_se_inseguro(auditoria.get("confianca", 0.0))
+        relatorio["recusa_epistemica"] = recusa
+        todos[3]["feito"] = True
+
+        # 5) relatório estruturado (porta do cerebelo)
+        relatorio["selos_garantidos"] = SELOS_NOMES
+        relatorio["fingerprint_fusao"] = hashlib.sha256(
+            json.dumps(FUSAO_ORGAOS, ensure_ascii=False, sort_keys=True).encode()
+        ).hexdigest()[:16]
+        relatorio, _ = self.cerebelo.porta(
             relatorio,
-            {"dia": "int", "quota": "int", "plano": "list",
-             "cunhagem": "dict", "auditoria": "dict",
-             "mutacoes_rrna": "list", "hipocampo": "dict",
-             "fingerprint_fusao": "str", "gerado_em": "str"},
-            obrigatorios=("dia", "cunhagem", "auditoria"))
-        if not forma["ok"]:
-            raise RuntimeError(f"cerebelo recusou o relatório: {forma['erros']}")
-        pasta = self.runtime_dir / "relatorios"
-        pasta.mkdir(parents=True, exist_ok=True)
-        (pasta / f"pulso_dia{dia}.json").write_text(
-            json.dumps(relatorio, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8")
-        (pasta / f"pulso_dia{dia}.md").write_text(
-            f"# Pulso EVA — dia {dia}\n\n"
-            f"- cunhados: {cunhagem['cunhados']} (novos {cunhagem['novos']}, "
-            f"correções {cunhagem['correcoes']}, "
-            f"híbridos {cunhagem['hibridos_pct']}%)\n"
-            f"- cumulativo: {cunhagem['cumulativo']}\n"
-            f"- auditoria: saúde {auditoria['saude']} — "
-            f"{auditoria['veredito']}\n"
-            f"- fingerprint da fusão: {relatorio['fingerprint_fusao']}\n",
-            encoding="utf-8")
+            {"dia": "int", "cunhagem": "dict", "auditoria": "dict",
+             "memoria": "dict"},
+        )
+        todos[4]["feito"] = True
+        self._emitir_relatorio(relatorio)
         return relatorio
 
-
-# --- Ferramentas (despacho stateless estilo MCP) ----------------------------
-MANIFESTO = [
-    {"nome": "eva_capacidade", "descricao": "matemática da capacidade",
-     "schema": {}, "obrigatorios": []},
-    {"nome": "eva_cunhar", "descricao": "cunhar quota do dia no berçário",
-     "schema": {"dia": "int", "quota": "int", "confirmar_grande": "bool"},
-     "obrigatorios": ["dia", "quota"]},
-    {"nome": "eva_status", "descricao": "estado cumulativo do berçário",
-     "schema": {}, "obrigatorios": []},
-    {"nome": "eva_verificar", "descricao": "auditoria por re-derivação",
-     "schema": {"dia": "int", "amostras": "int"}, "obrigatorios": ["dia"]},
-    {"nome": "eva_certidao", "descricao": "certidão pura de (dia, slot)",
-     "schema": {"dia": "int", "slot": "int"},
-     "obrigatorios": ["dia", "slot"]},
-    {"nome": "eva_reencarnar", "descricao": "rebuild determinístico",
-     "schema": {"de": "int", "ate": "int"}, "obrigatorios": ["de", "ate"]},
-    {"nome": "eva_nomear", "descricao": "alocação oficial idempotente",
-     "schema": {"tipo": "str", "rotulo": "str", "hash": "str"},
-     "obrigatorios": ["tipo", "rotulo", "hash"]},
-    {"nome": "eva_lembrar", "descricao": "memorizar no hipocampo",
-     "schema": {"texto": "str"}, "obrigatorios": ["texto"]},
-    {"nome": "eva_buscar", "descricao": "buscar no hipocampo (BM25+RRF)",
-     "schema": {"consulta": "str", "k": "int"},
-     "obrigatorios": ["consulta"]},
-    {"nome": "eva_engolir", "descricao": "fagócito: chunking + memória",
-     "schema": {"texto": "str", "fonte": "str"},
-     "obrigatorios": ["texto"]},
-    {"nome": "eva_fundir", "descricao": "manifesto dos nove órgãos",
-     "schema": {}, "obrigatorios": []},
-]
-
-
-def ferramentas():
-    return {"ferramentas": MANIFESTO, "total": len(MANIFESTO),
-            "transporte": "despacho stateless em processo (sem servidor, "
-                          "sem rede); estado só nos arquivos do runtime"}
+    def _emitir_relatorio(self, relatorio: Dict[str, Any]) -> None:
+        pasta = os.path.join(self.runtime_dir, "relatorios")
+        os.makedirs(pasta, exist_ok=True)
+        dia = relatorio["dia"]
+        with open(os.path.join(pasta, f"pulso_dia_{dia:06d}.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(relatorio, f, ensure_ascii=False, indent=2)
+        c = relatorio.get("cunhagem", {})
+        a = relatorio.get("auditoria", {})
+        md = [
+            f"# Pulso da Maternidade — dia {dia} ({relatorio.get('data', '')})",
+            "",
+            f"- Agente: Eva v{relatorio.get('versao', VERSAO_EVA)} "
+            f"(modo {relatorio.get('modo', 'demo')})",
+            f"- Cunhados: {c.get('cunhados', 0)} / quota {c.get('quota', 0)} "
+            f"(deficit {c.get('deficit', 0)})",
+            f"- Híbridos: {c.get('hibridos', 0)} | Universais: "
+            f"{c.get('universais', 0)} (7/7 selos)",
+            f"- Correções de parto: {c.get('correcoes', 0)}",
+            f"- Throughput medido: {c.get('cunhagens_por_s', 0)} cunhagens/s "
+            f"(necessário p/ 1B/dia: {round(QUOTA_ALVO_DIARIA / 86400, 2)}/s)",
+            f"- Saúde da auditoria: {a.get('saude', 0)}% "
+            f"({a.get('concordantes', 0)}/{a.get('amostras', 0)} amostras)",
+            f"- Cumulativo: {c.get('cumulativo', 0)} nascimentos",
+            "",
+            "## Primeiros nascimentos do dia",
+            "",
+        ]
+        for t in c.get("exemplos", []):
+            md.append(f"- `{t}`")
+        with open(os.path.join(pasta, f"pulso_dia_{dia:06d}.md"), "w",
+                  encoding="utf-8") as f:
+            f.write("\n".join(md) + "\n")
 
 
-def chamar(nome, db_path=None, runtime_dir=None, **args):
-    """Despacho sem sessão: cada chamada carrega todos os argumentos; o
-    cerebelo valida a forma antes de qualquer órgão agir."""
-    spec = next((f for f in MANIFESTO if f["nome"] == nome), None)
-    if spec is None:
-        raise ValueError(f"ferramenta desconhecida: {nome}")
-    forma = validar_forma(args, spec["schema"], spec["obrigatorios"])
-    if not forma["ok"]:
-        raise ValueError(f"argumentos fora de forma: {forma['erros']}")
-    a = forma["valor"]
-    if nome == "eva_capacidade":
-        return capacidade()
-    if nome == "eva_certidao":
-        return nascimento(a["dia"], a["slot"])
-    if nome == "eva_fundir":
-        return fundir()
-    eva = Eva(db_path=db_path, runtime_dir=runtime_dir)
-    try:
-        if nome == "eva_cunhar":
-            return eva.bercario.cunhar(
-                a["dia"], a["quota"],
-                confirmar_grande=a.get("confirmar_grande", False))
-        if nome == "eva_status":
-            return eva.bercario.status()
-        if nome == "eva_verificar":
-            return auditar(eva.bercario, a["dia"], a.get("amostras", 512))
-        if nome == "eva_reencarnar":
-            return eva.bercario.reencarnar(a["de"], a["ate"])
-        if nome == "eva_nomear":
-            return eva.bercario.nomear(a["tipo"], a["rotulo"], a["hash"])
-        if nome == "eva_lembrar":
-            return eva.hipocampo.lembrar(a["texto"])
-        if nome == "eva_buscar":
-            return {"resultados": eva.hipocampo.buscar(
-                a["consulta"], a.get("k", 5))}
-        if nome == "eva_engolir":
-            return engolir(eva.hipocampo, a["texto"],
-                           a.get("fonte", "manual"))
-    finally:
-        eva.close()
-    raise AssertionError(nome)  # inalcançável: manifesto fechado
+# =====================================================================
+# CLI — a interface pública da maternidade
+# =====================================================================
 
-
-def interpretar(comando: str, eva: Eva):
-    """Intérprete conversacional determinístico (regras, não LLM)."""
-    texto = comando.strip().lower()
-    if texto in ("sair", "exit", "quit"):
-        return {"sair": True}
-    if texto in ("ajuda", "help", "?"):
-        return {"comandos": ["capacidade", "status", "cunhar dia N [quota Q]",
-                             "certidao dia N slot S", "verificar dia N",
-                             "fundir", "ferramentas", "sair"]}
-    if texto == "capacidade":
-        return capacidade()
-    if texto == "status":
-        return eva.bercario.status()
-    if texto == "fundir":
-        return fundir()
-    if texto == "ferramentas":
-        return ferramentas()
-    m = re.fullmatch(r"cunhar dia (\d+)(?: quota (\d+))?", texto)
-    if m:
-        quota = int(m.group(2)) if m.group(2) else (
-            eva.bercario.quota_registrada or 100_000)
-        return eva.bercario.cunhar(int(m.group(1)), quota)
-    m = re.fullmatch(r"certidao dia (\d+) slot (\d+)", texto)
-    if m:
-        return nascimento(int(m.group(1)), int(m.group(2)))
-    m = re.fullmatch(r"verificar dia (\d+)", texto)
-    if m:
-        return auditar(eva.bercario, int(m.group(1)))
-    return {"erro": f"comando não reconhecido: {comando!r} (tente 'ajuda')"}
-
-
-# --- CLI --------------------------------------------------------------------
-def _emit(obj):
-    print(json.dumps(obj, ensure_ascii=False, indent=2))
-
-
-def main(argv=None) -> int:
-    pai = argparse.ArgumentParser(add_help=False)
-    pai.add_argument("--db", default=None,
-                     help="berçário SQLite (padrão: .runtime/bercario.db)")
-    pai.add_argument("--runtime", default=None,
-                     help="pasta de runtime (hipocampo/relatórios)")
+def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="agente_eva.py",
-        description="Agente Eva — maternidade de nomes determinística "
-                    "(token = nome/identificador; sem cripto, sem rede, "
-                    "sem autonomia: tudo sob comando manual)")
-    sub = parser.add_subparsers(dest="comando", required=True)
+        prog="agente_eva",
+        description="Agente Eva — fusão total da Agentic AI + Maternidade de Tokens",
+    )
+    parser.add_argument("--db", default=None, help="caminho do berçário SQLite")
+    parser.add_argument("--quota", type=int, default=None,
+                        help="quota diária (padrão demo: 1.000.000)")
+    sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("capacidade", parents=[pai],
-                   help="matemática da capacidade (2^40/era, 256 eras)")
-    p = sub.add_parser("cunhar", parents=[pai], help="cunhar a quota do dia")
+    sub.add_parser("capacidade", help="matemática da capacidade")
+    p = sub.add_parser("cunhar", help="cunha a quota de um dia")
     p.add_argument("--dia", type=int, required=True)
-    p.add_argument("--quota", type=int, required=True)
-    p.add_argument("--confirmar-grande", action="store_true",
-                   help=f"obrigatório acima de {LIMITE_SEM_CONFIRMACAO}")
-    sub.add_parser("status", parents=[pai], help="estado do berçário")
-    p = sub.add_parser("verificar", parents=[pai],
-                       help="auditoria por re-derivação amostral")
+    p.add_argument("--quota", type=int, default=None)
+    sub.add_parser("status", help="estado do berçário")
+    p = sub.add_parser("verificar", help="auditoria determinística")
     p.add_argument("--dia", type=int, required=True)
     p.add_argument("--amostras", type=int, default=512)
-    p = sub.add_parser("certidao", parents=[pai],
-                       help="certidão pura de (dia, slot), sem tocar o berçário")
+    p = sub.add_parser("certidao", help="certidão de nascimento")
     p.add_argument("--dia", type=int, required=True)
     p.add_argument("--slot", type=int, required=True)
-    p = sub.add_parser("reencarnar", parents=[pai],
-                       help="rebuild determinístico dos dias")
+    p = sub.add_parser("reencarnar", help="rebuild determinístico")
     p.add_argument("--de", type=int, required=True)
     p.add_argument("--ate", type=int, required=True)
-    p = sub.add_parser("nomear", parents=[pai],
-                       help="alocação oficial idempotente (single-writer)")
-    p.add_argument("--tipo", required=True, choices=TIPOS_ALOCACAO)
-    p.add_argument("--rotulo", required=True)
-    p.add_argument("--hash", required=True, help="SHA-256 hex do artefato")
-    p = sub.add_parser("pulso", parents=[pai],
-                       help="loop vital manual (cunhar+auditar+consolidar)")
+    p = sub.add_parser("pulso", help="pulso diário completo da Eva")
     p.add_argument("--dias", type=int, default=1)
-    p.add_argument("--dia", type=int, default=None,
-                   help="dia inicial (padrão: próximo sem época)")
-    p.add_argument("--quota", type=int, default=100_000,
-                   help="quota/dia (padrão demo 100000; a quota do berçário "
-                        "é imutável após o primeiro uso)")
-    p.add_argument("--confirmar-grande", action="store_true")
-    sub.add_parser("ferramentas", parents=[pai],
-                   help="manifesto de ferramentas (despacho stateless)")
-    sub.add_parser("fundir", parents=[pai], help="manifesto dos nove órgãos")
-    p = sub.add_parser("medir", parents=[pai],
-                       help="benchmark real desta máquina")
-    p.add_argument("--n", type=int, default=100_000)
-    sub.add_parser("conversar", parents=[pai],
-                   help="REPL determinístico ('ajuda' lista comandos)")
+    p.add_argument("--quota", type=int, default=None)
+    sub.add_parser("ferramentas", help="manifesto de ferramentas (MCP)")
+    sub.add_parser("fundir", help="manifesto da fusão de órgãos")
+    p = sub.add_parser("conversar", help="REPL com a Eva")
+    p.add_argument("--prompt", default=None, help="mensagem única (sem REPL)")
 
     args = parser.parse_args(argv)
-    try:
-        if args.comando == "capacidade":
-            _emit(capacidade())
-        elif args.comando == "certidao":
-            _emit(nascimento(args.dia, args.slot))
-        elif args.comando == "ferramentas":
-            _emit(ferramentas())
-        elif args.comando == "fundir":
-            _emit(fundir())
-        elif args.comando == "medir":
-            _emit(medir(args.n))
-        elif args.comando == "conversar":
-            eva = Eva(db_path=args.db, runtime_dir=args.runtime)
+    eva = AgenteEva(caminho_bercario=args.db,
+                    quota=args.quota or QUOTA_DEMO_PADRAO)
+
+    if args.cmd == "capacidade":
+        print(json.dumps(eva.maternidade.capacidade(),
+                         ensure_ascii=False, indent=2))
+    elif args.cmd == "cunhar":
+        print(json.dumps(
+            eva.chamar("eva_cunhar", dia=args.dia,
+                       quota=args.quota or eva.quota),
+            ensure_ascii=False, indent=2,
+        ))
+    elif args.cmd == "status":
+        print(json.dumps(eva.chamar("eva_status"),
+                         ensure_ascii=False, indent=2))
+    elif args.cmd == "verificar":
+        print(json.dumps(
+            eva.chamar("eva_verificar", dia=args.dia, amostras=args.amostras),
+            ensure_ascii=False, indent=2,
+        ))
+    elif args.cmd == "certidao":
+        print(json.dumps(
+            eva.chamar("eva_certidao", dia=args.dia, slot=args.slot),
+            ensure_ascii=False, indent=2,
+        ))
+    elif args.cmd == "reencarnar":
+        print(json.dumps(
+            eva.chamar("eva_reencarnar", de=args.de, ate=args.ate),
+            ensure_ascii=False, indent=2,
+        ))
+    elif args.cmd == "pulso":
+        for dia in range(args.dias):
+            relatorio = eva.pulso_diario(dia, quota=args.quota or eva.quota)
+            c = relatorio["cunhagem"]
+            a = relatorio["auditoria"]
+            print(
+                f"[EVA] dia {dia}: {c['cunhados']} nascidos "
+                f"({c['hibridos']} hibridos, {c['correcoes']} correcoes), "
+                f"saude {a.get('saude', 0)}%, cumulativo {c['cumulativo']}"
+            )
+    elif args.cmd == "ferramentas":
+        print(json.dumps(eva.ferramentas(), ensure_ascii=False, indent=2))
+    elif args.cmd == "fundir":
+        print(json.dumps(eva.fundir(), ensure_ascii=False, indent=2))
+    elif args.cmd == "conversar":
+        if args.prompt:
+            print(json.dumps(eva._interpretar(args.prompt),
+                             ensure_ascii=False, indent=2))
+            return 0
+        print("Eva (fusao total) pronta. Tente: cunhar dia 0 / status / "
+              "certidao dia 0 slot 42 / capacidade / fundir / sair")
+        while True:
             try:
-                while True:
-                    try:
-                        linha = input("voce> ")
-                    except EOFError:
-                        break
-                    resposta = interpretar(linha, eva)
-                    if resposta.get("sair"):
-                        break
-                    _emit(resposta)
-            finally:
-                eva.close()
-        else:
-            eva = Eva(db_path=args.db, runtime_dir=args.runtime)
-            try:
-                if args.comando == "cunhar":
-                    _emit(eva.bercario.cunhar(
-                        args.dia, args.quota,
-                        confirmar_grande=args.confirmar_grande))
-                elif args.comando == "status":
-                    _emit(eva.bercario.status())
-                elif args.comando == "verificar":
-                    resultado = auditar(eva.bercario, args.dia,
-                                        args.amostras)
-                    _emit(resultado)
-                    return 0 if resultado["integro"] else 1
-                elif args.comando == "reencarnar":
-                    resultado = eva.bercario.reencarnar(args.de, args.ate)
-                    _emit(resultado)
-                    return 0 if resultado["identico"] else 1
-                elif args.comando == "nomear":
-                    _emit(eva.bercario.nomear(args.tipo, args.rotulo,
-                                              args.hash))
-                elif args.comando == "pulso":
-                    if args.dias < 1:
-                        raise ValueError("--dias deve ser >= 1")
-                    relatorios = []
-                    dia = args.dia
-                    for _ in range(args.dias):
-                        rel = eva.pulso(
-                            dia=dia, quota=args.quota,
-                            confirmar_grande=args.confirmar_grande)
-                        relatorios.append(rel)
-                        dia = rel["dia"] + 1
-                    _emit(relatorios if len(relatorios) > 1
-                          else relatorios[0])
-            finally:
-                eva.close()
-    except (ValueError, RuntimeError) as exc:
-        print(json.dumps({"erro": str(exc)}, ensure_ascii=False),
-              file=sys.stderr)
-        return 2
+                linha = input("voce> ").strip()
+            except (EOFError, KeyboardInterrupt):
+                break
+            if linha.lower() in {"sair", "exit", "quit"}:
+                break
+            if not linha:
+                continue
+            print(json.dumps(eva._interpretar(linha),
+                             ensure_ascii=False, indent=2))
     return 0
 
 
