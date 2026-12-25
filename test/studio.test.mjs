@@ -104,13 +104,16 @@ test('audit: barril passa no orçamento G100 completo (espelho do teste do jogo)
   assert.deepEqual(r.stats.lods, ['SM_Barril_CIGKV_LOD0', 'SM_Barril_CIGKV_LOD1', 'SM_Barril_CIGKV_LOD2', 'SM_Barril_CIGKV_LOD3']);
 });
 
-test('audit: lote dos 4 assets verdes com WARN honesto no hummer (pivô 2.7 cm)', () => {
+test('audit: lote dos 9 assets verdes com WARN honesto no hummer (pivô 2.7 cm)', () => {
   const { report } = auditPath(join(root, 'assets'));
-  assert.equal(report.audited, 4);
+  assert.equal(report.audited, 9);
   assert.equal(report.failed, 0, JSON.stringify(report.results.filter((r) => !r.ok)));
   const apache = report.results.find((r) => r.name.includes('Apache'));
   assert.ok(apache.ok, `Apache fora do contrato: ${apache.errors.join('; ')}`);
   assert.ok(apache.stats.trisByLod[0] <= 3500, 'Apache acima do teto hero declarado');
+  const ossadas = report.results.filter((r) => /Ossada|Ossos/.test(r.name));
+  assert.equal(ossadas.length, 5, '5 variantes de ossada auditadas');
+  assert.ok(ossadas.every((r) => r.ok), 'ossada fora do contrato de auditoria');
   const hummer = report.results.find((r) => r.name.includes('Hummer'));
   assert.ok(hummer.warns.some((w) => w.includes('pivô')), 'desvio de pivô deve virar WARN');
 });
