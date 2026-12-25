@@ -11,9 +11,16 @@ export function sha256(data) {
   return createHash('sha256').update(data).digest('hex');
 }
 
+export function tasksRoot(tasks) {
+  return sha256(JSON.stringify((tasks || []).map((t) => t.id + ':' + sha256(JSON.stringify(t.payload)))));
+}
+// PoW sobre header fixo + tasksRoot: nonce não re-serializa todas as tarefas
+// a cada tentativa (antes: JSON.stringify do bloco inteiro por nonce).
 export function blockHash(block) {
-  const { hash, ...header } = block;
-  return sha256(JSON.stringify(header));
+  return sha256(JSON.stringify({
+    index: block.index, prevHash: block.prevHash, timestamp: block.timestamp,
+    tasksRoot: tasksRoot(block.tasks), nonce: block.nonce, miner: block.miner, reward: block.reward,
+  }));
 }
 
 export class ForgeLedger {

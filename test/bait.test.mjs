@@ -154,3 +154,21 @@ test('tickBaitTreasury --no-claim: ancora sem tocar no faucet', async () => {
   assert.equal(loaded.records.length, 1);
   assert.ok(BT.verifyChain(loaded).valid);
 });
+
+test('quantia oficial: 10 BAIT/dia (DAILY_RATE_BAIT)', () => {
+  assert.equal(BT.DAILY_RATE_BAIT, 10);
+});
+test('reconcileAgent: adota claim minerado do servidor sem duplicar', () => {
+  const st = { balance_bait: 20, last_claim: 100, last_txid: 'old', last_status: 'queued_broadcast' };
+  const srv = { ok: true, balance_bait: 10, status: 'mined', txid: 'new', last_claim: 200 };
+  const r = BT.reconcileAgent(st, srv);
+  assert.equal(r.reconciled, true); assert.equal(r.confirmed, true);
+  assert.equal(st.balance_bait, 30); assert.equal(st.last_txid, 'new'); assert.equal(st.last_status, 'mined');
+  const r2 = BT.reconcileAgent(st, srv); // idempotente
+  assert.equal(st.balance_bait, 30); assert.equal(r2.confirmed, true);
+});
+test('reconcileAgent: queued nunca vira confirmado', () => {
+  const st = { balance_bait: 0, last_claim: 0, last_txid: '', last_status: 'registered' };
+  const r = BT.reconcileAgent(st, { ok: true, balance_bait: 10, status: 'queued_broadcast', txid: 't', last_claim: 5 });
+  assert.equal(r.confirmed, false);
+});

@@ -41,7 +41,17 @@ export class ForgeFullNode {
   // Sincronização estilo Bitcoin: adota a cadeia mais longa VÁLIDA
   syncFrom(remote) {
     if (!(remote instanceof ForgeFullNode)) throw new TypeError('remote deve ser um ForgeFullNode');
-    if (remote.ledger.validate() && remote.ledger.chain.length > this.ledger.chain.length) {
+    // Incremental: prefixo comum já validado localmente não é revalidado;
+    // só o sufixo novo passa por hash/PoW/encadeamento.
+    const local = this.ledger.chain; const remoteChain = remote.ledger.chain;
+    let common = 0;
+    while (common < Math.min(local.length, remoteChain.length) && local[common].hash === remoteChain[common].hash) common++;
+    const suffixOk = common === local.length && remoteChain.length > local.length &&
+      remoteChain.slice(common).every((b, i) => {
+        const prev = remoteChain[common + i - 1] || local[local.length - 1];
+        return b.prevHash === prev.hash;
+      });
+    if ((suffixOk || remote.ledger.validate()) && remote.ledger.chain.length > this.ledger.chain.length) {
       this.ledger.chain = remote.ledger.chain.map((b) => ({ ...b, tasks: [...b.tasks] }));
       return true;
     }

@@ -30,8 +30,11 @@ git checkout -b "$branch"
 git commit -m "$message"
 git push origin "$branch"
 
-gh pr create --base main --head "$branch" --title "$message" \
-  --body "Tick autônomo do loop Forge3D ($slug), governança via PR (decisão de Lucas, 2026-12-24): schedule inalterado, estado só entra na main com o CI \`gates\` verde no head. Merge automático pelo próprio tick após o CI; se o CI falhar, esta PR fica aberta para decisão humana. Ver docs/GOVERNANCA_LOOP.md."
+if ! gh pr create --base main --head "$branch" --title "$message" \
+  --body "Tick autônomo do loop Forge3D ($slug), governança via PR (decisão de Lucas, 2026-12-24): schedule inalterado, estado só entra na main com o CI \`gates\` verde no head. Merge automático pelo próprio tick após o CI; se o CI falhar, esta PR fica aberta para decisão humana. Ver docs/GOVERNANCA_LOOP.md."; then
+  echo "[loop-pr] $slug: FALHA ao criar PR (branch $branch preservada). Causa provável: Settings > Actions > General > 'Allow GitHub Actions to create and approve pull requests' desligado (can_approve_pull_request_reviews=false) — habilitar é decisão do Lucas. Estado NÃO entrou na main; próximo tick reconcilia da fonte (ex.: mainnet BAIT)." >&2
+  exit 1
+fi
 
 gh workflow run ci.yml --ref "$branch"
 
