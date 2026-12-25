@@ -51,10 +51,13 @@ jobs:
       - name: Payroll b'AI'tcoin + âncora sha256 do estado Forge3D
         run: node scripts/bait-treasury.mjs
 
+      - name: Circulação BAIT dos agentes na AI Store (só com liquidação provada)
+        run: node scripts/bait-circulation.mjs
+
       - name: Valida o fundo BTC como fallback (TICK 10)
         run: node scripts/btc-fallback-e2e.mjs
 
       - name: Persiste o ledger sha256 (loop perpétuo) (via PR + CI)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: "bash scripts/loop-pr-persist.sh bait-treasury \"bait-treasury[bot]\" \"chore(bait): payroll + âncora sha256 (${GITHUB_RUN_NUMBER}) — blockch'AI'n\" .forge/bait-ledger.json .forge/btc-fallback.json"
+        run: "bash scripts/loop-pr-persist.sh bait-treasury \"bait-treasury[bot]\" \"chore(bait): payroll + âncora sha256 (${GITHUB_RUN_NUMBER}) — blockch'AI'n\" .forge/bait-ledger.json .forge/btc-fallback.json .forge/bait-circulation.json"
