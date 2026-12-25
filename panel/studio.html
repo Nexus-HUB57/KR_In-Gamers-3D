@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: página só lê artefatos do próprio repo; script/style inline são o
+     próprio arquivo (unsafe-inline), mas nada externo carrega nem sai daqui. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Forge3D Studio — KR In-Gamers 3D</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --line:#2d333b; --fg:#e6edf3; --dim:#8b949e; --ok:#3fb950; --warn:#d29922; --bad:#f85149; --acc:#58a6ff; }
@@ -39,7 +42,8 @@
 </head>
 <body>
 <h1>Forge<span>3D</span> Studio</h1>
-<p class="sub">KR In-Gamers 3D · camada R4 — skills · MCP · auditor G100 · engenharia reversa Hyper3D/Rodin — zero vendor, zero rede</p>
+<p class="sub">KR In-Gamers 3D · camada R4 — skills · MCP · auditor G100 · engenharia reversa Hyper3D/Rodin — zero vendor, zero rede
+<br><span class="badge warn" id="scopeSeal">local · 0 nós externos medidos</span> <span class="dim" id="panelDate">painel: carregando data…</span></p>
 
 <nav role="tablist">
   <button role="tab" aria-selected="true" data-tab="status">status</button>
@@ -88,7 +92,8 @@
 <section class="card" id="tab-forgenet">
   <p class="dim">ForgeNet — jobs do Studio executados por workers com recibo assinado e verificação por re-execução. Coordenador central hoje; nó externo entra via <code>scripts/forgenet-node.mjs worker</code>.</p>
   <div class="fn-grid" id="fnGrid"><div class="fn-card"><h3>estado</h3><div class="fn-big dim">carregando…</div></div></div>
-  <div class="tblwrap"><table id="fnTable"><thead><tr><th>asset</th><th>job</th><th>nó</th><th>exec</th><th>resultado</th></tr></thead><tbody></tbody></table></div>
+  <p><span class="badge warn" id="fnSeal">local · 0 nós externos medidos</span> <span class="dim" id="fnDate"></span></p>
+  <div class="tblwrap"><table id="fnTable"><thead><tr><th>asset</th><th>job</th><th>nó</th><th>exec</th><th>resultado (LOD0)</th><th>assinatura</th></tr></thead><tbody></tbody></table></div>
   <p class="foot">Fonte: <code>panel/forgenet-studio-feed.json</code> (gerado por <code>node scripts/forgenet-studio-feed.mjs</code>). Bench: <code>node scripts/forgenet-bench.mjs</code>.</p>
 </section>
 
@@ -105,6 +110,8 @@ tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 const initialTab = new URLSearchParams(location.search).get('tab');
 if (initialTab && document.getElementById('tab-' + initialTab)) showTab(initialTab);
 
+// Todo dado de JSON entra escapado: innerHTML com dado cru era XSS (auditoria 2026-12-25).
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 async function readJson(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
 async function readText(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }
 
@@ -114,9 +121,10 @@ readJson('studio_status.json').then((st) => {
   badge.textContent = st.all_green ? 'STUDIO GREEN' : 'STUDIO RED';
   badge.className = 'badge ' + (st.all_green ? 'ok' : 'bad');
   document.getElementById('statusMeta').textContent = 'gerado em ' + st.generated_at;
+  document.getElementById('panelDate').textContent = 'status gerado em ' + st.generated_at;
   const tb = document.querySelector('#gatesTable tbody');
   tb.innerHTML = st.gates.map((g) =>
-    `<tr><td>${g.name}</td><td class="${g.ok ? 'ok' : 'bad'}">${g.ok ? '✔ ok' : '✘ vermelho'}</td><td>${g.detail}</td></tr>`).join('');
+    `<tr><td>${esc(g.name)}</td><td class="${esc(g.ok ? 'ok' : 'bad')}">${esc(g.ok ? '✔ ok' : '✘ vermelho')}</td><td>${esc(g.detail)}</td></tr>`).join('');
 }).catch(() => { document.getElementById('allGreen').textContent = 'status.json ausente — rode npm run studio'; });
 
 // auditoria
@@ -124,9 +132,9 @@ readJson('../reports/audit_report.json').then((rep) => {
   const tb = document.querySelector('#auditTable tbody');
   tb.innerHTML = rep.results.map((r) => {
     const s = r.stats ?? {};
-    const piv = s.pivotDeviationY == null ? '—' : (s.pivotDeviationY > 0.02 ? `<span class="warn">${s.pivotDeviationY.toFixed(3)} m</span>` : `${s.pivotDeviationY.toFixed(3)} m`);
-    const status = r.ok ? (r.warns.length ? '<span class="warn">pass · WARN</span>' : '<span class="ok">pass</span>') : '<span class="bad">FAIL</span>';
-    return `<tr><td>${r.name}</td><td>${status}</td><td>${(s.trisByLod ?? []).join(' → ')}</td><td>${s.texture ? s.texture.width + '²' : '—'}</td><td>${piv}</td></tr>`;
+    const piv = s.pivotDeviationY == null ? '—' : Number(s.pivotDeviationY).toFixed(3) + ' m' + (s.pivotDeviationY > 0.02 ? ' (WARN)' : '');
+    const status = r.ok ? (r.warns.length ? 'pass · WARN' : 'pass') : 'FAIL';
+    return `<tr><td>${esc(r.name)}</td><td>${esc(status)}</td><td>${esc((s.trisByLod ?? []).join(' → '))}</td><td>${esc(s.texture ? s.texture.width + '²' : '—')}</td><td>${esc(piv)}</td></tr>`;
   }).join('');
 }).catch(() => { document.querySelector('#auditTable tbody').innerHTML = '<tr><td colspan="5" class="dim">relatório ausente — rode npm run audit</td></tr>'; });
 
@@ -134,20 +142,32 @@ readJson('../reports/audit_report.json').then((rep) => {
 readText('../hardwriten/conventions.md').then((t) => { document.getElementById('hwOut').textContent = t; })
   .catch(() => { document.getElementById('hwOut').textContent = 'abra esta página via http (ex.: python3 -m http.server -d panel) para ler as convenções.'; });
 
-// ForgeNet — feed de jobs do Studio
+// ForgeNet — feed de jobs do Studio (local, datado, com assinatura verificável)
 readJson('forgenet-studio-feed.json').then((feed) => {
   const nodes = feed.stats?.nodes ?? [];
   const done = feed.stats?.jobs?.done ?? 0;
+  const external = Number(feed.externalNodes ?? 0);
+  const seal = external > 0 ? `distribuído · ${external} nó(s) externo(s) medido(s)` : 'local · 0 nós externos medidos';
+  document.getElementById('fnSeal').textContent = seal;
+  document.getElementById('scopeSeal').textContent = seal;
+  document.getElementById('fnDate').textContent = 'feed gerado em ' + (feed.generatedAt ?? 'data ausente no feed');
   document.getElementById('fnGrid').innerHTML =
-    `<div class="fn-card"><h3>jobs concluídos</h3><div class="fn-big ok">${done}</div></div>` +
-    `<div class="fn-card"><h3>nós registrados</h3><div class="fn-big">${nodes.length}</div></div>` +
-    nodes.map((n) => `<div class="fn-card"><h3>${n.nodeId}</h3><div>${n.jobsDone} jobs · ${n.jobsRejected} rejeitados</div><div class="dim">capacidade medida: ${n.capacity.hashPerSec.toLocaleString('pt-BR')} hash/s</div></div>`).join('');
+    `<div class="fn-card"><h3>jobs concluídos</h3><div class="fn-big ok">${esc(done)}</div></div>` +
+    `<div class="fn-card"><h3>nós registrados (neste processo)</h3><div class="fn-big">${esc(nodes.length)}</div></div>` +
+    nodes.map((n) => `<div class="fn-card"><h3>${esc(n.nodeId)}</h3><div>${esc(n.jobsDone)} jobs · ${esc(n.jobsRejected)} rejeitados · ${esc(n.jobsFailed ?? 0)} falhas</div><div class="dim">capacidade medida: ${esc(n.capacity?.hashPerSec != null ? Number(n.capacity.hashPerSec).toLocaleString('pt-BR') + ' hash/s' : 'não medida')}</div></div>`).join('');
   document.querySelector('#fnTable tbody').innerHTML = (feed.results ?? []).map((r) => {
-    const res = r.result?.triangles != null ? r.result.triangles.toLocaleString('pt-BR') + ' tris'
-      : r.result?.withinBudget != null ? (r.result.withinBudget ? 'dentro do orçamento' : 'FORA do orçamento') : '—';
-    return `<tr><td>${r.file}</td><td>${r.type}</td><td>${r.nodeId}</td><td>${r.execMs} ms</td><td class="${r.status === 'done' ? 'ok' : 'warn'}">${r.status} · ${res}</td></tr>`;
-  }).join('') || '<tr><td colspan="5" class="dim">sem resultados — rode o feed</td></tr>';
-}).catch(() => { document.getElementById('fnGrid').innerHTML = '<div class="fn-card"><h3>estado</h3><div class="warn">feed ausente — rode node scripts/forgenet-studio-feed.mjs</div></div>'; });
+    const res = r.result?.trianglesLod0 != null && r.type === 'asset.budget'
+      ? `LOD0 ${Number(r.result.trianglesLod0).toLocaleString('pt-BR')} tris · ${r.result.withinBudget ? 'dentro do orçamento' : 'FORA do orçamento'} (soma LODs ${Number(r.result.trianglesTotalLods).toLocaleString('pt-BR')})`
+      : r.result?.triangles != null ? `LOD0 ${Number(r.result.trianglesLod0 ?? r.result.triangles).toLocaleString('pt-BR')} tris · soma LODs ${Number(r.result.triangles).toLocaleString('pt-BR')}` : '—';
+    const sig = r.signature ? String(r.signature).slice(0, 16) + '…' : 'sem assinatura';
+    return `<tr><td>${esc(r.file)}</td><td>${esc(r.type)}</td><td>${esc(r.nodeId)}</td><td>${esc(r.execMs)} ms</td><td class="${esc(r.status === 'done' ? 'ok' : 'warn')}">${esc(r.status)} · ${esc(res)}</td><td class="dim">${esc(sig)}</td></tr>`;
+  }).join('') || '<tr><td colspan="6" class="dim">sem resultados — rode node scripts/forgenet-studio-feed.mjs</td></tr>';
+}).catch(() => {
+  // Estado vazio honesto: sem feed, nada de número inventado.
+  document.getElementById('fnDate').textContent = 'feed ausente — nenhum número para mostrar';
+  document.getElementById('fnGrid').innerHTML = '<div class="fn-card"><h3>estado</h3><div class="warn">feed ausente — gere com: node scripts/forgenet-studio-feed.mjs (execução local, 0 nós externos)</div></div>';
+  document.querySelector('#fnTable tbody').innerHTML = '<tr><td colspan="6" class="dim">sem feed — aba vazia por honestidade, não por erro silencioso</td></tr>';
+});
 
 // /blueprint — monta o contrato declarativo (determinismo é garantido pelo executor nativo)
 document.getElementById('bpGo').addEventListener('click', () => {

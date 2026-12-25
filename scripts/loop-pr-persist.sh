@@ -7,7 +7,8 @@
 #      dispara pull_request por regra anti-recursão do GitHub; workflow_dispatch
 #      é a exceção documentada)
 #   4. espera o gates fechar VERDE no head da PR
-#   5. só então mergeia (squash) e apaga a branch
+#   5. só então mergeia (squash, --match-head-commit no head validado)
+#      e apaga a branch — head trocado depois do CI verde nunca mergeia
 # Se o CI falhar, a PR fica aberta para o Lucas e o job falha visível — estado
 # quebrado nunca entra na main em silêncio. O job espera o merge dentro do
 # próprio tick (concurrency por workflow já enfileira os ticks), então o
@@ -28,6 +29,7 @@ fi
 branch="loop/${slug}-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
 git checkout -b "$branch"
 git commit -m "$message"
+head_sha="$(git rev-parse HEAD)"
 git push origin "$branch"
 
 if ! gh pr create --base main --head "$branch" --title "$message" \
@@ -53,8 +55,21 @@ echo "[loop-pr] $slug: aguardando gates (run $run_id) em $branch"
 timeout 2400 gh run watch "$run_id" --exit-status --interval 15
 
 for i in $(seq 1 12); do
-  if gh pr merge "$branch" --squash --delete-branch; then
-    echo "[loop-pr] $slug: gates verde, PR mergeada, branch apagada"
+  # Já mergeada (ex.: delete-branch-on-merge/auto-merge agiu antes):
+  # sucesso, não falha — o estado entrou na main com o gates verde.
+  estado="$(gh pr view "$branch" --json state --jq '.state' 2>/dev/null || echo UNKNOWN)"
+  if [ "$estado" = "MERGED" ]; then
+    echo "[loop-pr] $slug: PR já mergeada — estado na main"
+    exit 0
+  fi
+  # Head trocado depois do CI verde: NÃO mergear o que não foi validado.
+  head_atual="$(gh pr view "$branch" --json headRefOid --jq '.headRefOid' 2>/dev/null || echo "")"
+  if [ -n "$head_atual" ] && [ "$head_atual" != "$head_sha" ]; then
+    echo "[loop-pr] $slug: head da PR mudou ($head_sha -> $head_atual) após o gates verde — merge recusado, PR deixada aberta para o Lucas" >&2
+    exit 1
+  fi
+  if gh pr merge "$branch" --squash --delete-branch --match-head-commit "$head_sha"; then
+    echo "[loop-pr] $slug: gates verde, PR mergeada no head validado, branch apagada"
     exit 0
   fi
   echo "[loop-pr] $slug: merge ainda não liberado (tentativa $i/12)"

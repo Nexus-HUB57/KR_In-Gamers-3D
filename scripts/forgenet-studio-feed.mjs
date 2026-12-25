@@ -2,6 +2,9 @@
 // ForgeNet alimenta o Forge3D Studio: varre assets/*.glb, cria jobs reais
 // (measure + budget), distribui entre N workers e grava o resultado medido em
 // panel/forgenet-studio-feed.json — o Studio lê número medido, não narrativa.
+// O feed exporta assinatura + recibo completo + chave pública do nó, para
+// qualquer um verificar offline (verifyReceipt). Selo honesto: execução
+// LOCAL neste processo, 0 nós externos medidos.
 // Uso: node scripts/forgenet-studio-feed.mjs [--workers 3] [--budget 3500]
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -24,6 +27,7 @@ for (const file of glbs) {
   submitted.push({ file, job: coordinator.submit({ type: 'asset.budget', payload: { file, dataB64, budgetTriangles: budget } }) });
 }
 const pool = Array.from({ length: workers }, () => new JobWorker().register(coordinator));
+const pubByNode = new Map(pool.map((w) => [w.identity.nodeId, w.identity.publicKeyPem]));
 // round-robin real entre workers até esvaziar a fila
 let progress = true;
 while (progress) { progress = false; for (const w of pool) { if (w.workOnce(coordinator)?.accepted) progress = true; } }
@@ -32,14 +36,24 @@ const results = submitted.map(({ file, job }) => ({
   file, type: job.type, status: job.status,
   nodeId: job.receipt?.nodeId ?? null, execMs: job.receipt?.execMs ?? null,
   resultHash: job.receipt?.resultHash ?? null, result: job.receipt?.result ?? null,
+  // assinatura não é mais descartada: recibo completo + chave p/ verificar
+  signature: job.receipt?.signature ?? null,
+  receipt: job.receipt ? {
+    jobId: job.receipt.jobId, nodeId: job.receipt.nodeId, resultHash: job.receipt.resultHash,
+    execMs: job.receipt.execMs, timestamp: job.receipt.timestamp, nonce: job.receipt.nonce,
+  } : null,
+  publicKeyPem: job.receipt ? (pubByNode.get(job.receipt.nodeId) ?? null) : null,
+  verifiedBy: job.receipt?.verifiedBy ?? null,
 }));
 const feed = {
   generatedAt: new Date().toISOString(), source: 'forgenet-studio-feed',
-  honest: 'coordenador local + workers neste processo; nós externos entram via scripts/forgenet-node.mjs worker --coordinator <url>',
-  budgetTriangles: budget, assets: glbs.length, jobs: results.length,
+  scope: 'local', externalNodes: 0,
+  honest: 'local · 0 nós externos medidos — coordenador + workers neste processo; nó externo entra via scripts/forgenet-node.mjs worker --coordinator <url> com FORGENET_TOKEN',
+  budgetTriangles: budget, budgetBasis: 'LOD0 (trianglesLod0), não a soma dos LODs',
+  assets: glbs.length, jobs: results.length,
   stats: coordinator.stats(), results,
 };
 mkdirSync(join(root, 'panel'), { recursive: true });
 writeFileSync(join(root, 'panel', 'forgenet-studio-feed.json'), JSON.stringify(feed, null, 2) + '\n');
-console.log(`forgenet-studio-feed: assets=${glbs.length} jobs=${results.length} done=${feed.stats.jobs.done} workers=${workers}`);
+console.log(`forgenet-studio-feed: assets=${glbs.length} jobs=${results.length} done=${feed.stats.jobs.done} workers=${workers} scope=local externalNodes=0`);
 if (feed.stats.jobs.done !== results.length) process.exit(1);

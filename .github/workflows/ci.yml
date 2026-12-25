@@ -2,11 +2,23 @@ name: Forge3D gates
 on:
   push:
     branches: [main]
+    # Estado do loop (.forge/**, memória do brain) já foi validado pelo
+    # gates na PR do tick; re-rodar no push da main era o 3º gates do
+    # mesmo tick. Mudança de código continua disparando normalmente.
+    paths-ignore: ['.forge/**', 'data/brain/state.json']
   pull_request:
+    # PR de tick só toca estado (.forge/** etc.) e o persist já dispara
+    # o gates via workflow_dispatch na branch: sem isto eram 2 runs
+    # `gates` no mesmo head (um podia falhar e o outro passar — ex.:
+    # PR #43), o que também travaria um required status check.
+    # PR humana só de estado: disparar o gates manualmente na branch
+    # (workflow_dispatch) ou usar o bypass de admin.
+    paths-ignore: ['.forge/**', 'data/brain/state.json']
   workflow_dispatch: {} # governança do loop: gates disparado na branch do tick
 jobs:
   gates:
     runs-on: ubuntu-latest
+    timeout-minutes: 20 # runs medidos: 207-339s (2026-12-25)
     steps:
       - uses: actions/checkout@v7
         with:

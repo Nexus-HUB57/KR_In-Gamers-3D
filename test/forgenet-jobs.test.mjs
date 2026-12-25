@@ -2,7 +2,7 @@
 // re-execução, recibo assinado, transporte HTTP com worker remoto.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { JobCoordinator, JobWorker, createNodeIdentity, measureGlb, measureCapacity, runJob, signReceipt, sha256 } from '../src/forgenet/jobs.mjs';
+import { JobCoordinator, JobWorker, createNodeIdentity, measureGlb, measureCapacity, runJob, signNodeProof, signedReceipt, sha256 } from '../src/forgenet/jobs.mjs';
 import { createCoordinatorServer, RemoteWorker } from '../src/forgenet/transport.mjs';
 
 // GLB mínimo válido: 1 mesh, 1 primitiva indexada com 6 índices = 2 triângulos.
@@ -48,10 +48,10 @@ test('worker mentiroso (resultado forjado) é rejeitado e job volta pra fila', (
   const coord = new JobCoordinator();
   const liar = new JobWorker().register(coord);
   const job = coord.submit({ type: 'asset.measure', payload: payload() });
-  const claimed = coord.claim(liar.identity.nodeId);
+  const claimed = coord.claim(liar.identity.nodeId, signNodeProof(liar.identity, 'claim'));
   const fake = { triangles: 999999 };
-  const receipt = { jobId: job.id, nodeId: liar.identity.nodeId, resultHash: sha256(JSON.stringify(fake)), execMs: 1 };
-  const r = coord.complete(liar.identity.nodeId, job.id, { result: fake, resultHash: receipt.resultHash, execMs: 1, signature: signReceipt(liar.identity.privateKeyPem, receipt) });
+  const { receipt, signature } = signedReceipt(liar.identity, { jobId: job.id, resultHash: sha256(JSON.stringify(fake)), execMs: 1 });
+  const r = coord.complete(liar.identity.nodeId, job.id, { result: fake, ...receipt, signature });
   assert.equal(r.accepted, false);
   assert.equal(job.status, 'queued');
   assert.equal(coord.stats().nodes[0].jobsRejected, 1);
@@ -65,23 +65,23 @@ test('assinatura de outro nó não passa', () => {
   const coord = new JobCoordinator();
   const a = new JobWorker().register(coord);
   const job = coord.submit({ type: 'asset.hash', payload: payload() });
-  coord.claim(a.identity.nodeId);
+  coord.claim(a.identity.nodeId, signNodeProof(a.identity, 'claim'));
   const { result, resultHash, execMs } = runJob(job);
   const stranger = createNodeIdentity();
-  const receipt = { jobId: job.id, nodeId: a.identity.nodeId, resultHash, execMs };
-  const r = coord.complete(a.identity.nodeId, job.id, { result, resultHash, execMs, signature: signReceipt(stranger.privateKeyPem, receipt) });
+  const { receipt, signature } = signedReceipt({ ...stranger, nodeId: a.identity.nodeId }, { jobId: job.id, resultHash, execMs });
+  const r = coord.complete(a.identity.nodeId, job.id, { result, ...receipt, signature });
   assert.equal(r.accepted, false);
 });
 
 test('lease expirado devolve job para outro nó', () => {
-  let now = 1000;
+  let now = Date.now();
   const coord = new JobCoordinator({ leaseMs: 100, now: () => now });
   const a = new JobWorker().register(coord); const b = new JobWorker().register(coord);
   const job = coord.submit({ type: 'asset.hash', payload: payload() });
-  assert.equal(coord.claim(a.identity.nodeId).id, job.id);
-  assert.equal(coord.claim(b.identity.nodeId), null);
+  assert.equal(coord.claim(a.identity.nodeId, signNodeProof(a.identity, 'claim', { timestamp: now })).id, job.id);
+  assert.equal(coord.claim(b.identity.nodeId, signNodeProof(b.identity, 'claim', { timestamp: now })), null);
   now += 200;
-  assert.equal(coord.claim(b.identity.nodeId).id, job.id);
+  assert.equal(coord.claim(b.identity.nodeId, signNodeProof(b.identity, 'claim', { timestamp: now })).id, job.id);
 });
 
 test('budget: dentro e fora do orçamento', () => {
