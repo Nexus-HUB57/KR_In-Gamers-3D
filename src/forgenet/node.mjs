@@ -1,7 +1,7 @@
 // ForgeNet · fullnode
 // Cada estação gamer roda um fullnode: mantém mempool + ledger, minera blocos de
 // trabalho útil de GPU, escala tarefas com os pares e sincroniza a cadeia mais longa válida.
-import { ForgeLedger } from './ledger.mjs';
+import { ForgeLedger, validateChain } from './ledger.mjs';
 import { schedule } from './scheduler.mjs';
 import { LoraRegistry, isValidOnion } from './lora-tor.mjs';
 
@@ -38,23 +38,20 @@ export class ForgeFullNode {
     return schedule(tasks, nodes);
   }
 
-  // Sincronização estilo Bitcoin: adota a cadeia mais longa VÁLIDA
+  // Sincronização estilo Bitcoin: adota a cadeia mais longa VÁLIDA.
+  // Degrau 0 (auditoria 2026-12-25): antes bastava prevHash encadear no
+  // sufixo — bloco forjado com reward 999999 era adotado. Agora a cadeia
+  // recebida inteira passa por validateChain na dificuldade LOCAL (hash
+  // recalculado, PoW, reward = tarefas×FTOK, teto de tarefas, gênese
+  // idêntica à local); qualquer desvio e nada é adotado. A cadeia clássica
+  // segue simulação local sem assinatura de minerador — ver ledger.mjs.
   syncFrom(remote) {
     if (!(remote instanceof ForgeFullNode)) throw new TypeError('remote deve ser um ForgeFullNode');
-    // Incremental: prefixo comum já validado localmente não é revalidado;
-    // só o sufixo novo passa por hash/PoW/encadeamento.
-    const local = this.ledger.chain; const remoteChain = remote.ledger.chain;
-    let common = 0;
-    while (common < Math.min(local.length, remoteChain.length) && local[common].hash === remoteChain[common].hash) common++;
-    const suffixOk = common === local.length && remoteChain.length > local.length &&
-      remoteChain.slice(common).every((b, i) => {
-        const prev = remoteChain[common + i - 1] || local[local.length - 1];
-        return b.prevHash === prev.hash;
-      });
-    if ((suffixOk || remote.ledger.validate()) && remote.ledger.chain.length > this.ledger.chain.length) {
-      this.ledger.chain = remote.ledger.chain.map((b) => ({ ...b, tasks: [...b.tasks] }));
-      return true;
-    }
-    return false;
+    const remoteChain = remote.ledger.chain;
+    if (!Array.isArray(remoteChain) || remoteChain.length <= this.ledger.chain.length) return false;
+    if (remoteChain[0]?.hash !== this.ledger.chain[0].hash) return false; // outra gênese = outra cadeia
+    if (!validateChain(remoteChain, { difficulty: this.ledger.difficulty })) return false;
+    this.ledger.chain = structuredClone(remoteChain);
+    return true;
   }
 }
