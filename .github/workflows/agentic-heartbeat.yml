@@ -22,6 +22,7 @@ concurrency:
 jobs:
   heartbeat:
     runs-on: ubuntu-latest
+    timeout-minutes: 60 # teto explícito (auditoria 2026-12-25); persist espera CI até 40 min + merge
     steps:
       - uses: actions/checkout@v7
         with:
