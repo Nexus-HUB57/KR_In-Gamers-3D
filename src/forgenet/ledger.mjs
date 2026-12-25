@@ -1,6 +1,12 @@
 // ForgeNet · ledger de força computacional (inspirado no Bitcoin)
 // Bloco encadeado por SHA-256 com prova de trabalho (PoW) por prefixo hex.
 // Recompensa em créditos FTOK por tarefa de GPU validada (proof-of-useful-work conceitual).
+//
+// Honesto (auditoria 2026-12-25): esta é a cadeia CLÁSSICA de simulação
+// local — minerador é string sem assinatura, FTOK não é token de rede e
+// nenhum nó externo a roda. A prova que ela tem é PoW + regras do bloco
+// (validateChain); adoção de cadeia alheia (syncFrom) exige as duas, na
+// dificuldade LOCAL. Não confundir com os jobs produtivos (jobs.mjs).
 import { createHash } from 'node:crypto';
 
 export const FTOK_PER_TASK = 1; // crédito de computação por tarefa incluída em bloco validado
@@ -87,17 +93,9 @@ export class ForgeLedger {
     return block;
   }
 
-  // Valida encadeamento, PoW e recompensa de cada bloco
+  // Valida a cadeia inteira nas regras locais (ver validateChain)
   validate() {
-    const target = '0'.repeat(this.difficulty);
-    for (let i = 0; i < this.chain.length; i++) {
-      const block = this.chain[i];
-      if (block.hash !== blockHash(block)) return false;
-      if (i > 0 && !block.hash.startsWith(target)) return false; // gênese não exige PoW
-      if (i > 0 && block.prevHash !== this.chain[i - 1].hash) return false;
-      if (block.reward !== block.tasks.length * FTOK_PER_TASK) return false;
-    }
-    return true;
+    return validateChain(this.chain, { difficulty: this.difficulty });
   }
 
   // Saldo de FTOK acumulado por minerador
@@ -106,4 +104,37 @@ export class ForgeLedger {
       .filter((b) => b.miner === miner)
       .reduce((sum, b) => sum + b.reward, 0);
   }
+}
+
+// Validação completa de uma cadeia (própria ou recebida): gênese canônica,
+// índice sequencial, encadeamento, hash recalculado, PoW na dificuldade
+// exigida por QUEM VALIDA (não a declarada por quem envia — rebaixar a
+// dificuldade não forja adoção), recompensa exatamente tarefas×FTOK,
+// teto de tarefas por bloco e campos sãos. Qualquer desvio = false.
+export function validateChain(chain, { difficulty = DEFAULT_DIFFICULTY } = {}) {
+  if (!Array.isArray(chain) || chain.length === 0) return false;
+  if (!Number.isInteger(difficulty) || difficulty < 0 || difficulty > 16) return false;
+  const target = '0'.repeat(difficulty);
+  for (let i = 0; i < chain.length; i++) {
+    const b = chain[i];
+    if (!b || typeof b !== 'object') return false;
+    if (b.index !== i) return false;
+    if (!Array.isArray(b.tasks) || b.tasks.length > BLOCK_MAX_TASKS) return false;
+    if (!Number.isFinite(b.timestamp) || b.timestamp < 0) return false;
+    if (i > 0 && b.timestamp < chain[i - 1].timestamp) return false;
+    if (!Number.isSafeInteger(b.nonce) || b.nonce < 0) return false;
+    if (typeof b.miner !== 'string' || b.miner.length === 0 || b.miner.length > 128) return false;
+    if (b.reward !== b.tasks.length * FTOK_PER_TASK) return false;
+    for (const t of b.tasks) {
+      if (!t || typeof t.id !== 'string' || typeof t.type !== 'string' || t.payload === undefined) return false;
+    }
+    if (i === 0) {
+      if (b.prevHash !== '0'.repeat(64) || b.reward !== 0 || b.tasks.length !== 0 || b.miner !== 'genesis') return false;
+    } else {
+      if (b.prevHash !== chain[i - 1].hash) return false;
+      if (typeof b.hash !== 'string' || !b.hash.startsWith(target)) return false; // PoW local
+    }
+    if (b.hash !== blockHash(b)) return false;
+  }
+  return true;
 }

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Forge3D — Preview Vivo (F1)</title>
 <style>
@@ -35,6 +36,7 @@
 <div id="hint">arrastar gira · pinça/roda aproxima</div>
 <div id="hud">Carregando asset forjado…</div>
 <script>
+const esc=(v)=>String(v??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 'use strict';
 /* Preview vivo F1: parser GLB + WebGL proprios da Forge.
    Nenhuma biblioteca, CDN ou servico externo: o julgamento e nosso. */
@@ -164,7 +166,7 @@ function rotY(a){const o=mat4(),c=Math.cos(a),s=Math.sin(a);o[0]=c;o[2]=-s;o[8]=
 let atual=null,glb=null,medida=null,tex=null,lod=0,wire=false,showHuman=true;
 let yaw=.7,pitch=.32,dist=8,centro=[0,.5,0],raio=2;
 async function carregar(asset){
-  hud.textContent='Carregando '+asset.nome+'…';
+  hud.textContent='Carregando '+esc(asset.nome)+'…';
   const r=await fetch(asset.url);
   if(!r.ok)throw new Error('HTTP '+r.status+' em '+asset.url);
   glb=parseGLB(await r.arrayBuffer());
@@ -178,9 +180,9 @@ async function carregar(asset){
   document.getElementById('lod').textContent='LOD0 · '+medida.lods[0].tris+' tris';
   const g=gate(medida,t.px,asset.gateTris||GATE.tris);
   const dim=[0,1,2].map(i=>(mx[i]-mn[i]).toFixed(2)).join(' × ');
-  hud.innerHTML='<b>'+asset.nome+'</b> · '+dim+' m · LODs '+
+  hud.innerHTML='<b>'+esc(asset.nome)+'</b> · '+dim+' m · LODs '+
     medida.lods.map(l=>l.tris).join(' / ')+' tris<br>Gate G100: '+
-    g.checks.map(c=>'<span class="'+(c[1]?'ok':'bad')+'">'+(c[1]?'✓':'✗')+' '+c[0]+'</span>').join(' · ')+
+    g.checks.map(c=>'<span class="'+(c[1]?'ok':'bad')+'">'+(c[1]?'✓':'✗')+' '+esc(c[0])+'</span>').join(' · ')+
     '<br><b class="'+(g.ok?'ok':'bad')+'">'+(g.ok?'APROVADO no teto G100':'FORA do teto G100 — nao atravessa')+'</b>';
   document.querySelectorAll('#assets button').forEach(b=>b.classList.toggle('on',b.dataset.id===asset.id));
 }
@@ -231,12 +233,12 @@ canvas.addEventListener('touchend',()=>pinch=0);
 
 const nav=document.getElementById('assets');
 for(const a of ASSETS){const b=document.createElement('button');b.textContent=a.nome;b.dataset.id=a.id;
-  b.onclick=()=>carregar(a).catch(e=>hud.innerHTML='<span class="bad">Erro: '+e.message+'</span>');nav.appendChild(b);}
+  b.onclick=()=>carregar(a).catch(e=>hud.innerHTML='<span class="bad">Erro: '+esc(e.message)+'</span>');nav.appendChild(b);}
 document.getElementById('lod').onclick=e=>{if(!glb)return;lod=(lod+1)%medida.lods.length;
   atual=subir(glb,lod);e.target.textContent='LOD'+lod+' · '+medida.lods[lod].tris+' tris';};
 document.getElementById('wire').onclick=e=>{wire=!wire;e.target.classList.toggle('on',wire);};
 document.getElementById('human').onclick=e=>{showHuman=!showHuman;e.target.classList.toggle('on',showHuman);};
-carregar(ASSETS[3]).catch(e=>hud.innerHTML='<span class="bad">Erro: '+e.message+'</span>');
+carregar(ASSETS[3]).catch(e=>hud.innerHTML='<span class="bad">Erro: '+esc(e.message)+'</span>');
 requestAnimationFrame(frame);
 </script>
 </body>

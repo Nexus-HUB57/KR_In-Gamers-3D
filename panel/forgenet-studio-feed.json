@@ -1,0 +1,352 @@
+{
+  "generatedAt": "2026-12-25T07:25:59.954Z",
+  "source": "forgenet-studio-feed",
+  "scope": "local",
+  "externalNodes": 0,
+  "honest": "local · 0 nós externos medidos — coordenador + workers neste processo; nó externo entra via scripts/forgenet-node.mjs worker --coordinator <url> com FORGENET_TOKEN",
+  "budgetTriangles": 3500,
+  "budgetBasis": "LOD0 (trianglesLod0), não a soma dos LODs",
+  "assets": 4,
+  "jobs": 8,
+  "stats": {
+    "jobs": {
+      "queued": 0,
+      "claimed": 0,
+      "done": 8,
+      "failed": 0
+    },
+    "nodes": [
+      {
+        "nodeId": "node-cbea8995069d5dae",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzgU+c+toe0hVPSlK+mXgLlLHAJbMVMC/BJsCl/JEHiY=\n-----END PUBLIC KEY-----\n",
+        "capacity": {
+          "hashPerSec": 45330
+        },
+        "jobsDone": 3,
+        "jobsRejected": 0,
+        "jobsFailed": 0,
+        "lastSeen": 1798183559954
+      },
+      {
+        "nodeId": "node-7bb00023c43776d8",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEATe1h08FVDxA0MteZ2mBIwasHlosnNfAidboImflqU/E=\n-----END PUBLIC KEY-----\n",
+        "capacity": {
+          "hashPerSec": 216841
+        },
+        "jobsDone": 3,
+        "jobsRejected": 0,
+        "jobsFailed": 0,
+        "lastSeen": 1798183559954
+      },
+      {
+        "nodeId": "node-46f94481dfcfbeb4",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEzS5xkqzUmaUvlq3hw4i2wj0cCQsywm6Z/NQN4QQvIA=\n-----END PUBLIC KEY-----\n",
+        "capacity": {
+          "hashPerSec": 205879
+        },
+        "jobsDone": 2,
+        "jobsRejected": 0,
+        "jobsFailed": 0,
+        "lastSeen": 1798183559954
+      }
+    ]
+  },
+  "results": [
+    {
+      "file": "SM_Apache.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "nodeId": "node-cbea8995069d5dae",
+      "execMs": 1.03,
+      "resultHash": "048328c2715cbf0d1616050a8a5c023b8cb7a652e90fc96519d209780c4cbde6",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 411740,
+        "declaredLength": 411740,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 4940,
+        "triangles": 6350,
+        "trianglesLod0": 3454,
+        "trisByLod": [
+          3454,
+          1695,
+          827,
+          374
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d"
+      },
+      "signature": "k2D0fMyDZlYCkkaa/Y/eygwdGvQN/c1PZfB0tYQy4MwTVVwl7Vhb0y1ICu2fPj/YrfFO1YMOYoDwA9oPsGKNBQ==",
+      "receipt": {
+        "jobId": "job-ba20a952b1bb4ef5",
+        "nodeId": "node-cbea8995069d5dae",
+        "resultHash": "048328c2715cbf0d1616050a8a5c023b8cb7a652e90fc96519d209780c4cbde6",
+        "execMs": 1.03,
+        "timestamp": 1798183559939,
+        "nonce": "6e8c0350693027f14c029f1b75ce35a4"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzgU+c+toe0hVPSlK+mXgLlLHAJbMVMC/BJsCl/JEHiY=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Apache.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "nodeId": "node-7bb00023c43776d8",
+      "execMs": 1.02,
+      "resultHash": "90f0ac5eceed72f31dcb730e0400a9041f8e1435b3a8af1294185465c3d3f55a",
+      "result": {
+        "trianglesLod0": 3454,
+        "trianglesTotalLods": 6350,
+        "trisByLod": [
+          3454,
+          1695,
+          827,
+          374
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d"
+      },
+      "signature": "opSqAYnZQwDRFOF9/O33cJ6Y0HE1FtMISbsHs3RdrGJTWN0Z1hGHunqJblvZ5dpVnehZrlpWSSJoFLE+MPvlAg==",
+      "receipt": {
+        "jobId": "job-2560d623d69ebc02",
+        "nodeId": "node-7bb00023c43776d8",
+        "resultHash": "90f0ac5eceed72f31dcb730e0400a9041f8e1435b3a8af1294185465c3d3f55a",
+        "execMs": 1.02,
+        "timestamp": 1798183559942,
+        "nonce": "ba277706fa56e018b115b9ae3b20b003"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEATe1h08FVDxA0MteZ2mBIwasHlosnNfAidboImflqU/E=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Barril_CIGKV.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "nodeId": "node-46f94481dfcfbeb4",
+      "execMs": 0.58,
+      "resultHash": "d676c0807deca60b5919bd972bf05ac85527c45346cf37eac3f1378e863f3f22",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 233656,
+        "declaredLength": 233656,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 1757,
+        "triangles": 3333,
+        "trianglesLod0": 1592,
+        "trisByLod": [
+          1592,
+          1135,
+          458,
+          148
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4"
+      },
+      "signature": "2TjNAC0ML2eLzFjvPxC3Eu+mNM9mJRXVLpfeSfO7yrJDuXIlQ1GXOp5lc6uSeCtUaHKxlpYXFdWMk+5aRnYiCQ==",
+      "receipt": {
+        "jobId": "job-be045deae3c0c8da",
+        "nodeId": "node-46f94481dfcfbeb4",
+        "resultHash": "d676c0807deca60b5919bd972bf05ac85527c45346cf37eac3f1378e863f3f22",
+        "execMs": 0.58,
+        "timestamp": 1798183559944,
+        "nonce": "95f29fc3005651f075d117f08a53c6f2"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEzS5xkqzUmaUvlq3hw4i2wj0cCQsywm6Z/NQN4QQvIA=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Barril_CIGKV.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "nodeId": "node-cbea8995069d5dae",
+      "execMs": 0.56,
+      "resultHash": "e03597ae5dfd2109a8fd738dfe7a55462d72e6a2c6e2e9cc07b8e2b506cdc2d4",
+      "result": {
+        "trianglesLod0": 1592,
+        "trianglesTotalLods": 3333,
+        "trisByLod": [
+          1592,
+          1135,
+          458,
+          148
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4"
+      },
+      "signature": "RhtZ3UGRbHz6qb+Fw8otNLO8B0MKz0iqcWKkKBLglnEi2/KbTulm/LymYv4y+tja+sWikkDdHzEs6SxOa7DhBQ==",
+      "receipt": {
+        "jobId": "job-be0fa112664f1bad",
+        "nodeId": "node-cbea8995069d5dae",
+        "resultHash": "e03597ae5dfd2109a8fd738dfe7a55462d72e6a2c6e2e9cc07b8e2b506cdc2d4",
+        "execMs": 0.56,
+        "timestamp": 1798183559946,
+        "nonce": "989566862cabb304f5587bb52e6f49f6"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzgU+c+toe0hVPSlK+mXgLlLHAJbMVMC/BJsCl/JEHiY=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Hummer_CIGKV.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "nodeId": "node-7bb00023c43776d8",
+      "execMs": 0.63,
+      "resultHash": "3505926b21b17cdec336be2a31bdfb39fa43c15d9c52a916e8c5be2e440e4c95",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 260656,
+        "declaredLength": 260656,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 2427,
+        "triangles": 1629,
+        "trianglesLod0": 896,
+        "trisByLod": [
+          896,
+          448,
+          209,
+          76
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e"
+      },
+      "signature": "cJF1MIu3aLcqU6kxgHa+suvSOYhPT0eqbJDTpTa8M0GcfNLmTa8+q+4FGercNaoy5WhD7dPscUkTshF2/jGeAQ==",
+      "receipt": {
+        "jobId": "job-ad3bb1d82fa1843a",
+        "nodeId": "node-7bb00023c43776d8",
+        "resultHash": "3505926b21b17cdec336be2a31bdfb39fa43c15d9c52a916e8c5be2e440e4c95",
+        "execMs": 0.63,
+        "timestamp": 1798183559948,
+        "nonce": "825eec9a69caaf3c6967ec114642ef04"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEATe1h08FVDxA0MteZ2mBIwasHlosnNfAidboImflqU/E=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Hummer_CIGKV.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "nodeId": "node-46f94481dfcfbeb4",
+      "execMs": 0.4,
+      "resultHash": "97ca788a9f52dac5181118736f7cf40c384eb3e378e7c96a702c402be0a3bedd",
+      "result": {
+        "trianglesLod0": 896,
+        "trianglesTotalLods": 1629,
+        "trisByLod": [
+          896,
+          448,
+          209,
+          76
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e"
+      },
+      "signature": "FHZbi0M2BvVJoLpecgnQ4lX6URfM2IMxDtXAhSe075DRphGHdv4GNIgPCsxht82me34Hoz7XRyIYEb4lfv8IDg==",
+      "receipt": {
+        "jobId": "job-a529e5d82f105596",
+        "nodeId": "node-46f94481dfcfbeb4",
+        "resultHash": "97ca788a9f52dac5181118736f7cf40c384eb3e378e7c96a702c402be0a3bedd",
+        "execMs": 0.4,
+        "timestamp": 1798183559950,
+        "nonce": "861d58d9b7beea1c6bb4a71e6406868c"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEzS5xkqzUmaUvlq3hw4i2wj0cCQsywm6Z/NQN4QQvIA=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Tanque_CIGKV.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "nodeId": "node-cbea8995069d5dae",
+      "execMs": 0.49,
+      "resultHash": "89c83e2221394cd58451b22f68c312b3cb7705bb8de852672d770e5909fdaa61",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 337924,
+        "declaredLength": 337924,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 4401,
+        "triangles": 2806,
+        "trianglesLod0": 1544,
+        "trisByLod": [
+          1544,
+          750,
+          344,
+          168
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6"
+      },
+      "signature": "0H0ZfPo/snU/n2XQDb0ecIc0yU8iEGSwawEQv+W9EDn/l6vhNF1wvhp2FG+6SUZi8ryBXQcMkkbHivUYuj6UDA==",
+      "receipt": {
+        "jobId": "job-138b2dcb89a505b5",
+        "nodeId": "node-cbea8995069d5dae",
+        "resultHash": "89c83e2221394cd58451b22f68c312b3cb7705bb8de852672d770e5909fdaa61",
+        "execMs": 0.49,
+        "timestamp": 1798183559951,
+        "nonce": "2be35aad4549de01943dbc9f83d6e418"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzgU+c+toe0hVPSlK+mXgLlLHAJbMVMC/BJsCl/JEHiY=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Tanque_CIGKV.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "nodeId": "node-7bb00023c43776d8",
+      "execMs": 0.47,
+      "resultHash": "09aabcd2c44f59127b3b52a99e009934875fa1b9ebcb6848e20e2bf230c36465",
+      "result": {
+        "trianglesLod0": 1544,
+        "trianglesTotalLods": 2806,
+        "trisByLod": [
+          1544,
+          750,
+          344,
+          168
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6"
+      },
+      "signature": "8YAWBKNnODW9krln9ulrpu0ROL7t0fcG53kcySCV3AlqiDYCoeuNX0hpdnTdGt0iP3YHwrTIbxCE4H4vTN7UBQ==",
+      "receipt": {
+        "jobId": "job-7729fc3aec294bf9",
+        "nodeId": "node-7bb00023c43776d8",
+        "resultHash": "09aabcd2c44f59127b3b52a99e009934875fa1b9ebcb6848e20e2bf230c36465",
+        "execMs": 0.47,
+        "timestamp": 1798183559952,
+        "nonce": "27b233737b6416423a3f21377769568e"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEATe1h08FVDxA0MteZ2mBIwasHlosnNfAidboImflqU/E=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    }
+  ]
+}
