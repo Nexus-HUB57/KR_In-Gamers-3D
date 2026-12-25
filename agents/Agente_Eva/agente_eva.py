@@ -2,48 +2,6 @@
 # -*- coding: utf-8 -*-
 """
 Agente Eva — Fusão Total da Agentic AI de Última Geração
-========================================================
-
-Eva é a fusão total dos agentes AI de última geração. Cada órgão dela encarna
-um paradigma de ponta do ecossistema agêntico, traduzido para engenharia
-determinística de biblioteca padrão (zero dependências externas):
-
-  - Tronco Encefálico  <- LangGraph / AutoGen      (loop vital: perceber→planejar→agir→refletir)
-  - Córtex Planejador  <- CrewAI MoE               (decomposição de missões em todos)
-  - Hipocampo          <- Mem0 / LlamaIndex        (memória episódica + busca BM25-lite + RRF k=60)
-  - Fagócito           <- docling / ingestão       (chunking de documentos para a memória)
-  - Cerebelo           <- Outlines                 (portas estruturais: saída fora de forma não nasce)
-  - rRNA               <- DSPy                     (auto-cura: mutação de estratégia após falhas)
-  - Maternidade        <- onomástica determinística (1 bi de tokens/dia, cumulativo, híbridos+universais)
-  - Sistema Imune      <- CRAG + rerank (KR 3D)    (auditoria determinística e recusa epistêmica)
-  - Ferramentas        <- MCP STATELESS 2026-07-28 (manifesto + despacho sem sessão)
-
-O órgão gerador de Eva é a MATERNIDADE DE TOKENS: uma fábrica de nomes que
-cunha 1.000.000.000 de tokens novos por dia, de forma cumulativa, com unicidade
-CUMULATIVA PROVADA por construção (bijeção Feistel sobre o espaço 2^40 e
-domínios diários disjuntos). Todo nascimento passa pelos Sete Selos Universais
-antes de ser admitido no Berçário (ledger SQLite).
-
-Matemática do nascimento:
-  índice global i = dia * alcance_diario + slot   (domínios diários disjuntos)
-  p = Feistel_8rodadas(i mod 2^40)                (bijeção em 2^40 — zero colisões)
-  p -> 6 dígitos genéticos (radices 256/64/1024/256/32/8; soma de bits = 40)
-  token = forma(partes)                           (8 formas mutuamente distinguíveis)
-
-Certidão estrutural: certidao(dia, slot) -> genoma completo; o Berçário é
-reencarnável (rebuild determinístico byte-a-byte a partir da fórmula).
-
-Uso rápido:
-    python agente_eva.py capacidade
-    python agente_eva.py cunhar --dia 0 --quota 1000000
-    python agente_eva.py status
-    python agente_eva.py verificar --dia 0 --amostras 512
-    python agente_eva.py certidao --dia 0 --slot 42
-    python agente_eva.py pulso --dias 3
-    python agente_eva.py ferramentas
-    python agente_eva.py fundir
-"""
-
 from __future__ import annotations
 
 import argparse

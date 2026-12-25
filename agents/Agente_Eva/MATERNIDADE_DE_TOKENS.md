@@ -8,6 +8,14 @@ cumulativa**, produzindo **tokens híbridos e universais** destinados ao
 desenvolvimento e à criação. Este documento especifica a matemática, as
 garantias, o ciclo de vida e a operação do órgão.
 
+> **Estado (2026-12-25): implementado e medido.** "Token" aqui = nome/
+> identificador — não é criptoativo nem token de LLM. Onde este documento
+> dizia números sem execução nesta Forge, eles foram substituídos pelos
+> medidos (comando, data e máquina no `README.md`) ou marcados como
+> especificação/visão. Bancos de genes são morfemas gerados
+> combinatorialmente, não dicionário semântico curado; famílias
+> `dev`/`cri`/`uni` são rótulos de posição no banco, não significado.
+
 ---
 
 ## 1. O Problema e a Solução
@@ -35,27 +43,34 @@ sem serviços, sem sorteio (nada é aleatório; tudo é determinístico).
 Todo token nasce de **seis dígitos genéticos**, cada um sorteado de um banco
 de genes por posição de bits (não por sorteio):
 
-| Gene       | Radix | Bits | Conteúdo                                        |
-|------------|-------|------|-------------------------------------------------|
-| Prefixo    | 256   | 8    | morfema de assinatura (`nexa`, `zova`, `kira`…)  |
-| Tema       | 64    | 6    | gene de domínio (`code`, `musa`, `uni`…)         |
-| Ligação    | 32    | 5    | costura fonética (`a`, `ka`, `lu`, vazio…)       |
-| Radical    | 1024  | 10   | coração semântico (`flora`, `mundo`, `grito`…)   |
-| Sufixo     | 256   | 8    | fechamento (`on`, `ka`, `ona`, `iva`…)           |
-| Forma      | 8     | 3    | casing (`id_canon`, `snake`, `camel`, `UPPER`…)  |
+| Gene       | Radix | Bits | Padrão fixo | Exemplos reais do banco |
+|------------|-------|------|-------------|-------------------------|
+| Prefixo    | 256   | 8    | CVCV (4)    | `gomu`, `dubi`, `juka`  |
+| Tema       | 64    | 6    | CVCV (4)    | `geco`, `noge`, `funo`  |
+| Ligação    | 32    | 5    | CV (2)      | `nu`, `me`, `se`        |
+| Radical    | 1024  | 10   | CVCVC (5)   | `tudog`, `licol`, `fuzuz` |
+| Sufixo     | 256   | 8    | VCV (3)     | `ece`, `aru`, `imo`     |
+| Forma      | 8     | 3    | —           | ver seção 3             |
 
 A soma dos bits é **exatamente 40**: 8+6+5+10+8+3 = 40. Logo, o produto dos
 radices é `2^40 = 1.099.511.627.776` nascimentos por era — e o espaço de
-genes é uma fotografia exata do espaço de índices. Os bancos são
-**fonotaticamente controlados**: só admitem morfemas pronunciáveis (sem três
-consoantes ou três vogais seguidas), com terminação em vogal única e início
-com no máximo uma vogal, o que garante que **qualquer junção de genes
-permanece pronunciável**. Genes ofensivos (blocklist universal) são vetados
-na construção dos bancos — a linhagem nasce limpa.
+genes é uma fotografia exata do espaço de índices.
 
-Os genes carregam **famílias**: `dev` (desenvolvimento), `cri` (criação) e
-`uni` (universal). O tema carrega a intenção; prefixo, radical e sufixo
-misturam as três famílias (30% dev, 30% cri, 40% uni nos genes gerados).
+**Correção de engenharia (implementada):** a especificação original admitia
+genes de comprimento variável (ligação vazia, radicais de tamanhos
+distintos). Concatenar genes de comprimento variável **não é injetivo**
+(ambiguidade de fronteira: `ab+c` = `a+bc`) e formas poderiam colidir
+entre si. Por isso os genes têm **comprimento fixo por posição**
+(4/4/2/5/3 = 18 chars) em alternância consoante/vogal perfeita: qualquer
+junção permanece pronunciável e as fronteiras são recuperáveis sem
+separador. Os bancos são gerados combinatorialmente de forma
+determinística (enumeração explícita, filtro anti-blocklist, stride
+coprimo; sem `random`, sem hash randomization) — mesma saída em Python e
+no espelho JS, provada por vetores dourados.
+
+Os genes carregam **famílias** `dev`/`cri`/`uni` por posição no banco
+(~30/30/40 em prefixo, tema, radical e sufixo; ligação é costura
+universal). São rótulos de cruzamento, não significado semântico.
 
 ## 3. A Matemática do Nascimento (unicidade cumulativa provada)
 
@@ -71,13 +86,21 @@ dígitos        prefixo=p[39:32] tema=p[31:26] radical=p[25:16]
 token          forma(partes) sobre 8 formas distinguíveis
 ```
 
+As 8 formas implementadas, mutuamente distinguíveis por
+comprimento/separador/caixa (é o que as torna injetivas entre si):
+0 `id_canon` (minúsculo concatenado), 1 `snake_case`, 2 `kebab-case`,
+3 `UPPER_SNAKE`, 4 `camelCase`, 5 `PascalCase`, 6 `UPPER` concatenado,
+7 `dot.case`.
+
 **Prova de unicidade cumulativa (esboço formal).** A rede Feistel balanceada
 é uma composição de bijeções sobre `2^40` (cada rodada `(L,R) → (R, L⊕F(R))`
 é invertível, com inverso `(L,R) → (R⊕F(L), L)`), logo `s ↦ p` é bijeção. A
-decomposição de `p` em dígitos é bijeção (rebinalhamento exato de 40 bits). A
-formatação é função determinística dos dígitos. Portanto `i ↦ token` é
-injetiva no universo inteiro: **dois índices distintos nunca produzem o mesmo
-token**. Como cada índice pertence ao domínio de exatamente um dia (os
+decomposição de `p` em dígitos é bijeção (rebinalhamento exato de 40 bits).
+Os genes de comprimento fixo recuperam os dígitos a partir das partes, e as
+8 formas são conjuntos de strings disjuntos (distinguíveis por padrão),
+logo a formatação também é injetiva. Portanto `i ↦ token` é injetiva no
+universo inteiro (incluindo o marcador de era): **dois índices distintos
+nunca produzem o mesmo token**. Como cada índice pertence ao domínio de exatamente um dia (os
 domínios `[dia·A, (dia+1)·A)` são disjuntos por construção) e cada dia cunha
 cada índice no máximo uma vez, a unicidade vale **cumulativamente, para
 sempre**, sem qualquer verificação global de duplicatas. É a Lei Fundamental
@@ -92,15 +115,17 @@ o índice exato — o genoma é uma **certidão reversível**.
 |------------------------------------------|---------------------------------------------|
 | Nascimentos por era (2^40)               | 1.099.511.627.776 (≈ 1,1 trilhão)           |
 | Alcance diário (quota 1B + margem 0,5%)  | 1.005.000.000 índices/dia                   |
-| Dias por era na quota alvo               | ≈ 1.094 dias (≈ 3,0 anos)                   |
-| Eras                                     | 65.536 (marcador `_eXX` de 2 dígitos hex)   |
-| Nascimentos totais (todas as eras)       | ≈ 7,2 × 10^16 (72 quadrilhões)              |
-| Autonomia total a 1B/dia                 | ≈ 197.000 anos                              |
+| Dias por era no alcance diário           | ≈ 1.094 dias (≈ 3,0 anos)                   |
+| Eras                                     | 256 (marcador `_eXX` de 2 dígitos hex)      |
+| Nascimentos totais (todas as eras)       | 2^48 = 281.474.976.710.656 (≈ 2,81×10^14)  |
+| Autonomia total a 1B/dia                 | ≈ 771 anos                                  |
 
-Growth cumulativo a 1B/dia: **30,4 bilhões/mês · 365,25 bilhões/ano ·
-1,1 trilhão por era (~3 anos) · 72 quadrilhões em 197 mil anos**. Quando a
-era esgota, o filho nasce com o marcador de era (`…_e01`), e o espaço renova
-por completo — a maternidade nunca fecha.
+Correção registrada: a especificação original dizia "65.536 eras" com
+marcador de 2 dígitos hex — inconsistente (2 hex = 256 eras; 65.536
+exigiria 4 dígitos). A conta acima é a do marcador `_eXX` implementado;
+além da era 255 o nascimento é recusado com erro explícito, nunca
+silenciosamente reusado. Quando a era esgota, o filho nasce com o marcador
+de era (`…_e01`) e o espaço renova por completo dentro das 256 eras.
 
 ## 4. Os Sete Selos Universais
 
@@ -120,73 +145,98 @@ nascimento (todos determinísticos e re-verificáveis):
    (`p2 == p`) e a assinatura da forma é detectável no token.
 
 Um nascimento que reprova um selo não é descartado: Eva realiza a **correção
-de parto** — avança deterministicamente para o slot seguinte dentro do
-domínio do dia. Como os bancos são pré-certificados (genes limpos e junções
-seguras), a taxa medida de correções em produção é **0 em 1.000.000** — o
-mecanismo existe como cinto de segurança matemático, não como rotina.
+de parto** — a varredura avança deterministicamente dentro do domínio do
+dia (a quota é contagem; a margem de 0,5% do alcance absorve correções sem
+reusar índice nem quebrar a bijeção).
+
+O selo **inofensivo** vale por construção, inclusive cruzando fronteiras:
+os bancos vetam qualquer gene que contenha um fragmento de 2 caracteres de
+uma palavra ofensiva fonotaticamente possível (o sufixo, último gene, veta
+os completamentos `w[1:]` das palavras de 4 letras). Numa ocorrência da
+palavra no nome, cada par de caracteres vizinhos ou está dentro de um gene
+(vetado) ou cruza uma fronteira — e as fronteiras (posições 4, 8, 10, 15)
+não são consecutivas, logo nenhum posicionamento escapa. Taxa medida:
+**0 correções em 1.000.000** de nascimentos (2026-12-25); o mecanismo é
+cinto de segurança e é testado por injeção de falha. Os demais selos
+também valem por construção; a blocklist é curada e mínima, não exaustiva.
 
 ## 5. Híbridos e Universais
 
 - **Token universal** é todo nascimento admitido: pelos sete selos, ele é
   utilizável para desenvolvimento e criação em qualquer sistema — a
   universalidade é uma propriedade de admissão, não uma promessa;
-- **Token híbrido** é aquele cujos genes atravessam **duas ou mais famílias**
-  (`dev`, `cri`, `uni`). A taxa medida sobre 1 milhão de nascimentos é
-  **96,3%** — a maternidade é uma câmara de cruzamento, não um dicionário.
+- **Token híbrido** é aquele cujos genes de assinatura (prefixo, tema,
+  radical, sufixo) atravessam **duas ou mais famílias** (`dev`, `cri`,
+  `uni`). A taxa medida sobre 1 milhão de nascimentos do dia 0 é
+  **95,833%** (2026-12-25, `agente_eva.py medir --n 1000000`).
 
-Exemplos reais do primeiro dia (amostra da cunhagem de validação):
+Exemplos reais do dia 0 (certidões reproduzíveis por `certidao`):
 
 ```
-duItoMeTorreMuh          (camelCase — híbrido uni×dev×cri)
-zuxi-kilo-e-pufixo-ur    (kebab-case)
-TEXO_TELA_LU_HUZE_TAM    (UPPER_SNAKE)
-zevaRedeRaHixepaI        (camelCase)
-ko_jota_ne_cozini_aro    (snake_case)
-batocamomudaal           (id_canon — identificador universal)
+GOMU_GECO_NU_TUDOG_ECE   (slot 0, UPPER_SNAKE)
+dubiNogeMeLicolAru       (slot 1, camelCase)
+JUKA_FUNO_SE_FUZUZ_IMO   (slot 42, UPPER_SNAKE)
+RIPODUVENOLORUNAPI       (slot 999999, UPPER)
+vuzavezakomesukave       (dia 1 slot 0, id_canon)
 ```
+
+(Os exemplos da especificação original eram ilustrativos e não
+correspondiam a nenhum nascimento executado; foram substituídos.)
 
 ## 6. O Berçário (ledger cumulativo)
 
-O Berçário é um ledger SQLite (WAL, página 8KB, inserção em lotes de 50.000)
-com três tabelas:
+O Berçário é um ledger SQLite (WAL, inserção em lotes de 50.000) com
+quatro tabelas:
 
 - `nascimentos` — um registro por filho: índice global, era, dia, slot,
-  token (UNIQUE), genoma completo, forma, famílias, híbrido, universal,
-  selos, fingerprint SHA-256(16) e instante UTC do registro;
+  token (UNIQUE), genoma completo, forma, famílias (código compacto),
+  híbrido, universal, selos (bitmask), fingerprint SHA-256 completo e
+  instante UTC do registro;
 - `epocas` — fechamento diário: quota, cunhados, correções, híbridos,
-  déficit, **cumulativo** (soma monotônica de todos os dias anteriores);
-- `meta` — quota fixada no primeiro uso (imutável: mudar a quota migraria os
-  domínios diários e violaria a Lei nº 1; a Eva recusa).
+  déficit, **cumulativo**;
+- `meta` — quota fixada no primeiro uso e imutável depois (trava de
+  governança do registro: o domínio é o alcance fixo, mudar a quota não
+  migraria índices, mas tornaria as épocas incomparáveis; a Eva recusa);
+- `alocacoes` — registro oficial de nomes (`nomear`): tipo, rótulo, hash,
+  índice/token UNIQUE, idempotente por (tipo, rótulo, hash), single-writer.
 
 O fingerprint amarra índice, token e genoma: qualquer adulteração do registro
-quebra o fingerprint e é detectada pela auditoria imune.
+quebra a comparação na auditoria por re-derivação (testado).
 
-**Escala de produção**: para as quotas bilionárias recomenda-se sharding por
-dia (`bercario_dia_YYYYMMDD.db` + manifesto mestre), pois o caminho de
-cunhagem é puro e independente por dia. Medido nesta máquina: **114.520
-cunhagens/s** com selos e persistência em lote — 9,9× o ritmo exigido de
-11.574,07 cunhagens/s para 1B/dia (um dia completo de cunhagem caberia em
-~2,4 horas de relógio de parede, com folga para auditoria e relatório).
+**Medido nesta máquina (2026-12-25, `medir --n 1000000`)**: cunhagem pura
+Python **65.546/s**, com persistência SQLite **37.239/s**, pura JS
+**134.409/s** — acima do ritmo exigido de 11.574,07/s para 1B/dia em
+throughput. Mas o berçário custa ≈218 bytes/linha medidos: registrar
+1B/dia custaria ≈218 GB/dia, inviável como registro completo diário
+(sharding não resolve volume). Registro completo é para quotas
+operacionais; o registro enxuto que importa é a alocação. O número
+"114.520/s" da especificação original não tinha execução nesta Forge e
+foi substituído pelos medidos.
 
 ## 7. Reencarnação (o berçário é imortal)
 
 Porque o nascimento é função pura do índice, o Berçário inteiro pode ser
-**reencarnado**: `reencarnar(de, ate)` limpa os dias e os reforges a partir
-da fórmula, comparando fingerprints byte-a-byte. O teste de reencarnação
-compara o ledger antes e depois e exige igualdade total
-("reencarnação idêntica — determinismo provado"). Perder o banco de dados não
-perde um único filho: a maternidade renasce da própria matemática.
+**reencarnado**: `reencarnar(de, ate)` limpa os dias e os recunha a partir
+da fórmula com a quota de cada época, comparando token+fingerprint por
+índice (testado: idêntico). Ressalva honesta: se alocações posteriores
+ocuparam índices dentro do domínio de um dia já cunhado, a recunhagem pula
+esses índices e o conjunto pode divergir — a divergência é reportada, não
+escondida. Perder o banco não perde a fórmula: qualquer certidão renasce
+de (dia, slot); o que se perde sem backup é o registro de alocações.
 
 ## 8. Uso para Desenvolvimento e Criação
 
 Os filhos da maternidade servem diretamente ao ecossistema Nexus:
 
 - **Desenvolvimento**: nomes de módulos, crates, pacotes, branches, features,
-  agentes, MCP servers, chaves de cache, filas,tenants e variantes de
-  experimento (`nexa_codea_musa`, `batocamomudaal`);
+  agentes, MCP servers, chaves de cache, filas, tenants e variantes de
+  experimento;
 - **Criação**: nomes de personagens, mundos, assets 3D, faixas, paletas,
-  campanhas, coleções e projetos artísticos (`duItoMeTorreMuh`,
-  `zuxi-kilo-e-pufixo-ur`);
+  campanhas, coleções e projetos artísticos;
+- **Alocação oficial**: `nomear --tipo asset|job|agente|variante` consome
+  o próximo índice livre do registro single-writer, idempotente por
+  (tipo, rótulo, hash). Derivações puras (certidão, job ForgeNet
+  `eva.name`, sugestão do Studio feed) não reservam nome;
 - **Interoperabilidade**: a forma `id_canon` é identificador universal; as
   8 formas permitem adaptar o mesmo filho ao contexto (SQL aceita
   `UPPER_SNAKE`, rotas aceitam `kebab`, APIs aceitam `camel`);
@@ -197,47 +247,52 @@ Os filhos da maternidade servem diretamente ao ecossistema Nexus:
 ## 9. Interface de Operação (CLI e ferramentas MCP)
 
 ```bash
-python agente_eva.py capacidade                 # matemática da capacidade
-python agente_eva.py cunhar --dia 0 --quota 1000000
-python agente_eva.py status                     # estado cumulativo do berçário
-python agente_eva.py verificar --dia 0 --amostras 512
-python agente_eva.py certidao --dia 0 --slot 42
-python agente_eva.py reencarnar --de 0 --ate 2  # rebuild determinístico
-python agente_eva.py pulso --dias 3             # ciclo vital completo da Eva
-python agente_eva.py ferramentas                # manifesto MCP stateless
-python agente_eva.py fundir                     # manifesto da fusão de órgãos
-python agente_eva.py conversar                  # REPL ("cunhar dia 0", "certidao dia 0 slot 42")
+python3 agente_eva.py capacidade                 # matemática da capacidade
+python3 agente_eva.py cunhar --dia 0 --quota 1000000
+python3 agente_eva.py status                     # estado cumulativo do berçário
+python3 agente_eva.py verificar --dia 0 --amostras 512
+python3 agente_eva.py certidao --dia 0 --slot 42
+python3 agente_eva.py reencarnar --de 0 --ate 2  # rebuild determinístico
+python3 agente_eva.py nomear --tipo asset --rotulo barril --hash <sha256hex>
+python3 agente_eva.py pulso --dias 1 --quota 100000  # loop vital manual
+python3 agente_eva.py ferramentas                # manifesto de despacho
+python3 agente_eva.py fundir                     # manifesto dos órgãos
+python3 agente_eva.py medir --n 1000000          # benchmark desta máquina
+python3 agente_eva.py conversar                  # REPL determinístico
 ```
 
-A Eva também expõe as ferramentas `eva_cunhar`, `eva_status`,
-`eva_verificar`, `eva_certidao`, `eva_reencarnar`, `eva_lembrar`,
-`eva_buscar`, `eva_engolir`, `eva_capacidade` e `eva_fundir` por despacho
-stateless (estilo MCP 2026-07-28), prontas para qualquer orquestrador.
+Cunhagem acima de 10.000.000 exige `--confirmar-grande`. A Eva também
+expõe as ferramentas `eva_capacidade`, `eva_cunhar`, `eva_status`,
+`eva_verificar`, `eva_certidao`, `eva_reencarnar`, `eva_nomear`,
+`eva_lembrar`, `eva_buscar`, `eva_engolir` e `eva_fundir` por despacho
+stateless **em processo** (sem servidor, sem rede; estado só nos arquivos
+do runtime).
 
 ## 10. Testes (a garantia é executada, não declarada)
 
-A suíte `test_agente_eva.py` (30 testes, 100% de aprovação) cobre: bancos
-(tamanho, unicidade, fonotática, famílias), Feistel (roundtrip de 2.000
-índices, ausência de colisões), determinismo da forja, distinção das 8 formas
-(20.000 amostras), regra de híbrido recomputável, escapamento de era, sete
-selos em 8.000 amostras, unicidade cumulativa entre dias, domínios diários
-disjuntos, quota imutável, saúde de auditoria, reencarnação byte-a-byte,
-certidão completa, throughput (≥ 3× o ritmo de 1B/dia), persistência em lote,
-hipocampo (memória episódica + BM25 + RRF), cerebelo, rRNA, sistema imune,
-agente completo (ferramentas, despacho, pulso diário, relatórios), intérprete
-conversacional e CLI.
+A suíte `test_agente_eva.py` tem **35 testes** (contagem real executada em
+2026-12-25, todos verdes; roda standalone e no CI) cobrindo: bancos
+(tamanho, unicidade, fonotática, famílias, limpeza anti-blocklist),
+Feistel roundtrip, injetividade amostral de 200.000 nomes sem colisão,
+determinismo, 8 formas distinguíveis e injetivas entre si, híbrido
+recomputável, era e limite do espaço, sete selos em 8.000 amostras,
+certidão/fingerprint, domínios diários disjuntos, berçário
+(cunhar/status/idempotência/quota imutável/confirmação de cunhagem
+grande), auditoria com adulteração detectada, reencarnação idêntica,
+alocação idempotente sem reuso e sem colisão com a cunhagem, correção de
+parto por injeção de falha, hipocampo BM25+RRF, fagócito, cerebelo, rRNA,
+imune com recusa, córtex, ferramentas/despacho, pulso com relatórios e
+CLI. O espelho JS tem 7 testes em `test/eva.test.mjs` (paridade por
+vetores dourados, injetividade de 200 mil, job ForgeNet `eva.name`).
 
-## 11. Roadmap da Maternidade
+## 11. Roadmap da Maternidade (visão — nada disto está implementado
+## nem autorizado; ver GOVERNANCA_BEN57.md)
 
-1. **API HTTP stateless** — endpoint único `POST /eva` com despacho de
-   ferramentas (alinhado ao MCP stateless 2026-07-28);
-2. **Sharding bilionário** — berçários diários particionados + manifesto
-   mestre + agregador cumulativo;
-3. **Exportação de vocabulário** — serialização dos bancos genéticos para
-   formatos de tokenizer e SDKs do ecossistema;
-4. **Aritmética de linhagem** — derivação de sub-famílias por tema com
-   quotas por domínio (mais filhos `dev` para sprints, mais `cri` para
-   temporadas criativas);
-5. **Fusão com o kernel RAG do KR_In-Gamers-3D** — indexação dos filhos no
-   espaço semântico (bge-reranker + RRF) para busca por significado, e não
-   apenas por certidão.
+1. **Consumidor real de `nomear`** — pipeline do Forge3D alocando nomes
+   de assets/jobs no registro, com backup do berçário definido;
+2. **Sugestão EVA no painel Studio** — hoje ela existe só no feed;
+3. **API de rede / sharding** — só com desenho, limites e decisão
+   explícita de Lucas; o volume do berçário completo torna o registro
+   bilionário diário inviável de qualquer forma;
+4. **Exportação de vocabulário / linhagem por tema / busca semântica** —
+   ideias da especificação original, sem código nem medição.

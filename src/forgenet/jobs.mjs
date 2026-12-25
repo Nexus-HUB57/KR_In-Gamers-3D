@@ -19,8 +19,9 @@
 // fila não trava); recibo carrega timestamp+nonce e lease é conferido.
 import { createHash, createPublicKey, generateKeyPairSync, randomBytes, sign, verify } from 'node:crypto';
 import { parseGlb } from '../studio/audit.mjs';
+import { nascimentoAdmissivel, ALCANCE_DIARIO, INDICE_MAXIMO } from '../eva/eva.mjs';
 
-export const JOB_TYPES = ['asset.measure', 'asset.hash', 'asset.budget'];
+export const JOB_TYPES = ['asset.measure', 'asset.hash', 'asset.budget', 'eva.name'];
 export const DEFAULT_LEASE_MS = 60_000;
 export const MAX_JOB_PAYLOAD_BYTES = 16 * 1024 * 1024;
 export const MAX_JOB_ATTEMPTS = 3;
@@ -163,6 +164,23 @@ export const HANDLERS = {
   },
 };
 
+// Job EVA: deriva deterministicamente o nome admissível de (dia, slot) —
+// mesma certidão do Python (paridade provada em test/eva.test.mjs).
+// Derivação NÃO é alocação oficial: alocação é só via registro EVA
+// (agente_eva.py nomear, single-writer). Verificação por re-execução do
+// coordenador cobre este tipo como os demais.
+HANDLERS['eva.name'] = (payload) => {
+  const cert = nascimentoAdmissivel(payload.dia, payload.slot);
+  return {
+    nome: cert.token, dia: cert.dia, slot: cert.slot,
+    slotSolicitado: cert.slot_solicitado, correcoes: cert.correcoes,
+    era: cert.era, forma: cert.forma, forma_nome: cert.forma_nome,
+    hibrido: cert.hibrido, fingerprint: cert.fingerprint,
+    certidao: cert,
+    nota: 'derivação determinística; alocação oficial é só via registro EVA (nomear)',
+  };
+};
+
 export function runJob(job) {
   const handler = HANDLERS[job.type];
   if (!handler) throw new TypeError(`tipo de job não suportado: ${job.type}`);
@@ -178,6 +196,21 @@ export function runJob(job) {
 export function validateJobPayload(type, payload, { maxPayloadBytes = MAX_JOB_PAYLOAD_BYTES } = {}) {
   if (!JOB_TYPES.includes(type)) throw new TypeError(`tipo de job não suportado: ${type}`);
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new TypeError('payload inválido: objeto esperado');
+  if (type === 'eva.name') {
+    for (const k of Object.keys(payload)) {
+      if (!['dia', 'slot'].includes(k)) throw new TypeError(`payload inválido: campo não permitido "${k}"`);
+    }
+    if (!Number.isSafeInteger(payload.dia) || payload.dia < 0) {
+      throw new TypeError('payload inválido: dia deve ser inteiro >= 0');
+    }
+    if (!Number.isSafeInteger(payload.slot) || payload.slot < 0 || payload.slot >= ALCANCE_DIARIO) {
+      throw new TypeError(`payload inválido: slot deve ser inteiro em [0, ${ALCANCE_DIARIO})`);
+    }
+    if (payload.dia * ALCANCE_DIARIO + payload.slot >= INDICE_MAXIMO) {
+      throw new TypeError('payload inválido: (dia, slot) fora do espaço de 256 eras');
+    }
+    return payload;
+  }
   for (const k of Object.keys(payload)) {
     if (!['file', 'dataB64', 'budgetTriangles'].includes(k)) throw new TypeError(`payload inválido: campo não permitido "${k}"`);
   }
