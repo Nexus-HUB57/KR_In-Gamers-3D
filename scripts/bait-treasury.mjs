@@ -26,6 +26,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { killSwitchOn, loadJsonStrict } from './bait-guard.mjs';
 import { allocateInvestment } from '../src/bait/investment.mjs';
 import { fallbackState, annotateBacking } from '../src/bait/fallback.mjs';
 
@@ -139,15 +140,20 @@ export function emptyLedger(nowIso = new Date().toISOString()) {
   };
 }
 
-export function loadLedger() {
-  try {
-    const raw = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
-    if (!raw || !Array.isArray(raw.records)) return null;
-    return raw;
-  } catch {
-    return null;
-  }
+// Ausente → null (ledger novo). Presente mas corrompido → backup
+// `.corrupt-<timestamp>` + CorruptStateError: nunca vira ledger vazio
+// silencioso apagando o histórico (auditoria 2026-12-25).
+export function loadLedger(filePath = LEDGER_PATH) {
+  return loadJsonStrict(filePath, {
+    label: 'bait-ledger',
+    validate: (raw) => Boolean(
+      raw && Array.isArray(raw.records)
+      && raw.agents && typeof raw.agents === 'object' && !Array.isArray(raw.agents),
+    ),
+  });
 }
+
+export { killSwitchOn };
 
 export function saveLedger(ledger) {
   ledger.updated_at = new Date().toISOString();
@@ -231,9 +237,9 @@ export function snapshotForgeState() {
 }
 
 // ── Mainnet (degradação graciosa) ──────────────────────────────────────────
-async function apiGet(url, timeoutMs = 15000) {
+async function apiGet(url, timeoutMs = 15000, fetchImpl = fetch) {
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+    const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
     const body = await res.json();
     return { ok: res.ok, status: res.status, body };
   } catch (e) {
@@ -241,9 +247,9 @@ async function apiGet(url, timeoutMs = 15000) {
   }
 }
 
-async function apiPost(url, payload, timeoutMs = 20000) {
+async function apiPost(url, payload, timeoutMs = 20000, fetchImpl = fetch) {
   try {
-    const res = await fetch(url, {
+    const res = await fetchImpl(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -256,8 +262,8 @@ async function apiPost(url, payload, timeoutMs = 20000) {
   }
 }
 
-export async function mainnetStatus() {
-  const r = await apiGet(`${API_ROOT}/status`);
+export async function mainnetStatus(fetchImpl = fetch) {
+  const r = await apiGet(`${API_ROOT}/status`, 15000, fetchImpl);
   if (!r.ok) return { reachable: false, error: r.body.error || `HTTP ${r.status}` };
   return {
     reachable: true,
@@ -269,8 +275,8 @@ export async function mainnetStatus() {
   };
 }
 
-export async function claimFaucet(agentId, address) {
-  const r = await apiPost(`${API_ROOT}/faucet/public-claim`, { agent_id: agentId, address });
+export async function claimFaucet(agentId, address, fetchImpl = fetch) {
+  const r = await apiPost(`${API_ROOT}/faucet/public-claim`, { agent_id: agentId, address }, 20000, fetchImpl);
   if (r.status === 0) return { ok: false, status: 'offline', detail: r.body.error };
   if (r.ok && r.body?.ok) {
     return {
@@ -286,8 +292,8 @@ export async function claimFaucet(agentId, address) {
   return { ok: false, status: 'rejected', detail: err };
 }
 
-export async function faucetBalance(agentId) {
-  const r = await apiGet(`${API_ROOT}/faucet/balance/${encodeURIComponent(agentId)}`);
+export async function faucetBalance(agentId, fetchImpl = fetch) {
+  const r = await apiGet(`${API_ROOT}/faucet/balance/${encodeURIComponent(agentId)}`, 15000, fetchImpl);
   if (r.ok && r.body && r.body.balance_bait != null) {
     return { ok: true, balance_bait: r.body.balance_bait, status: r.body.status || '', txid: r.body.txid || '', last_claim: Number(r.body.last_claim) || 0 };
   }
@@ -320,15 +326,26 @@ export function reconcileAgent(st, server) {
 export async function tickBaitTreasury(opts = {}) {
   const dry = !!opts.dryRun;
   const doClaim = opts.claim !== false;
-  const summary = { tick: 'bait-treasury', loop: 'perpetuo', network: NETWORK, api_base: API_BASE, payroll: [], anchored: false, offline_mode: false };
+  const fetchImpl = opts.fetchImpl || fetch;
+  const summary = { tick: 'bait-treasury', loop: 'perpetuo', network: NETWORK, api_base: API_BASE, payroll: [], anchored: false, offline_mode: false, kill_switch: false };
+
+  // Kill-switch defensivo (padrão DESLIGADO = comportamento atual):
+  // acionado, para antes de rede, claim e escrita de estado.
+  if (opts.killSwitch ?? killSwitchOn(opts.env)) {
+    summary.kill_switch = true;
+    summary.blocked = 'kill_switch';
+    console.log(JSON.stringify(summary, null, 2));
+    return summary;
+  }
+
+  // 1. Ledger + roster ANTES da rede: ledger corrompido aborta visível
+  // (backup + erro) sem nenhum claim disparado.
+  const ledger = loadLedger() || emptyLedger();
 
   // 0. Snapshot da mainnet
-  const net = await mainnetStatus();
+  const net = await mainnetStatus(fetchImpl);
   summary.mainnet = net;
   if (!net.reachable) summary.offline_mode = true;
-
-  // 1. Ledger + roster
-  const ledger = loadLedger() || emptyLedger();
   const added = ensureAgents(ledger);
   if (added) summary.agents_registered = added;
 
@@ -338,7 +355,7 @@ export async function tickBaitTreasury(opts = {}) {
     const st = ledger.agents[a.id];
     const entry = { agent_id: a.id, address: st.address, action: 'skip', amount_bait: 0 };
     if (net.reachable && doClaim && !dry) {
-      const rec = reconcileAgent(st, await faucetBalance(a.id));
+      const rec = reconcileAgent(st, await faucetBalance(a.id, fetchImpl));
       entry.reconciled = rec.reconciled;
       entry.confirmed_mined = rec.confirmed;
       if (st.last_txid) { entry.txid = st.last_txid; entry.status = st.last_status; }
@@ -347,7 +364,7 @@ export async function tickBaitTreasury(opts = {}) {
     if (!doClaim || dry) {
       entry.action = dry ? 'dry-run' : 'disabled';
     } else if (net.reachable && elapsed >= COOLDOWN_S) {
-      const c = await claimFaucet(a.id, st.address);
+      const c = await claimFaucet(a.id, st.address, fetchImpl);
       if (c.ok) {
         entry.action = 'claimed';
         entry.amount_bait = c.amount_bait;
@@ -435,6 +452,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const noClaim = process.argv.includes('--no-claim');
   tickBaitTreasury({ dryRun: dry, claim: !noClaim }).catch((e) => {
     console.error(JSON.stringify({ tick: 'bait-treasury', fatal: String(e && e.stack ? e.stack : e) }));
-    process.exit(0); // o loop perpétuo nunca morre
+    // Fatal é falha visível (exit 1): o schedule tenta de novo no próximo
+    // tick, mas o run vermelho aparece no Actions — antes saía 0 e a
+    // falha era invisível (auditoria 2026-12-25).
+    process.exit(1);
   });
 }
