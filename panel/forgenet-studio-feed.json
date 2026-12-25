@@ -1,53 +1,263 @@
 {
-  "generatedAt": "2026-12-25T07:25:59.954Z",
+  "generatedAt": "2026-12-25T12:36:54.908Z",
   "source": "forgenet-studio-feed",
   "scope": "local",
   "externalNodes": 0,
   "honest": "local · 0 nós externos medidos — coordenador + workers neste processo; nó externo entra via scripts/forgenet-node.mjs worker --coordinator <url> com FORGENET_TOKEN",
   "budgetTriangles": 3500,
   "budgetBasis": "LOD0 (trianglesLod0), não a soma dos LODs",
+  "evaRegistro": {
+    "generatedAt": "2026-12-25T12:36:54.658Z",
+    "alocacoes": 16,
+    "registro": [
+      {
+        "file": "SM_Apache.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Apache",
+        "hash": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d",
+        "nome": "GOMU_GECO_NU_TUDOG_ECE",
+        "dia": 0,
+        "slot": 0,
+        "indice": 0,
+        "fingerprint": "c3c4eb56f49d4022c981ff773560644d13a7978131a4f60203227bd0cd0cccc6",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Apache.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Apache.glb:asset.measure",
+        "hash": "0b81076e3b068d954919ad1d5bd622a41d9141704b63f43a61c77cd59a844e36",
+        "nome": "dubiNogeMeLicolAru",
+        "dia": 0,
+        "slot": 1,
+        "indice": 1,
+        "fingerprint": "d09bd0d59fbcf33eedb13fae395a7083013db914d4936ff3f698ff81ce3a1aed",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Apache.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Apache.glb:asset.budget",
+        "hash": "72097f5f93a51625abe56bab45b740ee5d103119fab670837fa65a8c0ad667a3",
+        "nome": "legoLemeKuMotuvAva",
+        "dia": 0,
+        "slot": 2,
+        "indice": 2,
+        "fingerprint": "69835dfcbce41e2401bf9e1503d5fbb9eb4d8cf72ee41cbee8dcbb16a62afc1d",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Apache.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Apache.glb:eva.name",
+        "hash": "f813143981b49d5a4d08692dbe55f921f80aed6bb6a025fada8a6456747ec942",
+        "nome": "nole.doko.me.gonup.ipa",
+        "dia": 0,
+        "slot": 3,
+        "indice": 3,
+        "fingerprint": "14c368d134b58126976a209b75d2d148e2d4218e21daa4ee4f4d9044b2896d1b",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Barril_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Barril_CIGKV",
+        "hash": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4",
+        "nome": "dili-tugu-go-vesoj-ibo",
+        "dia": 0,
+        "slot": 4,
+        "indice": 4,
+        "fingerprint": "e14f233c163aa204618ed0cab1a2de032f38a8320e4cbefc93a73baeb9368525",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Barril_CIGKV.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Barril_CIGKV.glb:asset.measure",
+        "hash": "26cd0121466b11cdf0bc75ef9b5b7a14db0f38f3947de35d45097286be35ce98",
+        "nome": "negokizusutekopipi",
+        "dia": 0,
+        "slot": 5,
+        "indice": 5,
+        "fingerprint": "eaf8e26ef0744af2875ff92f20a2e0500c5c4a07f0f46c067af4e65df99ce2c2",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Barril_CIGKV.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Barril_CIGKV.glb:asset.budget",
+        "hash": "dbad18ded3ed6e611bd1e098f24ff3853406e76f1ace2be2c940de3144845263",
+        "nome": "KITE_MUZO_TE_SIVIT_OGE",
+        "dia": 0,
+        "slot": 6,
+        "indice": 6,
+        "fingerprint": "181340ad054901adbd05c216ed3facfeba45f55b9faaa95549aee71bb94f2600",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Barril_CIGKV.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Barril_CIGKV.glb:eva.name",
+        "hash": "d7f474cc60f51d898eee7e21d288e89364752cb8839dc6daf52eaedf018e6707",
+        "nome": "gumo.kedi.zu.gojeg.era",
+        "dia": 0,
+        "slot": 7,
+        "indice": 7,
+        "fingerprint": "e3c25233273a0b13ee9119553766fec08e1212b95c694f9cd2c905d2d5d8f042",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Hummer_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Hummer_CIGKV",
+        "hash": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e",
+        "nome": "vebi.vime.fi.zesez.ugo",
+        "dia": 0,
+        "slot": 8,
+        "indice": 8,
+        "fingerprint": "006bfc93e6c70d138614a3703628bee810a126fa5f7fe449dc15cd450da62e39",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Hummer_CIGKV.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Hummer_CIGKV.glb:asset.measure",
+        "hash": "025f542060e04ca4cbe13c045b505cc11c8a776fa992747f88303eb4624d9270",
+        "nome": "CovoGugoGeBevomEfu",
+        "dia": 0,
+        "slot": 9,
+        "indice": 9,
+        "fingerprint": "611c879497385b7a9b8f27e393ff44e256d138194cdf9ce9290e5ed13bf423ce",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Hummer_CIGKV.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Hummer_CIGKV.glb:asset.budget",
+        "hash": "2a5734dd6021b1a65d819e0e13e58ae7c32c4e7655c2c9e0b91c6e0193e0d59e",
+        "nome": "fuvi.kuma.ka.dupor.iju",
+        "dia": 0,
+        "slot": 10,
+        "indice": 10,
+        "fingerprint": "07f439fbddb0d1fd18aa4f3f7f609c145f50c3a17b12bf466610fadf810a2aca",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Hummer_CIGKV.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Hummer_CIGKV.glb:eva.name",
+        "hash": "f750b3b6530a1ad332e4553d4c2676ac9009a33e6d84e8c1a3b38d0b292478ed",
+        "nome": "teso.vime.ko.zojip.ofu",
+        "dia": 0,
+        "slot": 11,
+        "indice": 11,
+        "fingerprint": "2321bf4c2c78fc5235ba6cc7cddc4b9fb0fa51b830e10ac25ba88992408d1747",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Tanque_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Tanque_CIGKV",
+        "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
+        "nome": "JiviKozeMeTilivOra",
+        "dia": 0,
+        "slot": 12,
+        "indice": 12,
+        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:asset.measure",
+        "hash": "04c0fdba1212012a266b09f2e2784d9abbd69025f18b67d69e9295980e51c460",
+        "nome": "lore-suju-fi-fumoj-iza",
+        "dia": 0,
+        "slot": 13,
+        "indice": 13,
+        "fingerprint": "b0d8329009fa323af8dc304ff5274b9726c4419b9a5a494364a300e745779a61",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:asset.budget",
+        "hash": "34d4e31e6da1e9cc00e679a3465800b8682fdbde344f0c01d18f539e8db53220",
+        "nome": "gume-gosi-be-gogoz-ira",
+        "dia": 0,
+        "slot": 14,
+        "indice": 14,
+        "fingerprint": "4cf0c6736bb15de66d71c3c85c45998ba9e36c7b1532a35fa764f2f2b7579596",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:eva.name",
+        "hash": "173d1f2ebcdac808b322a1a33aa436e40fc16a74bc532b2a4005a402a3dc5015",
+        "nome": "VUZA_LEME_KO_LIPOM_IPA",
+        "dia": 0,
+        "slot": 15,
+        "indice": 15,
+        "fingerprint": "ce20b5249bd9f97e87463062042d1a9e1b75cb8929cfcc469139ada61f211514",
+        "jaExistia": false
+      }
+    ]
+  },
   "assets": 4,
-  "jobs": 8,
+  "jobs": 12,
   "stats": {
     "jobs": {
       "queued": 0,
       "claimed": 0,
-      "done": 8,
+      "done": 12,
       "failed": 0
     },
     "nodes": [
       {
-        "nodeId": "node-cbea8995069d5dae",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzgU+c+toe0hVPSlK+mXgLlLHAJbMVMC/BJsCl/JEHiY=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-86c6b7f53fd26699",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 45330
+          "hashPerSec": 197388
         },
-        "jobsDone": 3,
+        "jobsDone": 4,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798183559954
+        "lastSeen": 1798202214903
       },
       {
-        "nodeId": "node-7bb00023c43776d8",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEATe1h08FVDxA0MteZ2mBIwasHlosnNfAidboImflqU/E=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-d6f80b04e8466783",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 216841
+          "hashPerSec": 228620
         },
-        "jobsDone": 3,
+        "jobsDone": 4,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798183559954
+        "lastSeen": 1798202214903
       },
       {
-        "nodeId": "node-46f94481dfcfbeb4",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEzS5xkqzUmaUvlq3hw4i2wj0cCQsywm6Z/NQN4QQvIA=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-6e1c606b4202543f",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 205879
+          "hashPerSec": 205749
         },
-        "jobsDone": 2,
+        "jobsDone": 4,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798183559954
+        "lastSeen": 1798202214907
       }
     ]
   },
@@ -56,8 +266,40 @@
       "file": "SM_Apache.glb",
       "type": "asset.measure",
       "status": "done",
-      "nodeId": "node-cbea8995069d5dae",
-      "execMs": 1.03,
+      "eva": {
+        "nome": "negutusizadojecaro",
+        "dia": 73,
+        "slot": 133097646,
+        "fingerprint": "ef551d1859b044be215e3f00af82c1d23536456aa0540e0441b3a10d7951aebc",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Apache.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Apache",
+        "hash": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d",
+        "nome": "GOMU_GECO_NU_TUDOG_ECE",
+        "dia": 0,
+        "slot": 0,
+        "indice": 0,
+        "fingerprint": "c3c4eb56f49d4022c981ff773560644d13a7978131a4f60203227bd0cd0cccc6",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Apache.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Apache.glb:asset.measure",
+        "hash": "0b81076e3b068d954919ad1d5bd622a41d9141704b63f43a61c77cd59a844e36",
+        "nome": "dubiNogeMeLicolAru",
+        "dia": 0,
+        "slot": 1,
+        "indice": 1,
+        "fingerprint": "d09bd0d59fbcf33eedb13fae395a7083013db914d4936ff3f698ff81ce3a1aed",
+        "jaExistia": false
+      },
+      "nodeId": "node-86c6b7f53fd26699",
+      "execMs": 0.66,
       "resultHash": "048328c2715cbf0d1616050a8a5c023b8cb7a652e90fc96519d209780c4cbde6",
       "result": {
         "format": "glb",
@@ -81,24 +323,56 @@
         "animations": 0,
         "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d"
       },
-      "signature": "k2D0fMyDZlYCkkaa/Y/eygwdGvQN/c1PZfB0tYQy4MwTVVwl7Vhb0y1ICu2fPj/YrfFO1YMOYoDwA9oPsGKNBQ==",
+      "signature": "NwMauJWchsKnXG35wxjs8ieptoAMiVU/h/5ZKTVPg0OiKp1oOEfwJbE0rCBfmnItPq+7jjJD71LdyKDyobE4Ag==",
       "receipt": {
         "jobId": "job-ba20a952b1bb4ef5",
-        "nodeId": "node-cbea8995069d5dae",
+        "nodeId": "node-86c6b7f53fd26699",
         "resultHash": "048328c2715cbf0d1616050a8a5c023b8cb7a652e90fc96519d209780c4cbde6",
-        "execMs": 1.03,
-        "timestamp": 1798183559939,
-        "nonce": "6e8c0350693027f14c029f1b75ce35a4"
+        "execMs": 0.66,
+        "timestamp": 1798202214888,
+        "nonce": "3e48bd86fe007b66666c05e5e7b44d2f"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzgU+c+toe0hVPSlK+mXgLlLHAJbMVMC/BJsCl/JEHiY=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
       "file": "SM_Apache.glb",
       "type": "asset.budget",
       "status": "done",
-      "nodeId": "node-7bb00023c43776d8",
-      "execMs": 1.02,
+      "eva": {
+        "nome": "negutusizadojecaro",
+        "dia": 73,
+        "slot": 133097646,
+        "fingerprint": "ef551d1859b044be215e3f00af82c1d23536456aa0540e0441b3a10d7951aebc",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Apache.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Apache",
+        "hash": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d",
+        "nome": "GOMU_GECO_NU_TUDOG_ECE",
+        "dia": 0,
+        "slot": 0,
+        "indice": 0,
+        "fingerprint": "c3c4eb56f49d4022c981ff773560644d13a7978131a4f60203227bd0cd0cccc6",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Apache.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Apache.glb:asset.budget",
+        "hash": "72097f5f93a51625abe56bab45b740ee5d103119fab670837fa65a8c0ad667a3",
+        "nome": "legoLemeKuMotuvAva",
+        "dia": 0,
+        "slot": 2,
+        "indice": 2,
+        "fingerprint": "69835dfcbce41e2401bf9e1503d5fbb9eb4d8cf72ee41cbee8dcbb16a62afc1d",
+        "jaExistia": false
+      },
+      "nodeId": "node-d6f80b04e8466783",
+      "execMs": 0.63,
       "resultHash": "90f0ac5eceed72f31dcb730e0400a9041f8e1435b3a8af1294185465c3d3f55a",
       "result": {
         "trianglesLod0": 3454,
@@ -114,24 +388,166 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d"
       },
-      "signature": "opSqAYnZQwDRFOF9/O33cJ6Y0HE1FtMISbsHs3RdrGJTWN0Z1hGHunqJblvZ5dpVnehZrlpWSSJoFLE+MPvlAg==",
+      "signature": "7MU+tnRM0GgWr8adxn2xhsoLjy1vJmaJEN0mZ8zqf6g5vShXIoZktfXYL/sth2423wsR86bpv55WHAzGhYhUCQ==",
       "receipt": {
         "jobId": "job-2560d623d69ebc02",
-        "nodeId": "node-7bb00023c43776d8",
+        "nodeId": "node-d6f80b04e8466783",
         "resultHash": "90f0ac5eceed72f31dcb730e0400a9041f8e1435b3a8af1294185465c3d3f55a",
-        "execMs": 1.02,
-        "timestamp": 1798183559942,
-        "nonce": "ba277706fa56e018b115b9ae3b20b003"
+        "execMs": 0.63,
+        "timestamp": 1798202214890,
+        "nonce": "f11e4ab41ebbebf1e85672475d14eff5"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEATe1h08FVDxA0MteZ2mBIwasHlosnNfAidboImflqU/E=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Apache.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "negutusizadojecaro",
+        "dia": 73,
+        "slot": 133097646,
+        "fingerprint": "ef551d1859b044be215e3f00af82c1d23536456aa0540e0441b3a10d7951aebc",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Apache.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Apache",
+        "hash": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d",
+        "nome": "GOMU_GECO_NU_TUDOG_ECE",
+        "dia": 0,
+        "slot": 0,
+        "indice": 0,
+        "fingerprint": "c3c4eb56f49d4022c981ff773560644d13a7978131a4f60203227bd0cd0cccc6",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Apache.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Apache.glb:eva.name",
+        "hash": "f813143981b49d5a4d08692dbe55f921f80aed6bb6a025fada8a6456747ec942",
+        "nome": "nole.doko.me.gonup.ipa",
+        "dia": 0,
+        "slot": 3,
+        "indice": 3,
+        "fingerprint": "14c368d134b58126976a209b75d2d148e2d4218e21daa4ee4f4d9044b2896d1b",
+        "jaExistia": false
+      },
+      "nodeId": "node-6e1c606b4202543f",
+      "execMs": 0.16,
+      "resultHash": "bbb02dac4777d6e4b76a5575cefe0959f351b7055a3f6cb683d48d2091404e2e",
+      "result": {
+        "nome": "negutusizadojecaro",
+        "dia": 73,
+        "slot": 133097646,
+        "slotSolicitado": 133097646,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 0,
+        "forma_nome": "id_canon",
+        "hibrido": true,
+        "fingerprint": "ef551d1859b044be215e3f00af82c1d23536456aa0540e0441b3a10d7951aebc",
+        "certidao": {
+          "token": "negutusizadojecaro",
+          "dia": 73,
+          "slot": 133097646,
+          "indice": 73498097646,
+          "era": 0,
+          "forma": 0,
+          "forma_nome": "id_canon",
+          "genoma": {
+            "prefixo": "negu",
+            "tema": "tusi",
+            "ligacao": "za",
+            "radical": "dojec",
+            "sufixo": "aro",
+            "forma": 0
+          },
+          "digitos": {
+            "prefixo": 227,
+            "tema": 48,
+            "radical": 974,
+            "sufixo": 20,
+            "ligacao": 20,
+            "forma": 0
+          },
+          "familias": {
+            "prefixo": "dev",
+            "tema": "cri",
+            "ligacao": "uni",
+            "radical": "dev",
+            "sufixo": "uni"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "ef551d1859b044be215e3f00af82c1d23536456aa0540e0441b3a10d7951aebc",
+          "slot_solicitado": 133097646,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "UMcpmDdrH71vsNNzSV0bxANntqxO+4TetUd6WEutkcCytCK44aZPQpt47VDZ/07PSeDhZX/jXnyh5bTzD4BzAg==",
+      "receipt": {
+        "jobId": "job-1a64e188e0562ae1",
+        "nodeId": "node-6e1c606b4202543f",
+        "resultHash": "bbb02dac4777d6e4b76a5575cefe0959f351b7055a3f6cb683d48d2091404e2e",
+        "execMs": 0.16,
+        "timestamp": 1798202214891,
+        "nonce": "20e47e78403bc6398a4c8d402af3f3e1"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
       "file": "SM_Barril_CIGKV.glb",
       "type": "asset.measure",
       "status": "done",
-      "nodeId": "node-46f94481dfcfbeb4",
-      "execMs": 0.58,
+      "eva": {
+        "nome": "SUDOLEMEBEKAVIKESI",
+        "dia": 834,
+        "slot": 678921771,
+        "fingerprint": "8bdc0cf1f7d6d71bcbc6cf93c5e7617502ede752da4a870223dd5324a45e34e4",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Barril_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Barril_CIGKV",
+        "hash": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4",
+        "nome": "dili-tugu-go-vesoj-ibo",
+        "dia": 0,
+        "slot": 4,
+        "indice": 4,
+        "fingerprint": "e14f233c163aa204618ed0cab1a2de032f38a8320e4cbefc93a73baeb9368525",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Barril_CIGKV.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Barril_CIGKV.glb:asset.measure",
+        "hash": "26cd0121466b11cdf0bc75ef9b5b7a14db0f38f3947de35d45097286be35ce98",
+        "nome": "negokizusutekopipi",
+        "dia": 0,
+        "slot": 5,
+        "indice": 5,
+        "fingerprint": "eaf8e26ef0744af2875ff92f20a2e0500c5c4a07f0f46c067af4e65df99ce2c2",
+        "jaExistia": false
+      },
+      "nodeId": "node-86c6b7f53fd26699",
+      "execMs": 0.37,
       "resultHash": "d676c0807deca60b5919bd972bf05ac85527c45346cf37eac3f1378e863f3f22",
       "result": {
         "format": "glb",
@@ -155,24 +571,56 @@
         "animations": 0,
         "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4"
       },
-      "signature": "2TjNAC0ML2eLzFjvPxC3Eu+mNM9mJRXVLpfeSfO7yrJDuXIlQ1GXOp5lc6uSeCtUaHKxlpYXFdWMk+5aRnYiCQ==",
+      "signature": "C3tpbCmNzZc4kimR3wrHv9IF6HOTGWb4MrXrGZmjeghkfq7nStFzaBZClVA7ppopkdj1OzqJRlUOr1qEmFr+CA==",
       "receipt": {
-        "jobId": "job-be045deae3c0c8da",
-        "nodeId": "node-46f94481dfcfbeb4",
+        "jobId": "job-b9089299ae449111",
+        "nodeId": "node-86c6b7f53fd26699",
         "resultHash": "d676c0807deca60b5919bd972bf05ac85527c45346cf37eac3f1378e863f3f22",
-        "execMs": 0.58,
-        "timestamp": 1798183559944,
-        "nonce": "95f29fc3005651f075d117f08a53c6f2"
+        "execMs": 0.37,
+        "timestamp": 1798202214892,
+        "nonce": "58889afb014c895661aba9f1003a767e"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEzS5xkqzUmaUvlq3hw4i2wj0cCQsywm6Z/NQN4QQvIA=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
       "file": "SM_Barril_CIGKV.glb",
       "type": "asset.budget",
       "status": "done",
-      "nodeId": "node-cbea8995069d5dae",
-      "execMs": 0.56,
+      "eva": {
+        "nome": "SUDOLEMEBEKAVIKESI",
+        "dia": 834,
+        "slot": 678921771,
+        "fingerprint": "8bdc0cf1f7d6d71bcbc6cf93c5e7617502ede752da4a870223dd5324a45e34e4",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Barril_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Barril_CIGKV",
+        "hash": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4",
+        "nome": "dili-tugu-go-vesoj-ibo",
+        "dia": 0,
+        "slot": 4,
+        "indice": 4,
+        "fingerprint": "e14f233c163aa204618ed0cab1a2de032f38a8320e4cbefc93a73baeb9368525",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Barril_CIGKV.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Barril_CIGKV.glb:asset.budget",
+        "hash": "dbad18ded3ed6e611bd1e098f24ff3853406e76f1ace2be2c940de3144845263",
+        "nome": "KITE_MUZO_TE_SIVIT_OGE",
+        "dia": 0,
+        "slot": 6,
+        "indice": 6,
+        "fingerprint": "181340ad054901adbd05c216ed3facfeba45f55b9faaa95549aee71bb94f2600",
+        "jaExistia": false
+      },
+      "nodeId": "node-d6f80b04e8466783",
+      "execMs": 0.36,
       "resultHash": "e03597ae5dfd2109a8fd738dfe7a55462d72e6a2c6e2e9cc07b8e2b506cdc2d4",
       "result": {
         "trianglesLod0": 1592,
@@ -188,24 +636,166 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4"
       },
-      "signature": "RhtZ3UGRbHz6qb+Fw8otNLO8B0MKz0iqcWKkKBLglnEi2/KbTulm/LymYv4y+tja+sWikkDdHzEs6SxOa7DhBQ==",
+      "signature": "RVYECQrGHNOx5arCPWSXa5xIrY1ACcK5MXpxp3aaKkk0hq8JGOt2qIVwjZ0zazyfZKT1hEwvShq1Laxfq61YCw==",
       "receipt": {
-        "jobId": "job-be0fa112664f1bad",
-        "nodeId": "node-cbea8995069d5dae",
+        "jobId": "job-00c18a341a638196",
+        "nodeId": "node-d6f80b04e8466783",
         "resultHash": "e03597ae5dfd2109a8fd738dfe7a55462d72e6a2c6e2e9cc07b8e2b506cdc2d4",
-        "execMs": 0.56,
-        "timestamp": 1798183559946,
-        "nonce": "989566862cabb304f5587bb52e6f49f6"
+        "execMs": 0.36,
+        "timestamp": 1798202214894,
+        "nonce": "c7dbc8077f1603478bf682a5537a57d4"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzgU+c+toe0hVPSlK+mXgLlLHAJbMVMC/BJsCl/JEHiY=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Barril_CIGKV.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "SUDOLEMEBEKAVIKESI",
+        "dia": 834,
+        "slot": 678921771,
+        "fingerprint": "8bdc0cf1f7d6d71bcbc6cf93c5e7617502ede752da4a870223dd5324a45e34e4",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Barril_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Barril_CIGKV",
+        "hash": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4",
+        "nome": "dili-tugu-go-vesoj-ibo",
+        "dia": 0,
+        "slot": 4,
+        "indice": 4,
+        "fingerprint": "e14f233c163aa204618ed0cab1a2de032f38a8320e4cbefc93a73baeb9368525",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Barril_CIGKV.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Barril_CIGKV.glb:eva.name",
+        "hash": "d7f474cc60f51d898eee7e21d288e89364752cb8839dc6daf52eaedf018e6707",
+        "nome": "gumo.kedi.zu.gojeg.era",
+        "dia": 0,
+        "slot": 7,
+        "indice": 7,
+        "fingerprint": "e3c25233273a0b13ee9119553766fec08e1212b95c694f9cd2c905d2d5d8f042",
+        "jaExistia": false
+      },
+      "nodeId": "node-6e1c606b4202543f",
+      "execMs": 0.09,
+      "resultHash": "bf533734eff7dec47ebcb23024f161837bcbffaa6e305c984289dcb07e1ea0c5",
+      "result": {
+        "nome": "SUDOLEMEBEKAVIKESI",
+        "dia": 834,
+        "slot": 678921771,
+        "slotSolicitado": 678921771,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 6,
+        "forma_nome": "UPPER",
+        "hibrido": true,
+        "fingerprint": "8bdc0cf1f7d6d71bcbc6cf93c5e7617502ede752da4a870223dd5324a45e34e4",
+        "certidao": {
+          "token": "SUDOLEMEBEKAVIKESI",
+          "dia": 834,
+          "slot": 678921771,
+          "indice": 838848921771,
+          "era": 0,
+          "forma": 6,
+          "forma_nome": "UPPER",
+          "genoma": {
+            "prefixo": "sudo",
+            "tema": "leme",
+            "ligacao": "be",
+            "radical": "kavik",
+            "sufixo": "esi",
+            "forma": 6
+          },
+          "digitos": {
+            "prefixo": 161,
+            "tema": 36,
+            "radical": 887,
+            "sufixo": 77,
+            "ligacao": 7,
+            "forma": 6
+          },
+          "familias": {
+            "prefixo": "dev",
+            "tema": "uni",
+            "ligacao": "uni",
+            "radical": "dev",
+            "sufixo": "dev"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "8bdc0cf1f7d6d71bcbc6cf93c5e7617502ede752da4a870223dd5324a45e34e4",
+          "slot_solicitado": 678921771,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "FPzEonY/l4bPvT23VLbLcL0g0tGVlr/pda5wKSn8Wld0VzyvNNFDS3pvq2WtSP8FcCSK1ja1Nxc6qaPtKkdmBA==",
+      "receipt": {
+        "jobId": "job-a3db823d80c41225",
+        "nodeId": "node-6e1c606b4202543f",
+        "resultHash": "bf533734eff7dec47ebcb23024f161837bcbffaa6e305c984289dcb07e1ea0c5",
+        "execMs": 0.09,
+        "timestamp": 1798202214894,
+        "nonce": "1e697cea9bae7edd9daf8fd8d7fd015d"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
       "file": "SM_Hummer_CIGKV.glb",
       "type": "asset.measure",
       "status": "done",
-      "nodeId": "node-7bb00023c43776d8",
-      "execMs": 0.63,
+      "eva": {
+        "nome": "KIBE_VEZA_FI_NEZOL_URE",
+        "dia": 890,
+        "slot": 18765723,
+        "fingerprint": "91e71f6e0b19d4ed23366188c48e04830fd32599a85fdbc90628269f0d8051eb",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Hummer_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Hummer_CIGKV",
+        "hash": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e",
+        "nome": "vebi.vime.fi.zesez.ugo",
+        "dia": 0,
+        "slot": 8,
+        "indice": 8,
+        "fingerprint": "006bfc93e6c70d138614a3703628bee810a126fa5f7fe449dc15cd450da62e39",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Hummer_CIGKV.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Hummer_CIGKV.glb:asset.measure",
+        "hash": "025f542060e04ca4cbe13c045b505cc11c8a776fa992747f88303eb4624d9270",
+        "nome": "CovoGugoGeBevomEfu",
+        "dia": 0,
+        "slot": 9,
+        "indice": 9,
+        "fingerprint": "611c879497385b7a9b8f27e393ff44e256d138194cdf9ce9290e5ed13bf423ce",
+        "jaExistia": false
+      },
+      "nodeId": "node-86c6b7f53fd26699",
+      "execMs": 0.41,
       "resultHash": "3505926b21b17cdec336be2a31bdfb39fa43c15d9c52a916e8c5be2e440e4c95",
       "result": {
         "format": "glb",
@@ -229,24 +819,56 @@
         "animations": 0,
         "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e"
       },
-      "signature": "cJF1MIu3aLcqU6kxgHa+suvSOYhPT0eqbJDTpTa8M0GcfNLmTa8+q+4FGercNaoy5WhD7dPscUkTshF2/jGeAQ==",
+      "signature": "J75HG0BRKlnqPtVqGxY8LtyEA8DiTgB92a8RiUjbT70K7/QSeA2fzi0IGJe7IRJvNCdMAe/sXaXLnjtj3wTGCg==",
       "receipt": {
-        "jobId": "job-ad3bb1d82fa1843a",
-        "nodeId": "node-7bb00023c43776d8",
+        "jobId": "job-91cbd16f2e9f4439",
+        "nodeId": "node-86c6b7f53fd26699",
         "resultHash": "3505926b21b17cdec336be2a31bdfb39fa43c15d9c52a916e8c5be2e440e4c95",
-        "execMs": 0.63,
-        "timestamp": 1798183559948,
-        "nonce": "825eec9a69caaf3c6967ec114642ef04"
+        "execMs": 0.41,
+        "timestamp": 1798202214895,
+        "nonce": "d3f7e449bea149a9d25bdea179fc5206"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEATe1h08FVDxA0MteZ2mBIwasHlosnNfAidboImflqU/E=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
       "file": "SM_Hummer_CIGKV.glb",
       "type": "asset.budget",
       "status": "done",
-      "nodeId": "node-46f94481dfcfbeb4",
-      "execMs": 0.4,
+      "eva": {
+        "nome": "KIBE_VEZA_FI_NEZOL_URE",
+        "dia": 890,
+        "slot": 18765723,
+        "fingerprint": "91e71f6e0b19d4ed23366188c48e04830fd32599a85fdbc90628269f0d8051eb",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Hummer_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Hummer_CIGKV",
+        "hash": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e",
+        "nome": "vebi.vime.fi.zesez.ugo",
+        "dia": 0,
+        "slot": 8,
+        "indice": 8,
+        "fingerprint": "006bfc93e6c70d138614a3703628bee810a126fa5f7fe449dc15cd450da62e39",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Hummer_CIGKV.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Hummer_CIGKV.glb:asset.budget",
+        "hash": "2a5734dd6021b1a65d819e0e13e58ae7c32c4e7655c2c9e0b91c6e0193e0d59e",
+        "nome": "fuvi.kuma.ka.dupor.iju",
+        "dia": 0,
+        "slot": 10,
+        "indice": 10,
+        "fingerprint": "07f439fbddb0d1fd18aa4f3f7f609c145f50c3a17b12bf466610fadf810a2aca",
+        "jaExistia": false
+      },
+      "nodeId": "node-d6f80b04e8466783",
+      "execMs": 0.35,
       "resultHash": "97ca788a9f52dac5181118736f7cf40c384eb3e378e7c96a702c402be0a3bedd",
       "result": {
         "trianglesLod0": 896,
@@ -262,24 +884,166 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e"
       },
-      "signature": "FHZbi0M2BvVJoLpecgnQ4lX6URfM2IMxDtXAhSe075DRphGHdv4GNIgPCsxht82me34Hoz7XRyIYEb4lfv8IDg==",
+      "signature": "LHNVmp5Re3v1w3DaUIA5sfnMS7yehT2SgHkxip9M+Lrz+6Fbgh/I1cIOrcMV2L4cpTvtKUN/rO/Q/CQ64aisCg==",
       "receipt": {
-        "jobId": "job-a529e5d82f105596",
-        "nodeId": "node-46f94481dfcfbeb4",
+        "jobId": "job-9b8aec0731c8ece0",
+        "nodeId": "node-d6f80b04e8466783",
         "resultHash": "97ca788a9f52dac5181118736f7cf40c384eb3e378e7c96a702c402be0a3bedd",
-        "execMs": 0.4,
-        "timestamp": 1798183559950,
-        "nonce": "861d58d9b7beea1c6bb4a71e6406868c"
+        "execMs": 0.35,
+        "timestamp": 1798202214897,
+        "nonce": "ea29ed416cdf71e404cf4ee1213c1ac5"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEzS5xkqzUmaUvlq3hw4i2wj0cCQsywm6Z/NQN4QQvIA=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Hummer_CIGKV.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "KIBE_VEZA_FI_NEZOL_URE",
+        "dia": 890,
+        "slot": 18765723,
+        "fingerprint": "91e71f6e0b19d4ed23366188c48e04830fd32599a85fdbc90628269f0d8051eb",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Hummer_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Hummer_CIGKV",
+        "hash": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e",
+        "nome": "vebi.vime.fi.zesez.ugo",
+        "dia": 0,
+        "slot": 8,
+        "indice": 8,
+        "fingerprint": "006bfc93e6c70d138614a3703628bee810a126fa5f7fe449dc15cd450da62e39",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Hummer_CIGKV.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Hummer_CIGKV.glb:eva.name",
+        "hash": "f750b3b6530a1ad332e4553d4c2676ac9009a33e6d84e8c1a3b38d0b292478ed",
+        "nome": "teso.vime.ko.zojip.ofu",
+        "dia": 0,
+        "slot": 11,
+        "indice": 11,
+        "fingerprint": "2321bf4c2c78fc5235ba6cc7cddc4b9fb0fa51b830e10ac25ba88992408d1747",
+        "jaExistia": false
+      },
+      "nodeId": "node-6e1c606b4202543f",
+      "execMs": 0.56,
+      "resultHash": "e30f4ab9e28ccf97d54bdabcdaf2ba4e79972bc866e3242e15676e55e228b6f9",
+      "result": {
+        "nome": "KIBE_VEZA_FI_NEZOL_URE",
+        "dia": 890,
+        "slot": 18765723,
+        "slotSolicitado": 18765723,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 3,
+        "forma_nome": "UPPER_SNAKE",
+        "hibrido": true,
+        "fingerprint": "91e71f6e0b19d4ed23366188c48e04830fd32599a85fdbc90628269f0d8051eb",
+        "certidao": {
+          "token": "KIBE_VEZA_FI_NEZOL_URE",
+          "dia": 890,
+          "slot": 18765723,
+          "indice": 894468765723,
+          "era": 0,
+          "forma": 3,
+          "forma_nome": "UPPER_SNAKE",
+          "genoma": {
+            "prefixo": "kibe",
+            "tema": "veza",
+            "ligacao": "fi",
+            "radical": "nezol",
+            "sufixo": "ure",
+            "forma": 3
+          },
+          "digitos": {
+            "prefixo": 149,
+            "tema": 27,
+            "radical": 889,
+            "sufixo": 99,
+            "ligacao": 22,
+            "forma": 3
+          },
+          "familias": {
+            "prefixo": "uni",
+            "tema": "dev",
+            "ligacao": "uni",
+            "radical": "uni",
+            "sufixo": "uni"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "91e71f6e0b19d4ed23366188c48e04830fd32599a85fdbc90628269f0d8051eb",
+          "slot_solicitado": 18765723,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "XKw14j6ef64hjTOM6aPv8PKwDEgKUIAvpsZlNWr/mB9/+Be2irr2xOdJcPjYehYIBOWV0RNSqBnMPfmgEXcYBA==",
+      "receipt": {
+        "jobId": "job-f5e60e3d24a76666",
+        "nodeId": "node-6e1c606b4202543f",
+        "resultHash": "e30f4ab9e28ccf97d54bdabcdaf2ba4e79972bc866e3242e15676e55e228b6f9",
+        "execMs": 0.56,
+        "timestamp": 1798202214898,
+        "nonce": "a3e71af794c3242388cbebc453b39600"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
       "file": "SM_Tanque_CIGKV.glb",
       "type": "asset.measure",
       "status": "done",
-      "nodeId": "node-cbea8995069d5dae",
-      "execMs": 0.49,
+      "eva": {
+        "nome": "sima.loku.ka.vomez.imu",
+        "dia": 1045,
+        "slot": 287307408,
+        "fingerprint": "52f16d5d4fab55ff47a46646709d41e596ed06020306d5ce8218b3c2c9c66993",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Tanque_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Tanque_CIGKV",
+        "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
+        "nome": "JiviKozeMeTilivOra",
+        "dia": 0,
+        "slot": 12,
+        "indice": 12,
+        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:asset.measure",
+        "hash": "04c0fdba1212012a266b09f2e2784d9abbd69025f18b67d69e9295980e51c460",
+        "nome": "lore-suju-fi-fumoj-iza",
+        "dia": 0,
+        "slot": 13,
+        "indice": 13,
+        "fingerprint": "b0d8329009fa323af8dc304ff5274b9726c4419b9a5a494364a300e745779a61",
+        "jaExistia": false
+      },
+      "nodeId": "node-86c6b7f53fd26699",
+      "execMs": 0.59,
       "resultHash": "89c83e2221394cd58451b22f68c312b3cb7705bb8de852672d770e5909fdaa61",
       "result": {
         "format": "glb",
@@ -303,24 +1067,56 @@
         "animations": 0,
         "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6"
       },
-      "signature": "0H0ZfPo/snU/n2XQDb0ecIc0yU8iEGSwawEQv+W9EDn/l6vhNF1wvhp2FG+6SUZi8ryBXQcMkkbHivUYuj6UDA==",
+      "signature": "zIt3t795EycyZcaQJVMs8RkD1rXhPuuZem6DyToI04As3qze2NKQUs6Fbh8/sXaI0O5h8qL5sWI06dMamI0hBA==",
       "receipt": {
-        "jobId": "job-138b2dcb89a505b5",
-        "nodeId": "node-cbea8995069d5dae",
+        "jobId": "job-88addfa8e3af587c",
+        "nodeId": "node-86c6b7f53fd26699",
         "resultHash": "89c83e2221394cd58451b22f68c312b3cb7705bb8de852672d770e5909fdaa61",
-        "execMs": 0.49,
-        "timestamp": 1798183559951,
-        "nonce": "2be35aad4549de01943dbc9f83d6e418"
+        "execMs": 0.59,
+        "timestamp": 1798202214899,
+        "nonce": "a559170c9b55feb513532e6a9500e458"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzgU+c+toe0hVPSlK+mXgLlLHAJbMVMC/BJsCl/JEHiY=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
       "file": "SM_Tanque_CIGKV.glb",
       "type": "asset.budget",
       "status": "done",
-      "nodeId": "node-7bb00023c43776d8",
-      "execMs": 0.47,
+      "eva": {
+        "nome": "sima.loku.ka.vomez.imu",
+        "dia": 1045,
+        "slot": 287307408,
+        "fingerprint": "52f16d5d4fab55ff47a46646709d41e596ed06020306d5ce8218b3c2c9c66993",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Tanque_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Tanque_CIGKV",
+        "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
+        "nome": "JiviKozeMeTilivOra",
+        "dia": 0,
+        "slot": 12,
+        "indice": 12,
+        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:asset.budget",
+        "hash": "34d4e31e6da1e9cc00e679a3465800b8682fdbde344f0c01d18f539e8db53220",
+        "nome": "gume-gosi-be-gogoz-ira",
+        "dia": 0,
+        "slot": 14,
+        "indice": 14,
+        "fingerprint": "4cf0c6736bb15de66d71c3c85c45998ba9e36c7b1532a35fa764f2f2b7579596",
+        "jaExistia": false
+      },
+      "nodeId": "node-d6f80b04e8466783",
+      "execMs": 0.54,
       "resultHash": "09aabcd2c44f59127b3b52a99e009934875fa1b9ebcb6848e20e2bf230c36465",
       "result": {
         "trianglesLod0": 1544,
@@ -336,16 +1132,126 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6"
       },
-      "signature": "8YAWBKNnODW9krln9ulrpu0ROL7t0fcG53kcySCV3AlqiDYCoeuNX0hpdnTdGt0iP3YHwrTIbxCE4H4vTN7UBQ==",
+      "signature": "/NpVSHy8+rsm8FVb2hjjj3cntqR+AdRWEEoXtTC5j2JG74JD5grfU+2c4w3P+fRODndYtIm+K9t9D9xbwDUbAQ==",
       "receipt": {
-        "jobId": "job-7729fc3aec294bf9",
-        "nodeId": "node-7bb00023c43776d8",
+        "jobId": "job-32968ef04a028b76",
+        "nodeId": "node-d6f80b04e8466783",
         "resultHash": "09aabcd2c44f59127b3b52a99e009934875fa1b9ebcb6848e20e2bf230c36465",
-        "execMs": 0.47,
-        "timestamp": 1798183559952,
-        "nonce": "27b233737b6416423a3f21377769568e"
+        "execMs": 0.54,
+        "timestamp": 1798202214901,
+        "nonce": "8ebaf107b7ce76300013b81d5fe3ecbc"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEATe1h08FVDxA0MteZ2mBIwasHlosnNfAidboImflqU/E=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Tanque_CIGKV.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "sima.loku.ka.vomez.imu",
+        "dia": 1045,
+        "slot": 287307408,
+        "fingerprint": "52f16d5d4fab55ff47a46646709d41e596ed06020306d5ce8218b3c2c9c66993",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Tanque_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Tanque_CIGKV",
+        "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
+        "nome": "JiviKozeMeTilivOra",
+        "dia": 0,
+        "slot": 12,
+        "indice": 12,
+        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:eva.name",
+        "hash": "173d1f2ebcdac808b322a1a33aa436e40fc16a74bc532b2a4005a402a3dc5015",
+        "nome": "VUZA_LEME_KO_LIPOM_IPA",
+        "dia": 0,
+        "slot": 15,
+        "indice": 15,
+        "fingerprint": "ce20b5249bd9f97e87463062042d1a9e1b75cb8929cfcc469139ada61f211514",
+        "jaExistia": false
+      },
+      "nodeId": "node-6e1c606b4202543f",
+      "execMs": 0.09,
+      "resultHash": "c7c09d2314736f0fd4f9b47d2b9bbc996aabdb17e93c2b02880856cdce75dc26",
+      "result": {
+        "nome": "sima.loku.ka.vomez.imu",
+        "dia": 1045,
+        "slot": 287307408,
+        "slotSolicitado": 287307408,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 7,
+        "forma_nome": "dot.case",
+        "hibrido": true,
+        "fingerprint": "52f16d5d4fab55ff47a46646709d41e596ed06020306d5ce8218b3c2c9c66993",
+        "certidao": {
+          "token": "sima.loku.ka.vomez.imu",
+          "dia": 1045,
+          "slot": 287307408,
+          "indice": 1050512307408,
+          "era": 0,
+          "forma": 7,
+          "forma_nome": "dot.case",
+          "genoma": {
+            "prefixo": "sima",
+            "tema": "loku",
+            "ligacao": "ka",
+            "radical": "vomez",
+            "sufixo": "imu",
+            "forma": 7
+          },
+          "digitos": {
+            "prefixo": 148,
+            "tema": 49,
+            "radical": 985,
+            "sufixo": 210,
+            "ligacao": 19,
+            "forma": 7
+          },
+          "familias": {
+            "prefixo": "cri",
+            "tema": "uni",
+            "ligacao": "uni",
+            "radical": "cri",
+            "sufixo": "uni"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "52f16d5d4fab55ff47a46646709d41e596ed06020306d5ce8218b3c2c9c66993",
+          "slot_solicitado": 287307408,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "HyOWTBLsJ65Kf7Im1Gv/vRy61MEGNGIXdZTtwc5lCuCQA3HOQoBKOSJ3kBhWVHnCDhNwQ9I+5kZzYsGYuN7yBg==",
+      "receipt": {
+        "jobId": "job-be859512042bcd94",
+        "nodeId": "node-6e1c606b4202543f",
+        "resultHash": "c7c09d2314736f0fd4f9b47d2b9bbc996aabdb17e93c2b02880856cdce75dc26",
+        "execMs": 0.09,
+        "timestamp": 1798202214903,
+        "nonce": "7a1ebbc883a332b0dac7be321d5232fa"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     }
   ]
