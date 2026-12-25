@@ -9,7 +9,8 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { JobCoordinator, JobWorker } from '../src/forgenet/jobs.mjs';
+import { JobCoordinator, JobWorker, sha256 } from '../src/forgenet/jobs.mjs';
+import { sugestaoParaHash } from '../src/eva/eva.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -21,8 +22,14 @@ const assetsDir = join(root, 'assets');
 const glbs = existsSync(assetsDir) ? readdirSync(assetsDir).filter((f) => f.endsWith('.glb')).sort() : [];
 const coordinator = new JobCoordinator();
 const submitted = [];
+// Sugestão EVA por asset: nome determinístico derivado do SHA-256 do
+// arquivo. É sugestão, não alocação — alocação oficial é só via registro
+// EVA (agents/Agente_Eva/agente_eva.py nomear, single-writer).
+const evaPorArquivo = new Map();
 for (const file of glbs) {
-  const dataB64 = readFileSync(join(assetsDir, file)).toString('base64');
+  const bytes = readFileSync(join(assetsDir, file));
+  evaPorArquivo.set(file, sugestaoParaHash(sha256(bytes)));
+  const dataB64 = bytes.toString('base64');
   submitted.push({ file, job: coordinator.submit({ type: 'asset.measure', payload: { file, dataB64 } }) });
   submitted.push({ file, job: coordinator.submit({ type: 'asset.budget', payload: { file, dataB64, budgetTriangles: budget } }) });
 }
@@ -34,6 +41,7 @@ while (progress) { progress = false; for (const w of pool) { if (w.workOnce(coor
 
 const results = submitted.map(({ file, job }) => ({
   file, type: job.type, status: job.status,
+  eva: evaPorArquivo.get(file) ?? null,
   nodeId: job.receipt?.nodeId ?? null, execMs: job.receipt?.execMs ?? null,
   resultHash: job.receipt?.resultHash ?? null, result: job.receipt?.result ?? null,
   // assinatura não é mais descartada: recibo completo + chave p/ verificar
