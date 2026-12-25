@@ -41,6 +41,11 @@ export const G100_BUDGETS = {
 // reprovado por Lucas em 2026-12-24). LODs 100/50/25/12% seguem valendo.
 export const ASSET_BUDGET_OVERRIDES = {
   SM_Apache: { trisLod0: 3500 },
+  // SM_Ossada_Toracica_Arukheea: peça central hero do cemitério de
+  // baleias (máx. 1-2 instâncias), 14,5 m de caixa torácica completa —
+  // cortar para 2.000 tris apagaria pares de costelas/processos e
+  // voltaria ao "ossada do Roblox" reprovado por Lucas em 2026-12-25.
+  SM_Ossada_Toracica_Arukheea: { trisLod0: 3500 },
 };
 
 export function budgetsFor(name, budgets = G100_BUDGETS) {
