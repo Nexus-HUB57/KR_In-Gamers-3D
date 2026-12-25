@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T22:56:51.573Z",
+  "generated_at": "2026-12-25T14:42:21.809Z",
   "metodo": "scripts/measure-real.mjs — parse GLB real, SHA-256, contagem de código versionado; sem estimativas",
   "assets_glb": [
     {
@@ -15,7 +15,7 @@
       "animacoes": 0,
       "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d",
       "deterministico": true,
-      "parse_ms_mediana": 0.028
+      "parse_ms_mediana": 0.026
     },
     {
       "arquivo": "assets/SM_Barril_CIGKV.glb",
@@ -29,7 +29,7 @@
       "animacoes": 0,
       "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4",
       "deterministico": true,
-      "parse_ms_mediana": 0.027
+      "parse_ms_mediana": 0.023
     },
     {
       "arquivo": "assets/SM_Hummer_CIGKV.glb",
@@ -42,6 +42,76 @@
       "imagens": 1,
       "animacoes": 0,
       "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e",
+      "deterministico": true,
+      "parse_ms_mediana": 0.022
+    },
+    {
+      "arquivo": "assets/SM_Ossada_Coluna_Arukheea.glb",
+      "bytes": 164412,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 1419,
+      "triangulos": 2295,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb",
+      "deterministico": true,
+      "parse_ms_mediana": 0.02
+    },
+    {
+      "arquivo": "assets/SM_Ossada_Cranio_Arukheea.glb",
+      "bytes": 155048,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 1186,
+      "triangulos": 2133,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b",
+      "deterministico": true,
+      "parse_ms_mediana": 0.02
+    },
+    {
+      "arquivo": "assets/SM_Ossada_Escapula_Arukheea.glb",
+      "bytes": 167804,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 1422,
+      "triangulos": 2568,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241",
+      "deterministico": true,
+      "parse_ms_mediana": 0.023
+    },
+    {
+      "arquivo": "assets/SM_Ossada_Toracica_Arukheea.glb",
+      "bytes": 262280,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 3309,
+      "triangulos": 5408,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df",
+      "deterministico": true,
+      "parse_ms_mediana": 0.021
+    },
+    {
+      "arquivo": "assets/SM_Ossos_Soltos_Arukheea.glb",
+      "bytes": 156384,
+      "meshes": 4,
+      "primitivas": 4,
+      "vertices": 1259,
+      "triangulos": 2053,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 0,
+      "sha256": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8",
       "deterministico": true,
       "parse_ms_mediana": 0.02
     },
@@ -57,19 +127,19 @@
       "animacoes": 0,
       "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
       "deterministico": true,
-      "parse_ms_mediana": 0.021
+      "parse_ms_mediana": 0.019
     }
   ],
   "codigo": {
     "rust": {
-      "arquivos": 17,
-      "linhas": 6818
+      "arquivos": 21,
+      "linhas": 9953
     },
     "node_src": {
-      "arquivos": 31,
-      "linhas": 5742
+      "arquivos": 34,
+      "linhas": 6769
     },
-    "testes_node_arquivos": 15
+    "testes_node_arquivos": 21
   },
   "workflows": {
     "total": 11,
@@ -93,7 +163,7 @@
   },
   "claims_inflados_na_vitrine": {
     "x122": {
-      "readme_ocorrencias": 15,
+      "readme_ocorrencias": 16,
       "package_json": false
     },
     "GPU descentralizada": {

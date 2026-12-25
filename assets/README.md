@@ -60,3 +60,39 @@ provado por dupla forja no próprio binário.
 Destino: atravessa para o Khaaos_Run só após o veredito F1 de Lucas
 no moto g(100) (`panel/preview.html`, asset "Apache de guerra") —
 forjado e medido não é aprovado.
+
+## Ossadas de baleia de Arukheea — família EVA/Ben3 (2026-12-25)
+
+Correção designada por Lucas à EVA (nosso Ben3, sob controle do Ben57)
+após o veredito "ossadas reais e muitas, de vários tamanhos" — a ossada
+anterior lia como brinquedo. Receita
+`crates/glb_export/src/bin/forge_ossadas_baleia.rs`
+(`cargo run -p glb_export --bin forge_ossadas_baleia -- --out assets`),
+determinística com seed 57, dupla forja byte-idêntica provada no
+próprio binário. Cada variante e cada job nomeados oficialmente pela
+EVA via `nomear` (`panel/eva-registro.json`).
+
+- Seção transversal oval variável (nunca cilindro perfeito), afilamento
+  e curvatura por osso com variação seedada, pontas fraturadas, atlas
+  baseColor 512² de osso envelhecido (off-white acinzentado, areia,
+  alga, rachaduras), 1 material PBR (metallic 0, roughness 0,92),
+  assentamento semi-enterrado com pivô na base (y=0, nada flutuando)
+- `SM_Ossada_Toracica_Arukheea` (hero, teto 3.500): caixa torácica
+  completa, 12 vértebras com processos, 11 pares de costelas (2
+  quebradas), 14,52 m — LODs 3.168 / 1.428 / 514 / 298 tris
+- `SM_Ossada_Cranio_Arukheea` (prop, teto 1.500): rostrum alongado,
+  caixa craniana, órbitas, barbatana, mandíbula separada, 5,25 m —
+  LODs 1.198 / 573 / 243 / 119 tris
+- `SM_Ossada_Coluna_Arukheea`: coluna parcial em arco, costelas
+  quebradas em alturas distintas, 8,97 m — LODs 1.408 / 583 / 280 / 24
+- `SM_Ossada_Escapula_Arukheea`: escápula/pélvis em lâmina + nadadeira
+  (úmero, rádio/ulna, falanges), 5,01 m — LODs 1.482 / 672 / 304 / 125
+- `SM_Ossos_Soltos_Arukheea`: vértebras/costelas/ossos longos
+  espalhados para densidade do cemitério — LODs 1.140 / 539 / 266 / 108
+- Previews offline por `tools/render_preview.py` (3 ângulos conferidos;
+  o principal versionado ao lado de cada GLB)
+
+Destino: atravessam para o Khaaos_Run só após o giro/veredito F1 de
+Lucas no moto g(100) (`panel/preview.html`) — forjado e medido não é
+aprovado, e a correção do mundo (densidade, posicionamento, tsunami,
+palmeiras, navios, caminhões) é frente separada já mapeada.

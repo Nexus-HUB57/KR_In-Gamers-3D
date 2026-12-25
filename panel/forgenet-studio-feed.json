@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T12:36:54.908Z",
+  "generatedAt": "2026-12-25T14:42:21.570Z",
   "source": "forgenet-studio-feed",
   "scope": "local",
   "externalNodes": 0,
@@ -7,8 +7,8 @@
   "budgetTriangles": 3500,
   "budgetBasis": "LOD0 (trianglesLod0), não a soma dos LODs",
   "evaRegistro": {
-    "generatedAt": "2026-12-25T12:36:54.658Z",
-    "alocacoes": 16,
+    "generatedAt": "2026-12-25T14:42:21.279Z",
+    "alocacoes": 36,
     "registro": [
       {
         "file": "SM_Apache.glb",
@@ -164,10 +164,10 @@
         "jaExistia": false
       },
       {
-        "file": "SM_Tanque_CIGKV.glb",
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
         "tipo": "asset",
-        "rotulo": "SM_Tanque_CIGKV",
-        "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
+        "rotulo": "SM_Ossada_Coluna_Arukheea",
+        "hash": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb",
         "nome": "JiviKozeMeTilivOra",
         "dia": 0,
         "slot": 12,
@@ -176,11 +176,11 @@
         "jaExistia": false
       },
       {
-        "file": "SM_Tanque_CIGKV.glb",
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
         "jobType": "asset.measure",
         "tipo": "job",
-        "rotulo": "SM_Tanque_CIGKV.glb:asset.measure",
-        "hash": "04c0fdba1212012a266b09f2e2784d9abbd69025f18b67d69e9295980e51c460",
+        "rotulo": "SM_Ossada_Coluna_Arukheea.glb:asset.measure",
+        "hash": "3a213392de661cbf6effed906d590db05b766991c02bd990e596f317170f9560",
         "nome": "lore-suju-fi-fumoj-iza",
         "dia": 0,
         "slot": 13,
@@ -189,11 +189,11 @@
         "jaExistia": false
       },
       {
-        "file": "SM_Tanque_CIGKV.glb",
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
         "jobType": "asset.budget",
         "tipo": "job",
-        "rotulo": "SM_Tanque_CIGKV.glb:asset.budget",
-        "hash": "34d4e31e6da1e9cc00e679a3465800b8682fdbde344f0c01d18f539e8db53220",
+        "rotulo": "SM_Ossada_Coluna_Arukheea.glb:asset.budget",
+        "hash": "b8072d782e5963276ae00c4da1fb7b7068058e36e54b8c74dfe2e23a74b1676e",
         "nome": "gume-gosi-be-gogoz-ira",
         "dia": 0,
         "slot": 14,
@@ -202,62 +202,317 @@
         "jaExistia": false
       },
       {
-        "file": "SM_Tanque_CIGKV.glb",
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
         "jobType": "eva.name",
         "tipo": "job",
-        "rotulo": "SM_Tanque_CIGKV.glb:eva.name",
-        "hash": "173d1f2ebcdac808b322a1a33aa436e40fc16a74bc532b2a4005a402a3dc5015",
+        "rotulo": "SM_Ossada_Coluna_Arukheea.glb:eva.name",
+        "hash": "1224616d4d1ffbd67ca3e984a0d3977d2219af4b180dcb1a2e6401782cb2c8ec",
         "nome": "VUZA_LEME_KO_LIPOM_IPA",
         "dia": 0,
         "slot": 15,
         "indice": 15,
         "fingerprint": "ce20b5249bd9f97e87463062042d1a9e1b75cb8929cfcc469139ada61f211514",
         "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Cranio_Arukheea",
+        "hash": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b",
+        "nome": "vovi_tugu_go_kusur_eka",
+        "dia": 0,
+        "slot": 16,
+        "indice": 16,
+        "fingerprint": "c30c5fc7e6c8c8d22db0c96d57321a88610a5f74f8a3922539090301dd93f277",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Cranio_Arukheea.glb:asset.measure",
+        "hash": "cf5b6e74163e02edb90e83b2fcc0ca75f906444f24a542505d61750c7083e3ef",
+        "nome": "DUDI_ZESO_ZO_JESID_IJO",
+        "dia": 0,
+        "slot": 17,
+        "indice": 17,
+        "fingerprint": "fc34d4931ed241f7bee4119af46e926a606a9c6262f84aa388de224dba3bc1d7",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Cranio_Arukheea.glb:asset.budget",
+        "hash": "08b09fed532d719cd40cbbd77f7dd63f52069ae73db77f23545cf33824329193",
+        "nome": "novo-veza-me-zosil-ogo",
+        "dia": 0,
+        "slot": 18,
+        "indice": 18,
+        "fingerprint": "7f2f66d3a6062425c5e83952e3831bad595cf670eef54fe803a39908803b7be7",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Cranio_Arukheea.glb:eva.name",
+        "hash": "8ee3719d128fd776366a4cdded84056b9090e6c29a178c6c9f5bc9f8a76ac604",
+        "nome": "BIZATEKOCOFUNORABA",
+        "dia": 0,
+        "slot": 19,
+        "indice": 19,
+        "fingerprint": "27fbd65a1a44726407d564478513a69ae87a08b965027dfae67f483d67506790",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Escapula_Arukheea",
+        "hash": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241",
+        "nome": "segu.vogo.te.vubem.izo",
+        "dia": 0,
+        "slot": 20,
+        "indice": 20,
+        "fingerprint": "9ab28b81d4fc10e5c9d3a656757c89e67ab89a93071744c11a9a9b3472215a89",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Escapula_Arukheea.glb:asset.measure",
+        "hash": "d69e80514be6fab28ca9f1309aae7015228baa61eaa24db7a254472e9d543634",
+        "nome": "joliLiviSoVumozIpa",
+        "dia": 0,
+        "slot": 21,
+        "indice": 21,
+        "fingerprint": "7cf0e535d6357ac75e272ed67632d7162a5a013189c2c4e615899ffb0a50bf5f",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Escapula_Arukheea.glb:asset.budget",
+        "hash": "3b05711dd32dfff6fbff34f9ee5552694842f64e79a54d68804a584792a883e8",
+        "nome": "SOGEREBIPANUZUFUNO",
+        "dia": 0,
+        "slot": 22,
+        "indice": 22,
+        "fingerprint": "c5cba26834af6fa8db59b93e382d0e9673d73a6578c0fbcfb58cb892b96fabe2",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Escapula_Arukheea.glb:eva.name",
+        "hash": "2489cf007f45d58386cee962db2dfca817422a8d93f921fafac1131245604190",
+        "nome": "jigo.kuma.je.muzec.ori",
+        "dia": 0,
+        "slot": 23,
+        "indice": 23,
+        "fingerprint": "767d4bd798024d55de8fa3af1597a04b5bb3788b569a3ada95b0df150b5ba499",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Toracica_Arukheea",
+        "hash": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df",
+        "nome": "RusiKozePaKavogAju",
+        "dia": 0,
+        "slot": 24,
+        "indice": 24,
+        "fingerprint": "6850ae626aae35aa99ec2da4b5b5f6019128b82f5ff54274b057887682ae6644",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Toracica_Arukheea.glb:asset.measure",
+        "hash": "93c837a15fac67f530cf1bd454764380b0dcf44cc581c8bed149db66077b5eab",
+        "nome": "DOGE_MUZO_RI_FUNEF_EMU",
+        "dia": 0,
+        "slot": 25,
+        "indice": 25,
+        "fingerprint": "a69d894a6e1194003c5d23087a7831749d1edb3f89151f6e137000dd67c24273",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Toracica_Arukheea.glb:asset.budget",
+        "hash": "8d3019721619bbf3c0098ce805ff2581e47abd4bbfed92c266b254be32cca66f",
+        "nome": "dubi_zosu_pa_lekek_ona",
+        "dia": 0,
+        "slot": 26,
+        "indice": 26,
+        "fingerprint": "405ac92576923a52217f3a165ef34a90dc2598c66ec7bb71a6b44770b7b7571a",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Toracica_Arukheea.glb:eva.name",
+        "hash": "fea77040b7ea84f5d71ff0d3985410393f46062b07c5e642d8e6ab6576c707c9",
+        "nome": "FIDO_LOKU_BE_JUZES_ETA",
+        "dia": 0,
+        "slot": 27,
+        "indice": 27,
+        "fingerprint": "586b47ebb9ee8b59b0ae8ea5589c79aa18ee7c8bc404e5b658021223eed4519c",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossos_Soltos_Arukheea",
+        "hash": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8",
+        "nome": "kusi-core-ge-zorug-iga",
+        "dia": 0,
+        "slot": 28,
+        "indice": 28,
+        "fingerprint": "ae7cd352578dd9f40d983b583fc09d71a91c676befc68e23e7bd56399125e0e1",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossos_Soltos_Arukheea.glb:asset.measure",
+        "hash": "ce40b6e86228bf85b3b34e90a4297292bc3b84bc0b2551b7d1d4298e392ca900",
+        "nome": "siloVupaKoKizufOce",
+        "dia": 0,
+        "slot": 29,
+        "indice": 29,
+        "fingerprint": "6f58ef6946e5fee16cd98df300d7e484ec4815ab06fb12bca176c6270a499742",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossos_Soltos_Arukheea.glb:asset.budget",
+        "hash": "05cc91cfd32d8454f1dbf40d595c0922370ec80a21f6ee86bb87c6f19b4f25eb",
+        "nome": "leguGugoNuGedicAfe",
+        "dia": 0,
+        "slot": 30,
+        "indice": 30,
+        "fingerprint": "9feceb1db1471ccf57e1bf189a2d9ebb03770552c7f186ad6b399ed629b9ac78",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossos_Soltos_Arukheea.glb:eva.name",
+        "hash": "c8b6b635b208a2f630cf890911220b7942f980e67be40320942ddef7e29a5d1e",
+        "nome": "ripo.koze.vo.lemed.aku",
+        "dia": 0,
+        "slot": 31,
+        "indice": 31,
+        "fingerprint": "c3474e71b8faab2a4b7d2e3764524e041cbe32f2acc1dfb4c4cbb2f505965c80",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Tanque_CIGKV.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Tanque_CIGKV",
+        "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
+        "nome": "pole_kike_ka_kavum_esi",
+        "dia": 0,
+        "slot": 32,
+        "indice": 32,
+        "fingerprint": "9d5cbb900eca66d8904e8f45770b2ff9ad734b2d83228765da6ed93bfd9ddaa3",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:asset.measure",
+        "hash": "04c0fdba1212012a266b09f2e2784d9abbd69025f18b67d69e9295980e51c460",
+        "nome": "KITETUSIFIMOKUFOCU",
+        "dia": 0,
+        "slot": 33,
+        "indice": 33,
+        "fingerprint": "e06eb5adc3917cb56ce1bde9da2c1affd33a46df2dc84b3d483d948678742ee2",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:asset.budget",
+        "hash": "34d4e31e6da1e9cc00e679a3465800b8682fdbde344f0c01d18f539e8db53220",
+        "nome": "loge-tiba-me-popaj-ade",
+        "dia": 0,
+        "slot": 34,
+        "indice": 34,
+        "fingerprint": "05f77b22a71572e89f1bf08b5bd2a2202a8c8e88b80867d450331cb3888b9133",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_Tanque_CIGKV.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Tanque_CIGKV.glb:eva.name",
+        "hash": "173d1f2ebcdac808b322a1a33aa436e40fc16a74bc532b2a4005a402a3dc5015",
+        "nome": "VIZEKIKEPAPAJOBEMO",
+        "dia": 0,
+        "slot": 35,
+        "indice": 35,
+        "fingerprint": "7521ab0b524709e5503c14b3cddbba34732cf392dcc643f6d6091b0f4ecee79c",
+        "jaExistia": false
       }
     ]
   },
-  "assets": 4,
-  "jobs": 12,
+  "assets": 9,
+  "jobs": 27,
   "stats": {
     "jobs": {
       "queued": 0,
       "claimed": 0,
-      "done": 12,
+      "done": 27,
       "failed": 0
     },
     "nodes": [
       {
-        "nodeId": "node-86c6b7f53fd26699",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-a3ccaf4fc696e7a9",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 197388
+          "hashPerSec": 213581
         },
-        "jobsDone": 4,
+        "jobsDone": 9,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798202214903
+        "lastSeen": 1798209741569
       },
       {
-        "nodeId": "node-d6f80b04e8466783",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-4b673ee1c1895a98",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 228620
+          "hashPerSec": 217217
         },
-        "jobsDone": 4,
+        "jobsDone": 9,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798202214903
+        "lastSeen": 1798209741569
       },
       {
-        "nodeId": "node-6e1c606b4202543f",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-5aeee82a592f9ac8",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 205749
+          "hashPerSec": 215674
         },
-        "jobsDone": 4,
+        "jobsDone": 9,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798202214907
+        "lastSeen": 1798209741569
       }
     ]
   },
@@ -298,8 +553,8 @@
         "fingerprint": "d09bd0d59fbcf33eedb13fae395a7083013db914d4936ff3f698ff81ce3a1aed",
         "jaExistia": false
       },
-      "nodeId": "node-86c6b7f53fd26699",
-      "execMs": 0.66,
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.64,
       "resultHash": "048328c2715cbf0d1616050a8a5c023b8cb7a652e90fc96519d209780c4cbde6",
       "result": {
         "format": "glb",
@@ -323,16 +578,16 @@
         "animations": 0,
         "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d"
       },
-      "signature": "NwMauJWchsKnXG35wxjs8ieptoAMiVU/h/5ZKTVPg0OiKp1oOEfwJbE0rCBfmnItPq+7jjJD71LdyKDyobE4Ag==",
+      "signature": "/VzKJF/geUhMeHJitTlOAY+xe5oVrRqRaQ3mlM6jgyTeLdowV+mx3gEYsaxOOeWQAcXxdO8EWz91rc1GJAjTCw==",
       "receipt": {
         "jobId": "job-ba20a952b1bb4ef5",
-        "nodeId": "node-86c6b7f53fd26699",
+        "nodeId": "node-a3ccaf4fc696e7a9",
         "resultHash": "048328c2715cbf0d1616050a8a5c023b8cb7a652e90fc96519d209780c4cbde6",
-        "execMs": 0.66,
-        "timestamp": 1798202214888,
-        "nonce": "3e48bd86fe007b66666c05e5e7b44d2f"
+        "execMs": 0.64,
+        "timestamp": 1798209741537,
+        "nonce": "8adb8b12478aec5825f241d979351031"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -371,8 +626,8 @@
         "fingerprint": "69835dfcbce41e2401bf9e1503d5fbb9eb4d8cf72ee41cbee8dcbb16a62afc1d",
         "jaExistia": false
       },
-      "nodeId": "node-d6f80b04e8466783",
-      "execMs": 0.63,
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.59,
       "resultHash": "90f0ac5eceed72f31dcb730e0400a9041f8e1435b3a8af1294185465c3d3f55a",
       "result": {
         "trianglesLod0": 3454,
@@ -388,16 +643,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d"
       },
-      "signature": "7MU+tnRM0GgWr8adxn2xhsoLjy1vJmaJEN0mZ8zqf6g5vShXIoZktfXYL/sth2423wsR86bpv55WHAzGhYhUCQ==",
+      "signature": "RtQOJTrcpCrdPiC9MA8VawmS+MLGYXjR5v5oNXZf5DKL26yVpTrMmv3VtEWbbk6o6Wmmtbn3jDI30XaufkoPDA==",
       "receipt": {
         "jobId": "job-2560d623d69ebc02",
-        "nodeId": "node-d6f80b04e8466783",
+        "nodeId": "node-4b673ee1c1895a98",
         "resultHash": "90f0ac5eceed72f31dcb730e0400a9041f8e1435b3a8af1294185465c3d3f55a",
-        "execMs": 0.63,
-        "timestamp": 1798202214890,
-        "nonce": "f11e4ab41ebbebf1e85672475d14eff5"
+        "execMs": 0.59,
+        "timestamp": 1798209741539,
+        "nonce": "e590920d89b5c61ddf59b78f76482cb6"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -436,8 +691,8 @@
         "fingerprint": "14c368d134b58126976a209b75d2d148e2d4218e21daa4ee4f4d9044b2896d1b",
         "jaExistia": false
       },
-      "nodeId": "node-6e1c606b4202543f",
-      "execMs": 0.16,
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.18,
       "resultHash": "bbb02dac4777d6e4b76a5575cefe0959f351b7055a3f6cb683d48d2091404e2e",
       "result": {
         "nome": "negutusizadojecaro",
@@ -498,16 +753,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "UMcpmDdrH71vsNNzSV0bxANntqxO+4TetUd6WEutkcCytCK44aZPQpt47VDZ/07PSeDhZX/jXnyh5bTzD4BzAg==",
+      "signature": "QjwHUdzWxAVWqbR25EAHQdWQ6k7pi5ae8BIVT7NpJqvvypnFKj8PFXXUbQpSHe78fvcoVqY7BQM06Rw2BTxyDQ==",
       "receipt": {
         "jobId": "job-1a64e188e0562ae1",
-        "nodeId": "node-6e1c606b4202543f",
+        "nodeId": "node-5aeee82a592f9ac8",
         "resultHash": "bbb02dac4777d6e4b76a5575cefe0959f351b7055a3f6cb683d48d2091404e2e",
-        "execMs": 0.16,
-        "timestamp": 1798202214891,
-        "nonce": "20e47e78403bc6398a4c8d402af3f3e1"
+        "execMs": 0.18,
+        "timestamp": 1798209741540,
+        "nonce": "5ce8e3ba48f80a56b03d68b805ee89dc"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -546,8 +801,8 @@
         "fingerprint": "eaf8e26ef0744af2875ff92f20a2e0500c5c4a07f0f46c067af4e65df99ce2c2",
         "jaExistia": false
       },
-      "nodeId": "node-86c6b7f53fd26699",
-      "execMs": 0.37,
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.35,
       "resultHash": "d676c0807deca60b5919bd972bf05ac85527c45346cf37eac3f1378e863f3f22",
       "result": {
         "format": "glb",
@@ -571,16 +826,16 @@
         "animations": 0,
         "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4"
       },
-      "signature": "C3tpbCmNzZc4kimR3wrHv9IF6HOTGWb4MrXrGZmjeghkfq7nStFzaBZClVA7ppopkdj1OzqJRlUOr1qEmFr+CA==",
+      "signature": "TIlZAWSc0U+hAsIzRqVU6qugYdgcv/c0BHhDFuf6No/kxpKIQt5QIpCj5poKodPa43q0dV3RYfTcJiozpfHNAA==",
       "receipt": {
         "jobId": "job-b9089299ae449111",
-        "nodeId": "node-86c6b7f53fd26699",
+        "nodeId": "node-a3ccaf4fc696e7a9",
         "resultHash": "d676c0807deca60b5919bd972bf05ac85527c45346cf37eac3f1378e863f3f22",
-        "execMs": 0.37,
-        "timestamp": 1798202214892,
-        "nonce": "58889afb014c895661aba9f1003a767e"
+        "execMs": 0.35,
+        "timestamp": 1798209741541,
+        "nonce": "ca9efff49316778ed3b26b09e81e3fc2"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -619,8 +874,8 @@
         "fingerprint": "181340ad054901adbd05c216ed3facfeba45f55b9faaa95549aee71bb94f2600",
         "jaExistia": false
       },
-      "nodeId": "node-d6f80b04e8466783",
-      "execMs": 0.36,
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.67,
       "resultHash": "e03597ae5dfd2109a8fd738dfe7a55462d72e6a2c6e2e9cc07b8e2b506cdc2d4",
       "result": {
         "trianglesLod0": 1592,
@@ -636,16 +891,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4"
       },
-      "signature": "RVYECQrGHNOx5arCPWSXa5xIrY1ACcK5MXpxp3aaKkk0hq8JGOt2qIVwjZ0zazyfZKT1hEwvShq1Laxfq61YCw==",
+      "signature": "CMDVsthpzjsCrVzZLCKFMLFFFpYfkoFCdou1gUDbAqNLsKc9Fq6b1E+RrTtYRqOsuCK85xS8bwEHJedUeeQWBQ==",
       "receipt": {
         "jobId": "job-00c18a341a638196",
-        "nodeId": "node-d6f80b04e8466783",
+        "nodeId": "node-4b673ee1c1895a98",
         "resultHash": "e03597ae5dfd2109a8fd738dfe7a55462d72e6a2c6e2e9cc07b8e2b506cdc2d4",
-        "execMs": 0.36,
-        "timestamp": 1798202214894,
-        "nonce": "c7dbc8077f1603478bf682a5537a57d4"
+        "execMs": 0.67,
+        "timestamp": 1798209741543,
+        "nonce": "093f6734a415704928a0ab35a21d6080"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -684,8 +939,8 @@
         "fingerprint": "e3c25233273a0b13ee9119553766fec08e1212b95c694f9cd2c905d2d5d8f042",
         "jaExistia": false
       },
-      "nodeId": "node-6e1c606b4202543f",
-      "execMs": 0.09,
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.06,
       "resultHash": "bf533734eff7dec47ebcb23024f161837bcbffaa6e305c984289dcb07e1ea0c5",
       "result": {
         "nome": "SUDOLEMEBEKAVIKESI",
@@ -746,16 +1001,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "FPzEonY/l4bPvT23VLbLcL0g0tGVlr/pda5wKSn8Wld0VzyvNNFDS3pvq2WtSP8FcCSK1ja1Nxc6qaPtKkdmBA==",
+      "signature": "aO+uOD7/RvRwXTXKra3xj2TqF8xpTEE4+kVLArUtSwnBqjZUYTSDPYs4PqqjkHDFBRAh9IMrcBS8/5nKIqSeBw==",
       "receipt": {
         "jobId": "job-a3db823d80c41225",
-        "nodeId": "node-6e1c606b4202543f",
+        "nodeId": "node-5aeee82a592f9ac8",
         "resultHash": "bf533734eff7dec47ebcb23024f161837bcbffaa6e305c984289dcb07e1ea0c5",
-        "execMs": 0.09,
-        "timestamp": 1798202214894,
-        "nonce": "1e697cea9bae7edd9daf8fd8d7fd015d"
+        "execMs": 0.06,
+        "timestamp": 1798209741544,
+        "nonce": "dfe3f242bc99fe49419b5f2ae9e5882e"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -794,8 +1049,8 @@
         "fingerprint": "611c879497385b7a9b8f27e393ff44e256d138194cdf9ce9290e5ed13bf423ce",
         "jaExistia": false
       },
-      "nodeId": "node-86c6b7f53fd26699",
-      "execMs": 0.41,
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.38,
       "resultHash": "3505926b21b17cdec336be2a31bdfb39fa43c15d9c52a916e8c5be2e440e4c95",
       "result": {
         "format": "glb",
@@ -819,16 +1074,16 @@
         "animations": 0,
         "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e"
       },
-      "signature": "J75HG0BRKlnqPtVqGxY8LtyEA8DiTgB92a8RiUjbT70K7/QSeA2fzi0IGJe7IRJvNCdMAe/sXaXLnjtj3wTGCg==",
+      "signature": "9ZkJ2BAKZnpV8SN9nN0/G8WZeW34LRIRyURgKRb8vrAnIngxzR/XDwF+ZhjSEospkIvvgUgiYD/vhXpI/u87AA==",
       "receipt": {
         "jobId": "job-91cbd16f2e9f4439",
-        "nodeId": "node-86c6b7f53fd26699",
+        "nodeId": "node-a3ccaf4fc696e7a9",
         "resultHash": "3505926b21b17cdec336be2a31bdfb39fa43c15d9c52a916e8c5be2e440e4c95",
-        "execMs": 0.41,
-        "timestamp": 1798202214895,
-        "nonce": "d3f7e449bea149a9d25bdea179fc5206"
+        "execMs": 0.38,
+        "timestamp": 1798209741545,
+        "nonce": "b900e71c01e141cd44bd27fd82699689"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -867,8 +1122,8 @@
         "fingerprint": "07f439fbddb0d1fd18aa4f3f7f609c145f50c3a17b12bf466610fadf810a2aca",
         "jaExistia": false
       },
-      "nodeId": "node-d6f80b04e8466783",
-      "execMs": 0.35,
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.38,
       "resultHash": "97ca788a9f52dac5181118736f7cf40c384eb3e378e7c96a702c402be0a3bedd",
       "result": {
         "trianglesLod0": 896,
@@ -884,16 +1139,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e"
       },
-      "signature": "LHNVmp5Re3v1w3DaUIA5sfnMS7yehT2SgHkxip9M+Lrz+6Fbgh/I1cIOrcMV2L4cpTvtKUN/rO/Q/CQ64aisCg==",
+      "signature": "F0sxy6hTTiItCz4kUEy9r1sFYQxGeXePY8ron1CpMyUhzclpuxBmEboOGHq3AsP+2t/vSXboF1QutjqXbnjaBg==",
       "receipt": {
         "jobId": "job-9b8aec0731c8ece0",
-        "nodeId": "node-d6f80b04e8466783",
+        "nodeId": "node-4b673ee1c1895a98",
         "resultHash": "97ca788a9f52dac5181118736f7cf40c384eb3e378e7c96a702c402be0a3bedd",
-        "execMs": 0.35,
-        "timestamp": 1798202214897,
-        "nonce": "ea29ed416cdf71e404cf4ee1213c1ac5"
+        "execMs": 0.38,
+        "timestamp": 1798209741546,
+        "nonce": "d29aaaf566edb044dd69df27a383398b"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -932,8 +1187,8 @@
         "fingerprint": "2321bf4c2c78fc5235ba6cc7cddc4b9fb0fa51b830e10ac25ba88992408d1747",
         "jaExistia": false
       },
-      "nodeId": "node-6e1c606b4202543f",
-      "execMs": 0.56,
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.1,
       "resultHash": "e30f4ab9e28ccf97d54bdabcdaf2ba4e79972bc866e3242e15676e55e228b6f9",
       "result": {
         "nome": "KIBE_VEZA_FI_NEZOL_URE",
@@ -994,16 +1249,1256 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "XKw14j6ef64hjTOM6aPv8PKwDEgKUIAvpsZlNWr/mB9/+Be2irr2xOdJcPjYehYIBOWV0RNSqBnMPfmgEXcYBA==",
+      "signature": "SDYSAIGCv2Kz8qgV/dPO6DFxzufXhIf3Nsd+wVnddlsovT4E72vVLOVbdLWQcxuauSloow3czcl0rZAR4WQMAw==",
       "receipt": {
         "jobId": "job-f5e60e3d24a76666",
-        "nodeId": "node-6e1c606b4202543f",
+        "nodeId": "node-5aeee82a592f9ac8",
         "resultHash": "e30f4ab9e28ccf97d54bdabcdaf2ba4e79972bc866e3242e15676e55e228b6f9",
-        "execMs": 0.56,
-        "timestamp": 1798202214898,
-        "nonce": "a3e71af794c3242388cbebc453b39600"
+        "execMs": 0.1,
+        "timestamp": 1798209741547,
+        "nonce": "80728e296f32164d94008b86fa309df0"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Coluna_Arukheea.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "eva": {
+        "nome": "jivi-jego-ri-nubek-isu",
+        "dia": 782,
+        "slot": 284117290,
+        "fingerprint": "a81d22f967254db2bc69ce00e69aabff7fc2f10e5ca5fc884b8595eef638df28",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Coluna_Arukheea",
+        "hash": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb",
+        "nome": "JiviKozeMeTilivOra",
+        "dia": 0,
+        "slot": 12,
+        "indice": 12,
+        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Coluna_Arukheea.glb:asset.measure",
+        "hash": "3a213392de661cbf6effed906d590db05b766991c02bd990e596f317170f9560",
+        "nome": "lore-suju-fi-fumoj-iza",
+        "dia": 0,
+        "slot": 13,
+        "indice": 13,
+        "fingerprint": "b0d8329009fa323af8dc304ff5274b9726c4419b9a5a494364a300e745779a61",
+        "jaExistia": false
+      },
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.27,
+      "resultHash": "873c9e47fbe99b451f2a09dc6a3199d34a47dac290bc9257f1a9f76fccf5ade8",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 164412,
+        "declaredLength": 164412,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 1419,
+        "triangles": 2295,
+        "trianglesLod0": 1408,
+        "trisByLod": [
+          1408,
+          583,
+          280,
+          24
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb"
+      },
+      "signature": "oqFsmyd1JIHEroxR7GiTBmdhpZxTyb8MPqH6c4459A8JNuGfxWIH6jHwhSDed5+cRy8192w1Pa71841Xlh5MDQ==",
+      "receipt": {
+        "jobId": "job-5b18b1cfa45435d0",
+        "nodeId": "node-a3ccaf4fc696e7a9",
+        "resultHash": "873c9e47fbe99b451f2a09dc6a3199d34a47dac290bc9257f1a9f76fccf5ade8",
+        "execMs": 0.27,
+        "timestamp": 1798209741548,
+        "nonce": "31f3db7058ede09699344831b2a04ed9"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Coluna_Arukheea.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "eva": {
+        "nome": "jivi-jego-ri-nubek-isu",
+        "dia": 782,
+        "slot": 284117290,
+        "fingerprint": "a81d22f967254db2bc69ce00e69aabff7fc2f10e5ca5fc884b8595eef638df28",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Coluna_Arukheea",
+        "hash": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb",
+        "nome": "JiviKozeMeTilivOra",
+        "dia": 0,
+        "slot": 12,
+        "indice": 12,
+        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Coluna_Arukheea.glb:asset.budget",
+        "hash": "b8072d782e5963276ae00c4da1fb7b7068058e36e54b8c74dfe2e23a74b1676e",
+        "nome": "gume-gosi-be-gogoz-ira",
+        "dia": 0,
+        "slot": 14,
+        "indice": 14,
+        "fingerprint": "4cf0c6736bb15de66d71c3c85c45998ba9e36c7b1532a35fa764f2f2b7579596",
+        "jaExistia": false
+      },
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.18,
+      "resultHash": "17c376a7c3a76494945a6ba75ee3b1065dc7fb63d0a0458ec5b03654bd9ea8a2",
+      "result": {
+        "trianglesLod0": 1408,
+        "trianglesTotalLods": 2295,
+        "trisByLod": [
+          1408,
+          583,
+          280,
+          24
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb"
+      },
+      "signature": "qTrKfFNdQqrNDTMxAnUWIHl1ycU/BQjXqQ9ex0lEOgIvxhwxwnqFzoYMflFXSofEO5nczpwHMmhRRNjuSz/GCw==",
+      "receipt": {
+        "jobId": "job-348882a41984b2ba",
+        "nodeId": "node-4b673ee1c1895a98",
+        "resultHash": "17c376a7c3a76494945a6ba75ee3b1065dc7fb63d0a0458ec5b03654bd9ea8a2",
+        "execMs": 0.18,
+        "timestamp": 1798209741554,
+        "nonce": "d91788ba3c4b3b69acdf59a9f3ee8b1c"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Coluna_Arukheea.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "jivi-jego-ri-nubek-isu",
+        "dia": 782,
+        "slot": 284117290,
+        "fingerprint": "a81d22f967254db2bc69ce00e69aabff7fc2f10e5ca5fc884b8595eef638df28",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Coluna_Arukheea",
+        "hash": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb",
+        "nome": "JiviKozeMeTilivOra",
+        "dia": 0,
+        "slot": 12,
+        "indice": 12,
+        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Coluna_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Coluna_Arukheea.glb:eva.name",
+        "hash": "1224616d4d1ffbd67ca3e984a0d3977d2219af4b180dcb1a2e6401782cb2c8ec",
+        "nome": "VUZA_LEME_KO_LIPOM_IPA",
+        "dia": 0,
+        "slot": 15,
+        "indice": 15,
+        "fingerprint": "ce20b5249bd9f97e87463062042d1a9e1b75cb8929cfcc469139ada61f211514",
+        "jaExistia": false
+      },
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.08,
+      "resultHash": "5188a43839f6a7f059976ab564a0e5543b6e25d0119e181dd96ea4866af6cd82",
+      "result": {
+        "nome": "jivi-jego-ri-nubek-isu",
+        "dia": 782,
+        "slot": 284117290,
+        "slotSolicitado": 284117290,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 2,
+        "forma_nome": "kebab-case",
+        "hibrido": true,
+        "fingerprint": "a81d22f967254db2bc69ce00e69aabff7fc2f10e5ca5fc884b8595eef638df28",
+        "certidao": {
+          "token": "jivi-jego-ri-nubek-isu",
+          "dia": 782,
+          "slot": 284117290,
+          "indice": 786194117290,
+          "era": 0,
+          "forma": 2,
+          "forma_nome": "kebab-case",
+          "genoma": {
+            "prefixo": "jivi",
+            "tema": "jego",
+            "ligacao": "ri",
+            "radical": "nubek",
+            "sufixo": "isu",
+            "forma": 2
+          },
+          "digitos": {
+            "prefixo": 0,
+            "tema": 26,
+            "radical": 334,
+            "sufixo": 100,
+            "ligacao": 13,
+            "forma": 2
+          },
+          "familias": {
+            "prefixo": "uni",
+            "tema": "uni",
+            "ligacao": "uni",
+            "radical": "dev",
+            "sufixo": "uni"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "a81d22f967254db2bc69ce00e69aabff7fc2f10e5ca5fc884b8595eef638df28",
+          "slot_solicitado": 284117290,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "Ve2930mmLCfKdDrckQqTggtI8YUiT99amelX+WydDWp99MgjwmRbwqHmg5oG8Ljb2aL+4pEYzPS0P6+cIO81CA==",
+      "receipt": {
+        "jobId": "job-e97fa4f2b4fc8eb9",
+        "nodeId": "node-5aeee82a592f9ac8",
+        "resultHash": "5188a43839f6a7f059976ab564a0e5543b6e25d0119e181dd96ea4866af6cd82",
+        "execMs": 0.08,
+        "timestamp": 1798209741555,
+        "nonce": "d8337959912a0436dedf95ab51af89c2"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Cranio_Arukheea.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "eva": {
+        "nome": "SEZA_TUSI_ZU_BEGOS_IKE",
+        "dia": 708,
+        "slot": 164223126,
+        "fingerprint": "ade22d63da8fdbe0586fb8218299d18ae1abc9daf200ee934c787e320bfb4226",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Cranio_Arukheea",
+        "hash": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b",
+        "nome": "vovi_tugu_go_kusur_eka",
+        "dia": 0,
+        "slot": 16,
+        "indice": 16,
+        "fingerprint": "c30c5fc7e6c8c8d22db0c96d57321a88610a5f74f8a3922539090301dd93f277",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Cranio_Arukheea.glb:asset.measure",
+        "hash": "cf5b6e74163e02edb90e83b2fcc0ca75f906444f24a542505d61750c7083e3ef",
+        "nome": "DUDI_ZESO_ZO_JESID_IJO",
+        "dia": 0,
+        "slot": 17,
+        "indice": 17,
+        "fingerprint": "fc34d4931ed241f7bee4119af46e926a606a9c6262f84aa388de224dba3bc1d7",
+        "jaExistia": false
+      },
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.19,
+      "resultHash": "85585b9f325bdb271cb9120004064f4003d816bf67a1279e3ecbabec88a1917d",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 155048,
+        "declaredLength": 155048,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 1186,
+        "triangles": 2133,
+        "trianglesLod0": 1198,
+        "trisByLod": [
+          1198,
+          573,
+          243,
+          119
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b"
+      },
+      "signature": "7tp4LuN07EG5Vc2keCq28k71gWSk59+vL0xdc3ALgSL/fHmV4nwD3/6ClWtLBVw6flMLY/rxcU0CMwCbrIU+Cg==",
+      "receipt": {
+        "jobId": "job-f528e531505cd3a5",
+        "nodeId": "node-a3ccaf4fc696e7a9",
+        "resultHash": "85585b9f325bdb271cb9120004064f4003d816bf67a1279e3ecbabec88a1917d",
+        "execMs": 0.19,
+        "timestamp": 1798209741556,
+        "nonce": "ada3d0b8cd819721ac60795a41fa2cfa"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Cranio_Arukheea.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "eva": {
+        "nome": "SEZA_TUSI_ZU_BEGOS_IKE",
+        "dia": 708,
+        "slot": 164223126,
+        "fingerprint": "ade22d63da8fdbe0586fb8218299d18ae1abc9daf200ee934c787e320bfb4226",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Cranio_Arukheea",
+        "hash": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b",
+        "nome": "vovi_tugu_go_kusur_eka",
+        "dia": 0,
+        "slot": 16,
+        "indice": 16,
+        "fingerprint": "c30c5fc7e6c8c8d22db0c96d57321a88610a5f74f8a3922539090301dd93f277",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Cranio_Arukheea.glb:asset.budget",
+        "hash": "08b09fed532d719cd40cbbd77f7dd63f52069ae73db77f23545cf33824329193",
+        "nome": "novo-veza-me-zosil-ogo",
+        "dia": 0,
+        "slot": 18,
+        "indice": 18,
+        "fingerprint": "7f2f66d3a6062425c5e83952e3831bad595cf670eef54fe803a39908803b7be7",
+        "jaExistia": false
+      },
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.15,
+      "resultHash": "38b971f5b520ea1e2dd46d9dcd039270b0365d167144b0f3350bbd1c9cf9ab97",
+      "result": {
+        "trianglesLod0": 1198,
+        "trianglesTotalLods": 2133,
+        "trisByLod": [
+          1198,
+          573,
+          243,
+          119
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b"
+      },
+      "signature": "WcyI9cC/gRd4M64Msl8e13+FvNT9UfzARy1IsNvn6RpUYzhRlczdCetAVmOycfu9JUe3uYYIK3d9UC4tADMHBw==",
+      "receipt": {
+        "jobId": "job-d7d9fffb6f07022e",
+        "nodeId": "node-4b673ee1c1895a98",
+        "resultHash": "38b971f5b520ea1e2dd46d9dcd039270b0365d167144b0f3350bbd1c9cf9ab97",
+        "execMs": 0.15,
+        "timestamp": 1798209741557,
+        "nonce": "f7a6e230a2842364d6651227d617210e"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Cranio_Arukheea.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "SEZA_TUSI_ZU_BEGOS_IKE",
+        "dia": 708,
+        "slot": 164223126,
+        "fingerprint": "ade22d63da8fdbe0586fb8218299d18ae1abc9daf200ee934c787e320bfb4226",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Cranio_Arukheea",
+        "hash": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b",
+        "nome": "vovi_tugu_go_kusur_eka",
+        "dia": 0,
+        "slot": 16,
+        "indice": 16,
+        "fingerprint": "c30c5fc7e6c8c8d22db0c96d57321a88610a5f74f8a3922539090301dd93f277",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Cranio_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Cranio_Arukheea.glb:eva.name",
+        "hash": "8ee3719d128fd776366a4cdded84056b9090e6c29a178c6c9f5bc9f8a76ac604",
+        "nome": "BIZATEKOCOFUNORABA",
+        "dia": 0,
+        "slot": 19,
+        "indice": 19,
+        "fingerprint": "27fbd65a1a44726407d564478513a69ae87a08b965027dfae67f483d67506790",
+        "jaExistia": false
+      },
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.06,
+      "resultHash": "69d130d162d1585b62a00d0e0c0c481e0b30d6dbc07e9b92c4df47affa473a34",
+      "result": {
+        "nome": "SEZA_TUSI_ZU_BEGOS_IKE",
+        "dia": 708,
+        "slot": 164223126,
+        "slotSolicitado": 164223126,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 3,
+        "forma_nome": "UPPER_SNAKE",
+        "hibrido": true,
+        "fingerprint": "ade22d63da8fdbe0586fb8218299d18ae1abc9daf200ee934c787e320bfb4226",
+        "certidao": {
+          "token": "SEZA_TUSI_ZU_BEGOS_IKE",
+          "dia": 708,
+          "slot": 164223126,
+          "indice": 711704223126,
+          "era": 0,
+          "forma": 3,
+          "forma_nome": "UPPER_SNAKE",
+          "genoma": {
+            "prefixo": "seza",
+            "tema": "tusi",
+            "ligacao": "zu",
+            "radical": "begos",
+            "sufixo": "ike",
+            "forma": 3
+          },
+          "digitos": {
+            "prefixo": 203,
+            "tema": 48,
+            "radical": 202,
+            "sufixo": 163,
+            "ligacao": 2,
+            "forma": 3
+          },
+          "familias": {
+            "prefixo": "uni",
+            "tema": "cri",
+            "ligacao": "uni",
+            "radical": "cri",
+            "sufixo": "uni"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "ade22d63da8fdbe0586fb8218299d18ae1abc9daf200ee934c787e320bfb4226",
+          "slot_solicitado": 164223126,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "5n6zdzG9KHPhE4OSRDnsMAP8s2bpSThXtmXBY4xWFXuRD/QHuxgazZDxtiP+N3qQMdg6H1AZyUu2/y/jXuv8Bg==",
+      "receipt": {
+        "jobId": "job-c3ecaa771f8bfd48",
+        "nodeId": "node-5aeee82a592f9ac8",
+        "resultHash": "69d130d162d1585b62a00d0e0c0c481e0b30d6dbc07e9b92c4df47affa473a34",
+        "execMs": 0.06,
+        "timestamp": 1798209741557,
+        "nonce": "1682e1299e3ffb1836f4fa98f629e4ff"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Escapula_Arukheea.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "eva": {
+        "nome": "colotekolegojegeco",
+        "dia": 276,
+        "slot": 126840478,
+        "fingerprint": "8a2d2fc82773dd0d6b4811f390695947b867cf0acd014ae721e481c20bc54f88",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Escapula_Arukheea",
+        "hash": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241",
+        "nome": "segu.vogo.te.vubem.izo",
+        "dia": 0,
+        "slot": 20,
+        "indice": 20,
+        "fingerprint": "9ab28b81d4fc10e5c9d3a656757c89e67ab89a93071744c11a9a9b3472215a89",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Escapula_Arukheea.glb:asset.measure",
+        "hash": "d69e80514be6fab28ca9f1309aae7015228baa61eaa24db7a254472e9d543634",
+        "nome": "joliLiviSoVumozIpa",
+        "dia": 0,
+        "slot": 21,
+        "indice": 21,
+        "fingerprint": "7cf0e535d6357ac75e272ed67632d7162a5a013189c2c4e615899ffb0a50bf5f",
+        "jaExistia": false
+      },
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.17,
+      "resultHash": "89716114d83880535c85a7ce65dada5bb9206bc81ac93b2129d4843831e7c578",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 167804,
+        "declaredLength": 167804,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 1422,
+        "triangles": 2568,
+        "trianglesLod0": 1482,
+        "trisByLod": [
+          1482,
+          668,
+          290,
+          128
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241"
+      },
+      "signature": "dsYtyoC9MTPZFZNhGSYBao5YnGDlYpwiuP80dwdlXLIf0rOmhNIg4xRWBssKq9BR+EMiDdbn/L6qU0VmIoBZDg==",
+      "receipt": {
+        "jobId": "job-b71af5a56c539808",
+        "nodeId": "node-a3ccaf4fc696e7a9",
+        "resultHash": "89716114d83880535c85a7ce65dada5bb9206bc81ac93b2129d4843831e7c578",
+        "execMs": 0.17,
+        "timestamp": 1798209741558,
+        "nonce": "3ab5f7112ce3228523944daed6d13b23"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Escapula_Arukheea.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "eva": {
+        "nome": "colotekolegojegeco",
+        "dia": 276,
+        "slot": 126840478,
+        "fingerprint": "8a2d2fc82773dd0d6b4811f390695947b867cf0acd014ae721e481c20bc54f88",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Escapula_Arukheea",
+        "hash": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241",
+        "nome": "segu.vogo.te.vubem.izo",
+        "dia": 0,
+        "slot": 20,
+        "indice": 20,
+        "fingerprint": "9ab28b81d4fc10e5c9d3a656757c89e67ab89a93071744c11a9a9b3472215a89",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Escapula_Arukheea.glb:asset.budget",
+        "hash": "3b05711dd32dfff6fbff34f9ee5552694842f64e79a54d68804a584792a883e8",
+        "nome": "SOGEREBIPANUZUFUNO",
+        "dia": 0,
+        "slot": 22,
+        "indice": 22,
+        "fingerprint": "c5cba26834af6fa8db59b93e382d0e9673d73a6578c0fbcfb58cb892b96fabe2",
+        "jaExistia": false
+      },
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.17,
+      "resultHash": "0135edb69a734ac5d636a3fc6329a71392b1c79868c82e742cf38d2f06b25bcb",
+      "result": {
+        "trianglesLod0": 1482,
+        "trianglesTotalLods": 2568,
+        "trisByLod": [
+          1482,
+          668,
+          290,
+          128
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241"
+      },
+      "signature": "7BqOL9HLp4mEabAwyq2LTibJ3ptJHstdSvTWNOEkzOOHqAMzY5iLvIDCh6XPEVLqTos/yhTWWAT+4Dt+EgV3DQ==",
+      "receipt": {
+        "jobId": "job-314c18a4fc5e8eaa",
+        "nodeId": "node-4b673ee1c1895a98",
+        "resultHash": "0135edb69a734ac5d636a3fc6329a71392b1c79868c82e742cf38d2f06b25bcb",
+        "execMs": 0.17,
+        "timestamp": 1798209741559,
+        "nonce": "695b872ddd05b95af3f4ff934be0a6c9"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Escapula_Arukheea.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "colotekolegojegeco",
+        "dia": 276,
+        "slot": 126840478,
+        "fingerprint": "8a2d2fc82773dd0d6b4811f390695947b867cf0acd014ae721e481c20bc54f88",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Escapula_Arukheea",
+        "hash": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241",
+        "nome": "segu.vogo.te.vubem.izo",
+        "dia": 0,
+        "slot": 20,
+        "indice": 20,
+        "fingerprint": "9ab28b81d4fc10e5c9d3a656757c89e67ab89a93071744c11a9a9b3472215a89",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Escapula_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Escapula_Arukheea.glb:eva.name",
+        "hash": "2489cf007f45d58386cee962db2dfca817422a8d93f921fafac1131245604190",
+        "nome": "jigo.kuma.je.muzec.ori",
+        "dia": 0,
+        "slot": 23,
+        "indice": 23,
+        "fingerprint": "767d4bd798024d55de8fa3af1597a04b5bb3788b569a3ada95b0df150b5ba499",
+        "jaExistia": false
+      },
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.05,
+      "resultHash": "3eefd685e42ca21cb5f9419e5b472e4a2b819e136aa954e1e03a6d0d90586284",
+      "result": {
+        "nome": "colotekolegojegeco",
+        "dia": 276,
+        "slot": 126840478,
+        "slotSolicitado": 126840478,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 0,
+        "forma_nome": "id_canon",
+        "hibrido": true,
+        "fingerprint": "8a2d2fc82773dd0d6b4811f390695947b867cf0acd014ae721e481c20bc54f88",
+        "certidao": {
+          "token": "colotekolegojegeco",
+          "dia": 276,
+          "slot": 126840478,
+          "indice": 277506840478,
+          "era": 0,
+          "forma": 0,
+          "forma_nome": "id_canon",
+          "genoma": {
+            "prefixo": "colo",
+            "tema": "teko",
+            "ligacao": "le",
+            "radical": "gojeg",
+            "sufixo": "eco",
+            "forma": 0
+          },
+          "digitos": {
+            "prefixo": 155,
+            "tema": 1,
+            "radical": 390,
+            "sufixo": 216,
+            "ligacao": 6,
+            "forma": 0
+          },
+          "familias": {
+            "prefixo": "cri",
+            "tema": "dev",
+            "ligacao": "uni",
+            "radical": "uni",
+            "sufixo": "uni"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "8a2d2fc82773dd0d6b4811f390695947b867cf0acd014ae721e481c20bc54f88",
+          "slot_solicitado": 126840478,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "iubiKHuEl+aTRlGufLB8l/EirrjrbDiZ3XhVwpuogsfbdqm1sD/Wi2f/UZGtaj2tsDANgEslIuQA+CMHAKOmAA==",
+      "receipt": {
+        "jobId": "job-5ab7ce323a4ce6fb",
+        "nodeId": "node-5aeee82a592f9ac8",
+        "resultHash": "3eefd685e42ca21cb5f9419e5b472e4a2b819e136aa954e1e03a6d0d90586284",
+        "execMs": 0.05,
+        "timestamp": 1798209741560,
+        "nonce": "aad94cde21a62b626f5c225556f6c0ff"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Toracica_Arukheea.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "eva": {
+        "nome": "zumu_meki_go_suses_eji",
+        "dia": 483,
+        "slot": 804694029,
+        "fingerprint": "6ec30e2739ad48614913175e1f082c75dd8a97666b65b8f01e8a7b1286fda9e3",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Toracica_Arukheea",
+        "hash": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df",
+        "nome": "RusiKozePaKavogAju",
+        "dia": 0,
+        "slot": 24,
+        "indice": 24,
+        "fingerprint": "6850ae626aae35aa99ec2da4b5b5f6019128b82f5ff54274b057887682ae6644",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Toracica_Arukheea.glb:asset.measure",
+        "hash": "93c837a15fac67f530cf1bd454764380b0dcf44cc581c8bed149db66077b5eab",
+        "nome": "DOGE_MUZO_RI_FUNEF_EMU",
+        "dia": 0,
+        "slot": 25,
+        "indice": 25,
+        "fingerprint": "a69d894a6e1194003c5d23087a7831749d1edb3f89151f6e137000dd67c24273",
+        "jaExistia": false
+      },
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.28,
+      "resultHash": "252d6fddf9a3346b1d48dad95cb3eb03dd22be4c3575e1c438dbbff6024bd327",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 262280,
+        "declaredLength": 262280,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 3309,
+        "triangles": 5408,
+        "trianglesLod0": 3168,
+        "trisByLod": [
+          3168,
+          1428,
+          514,
+          298
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df"
+      },
+      "signature": "vM2lBPLhng8PziD+3O2koucfgvejDv2UpxhpYU4jNmuD3Q1Fmt8stKGti3tOIW5E7x3WOxfUnWihkaEyUL3LAQ==",
+      "receipt": {
+        "jobId": "job-5fb2efd3d76c2a10",
+        "nodeId": "node-a3ccaf4fc696e7a9",
+        "resultHash": "252d6fddf9a3346b1d48dad95cb3eb03dd22be4c3575e1c438dbbff6024bd327",
+        "execMs": 0.28,
+        "timestamp": 1798209741561,
+        "nonce": "2282f50334b06260521e08462400f169"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Toracica_Arukheea.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "eva": {
+        "nome": "zumu_meki_go_suses_eji",
+        "dia": 483,
+        "slot": 804694029,
+        "fingerprint": "6ec30e2739ad48614913175e1f082c75dd8a97666b65b8f01e8a7b1286fda9e3",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Toracica_Arukheea",
+        "hash": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df",
+        "nome": "RusiKozePaKavogAju",
+        "dia": 0,
+        "slot": 24,
+        "indice": 24,
+        "fingerprint": "6850ae626aae35aa99ec2da4b5b5f6019128b82f5ff54274b057887682ae6644",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Toracica_Arukheea.glb:asset.budget",
+        "hash": "8d3019721619bbf3c0098ce805ff2581e47abd4bbfed92c266b254be32cca66f",
+        "nome": "dubi_zosu_pa_lekek_ona",
+        "dia": 0,
+        "slot": 26,
+        "indice": 26,
+        "fingerprint": "405ac92576923a52217f3a165ef34a90dc2598c66ec7bb71a6b44770b7b7571a",
+        "jaExistia": false
+      },
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.26,
+      "resultHash": "57b61921012153d3959059f5af04749cc2b671259d9fd9e7026909a42bc4fa50",
+      "result": {
+        "trianglesLod0": 3168,
+        "trianglesTotalLods": 5408,
+        "trisByLod": [
+          3168,
+          1428,
+          514,
+          298
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df"
+      },
+      "signature": "MjOGijcdpl6IMu1ghp9wkBf1qfs95hGyFi2HHwlYGQvvHQx6NXk00mbiCBGjXB2/AmnyRUqDt892VMnK7pelDg==",
+      "receipt": {
+        "jobId": "job-7e975ad73161c7e9",
+        "nodeId": "node-4b673ee1c1895a98",
+        "resultHash": "57b61921012153d3959059f5af04749cc2b671259d9fd9e7026909a42bc4fa50",
+        "execMs": 0.26,
+        "timestamp": 1798209741562,
+        "nonce": "a9b21df193b342ad0c472d247927f3c8"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossada_Toracica_Arukheea.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "zumu_meki_go_suses_eji",
+        "dia": 483,
+        "slot": 804694029,
+        "fingerprint": "6ec30e2739ad48614913175e1f082c75dd8a97666b65b8f01e8a7b1286fda9e3",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossada_Toracica_Arukheea",
+        "hash": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df",
+        "nome": "RusiKozePaKavogAju",
+        "dia": 0,
+        "slot": 24,
+        "indice": 24,
+        "fingerprint": "6850ae626aae35aa99ec2da4b5b5f6019128b82f5ff54274b057887682ae6644",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossada_Toracica_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossada_Toracica_Arukheea.glb:eva.name",
+        "hash": "fea77040b7ea84f5d71ff0d3985410393f46062b07c5e642d8e6ab6576c707c9",
+        "nome": "FIDO_LOKU_BE_JUZES_ETA",
+        "dia": 0,
+        "slot": 27,
+        "indice": 27,
+        "fingerprint": "586b47ebb9ee8b59b0ae8ea5589c79aa18ee7c8bc404e5b658021223eed4519c",
+        "jaExistia": false
+      },
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.05,
+      "resultHash": "3ac95bfa9345193fce4c10f029b10c2bf56495144f373aaf7e51eb2e116933fc",
+      "result": {
+        "nome": "zumu_meki_go_suses_eji",
+        "dia": 483,
+        "slot": 804694029,
+        "slotSolicitado": 804694029,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 1,
+        "forma_nome": "snake_case",
+        "hibrido": true,
+        "fingerprint": "6ec30e2739ad48614913175e1f082c75dd8a97666b65b8f01e8a7b1286fda9e3",
+        "certidao": {
+          "token": "zumu_meki_go_suses_eji",
+          "dia": 483,
+          "slot": 804694029,
+          "indice": 486219694029,
+          "era": 0,
+          "forma": 1,
+          "forma_nome": "snake_case",
+          "genoma": {
+            "prefixo": "zumu",
+            "tema": "meki",
+            "ligacao": "go",
+            "radical": "suses",
+            "sufixo": "eji",
+            "forma": 1
+          },
+          "digitos": {
+            "prefixo": 129,
+            "tema": 62,
+            "radical": 556,
+            "sufixo": 72,
+            "ligacao": 4,
+            "forma": 1
+          },
+          "familias": {
+            "prefixo": "uni",
+            "tema": "cri",
+            "ligacao": "uni",
+            "radical": "uni",
+            "sufixo": "cri"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "6ec30e2739ad48614913175e1f082c75dd8a97666b65b8f01e8a7b1286fda9e3",
+          "slot_solicitado": 804694029,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "Et5FV0AcVlYNl4wO2AG9Ud9mgR9fYNpsUUKaCiondtFPR3LK6S+7cg/Vd/mdHqokCK0z8oPxxq2zkAdlSJu9Cg==",
+      "receipt": {
+        "jobId": "job-951a24c71c2c4614",
+        "nodeId": "node-5aeee82a592f9ac8",
+        "resultHash": "3ac95bfa9345193fce4c10f029b10c2bf56495144f373aaf7e51eb2e116933fc",
+        "execMs": 0.05,
+        "timestamp": 1798209741563,
+        "nonce": "3b1367991aaf33fcbb53ca06bac43c4e"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossos_Soltos_Arukheea.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "eva": {
+        "nome": "pokodokokotekicozi",
+        "dia": 210,
+        "slot": 803610459,
+        "fingerprint": "615adbf3247150d37c9a40075c4be7cfef6b77b32798e480cd3501ecf9b4519a",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossos_Soltos_Arukheea",
+        "hash": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8",
+        "nome": "kusi-core-ge-zorug-iga",
+        "dia": 0,
+        "slot": 28,
+        "indice": 28,
+        "fingerprint": "ae7cd352578dd9f40d983b583fc09d71a91c676befc68e23e7bd56399125e0e1",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_Ossos_Soltos_Arukheea.glb:asset.measure",
+        "hash": "ce40b6e86228bf85b3b34e90a4297292bc3b84bc0b2551b7d1d4298e392ca900",
+        "nome": "siloVupaKoKizufOce",
+        "dia": 0,
+        "slot": 29,
+        "indice": 29,
+        "fingerprint": "6f58ef6946e5fee16cd98df300d7e484ec4815ab06fb12bca176c6270a499742",
+        "jaExistia": false
+      },
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.17,
+      "resultHash": "c8b8440b951668720c1eb9591732b97f9e3e72dcc52bce6ef076e7de36150f3d",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 156384,
+        "declaredLength": 156384,
+        "meshes": 4,
+        "primitives": 4,
+        "vertices": 1259,
+        "triangles": 2053,
+        "trianglesLod0": 1140,
+        "trisByLod": [
+          1140,
+          539,
+          266,
+          108
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 0,
+        "sha256": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8"
+      },
+      "signature": "Ka4WtYsb54WMkAAdT7z3nNi0kzPG56oJWM0ur47UFh05BWTBpxpL8dNA+QKyn9USZlwArYajiDdNizegyR0FDw==",
+      "receipt": {
+        "jobId": "job-152bd5ff938e1e0f",
+        "nodeId": "node-a3ccaf4fc696e7a9",
+        "resultHash": "c8b8440b951668720c1eb9591732b97f9e3e72dcc52bce6ef076e7de36150f3d",
+        "execMs": 0.17,
+        "timestamp": 1798209741563,
+        "nonce": "53be94631b95f0fa622ab381c255118a"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossos_Soltos_Arukheea.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "eva": {
+        "nome": "pokodokokotekicozi",
+        "dia": 210,
+        "slot": 803610459,
+        "fingerprint": "615adbf3247150d37c9a40075c4be7cfef6b77b32798e480cd3501ecf9b4519a",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossos_Soltos_Arukheea",
+        "hash": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8",
+        "nome": "kusi-core-ge-zorug-iga",
+        "dia": 0,
+        "slot": 28,
+        "indice": 28,
+        "fingerprint": "ae7cd352578dd9f40d983b583fc09d71a91c676befc68e23e7bd56399125e0e1",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_Ossos_Soltos_Arukheea.glb:asset.budget",
+        "hash": "05cc91cfd32d8454f1dbf40d595c0922370ec80a21f6ee86bb87c6f19b4f25eb",
+        "nome": "leguGugoNuGedicAfe",
+        "dia": 0,
+        "slot": 30,
+        "indice": 30,
+        "fingerprint": "9feceb1db1471ccf57e1bf189a2d9ebb03770552c7f186ad6b399ed629b9ac78",
+        "jaExistia": false
+      },
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.14,
+      "resultHash": "fa3fe36c5e48dd09ea8eb1381f9c2b3beb67d96c8be1377e3084353fbf4947b3",
+      "result": {
+        "trianglesLod0": 1140,
+        "trianglesTotalLods": 2053,
+        "trisByLod": [
+          1140,
+          539,
+          266,
+          108
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8"
+      },
+      "signature": "f9U1+WcD4Fenxr0r/Qq+SLVUiyDGMcNNdRJBDc9fPp2Xnp0DOnuuUgz3BsqWQ4K/7+aa8XQ3envTDc9Wltt1Bw==",
+      "receipt": {
+        "jobId": "job-1a0595f4b4954217",
+        "nodeId": "node-4b673ee1c1895a98",
+        "resultHash": "fa3fe36c5e48dd09ea8eb1381f9c2b3beb67d96c8be1377e3084353fbf4947b3",
+        "execMs": 0.14,
+        "timestamp": 1798209741564,
+        "nonce": "e3a4c802f9bdbd9528eb66eb7c618543"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_Ossos_Soltos_Arukheea.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "pokodokokotekicozi",
+        "dia": 210,
+        "slot": 803610459,
+        "fingerprint": "615adbf3247150d37c9a40075c4be7cfef6b77b32798e480cd3501ecf9b4519a",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "SM_Ossos_Soltos_Arukheea",
+        "hash": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8",
+        "nome": "kusi-core-ge-zorug-iga",
+        "dia": 0,
+        "slot": 28,
+        "indice": 28,
+        "fingerprint": "ae7cd352578dd9f40d983b583fc09d71a91c676befc68e23e7bd56399125e0e1",
+        "jaExistia": false
+      },
+      "evaOficialJob": {
+        "file": "SM_Ossos_Soltos_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_Ossos_Soltos_Arukheea.glb:eva.name",
+        "hash": "c8b6b635b208a2f630cf890911220b7942f980e67be40320942ddef7e29a5d1e",
+        "nome": "ripo.koze.vo.lemed.aku",
+        "dia": 0,
+        "slot": 31,
+        "indice": 31,
+        "fingerprint": "c3474e71b8faab2a4b7d2e3764524e041cbe32f2acc1dfb4c4cbb2f505965c80",
+        "jaExistia": false
+      },
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.03,
+      "resultHash": "55ce8d930af6d02e57c8c06293dc68383cb87735ba5e8b71875cc9a811be21c2",
+      "result": {
+        "nome": "pokodokokotekicozi",
+        "dia": 210,
+        "slot": 803610459,
+        "slotSolicitado": 803610459,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 0,
+        "forma_nome": "id_canon",
+        "hibrido": true,
+        "fingerprint": "615adbf3247150d37c9a40075c4be7cfef6b77b32798e480cd3501ecf9b4519a",
+        "certidao": {
+          "token": "pokodokokotekicozi",
+          "dia": 210,
+          "slot": 803610459,
+          "indice": 211853610459,
+          "era": 0,
+          "forma": 0,
+          "forma_nome": "id_canon",
+          "genoma": {
+            "prefixo": "poko",
+            "tema": "doko",
+            "ligacao": "ko",
+            "radical": "tekic",
+            "sufixo": "ozi",
+            "forma": 0
+          },
+          "digitos": {
+            "prefixo": 20,
+            "tema": 29,
+            "radical": 234,
+            "sufixo": 68,
+            "ligacao": 1,
+            "forma": 0
+          },
+          "familias": {
+            "prefixo": "uni",
+            "tema": "uni",
+            "ligacao": "uni",
+            "radical": "dev",
+            "sufixo": "cri"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "615adbf3247150d37c9a40075c4be7cfef6b77b32798e480cd3501ecf9b4519a",
+          "slot_solicitado": 803610459,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "9MbBWhIKWdA/r7eXyJZpGL76MGFWsi1yIRpPDkWHe3owsN/r2RySyOb8vILmt7Weo1hYSesGYeTbEANA2gNKBA==",
+      "receipt": {
+        "jobId": "job-2f0f128c70484350",
+        "nodeId": "node-5aeee82a592f9ac8",
+        "resultHash": "55ce8d930af6d02e57c8c06293dc68383cb87735ba5e8b71875cc9a811be21c2",
+        "execMs": 0.03,
+        "timestamp": 1798209741565,
+        "nonce": "219bda1d231c7992cc70e47db0a352de"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1022,11 +2517,11 @@
         "tipo": "asset",
         "rotulo": "SM_Tanque_CIGKV",
         "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
-        "nome": "JiviKozeMeTilivOra",
+        "nome": "pole_kike_ka_kavum_esi",
         "dia": 0,
-        "slot": 12,
-        "indice": 12,
-        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "slot": 32,
+        "indice": 32,
+        "fingerprint": "9d5cbb900eca66d8904e8f45770b2ff9ad734b2d83228765da6ed93bfd9ddaa3",
         "jaExistia": false
       },
       "evaOficialJob": {
@@ -1035,15 +2530,15 @@
         "tipo": "job",
         "rotulo": "SM_Tanque_CIGKV.glb:asset.measure",
         "hash": "04c0fdba1212012a266b09f2e2784d9abbd69025f18b67d69e9295980e51c460",
-        "nome": "lore-suju-fi-fumoj-iza",
+        "nome": "KITETUSIFIMOKUFOCU",
         "dia": 0,
-        "slot": 13,
-        "indice": 13,
-        "fingerprint": "b0d8329009fa323af8dc304ff5274b9726c4419b9a5a494364a300e745779a61",
+        "slot": 33,
+        "indice": 33,
+        "fingerprint": "e06eb5adc3917cb56ce1bde9da2c1affd33a46df2dc84b3d483d948678742ee2",
         "jaExistia": false
       },
-      "nodeId": "node-86c6b7f53fd26699",
-      "execMs": 0.59,
+      "nodeId": "node-a3ccaf4fc696e7a9",
+      "execMs": 0.46,
       "resultHash": "89c83e2221394cd58451b22f68c312b3cb7705bb8de852672d770e5909fdaa61",
       "result": {
         "format": "glb",
@@ -1067,16 +2562,16 @@
         "animations": 0,
         "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6"
       },
-      "signature": "zIt3t795EycyZcaQJVMs8RkD1rXhPuuZem6DyToI04As3qze2NKQUs6Fbh8/sXaI0O5h8qL5sWI06dMamI0hBA==",
+      "signature": "ThbyLiphl7y4svdL0vxEYqAu+FOYUg7gLPm4vhWaxa71+Otd0KXeVGpec4CtPP2dyb8N/ktkdFq0wWh7wbseAA==",
       "receipt": {
-        "jobId": "job-88addfa8e3af587c",
-        "nodeId": "node-86c6b7f53fd26699",
+        "jobId": "job-137beff0f8d2c83c",
+        "nodeId": "node-a3ccaf4fc696e7a9",
         "resultHash": "89c83e2221394cd58451b22f68c312b3cb7705bb8de852672d770e5909fdaa61",
-        "execMs": 0.59,
-        "timestamp": 1798202214899,
-        "nonce": "a559170c9b55feb513532e6a9500e458"
+        "execMs": 0.46,
+        "timestamp": 1798209741566,
+        "nonce": "f3cc5251c6a3cfca536ecbc7cb18497a"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADYo67S+Dw5vt9MbyaDuj7rOvgJVWDnVYTt+oeBm+gJg=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1095,11 +2590,11 @@
         "tipo": "asset",
         "rotulo": "SM_Tanque_CIGKV",
         "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
-        "nome": "JiviKozeMeTilivOra",
+        "nome": "pole_kike_ka_kavum_esi",
         "dia": 0,
-        "slot": 12,
-        "indice": 12,
-        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "slot": 32,
+        "indice": 32,
+        "fingerprint": "9d5cbb900eca66d8904e8f45770b2ff9ad734b2d83228765da6ed93bfd9ddaa3",
         "jaExistia": false
       },
       "evaOficialJob": {
@@ -1108,15 +2603,15 @@
         "tipo": "job",
         "rotulo": "SM_Tanque_CIGKV.glb:asset.budget",
         "hash": "34d4e31e6da1e9cc00e679a3465800b8682fdbde344f0c01d18f539e8db53220",
-        "nome": "gume-gosi-be-gogoz-ira",
+        "nome": "loge-tiba-me-popaj-ade",
         "dia": 0,
-        "slot": 14,
-        "indice": 14,
-        "fingerprint": "4cf0c6736bb15de66d71c3c85c45998ba9e36c7b1532a35fa764f2f2b7579596",
+        "slot": 34,
+        "indice": 34,
+        "fingerprint": "05f77b22a71572e89f1bf08b5bd2a2202a8c8e88b80867d450331cb3888b9133",
         "jaExistia": false
       },
-      "nodeId": "node-d6f80b04e8466783",
-      "execMs": 0.54,
+      "nodeId": "node-4b673ee1c1895a98",
+      "execMs": 0.43,
       "resultHash": "09aabcd2c44f59127b3b52a99e009934875fa1b9ebcb6848e20e2bf230c36465",
       "result": {
         "trianglesLod0": 1544,
@@ -1132,16 +2627,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6"
       },
-      "signature": "/NpVSHy8+rsm8FVb2hjjj3cntqR+AdRWEEoXtTC5j2JG74JD5grfU+2c4w3P+fRODndYtIm+K9t9D9xbwDUbAQ==",
+      "signature": "m5AqA2EtmdgXQYxYbuqWnF8jlxNxnpujOKZgGLSBwUkQLtPh1Qw4jrjtY1zZdiGNOLPX5dnVWxkB3+zmcfS8DA==",
       "receipt": {
-        "jobId": "job-32968ef04a028b76",
-        "nodeId": "node-d6f80b04e8466783",
+        "jobId": "job-861e04a19707cd31",
+        "nodeId": "node-4b673ee1c1895a98",
         "resultHash": "09aabcd2c44f59127b3b52a99e009934875fa1b9ebcb6848e20e2bf230c36465",
-        "execMs": 0.54,
-        "timestamp": 1798202214901,
-        "nonce": "8ebaf107b7ce76300013b81d5fe3ecbc"
+        "execMs": 0.43,
+        "timestamp": 1798209741567,
+        "nonce": "bd171d85066607071d229c697e9d8234"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAmF+JWMMmkRRahfWrpmAgsLIWQ+hXT7lUMJiZao7eM/o=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1160,11 +2655,11 @@
         "tipo": "asset",
         "rotulo": "SM_Tanque_CIGKV",
         "hash": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6",
-        "nome": "JiviKozeMeTilivOra",
+        "nome": "pole_kike_ka_kavum_esi",
         "dia": 0,
-        "slot": 12,
-        "indice": 12,
-        "fingerprint": "bb5f70ec986d217456a15c1389fd7914d10634d78a08759e08a915c8476a75e3",
+        "slot": 32,
+        "indice": 32,
+        "fingerprint": "9d5cbb900eca66d8904e8f45770b2ff9ad734b2d83228765da6ed93bfd9ddaa3",
         "jaExistia": false
       },
       "evaOficialJob": {
@@ -1173,15 +2668,15 @@
         "tipo": "job",
         "rotulo": "SM_Tanque_CIGKV.glb:eva.name",
         "hash": "173d1f2ebcdac808b322a1a33aa436e40fc16a74bc532b2a4005a402a3dc5015",
-        "nome": "VUZA_LEME_KO_LIPOM_IPA",
+        "nome": "VIZEKIKEPAPAJOBEMO",
         "dia": 0,
-        "slot": 15,
-        "indice": 15,
-        "fingerprint": "ce20b5249bd9f97e87463062042d1a9e1b75cb8929cfcc469139ada61f211514",
+        "slot": 35,
+        "indice": 35,
+        "fingerprint": "7521ab0b524709e5503c14b3cddbba34732cf392dcc643f6d6091b0f4ecee79c",
         "jaExistia": false
       },
-      "nodeId": "node-6e1c606b4202543f",
-      "execMs": 0.09,
+      "nodeId": "node-5aeee82a592f9ac8",
+      "execMs": 0.07,
       "resultHash": "c7c09d2314736f0fd4f9b47d2b9bbc996aabdb17e93c2b02880856cdce75dc26",
       "result": {
         "nome": "sima.loku.ka.vomez.imu",
@@ -1242,16 +2737,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "HyOWTBLsJ65Kf7Im1Gv/vRy61MEGNGIXdZTtwc5lCuCQA3HOQoBKOSJ3kBhWVHnCDhNwQ9I+5kZzYsGYuN7yBg==",
+      "signature": "IISqYAVVqLvioylLVrK2ofJ4nvUeVF1xmg4Z2ybiJ1R8Qi2JmCwhBdaiuq3DQ1wz6D/YrYTs0GAF9b2cSVXEBA==",
       "receipt": {
-        "jobId": "job-be859512042bcd94",
-        "nodeId": "node-6e1c606b4202543f",
+        "jobId": "job-f46e26d40907e380",
+        "nodeId": "node-5aeee82a592f9ac8",
         "resultHash": "c7c09d2314736f0fd4f9b47d2b9bbc996aabdb17e93c2b02880856cdce75dc26",
-        "execMs": 0.09,
-        "timestamp": 1798202214903,
-        "nonce": "7a1ebbc883a332b0dac7be321d5232fa"
+        "execMs": 0.07,
+        "timestamp": 1798209741568,
+        "nonce": "87ed3de4b8941c9fc9781b0fa6708048"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7H3eaFp5aR4j29pSh3PTygbbGC1iI5Su8m2NPWahyDo=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     }
   ]
