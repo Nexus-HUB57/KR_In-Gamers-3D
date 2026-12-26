@@ -168,7 +168,11 @@ def criar_convite(
         "execucao": dict(EXECUCAO),
         "proibido": list(TERMOS_OPERACIONAIS_PROIBIDOS),
     }
-    base["fingerprint"] = hash_canonico(base)
+    # Estado é transição operacional (aguardando -> nomeado), não identidade
+    # do convite; nascimento também fica fora do fingerprint de procedência.
+    base["fingerprint"] = hash_canonico(
+        {k: v for k, v in base.items() if k != "estado"}
+    )
     return base
 
 
@@ -177,7 +181,7 @@ def _verificar_fingerprint_convite(convite: dict) -> None:
         raise RecusaPonte("convite deve ser objeto JSON")
     fingerprint = _validar_hash("fingerprint", convite.get("fingerprint"))
     base = {k: v for k, v in convite.items()
-            if k not in ("fingerprint", "nascimento")}
+            if k not in ("fingerprint", "nascimento", "estado")}
     if hash_canonico(base) != fingerprint:
         raise RecusaPonte("convite adulterado: fingerprint não fecha")
     validar_operacao({
