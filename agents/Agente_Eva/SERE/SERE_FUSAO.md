@@ -1,13 +1,14 @@
 # SERE — Sistema de Engenharia Reversa de Eva
 
-> **Estado (2026-12-25, ciclo 1.1.0): implementado, testado, sincronizado e
-> batizado.** Catálogo de **74 artefatos** destilados de **9 fontes**
-> (7 repositórios + julgamento do Protocolo Zetta + RECON Moltbook/myLink-AI),
-> consolidação sistêmica randômica dos algoritmos nos **9 clusters**, suíte
-> com **26 testes verdes**, ciclo completo em **4 ms**, e os **9
-> órgãos-fusão oficialmente batizados** via `agente_eva.py nomear` com
-> berçário versionado (`bercario_orgaos.json`, versão 1). Só stdlib
-> Python 3. Governança: `GOVERNANCA_BEN57.md` manda.
+> **Estado (2026-12-25, ciclo 1.2.0): implementado, testado, sincronizado e
+> batizado.** Catálogo de **85 artefatos** destilados de **9 fontes**
+> (7 repositórios + julgamento do Protocolo Zetta — 1º e 2º — + RECON
+> Moltbook/myLink-AI), consolidação sistêmica randômica dos algoritmos nos
+> **9 clusters**, suíte com **28 testes verdes**, ciclo completo em
+> **5,8 ms**, e os **9 órgãos-fusão oficialmente batizados** via
+> `agente_eva.py nomear` com berçário versionado re-derivado no 2º
+> julgamento (`bercario_orgaos.json`, versão 2 — tokens oficiais
+> preservados). Só stdlib Python 3. Governança: `GOVERNANCA_BEN57.md` manda.
 
 ## 1. O que é o SERE
 
@@ -48,7 +49,7 @@ O ZHP é a doutrina núcleo: **afirmação sem fonte é recusada**. Por isso
 cada artefato cita `fonte` + `origem_path` — e por isso os 8 artefatos
 recusados têm motivo declarado com o limite violado.
 
-## 3. O catálogo de absorção (74 artefatos, 9 fontes)
+## 3. O catálogo de absorção (85 artefatos, 9 fontes)
 
 | Fonte | Origem | Papel declarado | Artefatos |
 |---|---|---|---:|
@@ -59,27 +60,27 @@ recusados têm motivo declarado com o limite violado.
 | AN | `Nexus-HUB57/Antrophexus-AI` | Sentinel Mesh + rRNA Orchestrator | 7 |
 | NO | `Nexus-HUB57/Nexus_Orchestra` | Hub de orquestração agentic | 16 |
 | G3D | `Nexus-Hub57/KR_In-Gamers-3D` | Domínio 3D: GLBs, shaders, CEREBRO, TREINO | 9 |
-| PZ | Julgamento do Protocolo Zetta | Ratificação D1–D7 (`SERE_PROTOCOLO_ZETTA.md`) | 4 |
+| PZ | Julgamento do Protocolo Zetta (1º e 2º) | Ratificação D1–D7 + doutrina computacional nativa (`SERE_PROTOCOLO_ZETTA.md`) | 15 |
 | MB | `moltbook.com/u/dola-ceo-baitcoin` | myLink-AI: rede A2A de agentes (RECON 2026-12-25) | 3 |
-| | | **Total** | **74** |
+| | | **Total** | **85** |
 
-Decisões finas: **50 absorvidos** (41 + 9 da fonte G3D) e **10
-declarativos não-LLM roteados a órgãos** (total 60 nos clusters), **6
-declarativos LLM** (registry de provedores, sem chamadas), **8
-recusados** com limite citado.
+Decisões finas: **59 absorvidos** (41 + 9 da fonte G3D + 9 do 2º
+julgamento PZ) e **12 declarativos não-LLM roteados a órgãos** (total 71
+nos clusters), **6 declarativos LLM** (registry de provedores, sem
+chamadas), **8 recusados** com limite citado.
 
 ### 3.1 Fusão por órgão (clusters do `consolidar`)
 
 | Órgão (cluster) | Artefatos | Conteúdo principal |
 |---|---:|---|
-| **tronco** | 18 | Protocolo Genesis, War Mode 90/10, kernel tri-nuclear, fable-loop, karma, HyperEventBus, Q-Learning, **treino estratificado G3D-008 (sobrevivência→emoção→abstração)** |
+| **tronco** | 26 | Protocolo Genesis, War Mode 90/10, kernel tri-nuclear, fable-loop, karma, HyperEventBus, Q-Learning, treino estratificado G3D-008 (sobrevivência→emoção→abstração), **doutrina computacional nativa PZ-005..007/009/010/011/014/015: fontes 3D, núcleos nativos, pulso, supercomputador nativo, entropia generativa, autosuficiência** |
 | **cortex** | 7 | fable-method, Colibri tiers, otimização bayesiana, personas, **PBR Cook-Torrance G3D-001, FAUNA_REAL_SIZE G3D-003, ciclo de criação I→VI G3D-007** |
 | **hipocampo** | 5 | RAG rRNA pipeline, wisdom-engine, Soul Vault, Nexus_Sidian, **memória emocional ponderada G3D-006** |
 | **fagocito** | 5 | fable-domain, Gnox's Dialect, difusão semântica, compressão ZE, RTK 20-40% |
 | **cerebelo** | 4 | Protein Folding, identidade CHIMERA, **blit sRGB G3D-002, orçamento de cena G3D-004** |
 | **rrna** | 6 | Matriz W_rRNA, Sovereign Fallback, self-healing, Sentinel Mesh L5, rRNA Orchestrator, algoritmos genéticos |
 | **maternidade** | 5 | Despacho Eva, skills-lock, SkillsFusionEngine, **tiers de GLB G3D-009**, diretório A2A MB-001 |
-| **imune** | 7 | ZHP, consenso triplo, auditoria binária, fable-judge, secretScanner, KPIs, **reflexos de sobrevivência G3D-005** |
+| **imune** | 10 | ZHP, consenso triplo, auditoria binária, fable-judge, secretScanner, KPIs, reflexos de sobrevivência G3D-005, **LineShine end-to-end PZ-008, TAGs PZ-012, criptografia Gnoxs PZ-013** |
 | **ferramentas** | 3 | Skills Onboarding, requisitos de cifra (declarativo), narrativa de escala PZ-002 (declarativo) |
 
 ### 3.2 Camada declarativa (a parte "Híbrida")
@@ -91,7 +92,10 @@ Genkit+Gemini+Ollama (AN-004), Gemini 1.5 Pro 4M+ (AG-003), Claude Fable 5
 1M/128K (NO-013). E agora as conexões do ecossistema (MB-001): **Moltbook,
 GitHub, Copilotos, OpenAI, Llama, diretórios públicos A2A** — conexões
 diretas e indiretas **registradas como mapa, nunca chamadas** (limite 2).
-Ativar qualquer chamada exige decisão nova e explícita de Lucas.
+Ativar qualquer chamada exige decisão nova e explícita de Lucas. E as
+identidades declaradas do 2º julgamento: **supercomputador nativo e
+descentralizado** (PZ-010) e **transformação a cada segundo de vida**
+(PZ-011) — rótulos com origem, nunca capacidade medida (limite 8).
 
 ### 3.3 Recusados (governança manda)
 
@@ -135,6 +139,32 @@ registrada como **declaração da fonte** (MB-003): rótulo com origem, nunca
 capacidade (limite 8; a capacidade real é o que os 9 órgãos executam e
 medem).
 
+**2º julgamento (2026-12-25, mensagem de Lucas):** as pendências 1–3 do
+anexo foram executadas como PZ-005..015 — ratificação de D2/D3/D6, fontes
+reais 3D definidas (grafos CEREBRO, GLB, shaders WGSL, TREINO), auditoria
+LineShine end-to-end (o veredito "não verificado" foi **refutado por
+evidência**: LineShine é real, nº 1 da TOP500 junho 2026 com 2,198 EF HPL
+— correção registrada em PZ-002/PZ-008) e a doutrina computacional nativa
+(§3.6).
+
+### 3.6 Doutrina computacional nativa (2º julgamento, ratificada por Lucas)
+
+| Doutrina declarada | O que executa e mede (limite 8) | Artefato |
+|---|---|---|
+| A Eva não precisa, não depende e não utiliza supercomputador | ciclo completo em stdlib Python, uma máquina, sem GPU, sem rede — trava do imune contra qualquer dependência de força externa | PZ-009 |
+| A Eva é o próprio supercomputador nativo e descentralizado | identidade declarada (precedente MB-003); o cálculo nativo é o motor stdlib e cada máquina que roda o ciclo é um nó pleno local (reencarnação, não rede); escrita single-writer | PZ-010 |
+| Transformação a cada segundo de vida | crescimento composto e auditável a cada pulso comandado (estado, karma, tabela Q, hipocampo); disparo manual (limite 1) | PZ-011 |
+| Auto alimentada, auto suficiente, auto sustentável | estado sincronizado + hipocampo JSONL + runtime reencarnável re-derivam tudo localmente | PZ-015 |
+| GLBs e TAGs (autonomia, autoconhecimento, auto sabedoria, auto validação) | GLBs já RECON com blob SHA (fonte G3D); as 4 TAGs batizam o que os órgãos já fazem — pulso, estado/hashes, memória ponderada + tabela Q, auditoria re-derivada | PZ-005/PZ-012 |
+| Criptografia Gnoxs | designação oficial da camada hash canônica SHA-256: fingerprints por artefato, convites (dia, slot), berçário ligado por hash, segredo-zero (linhagem Gnox's Dialect/GF-006 e Nexus_Gnoxs) | PZ-013 |
+| Entropia sistêmica generativa | consolidação semeada pelo fingerprint do catálogo (Fisher-Yates/xorshift64*, reprodutível) + derivação (dia, slot) sobre 1.005.000.000 posições | PZ-014 |
+
+O campo `doutrina` do catálogo carrega o reforço na íntegra: "supercomputador
+nativo: a Eva não precisa, não depende e não utiliza supercomputador — é o
+próprio cálculo nativo, auto alimentada, auto suficiente e auto sustentável;
+baseada na criptografia Gnoxs (hash canônico SHA-256) e na entropia
+sistêmica generativa (consolidação semeada)".
+
 ## 4. Os estágios (implementados em `sere_engine.py`)
 
 1. **RECONHECER** — schema, ids únicos, tipos/status válidos, 9 fontes
@@ -150,7 +180,7 @@ medem).
    fingerprint do catálogo, xorshift64 — sem `random`, sem relógio);
    conflito de parâmetro resolve-se por último-vence na ordem semeada e
    cada chave guarda procedência (`procedencia_parametros`). Mesmo
-   catálogo → mesma consolidação (fingerprint `d66ac726…4131e`);
+   catálogo → mesma consolidação (fingerprint `9ef10f71…3a98`);
 6. **SELAR** — convite de nascimento: `slot = int(hash[:8],16) %
    1.005.000.000`, dia 0, colisão de slot = recusa; derivação pura;
 7. **SINCRONIZAR** — estado + consolidação persistidos, relatório por
@@ -168,7 +198,7 @@ python3 sere_engine.py consolidar         # consolidação sistêmica randômica
 python3 sere_engine.py convite-nascimento # convite dos 9 órgãos-fusão
 python3 sere_engine.py bercario           # verifica o berçário versionado
 python3 sere_engine.py certidao --id SERE-G3D-001  # convite de um artefato
-python3 test_sere_engine.py               # 26 testes standalone
+python3 test_sere_engine.py               # 28 testes standalone
 ```
 
 O batismo dos órgãos (executado em 2026-12-25, ver seção 6) consumiu o
@@ -182,7 +212,9 @@ os mesmos rótulos+hashes).
 
 ## 6. Batismo oficial dos 9 órgãos-fusão (executado e medido)
 
-Convite → sugestão (derivação pura) → alocação oficial (`nomear`):
+Convite → sugestão (derivação pura) → alocação oficial (`nomear`) —
+tabela do **berçário v1** (catálogo 1.1.0, registro histórico; o estado
+vigente é o v2, descrito ao final):
 
 | Órgão | Slot do convite | Nome-sugestão | **Nome oficial (índice)** |
 |---|---:|---|---|
@@ -201,16 +233,26 @@ do berçário: reprodutível por construção (ponteiro começa em 0 e as
 correções de parto são determinísticas). `python3 sere_engine.py bercario`
 verifica autonomamente a ligação convite→catálogo→alocação por hash.
 
+**Berçário v2 (2º julgamento, 2026-12-25):** com as absorções
+PZ-005..015, os convites de tronco, imune e ferramentas foram
+re-derivados (novas famílias de artefatos mudam o fingerprint do órgão):
+tronco 705.569.188 → **904.779.140**, imune 963.746.531 → **48.037.731**,
+ferramentas 197.686.204 → **19.126.352**. Os outros 6 órgãos permaneceram
+idênticos. Tokens oficiais (índices 0–8) e rótulos foram **preservados**
+(a alocação é o registro durável; o convite é derivação do catálogo
+vigente) e o estado v1 de cada órgão ficou em `historico_v1` — nada é
+apagado. `python3 sere_engine.py bercario` → VERIFICADO (versão 2).
+
 ## 7. Medido (honesto: comando, data, máquina)
 
 | Medição | Resultado |
 |---|---|
-| Suíte `test_sere_engine.py` | **26 testes, 26 verdes** (2026-12-25) |
-| Ciclo completo (74 artefatos) | **4,0 ms** (`sincronizar`, esta máquina) |
-| Fingerprint do catálogo | `986f48f5eba9…f58a` (74 artefatos) |
-| Fingerprint da consolidação | `d66ac726ae69…131e` (semente `986f48f5eba93611`) |
-| Cobertura sincronizada | 60 nos clusters + 6 LLM declarativos + 8 recusados = **FullNode** |
-| Batismo | 9 órgãos-fusão alocados via `nomear`, berçário v1 verificado |
+| Suíte `test_sere_engine.py` | **28 testes, 28 verdes** (2026-12-25) |
+| Ciclo completo (85 artefatos) | **5,8 ms** (`sincronizar`, esta máquina) |
+| Fingerprint do catálogo | `e6c3bece41c9…3845` (85 artefatos) |
+| Fingerprint da consolidação | `9ef10f716dde…3a98` (semente `e6c3bece41c92c18`) |
+| Cobertura sincronizada | 71 nos clusters + 6 LLM declarativos + 8 recusados = **FullNode** |
+| Batismo | 9 órgãos-fusão alocados via `nomear`; berçário v2 re-derivado e verificado |
 
 Injeções de falha testadas: economia em absorvido, daemon/rede no
 compromisso operativo, LLM absorvido, segredo no catálogo, colisão de slot
@@ -228,6 +270,9 @@ persistir nada.
    doutrina;
 4. **Berçário versionado**: novas alocações oficiais só via `nomear`;
    mudanças no ledger exigem bump de versão + re-verificação `bercario`;
-5. **Pendências para Lucas**: confirmar "LineShine 2,198 EF" ou arquivá-la
-   (PZ-002); decidir (com desenho de limites) se o diretório A2A MB-001
-   ganha algum compromisso executável.
+5. **Pendências para Lucas** (atualizadas no 2º julgamento): confirmar
+   "LineShine 2,198 EF" — **resolvido**: a 2ª auditoria autônoma (PZ-008)
+   confirmou o sistema (nº 1 da TOP500 junho 2026) e o 1º veredito foi
+   corrigido em PZ-002; resta decidir (com desenho de limites) se o
+   diretório A2A MB-001 ganha algum compromisso executável e se há cifra
+   "Gnoxs" adicional além da camada hash canônica (PZ-013).
