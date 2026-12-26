@@ -14,7 +14,7 @@
       "balance_bait": 50,
       "last_claim": 1798309324,
       "last_txid": "c7d40511047ed6f85128adef1ff0935cdbaf296227abafcfef56d749b4ae59e1",
-      "last_status": "queued_broadcast"
+      "last_status": "mined"
     },
     "forge3d:chain-perpetuo": {
       "address": "b'/t32oeF1NYNjA2stY2CG1r8cxWpuBVZvoRR6d6",
@@ -25,7 +25,7 @@
       "balance_bait": 50,
       "last_claim": 1798309324,
       "last_txid": "9669be084a1b4131d88faa428cab0a5a91ecd68a6006b2aa988f3f493fce2894",
-      "last_status": "queued_broadcast"
+      "last_status": "mined"
     },
     "forge3d:forgenet": {
       "address": "b'/t32oVtwSCVys8mWQ9Si1pVzqYjrh4GcQe7BRs",
@@ -36,7 +36,7 @@
       "balance_bait": 50,
       "last_claim": 1798309324,
       "last_txid": "55471018f9723319c8e6fe501e278465038e28b649fd905a99705706eefede87",
-      "last_status": "queued_broadcast"
+      "last_status": "mined"
     },
     "forge3d:heartbeat": {
       "address": "b'/t32oXGTGHFdgy6fxCmTST8C9DDWtoNWhkkSEf",
@@ -47,7 +47,7 @@
       "balance_bait": 50,
       "last_claim": 1798309324,
       "last_txid": "828f73d73438ef595e65d3152413aa21675bc5a3e8712f9cb3a8d66e3c202991",
-      "last_status": "queued_broadcast"
+      "last_status": "mined"
     },
     "forge3d:relay": {
       "address": "b'/t32oo4CExZ9HFdd9sSAn5vUbowyW6uSUg7uuk",
@@ -58,7 +58,7 @@
       "balance_bait": 50,
       "last_claim": 1798309324,
       "last_txid": "93ffe7e5c995cc2ff76fc52ce819e260d6c11134eb23a6fbb068f02fb0925e91",
-      "last_status": "queued_broadcast"
+      "last_status": "mined"
     },
     "forge3d:fabric": {
       "address": "b'/t32oWnZ6nWvVTPbASsfrV3DGemozdpWiz4dbj",
@@ -69,7 +69,7 @@
       "balance_bait": 50,
       "last_claim": 1798309324,
       "last_txid": "9e011af76da7038fa6d5f6d9dacfbf23f68deb3b246adcec8fbe87bc472fbb29",
-      "last_status": "queued_broadcast"
+      "last_status": "mined"
     },
     "forge3d:sdk-e2e": {
       "address": "b'/t32oVdhFx6n7sceZzcXDNEybbKXgJ2haUzEbk",
@@ -80,7 +80,7 @@
       "balance_bait": 50,
       "last_claim": 1798309324,
       "last_txid": "5bf9dfc4327cf683f49224296cf2d07b8ca86e33fc3644c389f3207c7c395adf",
-      "last_status": "queued_broadcast"
+      "last_status": "mined"
     },
     "forge3d:brain-reexplora": {
       "address": "b'/t32ogmdqbZo2SyZ3rdCytCk9UMgRN9N8hv7nR",
@@ -91,7 +91,7 @@
       "balance_bait": 50,
       "last_claim": 1798309324,
       "last_txid": "237745143d70ae438dd08949e6b0b7948261946e73b42cd18ea8235c811716ba",
-      "last_status": "queued_broadcast"
+      "last_status": "mined"
     }
   },
   "records": [
@@ -358,9 +358,17 @@
       "payload_sha256": "680e2ba9015299285e33d71d179d3cb8e09b92755f173cc630f75470f330549d",
       "prev_record_hash": "72c71c14b727e48e451b92be945f80fa1d83effa4a2ee1bfca538b0c6828ab47",
       "record_hash": "495441b41424f8424e648c5c14c6688f36dcf2bec69dea9a538a30bbd26f3495"
+    },
+    {
+      "record_index": 34,
+      "timestamp": "2026-12-26T20:26:23.334Z",
+      "payload": "{\"kind\":\"forge3d-state-anchor\",\"ecosystem_sha256\":\"47796d386767389ad656009e8f4707df5025eb58cd21dc65e416b641c8cc33cd\",\"files\":{\"ledger-state.json\":\"ba97a14bdb9e48d01177ba98f4145c3ed64ec0c8aafdaa5b626521bcae9f291c\",\"brain.json\":\"83d93e76f00b026479f085978d077870501da6331f01735a2a256e7564667c78\",\"heartbeat.json\":\"cdf1671317080c7acc28fe72b8839605c72a1d04764c2838a026674c79ed63ac\",\"relay-plan.json\":\"7a039668706c65cfed68c5b012cbf8e607a7006daec13f20104ee5a4f2f1dc02\",\"fabric.json\":\"1fe7c7103010c028edb3c1fd4b58a7f086ee051867e17c3257608c1418f98d1c\",\"e2e-live.json\":\"29fba98ea72b22cf8924fe1d9652701c6e65e598e6063377f171ddb3d0600ea5\"},\"chain_height\":114267,\"bait_price\":0.00111071,\"payroll_txids\":[{\"agent_id\":\"forge3d:orx-brain\",\"txid\":\"c7d40511047ed6f85128adef1ff0935cdbaf296227abafcfef56d749b4ae59e1\"},{\"agent_id\":\"forge3d:chain-perpetuo\",\"txid\":\"9669be084a1b4131d88faa428cab0a5a91ecd68a6006b2aa988f3f493fce2894\"},{\"agent_id\":\"forge3d:forgenet\",\"txid\":\"55471018f9723319c8e6fe501e278465038e28b649fd905a99705706eefede87\"},{\"agent_id\":\"forge3d:heartbeat\",\"txid\":\"828f73d73438ef595e65d3152413aa21675bc5a3e8712f9cb3a8d66e3c202991\"},{\"agent_id\":\"forge3d:relay\",\"txid\":\"93ffe7e5c995cc2ff76fc52ce819e260d6c11134eb23a6fbb068f02fb0925e91\"},{\"agent_id\":\"forge3d:fabric\",\"txid\":\"9e011af76da7038fa6d5f6d9dacfbf23f68deb3b246adcec8fbe87bc472fbb29\"},{\"agent_id\":\"forge3d:sdk-e2e\",\"txid\":\"5bf9dfc4327cf683f49224296cf2d07b8ca86e33fc3644c389f3207c7c395adf\"},{\"agent_id\":\"forge3d:brain-reexplora\",\"txid\":\"237745143d70ae438dd08949e6b0b7948261946e73b42cd18ea8235c811716ba\"}],\"fallback\":{\"state\":\"standby\",\"reserve_btc\":0.1,\"queued_obligations\":0,\"max_covered_obligations\":8,\"covered\":true,\"backing\":\"fundo-btc/reserva-operacional\"}}",
+      "payload_sha256": "77925f3e3221d593baf1b072f9192d75c40f5f6adfa821b9168c1fd402c53ef5",
+      "prev_record_hash": "495441b41424f8424e648c5c14c6688f36dcf2bec69dea9a538a30bbd26f3495",
+      "record_hash": "833e8d37fa17f5e74453349e8573f81acae06cc39bbdafb95506900df6e580fa"
     }
   ],
-  "head_hash": "495441b41424f8424e648c5c14c6688f36dcf2bec69dea9a538a30bbd26f3495",
+  "head_hash": "833e8d37fa17f5e74453349e8573f81acae06cc39bbdafb95506900df6e580fa",
   "created_at": "2026-12-22T12:13:17.122Z",
-  "updated_at": "2026-12-26T18:22:08.761Z"
+  "updated_at": "2026-12-26T20:26:23.334Z"
 }
