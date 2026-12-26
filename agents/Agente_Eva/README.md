@@ -161,7 +161,7 @@ python3 sere_engine.py consolidar         # consolidação sistêmica randômica
 python3 sere_engine.py convite-nascimento # convite dos 9 órgãos-fusão
 python3 sere_engine.py bercario           # verifica o berçário versionado
 python3 sere_engine.py certidao --id SERE-G3D-001  # convite de um artefato
-python3 test_sere_engine.py               # 28 testes (contagem real, 2026-12-25)
+python3 test_sere_engine.py               # 30 testes (contagem real, 2026-12-26)
 ```
 
 ## O que a Eva NÃO é
@@ -191,7 +191,10 @@ python3 test_sere_engine.py               # 28 testes (contagem real, 2026-12-25
   hash-first: fonte + origem_path por artefato);
 - `SERE/sere_engine.py` — motor do SERE (7 estágios com consolidação +
   Sistema Imune, stdlib Python 3);
-- `SERE/test_sere_engine.py` — suíte standalone do SERE (28 testes);
+- `SERE/test_sere_engine.py` — suíte standalone do SERE (30 testes), no CI;
+- `SERE/sere_bridge.py` — Ponte SERE: procedência por hash real, nascimento via `nomear`, veredito medido idempotente;
+- `SERE/test_sere_bridge.py` — suíte standalone da Ponte SERE (11 testes), no CI;
+- `PONTE_SERE.md` (raiz) — implantação corrigida da Ponte SERE;
 - `SERE/CONVITE_NASCIMENTO.json` — convite de nascimento dos 9 órgãos-fusão
   (documento de entrada do batismo);
 - `SERE/bercario_orgaos.json` — berçário versionado (v2): alocação oficial

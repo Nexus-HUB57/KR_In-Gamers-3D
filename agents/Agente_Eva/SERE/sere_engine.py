@@ -9,7 +9,7 @@ segredo-zero, single-writer, recusa epistêmica):
 
     RECONHECER → DESTILAR → TRADUZIR → ABSORVER → SELAR → SINCRONIZAR
 
-O SERE revisa o catálogo `sere_catalogo.json` (74 artefatos destilados de
+O SERE revisa o catálogo `sere_catalogo.json` (85 artefatos destilados de
 9 fontes do ecossistema Nexus-HUB57: 7 repositórios + julgamento PZ do
 Protocolo Zetta + RECON Moltbook/myLink-AI), valida cada artefato contra os
 limites da governança (GOVERNANCA_BEN57.md), mapeia cada absorção para um
@@ -373,6 +373,56 @@ def convite_nascimento(mapeamento: dict, hashes: dict) -> dict:
     return convites
 
 
+def convites_da_ancora(doc: dict) -> dict:
+    """Re-deriva convites da âncora gravada no berçário.
+
+    A autenticidade não depende do catálogo vivo: a âncora precisa fechar
+    com `hashes_catalogo`, e os artefatos de cada batismo precisam existir
+    nela. Catálogo que evoluiu depois vira drift declarado, não recusa.
+    """
+    hashes = doc.get("hashes_artefatos") or {}
+    if not hashes:
+        raise RecusaImune("BERCÁRIO sem âncora: hashes_artefatos ausente")
+    if hash_canonico(hashes) != doc.get("hashes_catalogo"):
+        raise RecusaImune(
+            "BERCÁRIO âncora adulterada: hashes_artefatos não fecha "
+            "com hashes_catalogo")
+    mapeamento = {"por_orgao": {
+        org: list(b.get("artefatos") or [])
+        for org, b in (doc.get("batismos") or {}).items()
+    }}
+    faltantes = sorted({
+        aid for ids in mapeamento["por_orgao"].values() for aid in ids
+        if aid not in hashes
+    })
+    if faltantes:
+        raise RecusaImune(
+            f"BERCÁRIO âncora incompleta: artefatos ausentes {faltantes}")
+    return convite_nascimento(mapeamento, hashes)
+
+
+def drift_catalogo(doc: dict, convites_vivos: dict) -> list:
+    """Declara o que mudou desde a âncora, sem reescrever batismo."""
+    saida = []
+    for org, b in sorted((doc.get("batismos") or {}).items()):
+        vivo = convites_vivos.get(org)
+        if not vivo:
+            saida.append({"orgao": org,
+                          "motivo": "órgão ausente no catálogo vivo"})
+            continue
+        slot_gravado = (b.get("convite") or {}).get("slot")
+        if b.get("hash") != vivo["hash"] or slot_gravado != vivo["convite"]["slot"]:
+            antigos = set(b.get("artefatos") or [])
+            saida.append({
+                "orgao": org,
+                "slot_batismo": slot_gravado,
+                "slot_catalogo": vivo["convite"]["slot"],
+                "artefatos_novos": sorted(set(vivo["artefatos"]) - antigos),
+                "artefatos_saidos": sorted(antigos - set(vivo["artefatos"])),
+            })
+    return saida
+
+
 def verificar_bercario(batismos: dict, convites: dict) -> list:
     """Auditoria autônoma do berçário versionado: re-deriva os convites
     do catálogo e confere a ligação convite→catálogo→alocação. A
@@ -553,15 +603,29 @@ def _cmd_bercario(args) -> int:
     artefatos = reconhecer(catalogo)
     hashes = destilar(artefatos)
     mapeamento = traduzir(artefatos)
-    convites = convite_nascimento(mapeamento, hashes)
-    erros = verificar_bercario(doc.get("batismos", {}), convites)
+    vivos = convite_nascimento(mapeamento, hashes)
+    ancorados = convites_da_ancora(doc)
+    erros = verificar_bercario(doc.get("batismos", {}), ancorados)
     if not isinstance(doc.get("versao"), int) or doc["versao"] < 1:
         erros.append("versão do berçário inválida")
     if erros:
         raise RecusaImune("BERCÁRIO recusado: " + "; ".join(erros))
+    drift = drift_catalogo(doc, vivos)
     print(f"Berçário VERIFICADO: versao {doc['versao']}, "
-          f"{len(convites)} órgãos-fusão, convite→catálogo→alocação "
+          f"{len(ancorados)} órgãos-fusão, convite→âncora do batismo→alocação "
           f"ligados por hash (autônomo: re-derivação local, sem rede).")
+    print(f"Âncora do batismo: catálogo {doc.get('catalogo_versao', '?')}, "
+          f"hashes_catalogo {str(doc.get('hashes_catalogo'))[:12]}…; "
+          f"catálogo vivo {catalogo.get('versao')}, {len(artefatos)} artefatos.")
+    if drift:
+        print(f"DRIFT DECLARADO ({len(drift)} órgãos com convite divergente "
+              f"do catálogo vivo — batismo NÃO é reescrito):")
+        for d in drift:
+            print(f"  {d['orgao']}: slot {d.get('slot_batismo')} → "
+                  f"{d.get('slot_catalogo')}; novos={d.get('artefatos_novos')}; "
+                  f"saídos={d.get('artefatos_saidos')}")
+    else:
+        print("Sem drift: o catálogo vivo re-deriva o mesmo convite da âncora.")
     return 0
 
 

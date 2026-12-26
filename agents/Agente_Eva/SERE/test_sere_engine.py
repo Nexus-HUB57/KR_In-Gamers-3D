@@ -380,15 +380,44 @@ def bercario_versionado_verifica_autonomo():
     assert caminho.exists(), "berçário versionado deve existir no repositório"
     doc = json.loads(caminho.read_text(encoding="utf-8"))
     assert isinstance(doc.get("versao"), int) and doc["versao"] >= 1
-    cat = sere.carregar_catalogo()
-    artefatos = sere.reconhecer(cat)
-    hashes = sere.destilar(artefatos)
-    mapeamento = sere.traduzir(artefatos)
-    convites = sere.convite_nascimento(mapeamento, hashes)
+    # Verifica contra a âncora gravada, não contra o catálogo vivo:
+    # revisão de catálogo não reescreve batismo já feito.
+    convites = sere.convites_da_ancora(doc)
     erros = sere.verificar_bercario(doc["batismos"], convites)
     assert not erros, f"berçário recusado: {erros}"
     aloc = doc["batismos"]["imune"]["alocacao"]
     assert aloc["tipo"] == "agente" and aloc["rotulo"] == "orgao-fusao/imune"
+
+
+@teste
+def drift_do_catalogo_e_declarado_nao_recusado():
+    caminho = AQUI / "bercario_orgaos.json"
+    doc = json.loads(caminho.read_text(encoding="utf-8"))
+    cat = sere.carregar_catalogo()
+    artefatos = sere.reconhecer(cat)
+    hashes = sere.destilar(artefatos)
+    vivos = sere.convite_nascimento(sere.traduzir(artefatos), hashes)
+    ancorados = sere.convites_da_ancora(doc)
+    assert not sere.verificar_bercario(doc["batismos"], ancorados)
+    drift = sere.drift_catalogo(doc, vivos)
+    assert isinstance(drift, list)
+    assert [d["orgao"] for d in drift] == sorted(d["orgao"] for d in drift)
+    for d in drift:
+        assert d["orgao"] in ancorados
+        assert d["slot_batismo"] != d["slot_catalogo"]
+
+
+@teste
+def ancora_adulterada_e_recusada():
+    caminho = AQUI / "bercario_orgaos.json"
+    doc = json.loads(caminho.read_text(encoding="utf-8"))
+    primeiro = sorted(doc["hashes_artefatos"])[0]
+    doc["hashes_artefatos"][primeiro] = "0" * 64
+    try:
+        sere.convites_da_ancora(doc)
+    except sere.RecusaImune:
+        return
+    raise AssertionError("âncora adulterada deveria ser recusada")
 
 
 @teste

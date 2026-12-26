@@ -62,5 +62,9 @@ jobs:
           npm test
       - name: Testes Agente Eva (Python stdlib, maternidade de nomes)
         run: python3 agents/Agente_Eva/test_agente_eva.py
+      - name: Testes SERE (Python stdlib, engenharia reversa da Eva)
+        run: python3 agents/Agente_Eva/SERE/test_sere_engine.py
+      - name: Testes Ponte SERE (procedência, nomear e veredito medido)
+        run: python3 agents/Agente_Eva/SERE/test_sere_bridge.py
       - name: ForgeNet E2E consolidado (cadeia nativa completa + parâmetros sistêmicos)
         run: npm run forgenet:e2e
