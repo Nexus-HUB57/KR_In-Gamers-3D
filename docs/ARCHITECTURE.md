@@ -108,9 +108,9 @@ GitHub Actions: heartbeat 30 min + relay 1 h + cérebro 24 h → loop perpétuo
 |---|---|---|
 | Adulteração de payload ForgeNet | quebra `hash` do bloco → `validate()=false` | ✅ forgenet #3 |
 | Cadeia inválida propagada por peer | `syncFrom()` rejeita cadeia que não valida | ✅ forgenet #13 |
-| Replay de tarefa | id determinístico do payload; janela de replay (R3) | 📋 R3 |
+| Replay de tarefa | dedupe no mempool por id determinístico do payload (sha256), anti-replay vitalício também pós-mineração | ✅ ForgeOpt #1–3 (test/forgeopt.test.mjs) |
 | Enumeração de IPs | circuito onion v3 de 3 saltos (simulação determinística hoje) | ✅ forgenet #10 |
-| Sybil mining | reputação por histórico de blocos válidos (R3) | 📋 R3 |
+| Sybil mining | reputação anti-Sybil (`src/forgenet/reputation.mjs`): teto de entrada para newcomer, promoção só por bloco válido, slash verificável por cadeia inválida | ✅ ForgeOpt #10–13 |
 | Dependência silenciosa de vendor externo | `executeGraph` injeta `fetch` que lança; orquestradores `local-native` | ✅ agentic #5, #2 |
 | Ciclo no grafo de agentes | nivelamento de Kahn rejeita | ✅ agentic #4 |
 | Loop morto (Actions esquecidas) | heartbeat 30 min + relay 1 h + dormência >3 anos + re-dispatch automático | ✅ agentic #15, #16 |

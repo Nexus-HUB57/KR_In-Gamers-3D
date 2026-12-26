@@ -7,6 +7,18 @@
 // nenhum nó externo a roda. A prova que ela tem é PoW + regras do bloco
 // (validateChain); adoção de cadeia alheia (syncFrom) exige as duas, na
 // dificuldade LOCAL. Não confundir com os jobs produtivos (jobs.mjs).
+//
+// Otimizações (ForgeOpt R8, semântica preservada byte a byte no formato
+// canônico tasksRoot):
+//   · O1 dedupe de replay no mempool — id determinístico (sha256 do payload):
+//     reenvio idêntico não re-entra na mempool nem re-minera trabalho já feito.
+//   · O2 caminho quente do PoW — o header JSON é montado UMA vez por bloco
+//     (tasksRoot 1× por bloco + prefixo/sufixo estáticos); por tentativa só se
+//     concatena o nonce e se computa o sha256. Hash resultante é IDÊNTICO ao
+//     blockHash(header) — a mesma ordem de chaves (index, prevHash, timestamp,
+//     tasksRoot, nonce, miner, reward) e a mesma serialização JSON.
+//     O timestamp fica congelado durante a busca do nonce (header estável,
+//     como no Bitcoin) e pode ser fixado para execuções determinísticas.
 import { createHash } from 'node:crypto';
 
 export const FTOK_PER_TASK = 1; // crédito de computação por tarefa incluída em bloco validado
@@ -39,6 +51,11 @@ export class ForgeLedger {
   constructor({ difficulty = DEFAULT_DIFFICULTY, genesisTimestamp = 0 } = {}) {
     this.difficulty = difficulty;
     this.mempool = [];
+    // O1: índices anti-replay — ids na mempool e ids já minerados na cadeia
+    this.mempoolIds = new Set();
+    this.minedIds = new Set();
+    // estatísticas nativas (determinísticas, sem relógio de parede)
+    this.stats = { submitted: 0, accepted: 0, duplicates: 0, lastMined: null };
     const genesis = {
       index: 0,
       prevHash: '0'.repeat(64),
@@ -52,7 +69,10 @@ export class ForgeLedger {
     this.chain = [genesis];
   }
 
-  // Enfileira uma tarefa de GPU (render, lora-finetune, asset-index, ...)
+  // Enfileira uma tarefa de GPU (render, lora-finetune, asset-index, ...).
+  // O1: idempotente por id determinístico do payload — reenvio idêntico
+  // (replay) é contabilizado em stats.duplicates e NÃO re-entra na mempool;
+  // reenvio após mineração também é rejeitado (trabalho já pago em FTOK).
   submitTask(task) {
     if (!task || typeof task.type !== 'string' || task.type.trim() === '') {
       throw new TypeError('tarefa precisa de campo "type"');
@@ -60,44 +80,78 @@ export class ForgeLedger {
     if (task.payload === undefined || task.payload === null) {
       throw new TypeError('tarefa precisa de "payload"');
     }
+    this.stats.submitted += 1;
+    const id = sha256(JSON.stringify(task)).slice(0, 16);
+    if (this.mempoolIds.has(id) || this.minedIds.has(id)) {
+      this.stats.duplicates += 1;
+      return null; // replay: nenhuma tarefa nova entra no mempool
+    }
     const enriched = {
-      id: sha256(JSON.stringify(task)).slice(0, 16),
+      id,
       type: task.type,
       payload: task.payload,
       submitter: task.submitter ?? 'anon',
       createdAt: task.createdAt ?? Date.now(),
     };
     this.mempool.push(enriched);
+    this.mempoolIds.add(id);
+    this.stats.accepted += 1;
     return enriched;
   }
 
-  // Minera um bloco: encontra nonce cujo hash começa com '0'.repeat(difficulty)
-  mineBlock(miner, maxTasks = BLOCK_MAX_TASKS) {
+  // Minera um bloco: encontra nonce cujo hash começa com '0'.repeat(difficulty).
+  // O2 caminho quente: tasksRoot 1× por bloco + prefixo/sufixo do header
+  // montados 1× por bloco; por tentativa apenas `prefixo + nonce + sufixo` →
+  // sha256 (antes: objeto + JSON.stringify inteiros por tentativa). Byte a
+  // byte idêntico a blockHash no formato canônico tasksRoot.
+  // `timestamp` pode ser fixado para busca de nonce determinística (replay
+  // de prova: mesmo conteúdo → mesma sequência de tentativas → mesmo bloco).
+  mineBlock(miner, maxTasks = BLOCK_MAX_TASKS, { timestamp = Date.now() } = {}) {
     const tasks = this.mempool.splice(0, maxTasks);
     const prev = this.chain[this.chain.length - 1];
     const target = '0'.repeat(this.difficulty);
-    const root = tasksRoot(tasks); // 1× por bloco, não 1× por nonce
-    const timestamp = Date.now(); // fixo no bloco (não muda por tentativa)
+    const reward = tasks.length * FTOK_PER_TASK;
+    const root = tasksRoot(tasks); // 1× por bloco, não 1× por nonce (auditoria 2026-12-25)
+    // prefixo/sufixo do header canônico — ordem de chaves de blockHash:
+    // index, prevHash, timestamp, tasksRoot, nonce, miner, reward
+    const prefix =
+      `{"index":${prev.index + 1}` +
+      `,"prevHash":${JSON.stringify(prev.hash)}` +
+      `,"timestamp":${timestamp}` +
+      `,"tasksRoot":${JSON.stringify(root)}` +
+      `,"nonce":`;
+    const suffix = `,"miner":${JSON.stringify(miner)},"reward":${reward}}`;
     let nonce = 0;
-    let block;
+    let tries = 0;
+    let hash = '';
     for (;;) {
-      block = {
-        index: prev.index + 1,
-        prevHash: prev.hash,
-        timestamp,
-        tasks,
-        nonce,
-        miner,
-        reward: tasks.length * FTOK_PER_TASK,
-      };
-      const h = blockHash(block, root);
-      if (h.startsWith(target)) {
-        block.hash = h;
-        break;
-      }
+      tries += 1;
+      hash = sha256(prefix + nonce + suffix);
+      if (hash.startsWith(target)) break;
       nonce += 1;
     }
+    const block = {
+      index: prev.index + 1,
+      prevHash: prev.hash,
+      timestamp,
+      tasks,
+      nonce,
+      miner,
+      reward,
+    };
+    block.hash = hash;
     this.chain.push(block);
+    // O1: ids que saíram da mempool viram histórico minerado (anti-replay vitalício)
+    for (const t of tasks) {
+      this.mempoolIds.delete(t.id);
+      this.minedIds.add(t.id);
+    }
+    this.stats.lastMined = {
+      index: block.index,
+      tries,
+      stringifies: 1, // 1 JSON.stringify por bloco (antes: 1 por tentativa de nonce)
+      hashCalls: tries,
+    };
     return block;
   }
 

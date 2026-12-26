@@ -1,0 +1,47 @@
+# Loop perpétuo · TICK 9 — forgeopt-validate (otimizações Forge3D + ForgeNet)
+# Roda a cada 2 h (deslocado do lora-tor-sync): executa o gate ForgeOpt —
+# O1 dedupe de replay · O2 PoW caminho quente · O3 weighted-lpt · O4 reputação
+# anti-Sybil · O5 minDistance grade espacial · O6 prefilter envmap — incluindo
+# a suíte de regressão completa (npm test) e grava reports/forgeopt_validation.json.
+name: forgeopt-validate
+
+on:
+  schedule:
+    - cron: '30 */2 * * *' # 12 ticks/dia, minuto 30 (deslocado dos demais ticks)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forgeopt-validate
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Gate ForgeOpt O1–O6 com suíte de regressão completa
+        run: node scripts/forgeopt-validate.mjs
+
+      - name: Persiste a prova das otimizações (loop perpétuo)
+        run: |
+          git config user.name "forgeopt-validate[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add reports/forgeopt_validation.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(forgeopt): gate O1–O6 verde (${GITHUB_RUN_NUMBER}) — loop perpétuo"
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push origin main && exit 0
+              sleep $((RANDOM % 8 + 2))
+            done
+            echo "[persist] push não concluído — o estado será regravado no próximo tick (o loop segue)"
+          fi
