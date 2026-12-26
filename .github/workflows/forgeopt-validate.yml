@@ -1,8 +1,11 @@
-# Loop perpétuo · TICK 9 — forgeopt-validate (otimizações Forge3D + ForgeNet)
-# Roda a cada 2 h (deslocado do lora-tor-sync): executa o gate ForgeOpt —
-# O1 dedupe de replay · O2 PoW caminho quente · O3 weighted-lpt · O4 reputação
-# anti-Sybil · O5 minDistance grade espacial · O6 prefilter envmap — incluindo
-# a suíte de regressão completa (npm test) e grava reports/forgeopt_validation.json.
+# Loop perpétuo · TICK 11 — forgeopt-validate (otimizações Forge3D + ForgeNet)
+# Roda a cada 2 h (minuto 30, deslocado dos demais ticks): executa o gate ForgeOpt —
+# O1 dedupe de replay · O2 PoW caminho quente (formato canônico tasksRoot) ·
+# O3 LPT canônico + baseline weighted-count · O4 reputação anti-Sybil ·
+# O5 minDistance grade espacial · O6 prefilter envmap — incluindo a suíte de
+# regressão completa (npm test) e grava reports/forgeopt_validation.json.
+# Governança (decisão de Lucas, 2026-12-24): persist via PR + CI verde
+# (scripts/loop-pr-persist.sh) — nenhum push direto na main.
 name: forgeopt-validate
 
 on:
@@ -12,6 +15,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write # governança via PR (Lucas, 2026-12-24)
+  actions: write # disparar o CI gates na branch do tick
 
 concurrency:
   group: forgeopt-validate
@@ -20,28 +25,20 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
+    timeout-minutes: 60 # teto explícito (auditoria 2026-12-25); persist espera CI até 40 min + merge
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '20'
 
       - name: Gate ForgeOpt O1–O6 com suíte de regressão completa
         run: node scripts/forgeopt-validate.mjs
 
-      - name: Persiste a prova das otimizações (loop perpétuo)
-        run: |
-          git config user.name "forgeopt-validate[bot]"
-          git config user.email "actions@users.noreply.github.com"
-          git add reports/forgeopt_validation.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(forgeopt): gate O1–O6 verde (${GITHUB_RUN_NUMBER}) — loop perpétuo"
-            for i in 1 2 3; do
-              git pull --rebase -X theirs origin main && git push origin main && exit 0
-              sleep $((RANDOM % 8 + 2))
-            done
-            echo "[persist] push não concluído — o estado será regravado no próximo tick (o loop segue)"
-          fi
+      - name: Persiste a prova das otimizações (loop perpétuo) (via PR + CI)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "bash scripts/loop-pr-persist.sh forgeopt-validate \"forgeopt-validate[bot]\" \"chore(forgeopt): gate O1–O6 verde (${GITHUB_RUN_NUMBER}) — loop perpétuo\" reports/forgeopt_validation.json"

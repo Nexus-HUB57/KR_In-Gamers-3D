@@ -1,0 +1,44 @@
+# Loop perpétuo · TICK 12 — forgenet-replay (janela de replay GLOBAL entre nós)
+# Roda a cada 2 h (minuto 50, deslocado dos demais ticks): executa o gate O7 —
+# replay de tarefa reservada/minerada em QUALQUER fullnode é bloqueado em TODOS
+# (FTOK pago 1× na frota), adoção de cadeia registra trabalho estrangeiro e
+# poda mempool paga, trio do aporte compartilha a janela — com suíte de
+# regressão completa (npm test) e prova em reports/forgenet_replay_validation.json.
+# Governança (decisão de Lucas, 2026-12-24): persist via PR + CI verde
+# (scripts/loop-pr-persist.sh) — nenhum push direto na main.
+name: forgenet-replay
+
+on:
+  schedule:
+    - cron: '50 */2 * * *' # 12 ticks/dia, minuto 50 (deslocado dos demais ticks)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write # governança via PR (Lucas, 2026-12-24)
+  actions: write # disparar o CI gates na branch do tick
+
+concurrency:
+  group: forgenet-replay
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60 # teto explícito (auditoria 2026-12-25); persist espera CI até 40 min + merge
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+
+      - name: Gate O7 — janela de replay global entre fullnodes
+        run: node scripts/forgenet-validate.mjs
+
+      - name: Persiste a prova da janela global (loop perpétuo) (via PR + CI)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: "bash scripts/loop-pr-persist.sh forgenet-replay \"forgenet-replay[bot]\" \"chore(forgenet): gate O7 janela de replay verde (${GITHUB_RUN_NUMBER}) — loop perpétuo\" reports/forgenet_replay_validation.json"

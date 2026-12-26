@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "plan": "forgenet-replay-global",
+  "tick": 10,
+  "ok": true,
+  "gates": {
+    "total": 8,
+    "passed": 7
+  },
+  "optimization": {
+    "O7_global_replay_window": "entregue — id reservado/minerado em QUALQUER nó é replay em TODOS; adoção de cadeia registra trabalho estrangeiro e poda mempool paga pela frota; janela FIFO finita (4096) para mempool + vitalício para mined; sem janela ≡ pós-O1 byte a byte"
+  },
+  "metrics": {
+    "suite_tests_pass": 248,
+    "window_capacity": 4096,
+    "replays_blocked_in_fleet_gate": 9,
+    "ftok_total_fleet_gate": 9
+  },
+  "at": "2026-12-26T23:58:01.620Z"
+}

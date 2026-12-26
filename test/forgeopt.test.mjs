@@ -1,11 +1,11 @@
 // Testes ForgeOpt — otimizações Forge3D + ForgeNet end to end
-// O1 dedupe de replay no mempool · O2 caminho quente do PoW · O3 weighted-lpt
+// O1 dedupe de replay no mempool · O2 caminho quente do PoW · O3 LPT canônico + baseline weighted-count
 // O4 reputação anti-Sybil · O5 minDistance grade espacial · O6 prefilter envmap
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 
-import { ForgeLedger, FTOK_PER_TASK, blockHash } from '../src/forgenet/ledger.mjs';
+import { ForgeLedger, FTOK_PER_TASK, blockHash, tasksRoot } from '../src/forgenet/ledger.mjs';
 import { schedule, estimateEta } from '../src/forgenet/scheduler.mjs';
 import { ReputationTracker, REP_CONFIG } from '../src/forgenet/reputation.mjs';
 import { ForgeFullNode } from '../src/forgenet/node.mjs';
@@ -67,17 +67,19 @@ test('O2: 1 stringify por bloco e hash válido (blockHash recomputa igual)', () 
   assert.ok(l.validate());
 });
 
-test('O2: bloco otimizado é IDÊNTICO ao algoritmo legacy (nonce e hash byte a byte)', () => {
-  // algoritmo legacy (pré-otimização): 1 JSON.stringify por tentativa de nonce
+test('O2: bloco otimizado é IDÊNTICO ao algoritmo de referência (nonce e hash byte a byte)', () => {
+  // algoritmo de referência (pré-caminho-quente, formato canônico tasksRoot):
+  // 1 JSON.stringify do header INTEIRO por tentativa de nonce
   const legacyMine = ({ tasks, prev, miner, timestamp, difficulty }) => {
     const target = '0'.repeat(difficulty);
+    const root = tasksRoot(tasks);
     let nonce = 0;
     for (;;) {
       const header = {
         index: prev.index + 1,
         prevHash: prev.hash,
         timestamp,
-        tasks,
+        tasksRoot: root,
         nonce,
         miner,
         reward: tasks.length * FTOK_PER_TASK,
@@ -112,19 +114,19 @@ test('O2: timestamp fixado → busca de nonce determinística (mesma prova re-ex
   assert.equal(a.nonce, b.nonce);
 });
 
-// ── O3 · weighted-lpt ────────────────────────────────────────────────────────
+// ── O3 · LPT canônico (default) vs baseline weighted-count ──────
 
-test('O3: weighted-lpt aloca cada tarefa exatamente 1× (invariante)', () => {
+test('O3: escalonador canônico (LPT) aloca cada tarefa exatamente 1× (invariante)', () => {
   const tasks = buildTasks(Array.from({ length: 77 }, (_, i) => `lib-${String(i + 1).padStart(2, '0')}`));
   const pool = materializePool();
-  const plan = schedule(tasks, pool.nodes, { strategy: 'weighted-lpt' });
+  const plan = schedule(tasks, pool.nodes); // default canônico: LPT com etaMs
   const all = plan.flatMap((p) => p.tasks);
   assert.equal(all.length, 77);
   assert.equal(new Set(all).size, 77, 'nenhuma tarefa perdida ou duplicada');
   assert.deepEqual(plan.map((p) => p.node), pool.nodes.map((n) => n.id), 'planos na ordem dos nós');
 });
 
-test('O3: weighted-lpt reduz o makespan frente à cota por contagem (carga desbalanceada)', () => {
+test('O3: LPT reduz o makespan frente à baseline weighted-count (carga desbalanceada)', () => {
   // carga adversária: 1 tarefa pesada + muitas leves — LPT coloca a pesada
   // primeiro no nó mais rápido; a cota por contagem pode dejá-la num nó lento
   const tasks = [
@@ -138,18 +140,21 @@ test('O3: weighted-lpt reduz o makespan frente à cota por contagem (carga desba
   ];
   const makespan = (plan) => Math.max(...nodes.map((n, i) =>
     plan[i].tasks.reduce((s, id) => s + estimateEta(tasks.find((t) => t.id === id), n), 0)));
-  const weighted = makespan(schedule(tasks, nodes, { strategy: 'weighted' }));
-  const lpt = makespan(schedule(tasks, nodes, { strategy: 'weighted-lpt' }));
-  assert.ok(lpt <= weighted, `LPT (${lpt}ms) deve ser ≤ weighted (${weighted}ms)`);
-  assert.equal(schedule(tasks, nodes, { strategy: 'weighted-lpt' })[0].tasks[0], 'heavy',
+  const count = makespan(schedule(tasks, nodes, { strategy: 'weighted-count' })); // baseline legada
+  const lpt = makespan(schedule(tasks, nodes)); // default canônico (LPT)
+  assert.ok(lpt <= count, `LPT (${lpt}ms) deve ser ≤ weighted-count (${count}ms)`);
+  assert.equal(schedule(tasks, nodes)[0].tasks[0], 'heavy',
     'LPT deve dar a tarefa mais pesada ao nó mais rápido (ordem determinística)');
 });
 
-test('O3: estratégia desconhecida continua rejeitada (compatibilidade)', () => {
+test('O3: estratégia desconhecida rejeitada; weighted-count preservada (compatibilidade)', () => {
   assert.throws(() => schedule([{ id: 'x' }], [{ id: 'n', flops: 1 }], { strategy: 'random' }));
+  assert.throws(() => schedule([{ id: 'x' }], [{ id: 'n', flops: 1 }], { strategy: 'weighted-lpt' }));
   const tasks = Array.from({ length: 10 }, (_, i) => ({ id: `t${i}`, costFlops: 100 }));
   const plan = schedule(tasks, [{ id: 'n1', flops: 10 }, { id: 'n2', flops: 5 }]); // default intacto
   assert.equal(plan.flatMap((p) => p.tasks).length, 10);
+  const countPlan = schedule(tasks, [{ id: 'n1', flops: 10 }, { id: 'n2', flops: 5 }], { strategy: 'weighted-count' });
+  assert.equal(countPlan.flatMap((p) => p.tasks).length, 10); // baseline preservada
 });
 
 // ── O4 · reputação anti-Sybil ────────────────────────────────────────────────
@@ -210,6 +215,14 @@ test('O4: fullnode integra reputação — bloco próprio credita, cadeia invál
   a.addPeer(b); b.addPeer(a);
   assert.ok(b.repScore('node-a') <= REP_CONFIG.newcomerCap, 'par novo entra com teto anti-Sybil');
 
+  // B oferece uma cadeia MAIS LONGA porém inválida (ordem de guardas da
+  // auditoria 2026-12-25: gênese/curto-circuito antes; slash só quando a
+  // cadeia realmente oferecida falha no validateChain local)
+  for (let i = 0; i < 2; i++) {
+    b.submitTask({ type: 'asset-index', payload: { lib: `b-${i}` } });
+    b.mineBatch(16);
+  }
+  assert.ok(b.ledger.chain.length > a.ledger.chain.length, 'cadeia de B precisa ser mais longa');
   b.ledger.chain[1] = { ...b.ledger.chain[1], prevHash: 'f'.repeat(64) }; // cadeia inválida forjada em B
   assert.equal(a.syncFrom(b), false, 'A não adota cadeia inválida de B');
   assert.equal(a.rep.entries.get('node-b').slashes, 1, 'par com cadeia inválida leva slash');

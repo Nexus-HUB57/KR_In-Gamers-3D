@@ -19,6 +19,12 @@
 //     tasksRoot, nonce, miner, reward) e a mesma serialização JSON.
 //     O timestamp fica congelado durante a busca do nonce (header estável,
 //     como no Bitcoin) e pode ser fixado para execuções determinísticas.
+//   · O7 janela de replay GLOBAL entre nós (TICK 10) — parâmetros OPCIONAIS
+//     (`window` em submitTask/mineBlock, método pruneMinedIds): id já
+//     reservado ou minerado em QUALQUER nó da frota é replay aqui também —
+//     trabalho pago em outro lugar não re-minera. Sem a janela (default null)
+//     o comportamento é byte-idêntico ao estado pós-O1 (ver
+//     src/forgenet/replay.mjs).
 import { createHash } from 'node:crypto';
 
 export const FTOK_PER_TASK = 1; // crédito de computação por tarefa incluída em bloco validado
@@ -73,7 +79,7 @@ export class ForgeLedger {
   // O1: idempotente por id determinístico do payload — reenvio idêntico
   // (replay) é contabilizado em stats.duplicates e NÃO re-entra na mempool;
   // reenvio após mineração também é rejeitado (trabalho já pago em FTOK).
-  submitTask(task) {
+  submitTask(task, { window = null } = {}) {
     if (!task || typeof task.type !== 'string' || task.type.trim() === '') {
       throw new TypeError('tarefa precisa de campo "type"');
     }
@@ -85,6 +91,11 @@ export class ForgeLedger {
     if (this.mempoolIds.has(id) || this.minedIds.has(id)) {
       this.stats.duplicates += 1;
       return null; // replay: nenhuma tarefa nova entra no mempool
+    }
+    // O7: janela global — id já reservado/minerado em OUTRO nó da frota é replay
+    if (window && !window.claim(id)) {
+      this.stats.duplicates += 1;
+      return null;
     }
     const enriched = {
       id,
@@ -106,7 +117,7 @@ export class ForgeLedger {
   // byte idêntico a blockHash no formato canônico tasksRoot.
   // `timestamp` pode ser fixado para busca de nonce determinística (replay
   // de prova: mesmo conteúdo → mesma sequência de tentativas → mesmo bloco).
-  mineBlock(miner, maxTasks = BLOCK_MAX_TASKS, { timestamp = Date.now() } = {}) {
+  mineBlock(miner, maxTasks = BLOCK_MAX_TASKS, { timestamp = Date.now(), window = null } = {}) {
     const tasks = this.mempool.splice(0, maxTasks);
     const prev = this.chain[this.chain.length - 1];
     const target = '0'.repeat(this.difficulty);
@@ -145,6 +156,7 @@ export class ForgeLedger {
     for (const t of tasks) {
       this.mempoolIds.delete(t.id);
       this.minedIds.add(t.id);
+      if (window) window.recordMined(t.id); // O7: vitalício em toda a frota
     }
     this.stats.lastMined = {
       index: block.index,
@@ -158,6 +170,26 @@ export class ForgeLedger {
   // Valida a cadeia inteira nas regras locais (ver validateChain)
   validate() {
     return validateChain(this.chain, { difficulty: this.difficulty });
+  }
+
+  // O7: remove da mempool tarefas cujo id já foi minerado em OUTRO nó da
+  // frota (Set 'mined' da janela global) — caso adversário de mempools
+  // duplicadas pré-janela: após adotar a cadeia que pagou a tarefa, este nó
+  // não pode re-minerá-la. Retorna quantas tarefas foram podadas.
+  pruneMinedIds(knownMined) {
+    if (!(knownMined instanceof Set)) throw new TypeError('knownMined deve ser Set');
+    const kept = [];
+    let pruned = 0;
+    for (const t of this.mempool) {
+      if (knownMined.has(t.id)) {
+        this.mempoolIds.delete(t.id);
+        pruned += 1;
+      } else {
+        kept.push(t);
+      }
+    }
+    if (pruned > 0) this.mempool = kept;
+    return pruned;
   }
 
   // Saldo de FTOK acumulado por minerador

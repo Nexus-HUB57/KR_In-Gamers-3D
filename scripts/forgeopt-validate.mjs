@@ -8,7 +8,7 @@
 // Otimizações comprovadas (semântica preservada byte a byte onde importa):
 //   O1 dedupe de replay no mempool (item R3 do roadmap → entregue)
 //   O2 caminho quente do PoW — 1 JSON.stringify por bloco (antes: 1 por nonce)
-//   O3 'weighted-lpt' no escalonador — balanceio por TEMPO, não por contagem
+//   O3 LPT canônico no escalonador (default) + baseline 'weighted-count' preservada
 //   O4 reputação anti-Sybil (item R3 do roadmap → entregue)
 //   O5 minDistance com grade espacial — exata, bit a bit igual ao oráculo O(n²)
 //   O6 prefilter envmap — kernel em cache + interior sem módulo (bytes idênticos)
@@ -17,7 +17,7 @@
 //   1. mempool_replay_dedupe   — reenvio idêntico não re-minera trabalho
 //   2. pow_hotpath             — bloco otimizado ≡ legacy (hash/nonce) · 1 stringify
 //   3. pow_stringify_saved     — stringifies economizados = tries − 1 (estrutural)
-//   4. lpt_makespan            — weighted-lpt ≤ weighted na frota 17 nós (simulado)
+//   4. lpt_makespan            — LPT ≤ weighted-count na frota 17 nós (simulado)
 //   5. sybil_reputation        — teto anti-Sybil, promoção por bloco, slash, clamp
 //   6. fullnode_rep            — credita bloco próprio, slash em cadeia inválida
 //   7. studio_mindistance      — grade espacial ≡ oráculo naive (bit a bit)
@@ -30,7 +30,7 @@ import { spawnSync } from 'node:child_process';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { ForgeLedger, FTOK_PER_TASK, blockHash } from '../src/forgenet/ledger.mjs';
+import { ForgeLedger, FTOK_PER_TASK, blockHash, tasksRoot } from '../src/forgenet/ledger.mjs';
 import { schedule, estimateEta } from '../src/forgenet/scheduler.mjs';
 import { ReputationTracker, REP_CONFIG } from '../src/forgenet/reputation.mjs';
 import { ForgeFullNode } from '../src/forgenet/node.mjs';
@@ -61,6 +61,7 @@ const tasks77 = buildTasks(libList.map((l, i) => l.id ?? String(i)));
 // algoritmo legacy do PoW (pré-ForgeOpt): 1 JSON.stringify por tentativa
 const legacyMine = ({ tasks, prev, miner, timestamp, difficulty }) => {
   const target = '0'.repeat(difficulty);
+  const root = tasksRoot(tasks);
   let nonce = 0;
   let stringifies = 0;
   for (;;) {
@@ -69,7 +70,7 @@ const legacyMine = ({ tasks, prev, miner, timestamp, difficulty }) => {
       index: prev.index + 1,
       prevHash: prev.hash,
       timestamp,
-      tasks,
+      tasksRoot: root,
       nonce,
       miner,
       reward: tasks.length * FTOK_PER_TASK,
@@ -133,7 +134,7 @@ gate('pow_stringify_saved', () => {
   return `1 stringify por bloco vs ${POW_TRIES} do legacy → ${POW_TRIES - 1} economizados (${POW_TRIES}× menos serializações)`;
 });
 
-// ── Gate 4: weighted-lpt — invariante na frota real + ganho em carga adversária
+// ── Gate 4: LPT canônico vs baseline weighted-count — frota real + carga adversária
 const ADV_TASKS = [
   { id: 'heavy', costFlops: 9000 },
   ...Array.from({ length: 30 }, (_, i) => ({ id: `t${i}`, costFlops: 100 })),
@@ -150,21 +151,21 @@ gate('lpt_makespan', () => {
     const node = fleet.find((x) => x.id === p.node);
     return p.tasks.reduce((s, id) => s + estimateEta(byId[id], node), 0);
   }));
-  const w = schedule(tasks77, pool.nodes, { strategy: 'weighted' });
-  const lpt = schedule(tasks77, pool.nodes, { strategy: 'weighted-lpt' });
+  const w = schedule(tasks77, pool.nodes, { strategy: 'weighted-count' }); // baseline legada
+  const lpt = schedule(tasks77, pool.nodes); // default canônico (LPT)
   const allW = w.flatMap((p) => p.tasks);
   const allL = lpt.flatMap((p) => p.tasks);
   if (allW.length !== 77 || new Set(allW).size !== 77) throw new Error('invariante weighted violada');
   if (allL.length !== 77 || new Set(allL).size !== 77) throw new Error('invariante LPT violada');
   const mw = makespan(w, pool.nodes, tasksById);
   const ml = makespan(lpt, pool.nodes, tasksById);
-  if (ml > mw) throw new Error(`LPT (${ml}ms) > weighted (${mw}ms) na frota do pool`);
+  if (ml > mw) throw new Error(`LPT (${ml}ms) > weighted-count (${mw}ms) na frota do pool`);
   // carga adversária (heterogênea): onde o LPT brilha — determinística
   const advById = Object.fromEntries(ADV_TASKS.map((t) => [t.id, t]));
-  const aw = makespan(schedule(ADV_TASKS, ADV_NODES, { strategy: 'weighted' }), ADV_NODES, advById);
-  const al = makespan(schedule(ADV_TASKS, ADV_NODES, { strategy: 'weighted-lpt' }), ADV_NODES, advById);
-  if (al >= aw) throw new Error(`LPT (${al}ms) deveria ser < weighted (${aw}ms) na carga adversária`);
-  if (schedule(ADV_TASKS, ADV_NODES, { strategy: 'weighted-lpt' })[0].tasks[0] !== 'heavy') {
+  const aw = makespan(schedule(ADV_TASKS, ADV_NODES, { strategy: 'weighted-count' }), ADV_NODES, advById);
+  const al = makespan(schedule(ADV_TASKS, ADV_NODES), ADV_NODES, advById);
+  if (al >= aw) throw new Error(`LPT (${al}ms) deveria ser < weighted-count (${aw}ms) na carga adversária`);
+  if (schedule(ADV_TASKS, ADV_NODES)[0].tasks[0] !== 'heavy') {
     throw new Error('LPT deveria dar a tarefa mais pesada ao nó mais rápido');
   }
   const gain = Number((((aw - al) / aw) * 100).toFixed(1));
@@ -201,6 +202,14 @@ gate('fullnode_rep', () => {
   a.mineBatch(16);
   if (a.rep.entries.get('fn-a').role !== 'peer') throw new Error('mineração própria não promoveu o nó');
   if (b.repScore('fn-a') > REP_CONFIG.newcomerCap) throw new Error('par novo sem teto anti-Sybil');
+  // B oferece cadeia MAIS LONGA porém inválida (ordem de guardas da auditoria
+  // 2026-12-25: gênese/curto-circuito antes; slash só quando o validateChain
+  // local reprova a cadeia realmente oferecida)
+  for (let i = 0; i < 2; i++) {
+    b.submitTask({ type: 'asset-index', payload: { lib: `b-${i}` } });
+    b.mineBatch(16);
+  }
+  if (b.ledger.chain.length <= a.ledger.chain.length) throw new Error('cadeia de B precisa ser mais longa');
   b.ledger.chain[1] = { ...b.ledger.chain[1], prevHash: 'f'.repeat(64) }; // cadeia inválida em B
   if (a.syncFrom(b) !== false) throw new Error('A adotou cadeia inválida');
   if (a.rep.entries.get('fn-b').slashes !== 1) throw new Error('slash não aplicado ao par inválido');
@@ -284,7 +293,7 @@ gate('proof_artifact', () => {
     optimizations: {
       O1_mempool_replay_dedupe: 'entregue — id determinístico, replay não re-minera trabalho (item R3 do roadmap)',
       O2_pow_hotpath: 'entregue — 1 JSON.stringify por bloco vs 1 por nonce; hash/nonce byte a byte idênticos ao legacy',
-      O3_weighted_lpt: 'entregue — estratégia weighted-lpt (balanceio por tempo; default weighted intacto)',
+      O3_weighted_lpt: 'entregue — LPT canônico (default, contrato remoto intocado) + baseline weighted-count preservada',
       O4_anti_sybil_reputation: 'entregue — teto de entrada, promoção por bloco válido, slash verificável (item R3 do roadmap)',
       O5_mindistance_grid: 'entregue — grade espacial exata, bit a bit igual ao oráculo O(n²) (typ. O(n·k))',
       O6_envmap_prefilter: 'entregue — kernel em cache + interior sem módulo; bytes idênticos às referências',
