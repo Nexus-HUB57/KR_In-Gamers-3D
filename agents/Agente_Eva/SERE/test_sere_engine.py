@@ -70,13 +70,15 @@ def _artefato(**kwargs):
 def catalogo_valido_e_completo():
     cat = sere.carregar_catalogo()
     artefatos = sere.reconhecer(cat)
-    assert len(artefatos) == 74, f"catálogo com {len(artefatos)} artefatos (esperado 74)"
+    assert len(artefatos) == 85, f"catálogo com {len(artefatos)} artefatos (esperado 85)"
     prefixos = {f["prefixo"] for f in cat["fontes"]}
     assert prefixos == {"ZE", "GF", "AG", "LB", "AN", "NO", "G3D", "PZ", "MB"}
     repos = {f["repo"] for f in cat["fontes"]}
     assert len(repos) == 9, "as 9 fontes do ciclo devem estar presentes"
     g3d = [a for a in artefatos if a["fonte"] == "G3D"]
     assert len(g3d) == 9, "a fonte GLB/domínio 3D deve ter 9 artefatos"
+    pz = [a for a in artefatos if a["fonte"] == "PZ"]
+    assert len(pz) == 15, "a fonte PZ deve ter 15 artefatos (D1–D7 + 2º julgamento)"
 
 
 @teste
@@ -411,15 +413,62 @@ def fullnode_com_catalogo_consolidado():
     try:
         e1 = sere.sincronizar(persistir=False)
         cov = e1["cobertura"]
-        assert cov["total"] == 74
+        assert cov["total"] == 85
         assert cov["recusados"] == 8 and cov["declarativos"] == 6
-        assert cov["absorvidos"] == 60  # 50 absorvidos + 10 declarativos roteados
+        assert cov["absorvidos"] == 71  # 59 absorvidos + 12 declarativos roteados
         assert cov["fullnode"] is True
         cons = e1["consolidacao"]
         assert cons["fingerprint"] and cons["clusters"]
         assert set(cons["clusters"]) == sere.ORGANOS
     finally:
         _restaurar_runtime(tmp, antigo)
+
+
+@teste
+def segundo_julgamento_pz_ratificado():
+    """2º julgamento (mensagem de Lucas 2026-12-25): PZ-005..015."""
+    cat = sere.carregar_catalogo()
+    por_id = {a["id"]: a for a in cat["artefatos"]}
+    # ratificação dos veredictos restantes do 1º julgamento (D2, D3, D6)
+    for aid in ("SERE-PZ-005", "SERE-PZ-006", "SERE-PZ-007"):
+        assert por_id[aid]["status"] == "absorvido", aid
+    ess5 = por_id["SERE-PZ-005"]["essencia"]
+    assert "grafos" in ess5.lower() and "CEREBRO" in ess5
+    assert por_id["SERE-PZ-005"]["parametros"]["shaders_wgsl"] == 2
+    # doutrina computacional nativa: independência absorvida; identidade declarativa
+    ess9 = por_id["SERE-PZ-009"]["essencia"]
+    for parte in ("não precisa", "não depende", "não utiliza"):
+        assert parte in ess9, parte
+    assert por_id["SERE-PZ-010"]["status"] == "declarativo"
+    assert por_id["SERE-PZ-011"]["status"] == "declarativo"
+    # TAGs, Gnoxs e entropia sistêmica generativa
+    tags = por_id["SERE-PZ-012"]["nome"].lower()
+    for tag in ("autonomia", "autoconhecimento", "auto sabedoria",
+                "auto validação"):
+        assert tag in tags, tag
+    assert "Gnoxs" in por_id["SERE-PZ-013"]["nome"]
+    assert "SHA-256" in por_id["SERE-PZ-013"]["essencia"]
+    assert "Fisher-Yates" in por_id["SERE-PZ-014"]["essencia"]
+    # o reforço doutrinal está no campo doutrina do catálogo
+    assert "supercomputador" in cat["doutrina"] and "Gnoxs" in cat["doutrina"]
+
+
+@teste
+def linshine_procedencia_end_to_end():
+    """Auditoria autônoma end-to-end refutou o 1º veredito sobre LineShine."""
+    cat = sere.carregar_catalogo()
+    por_id = {a["id"]: a for a in cat["artefatos"]}
+    pz8 = por_id["SERE-PZ-008"]
+    assert pz8["status"] == "absorvido"
+    assert "top500.org" in pz8["origem_path"], "fonte primária na origem"
+    ess = pz8["essencia"].lower()
+    assert "2,198" in ess and "13.789.440" in ess
+    assert "top500" in ess and "junho 2026" in ess
+    assert "refutou o veredito anterior" in ess
+    # correção registrada em PZ-002 sem apagar o histórico
+    pz2 = por_id["SERE-PZ-002"]
+    assert "REFUTADO" in pz2["essencia"] and "PZ-008" in pz2["essencia"]
+    assert "nada é apagado" in pz2["traducao_eva"]
 
 
 if __name__ == "__main__":

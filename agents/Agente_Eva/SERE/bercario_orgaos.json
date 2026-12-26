@@ -20,11 +20,16 @@
    ],
    "convite": {
     "dia": 0,
-    "slot": 99375888,
-    "sugestao_fingerprint": "7b7e6e104e6fbc009aeb0a3e25965c5bc76484168588125285a8e274ba372092",
-    "sugestao_token": "KosoVogoPoKivuvElu"
+    "slot": 99375888
    },
    "hash": "f588b010e3f313cb8dd4c4535dfe00695276c9eb2bf23ebdb7b176049b0a58e9",
+   "historico_v1": {
+    "convite_slot": 99375888,
+    "hash": "f588b010e3f313cb8dd4c4535dfe00695276c9eb2bf23ebdb7b176049b0a58e9",
+    "sugestao_fingerprint": "7b7e6e104e6fbc009aeb0a3e25965c5bc76484168588125285a8e274ba372092",
+    "sugestao_token": "KosoVogoPoKivuvElu",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/cerebelo"
   },
   "cortex": {
@@ -50,11 +55,16 @@
    ],
    "convite": {
     "dia": 0,
-    "slot": 723523521,
-    "sugestao_fingerprint": "af8f0440574aec1e4e03885163cf824accd469b750ecfca74308aa9c5fda0d44",
-    "sugestao_token": "DOPOZOSUMECOPAMIGA"
+    "slot": 723523521
    },
    "hash": "ded5578106b8008aea7e89c8ed5b85469e32d339f4b974252bdbae580b52e0e2",
+   "historico_v1": {
+    "convite_slot": 723523521,
+    "hash": "ded5578106b8008aea7e89c8ed5b85469e32d339f4b974252bdbae580b52e0e2",
+    "sugestao_fingerprint": "af8f0440574aec1e4e03885163cf824accd469b750ecfca74308aa9c5fda0d44",
+    "sugestao_token": "DOPOZOSUMECOPAMIGA",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/cortex"
   },
   "fagocito": {
@@ -78,18 +88,23 @@
    ],
    "convite": {
     "dia": 0,
-    "slot": 203433367,
-    "sugestao_fingerprint": "17157a33296a0eb263d802e6c17dcc1fce0e0eb0dff4ec4c67b0382aaf49840b",
-    "sugestao_token": "FIVEFUNOBEDUGURUGE"
+    "slot": 203433367
    },
    "hash": "83ee5017e3de99bc84e97aa1e6208e58e2b73fc722c3e609916984d7e8a726cd",
+   "historico_v1": {
+    "convite_slot": 203433367,
+    "hash": "83ee5017e3de99bc84e97aa1e6208e58e2b73fc722c3e609916984d7e8a726cd",
+    "sugestao_fingerprint": "17157a33296a0eb263d802e6c17dcc1fce0e0eb0dff4ec4c67b0382aaf49840b",
+    "sugestao_token": "FIVEFUNOBEDUGURUGE",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/fagocito"
   },
   "ferramentas": {
    "alocacao": {
     "dia": 0,
     "fingerprint": "14c368d134b58126976a209b75d2d148e2d4218e21daa4ee4f4d9044b2896d1b",
-    "hash": "83969e3ce872634d60d963cc078037b3185aa6d2a61a1901e9b86a76e2983e3a",
+    "hash": "b4d91810e173f135f1fdd3f9510822766e622c7aa52aa0eff66229c0e6731ef1",
     "idempotente_por": "tipo+rotulo+hash",
     "indice": 3,
     "rotulo": "orgao-fusao/ferramentas",
@@ -104,11 +119,16 @@
    ],
    "convite": {
     "dia": 0,
-    "slot": 197686204,
-    "sugestao_fingerprint": "d8f82492a85d7051928400045496e3337910a4449bcc6429e1df20efcd205ddf",
-    "sugestao_token": "limenudinukolimute"
+    "slot": 19126352
    },
-   "hash": "83969e3ce872634d60d963cc078037b3185aa6d2a61a1901e9b86a76e2983e3a",
+   "hash": "b4d91810e173f135f1fdd3f9510822766e622c7aa52aa0eff66229c0e6731ef1",
+   "historico_v1": {
+    "convite_slot": 197686204,
+    "hash": "83969e3ce872634d60d963cc078037b3185aa6d2a61a1901e9b86a76e2983e3a",
+    "sugestao_fingerprint": "d8f82492a85d7051928400045496e3337910a4449bcc6429e1df20efcd205ddf",
+    "sugestao_token": "limenudinukolimute",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/ferramentas"
   },
   "hipocampo": {
@@ -132,18 +152,23 @@
    ],
    "convite": {
     "dia": 0,
-    "slot": 435668926,
-    "sugestao_fingerprint": "a18249e278b4a2e1ed16b3e0edf9615a4ccc29d96fd39765477a8c5c35e09644",
-    "sugestao_token": "cologecokujozegudo"
+    "slot": 435668926
    },
    "hash": "19f7c7be6bcd3745426961c6865948070920e2ef7ba64b587dde079b6b11fc59",
+   "historico_v1": {
+    "convite_slot": 435668926,
+    "hash": "19f7c7be6bcd3745426961c6865948070920e2ef7ba64b587dde079b6b11fc59",
+    "sugestao_fingerprint": "a18249e278b4a2e1ed16b3e0edf9615a4ccc29d96fd39765477a8c5c35e09644",
+    "sugestao_token": "cologecokujozegudo",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/hipocampo"
   },
   "imune": {
    "alocacao": {
     "dia": 0,
     "fingerprint": "eaf8e26ef0744af2875ff92f20a2e0500c5c4a07f0f46c067af4e65df99ce2c2",
-    "hash": "ed26daa34670333956bfff2646840cccc9411a96042d0652ca3776bb75fcf037",
+    "hash": "3ec414a3291f7e32be5084f128bf5e9bd6ddeed003eaae5e5345e54d0e1c6542",
     "idempotente_por": "tipo+rotulo+hash",
     "indice": 5,
     "rotulo": "orgao-fusao/imune",
@@ -158,15 +183,23 @@
     "SERE-LB-003",
     "SERE-NO-010",
     "SERE-NO-012",
+    "SERE-PZ-008",
+    "SERE-PZ-012",
+    "SERE-PZ-013",
     "SERE-ZE-005"
    ],
    "convite": {
     "dia": 0,
-    "slot": 963746531,
-    "sugestao_fingerprint": "fd080b86b135a4532efd69d46f65218ddf19b32933cbf3a8c1361d1a326d7716",
-    "sugestao_token": "dopo.veza.za.kivib.aso"
+    "slot": 48037731
    },
-   "hash": "ed26daa34670333956bfff2646840cccc9411a96042d0652ca3776bb75fcf037",
+   "hash": "3ec414a3291f7e32be5084f128bf5e9bd6ddeed003eaae5e5345e54d0e1c6542",
+   "historico_v1": {
+    "convite_slot": 963746531,
+    "hash": "ed26daa34670333956bfff2646840cccc9411a96042d0652ca3776bb75fcf037",
+    "sugestao_fingerprint": "fd080b86b135a4532efd69d46f65218ddf19b32933cbf3a8c1361d1a326d7716",
+    "sugestao_token": "dopo.veza.za.kivib.aso",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/imune"
   },
   "maternidade": {
@@ -190,11 +223,16 @@
    ],
    "convite": {
     "dia": 0,
-    "slot": 796786915,
-    "sugestao_fingerprint": "aff477a61209ba400967ebc63a64d13f6f8b25e889d9ca75e89fd29dabfe9b5c",
-    "sugestao_token": "nevo.muzo.nu.popaj.udu"
+    "slot": 796786915
    },
    "hash": "6b6516234f93587c6c52240b7ebb392813e81ed918f802f8e2bf1c571e793365",
+   "historico_v1": {
+    "convite_slot": 796786915,
+    "hash": "6b6516234f93587c6c52240b7ebb392813e81ed918f802f8e2bf1c571e793365",
+    "sugestao_fingerprint": "aff477a61209ba400967ebc63a64d13f6f8b25e889d9ca75e89fd29dabfe9b5c",
+    "sugestao_token": "nevo.muzo.nu.popaj.udu",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/maternidade"
   },
   "rrna": {
@@ -219,18 +257,23 @@
    ],
    "convite": {
     "dia": 0,
-    "slot": 994498413,
-    "sugestao_fingerprint": "c4bac986c1f51967f8dee07c13026be3055b3b03b8ea964c6d0fbd1806190413",
-    "sugestao_token": "SIME_BALE_TE_DITIG_ORI"
+    "slot": 994498413
    },
    "hash": "eefc172d090cc9420b9ca8f4e15724e5dd396d94488a02bd1807d3c4ed24b358",
+   "historico_v1": {
+    "convite_slot": 994498413,
+    "hash": "eefc172d090cc9420b9ca8f4e15724e5dd396d94488a02bd1807d3c4ed24b358",
+    "sugestao_fingerprint": "c4bac986c1f51967f8dee07c13026be3055b3b03b8ea964c6d0fbd1806190413",
+    "sugestao_token": "SIME_BALE_TE_DITIG_ORI",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/rrna"
   },
   "tronco": {
    "alocacao": {
     "dia": 0,
     "fingerprint": "006bfc93e6c70d138614a3703628bee810a126fa5f7fe449dc15cd450da62e39",
-    "hash": "65f536e4f54e66ae6bb726c5b9381103ba8f0ebd056302d159a723895444da97",
+    "hash": "35edd584f4b9ec07e8d8f519930d2530892708ba4c1ee4645851881fe964f434",
     "idempotente_por": "tipo+rotulo+hash",
     "indice": 8,
     "rotulo": "orgao-fusao/tronco",
@@ -255,16 +298,29 @@
     "SERE-NO-007",
     "SERE-NO-008",
     "SERE-PZ-001",
+    "SERE-PZ-005",
+    "SERE-PZ-006",
+    "SERE-PZ-007",
+    "SERE-PZ-009",
+    "SERE-PZ-010",
+    "SERE-PZ-011",
+    "SERE-PZ-014",
+    "SERE-PZ-015",
     "SERE-ZE-001",
     "SERE-ZE-007"
    ],
    "convite": {
     "dia": 0,
-    "slot": 705569188,
-    "sugestao_fingerprint": "7c258745cffa370d63510d1c203914b2e0d72e2b452078bf8739c5ede7200696",
-    "sugestao_token": "JOLI_JUDI_JE_JESOB_ONA"
+    "slot": 904779140
    },
-   "hash": "65f536e4f54e66ae6bb726c5b9381103ba8f0ebd056302d159a723895444da97",
+   "hash": "35edd584f4b9ec07e8d8f519930d2530892708ba4c1ee4645851881fe964f434",
+   "historico_v1": {
+    "convite_slot": 705569188,
+    "hash": "65f536e4f54e66ae6bb726c5b9381103ba8f0ebd056302d159a723895444da97",
+    "sugestao_fingerprint": "7c258745cffa370d63510d1c203914b2e0d72e2b452078bf8739c5ede7200696",
+    "sugestao_token": "JOLI_JUDI_JE_JESOB_ONA",
+    "versao": 1
+   },
    "rotulo": "orgao-fusao/tronco"
   }
  },
@@ -273,12 +329,16 @@
   "documento": "CONVITE_NASCIMENTO.json"
  },
  "data_recon": "2026-12-25",
- "hashes_catalogo": "986f48f5eba936118d3b9e9b75b946407920cd3174e216a6ff6a782f1588f58a",
- "nota": "alocação oficial via agente_eva.py nomear (single-writer, limite 4); derivação pura não reserva nome",
+ "hashes_catalogo": "e6c3bece41c92c18e206c125b576d926b91d3af5d47b4a38d5d01cd3c97d3845",
+ "mudancas": [
+  "v1 (2026-12-25): batismo original dos 9 órgãos-fusão sobre o catálogo 1.1.0 (74 artefatos; hashes_catalogo 986f48f5…8f58a).",
+  "v2 (2026-12-25): 2º julgamento do Protocolo Zetta ratificado por Lucas (PZ-005..015; catálogo 1.2.0, 85 artefatos; hashes_catalogo e6c3bece…d3845) — convites re-derivados para tronco, imune e ferramentas; cerebelo, cortex, fagocito, hipocampo, maternidade e rrna permaneceram idênticos. Tokens oficiais (índices 0–8) e rótulos preservados; estado v1 guardado em historico_v1 (nada é apagado)."
+ ],
+ "nota": "alocação oficial via agente_eva.py nomear (single-writer, limite 4); derivação pura não reserva nome; v2 re-deriva convite/hash do catálogo vigente e preserva a alocação",
  "sistema": "berçário versionado dos 9 órgãos-fusão (SERE × Maternidade)",
  "verificacao": {
   "comando": "python3 sere_engine.py bercario",
   "metodo": "re-derivação local do convite a partir do catálogo (autônoma, sem rede); autenticidade dos tokens é jurisdição do berçário SQLite da Eva"
  },
- "versao": 1
+ "versao": 2
 }

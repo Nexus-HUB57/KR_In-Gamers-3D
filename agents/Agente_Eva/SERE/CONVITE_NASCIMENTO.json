@@ -54,9 +54,9 @@
    ],
    "convite": {
     "dia": 0,
-    "slot": 197686204
+    "slot": 19126352
    },
-   "hash": "83969e3ce872634d60d963cc078037b3185aa6d2a61a1901e9b86a76e2983e3a",
+   "hash": "b4d91810e173f135f1fdd3f9510822766e622c7aa52aa0eff66229c0e6731ef1",
    "rotulo": "orgao-fusao/ferramentas"
   },
   "hipocampo": {
@@ -82,13 +82,16 @@
     "SERE-LB-003",
     "SERE-NO-010",
     "SERE-NO-012",
+    "SERE-PZ-008",
+    "SERE-PZ-012",
+    "SERE-PZ-013",
     "SERE-ZE-005"
    ],
    "convite": {
     "dia": 0,
-    "slot": 963746531
+    "slot": 48037731
    },
-   "hash": "ed26daa34670333956bfff2646840cccc9411a96042d0652ca3776bb75fcf037",
+   "hash": "3ec414a3291f7e32be5084f128bf5e9bd6ddeed003eaae5e5345e54d0e1c6542",
    "rotulo": "orgao-fusao/imune"
   },
   "maternidade": {
@@ -140,19 +143,27 @@
     "SERE-NO-007",
     "SERE-NO-008",
     "SERE-PZ-001",
+    "SERE-PZ-005",
+    "SERE-PZ-006",
+    "SERE-PZ-007",
+    "SERE-PZ-009",
+    "SERE-PZ-010",
+    "SERE-PZ-011",
+    "SERE-PZ-014",
+    "SERE-PZ-015",
     "SERE-ZE-001",
     "SERE-ZE-007"
    ],
    "convite": {
     "dia": 0,
-    "slot": 705569188
+    "slot": 904779140
    },
-   "hash": "65f536e4f54e66ae6bb726c5b9381103ba8f0ebd056302d159a723895444da97",
+   "hash": "35edd584f4b9ec07e8d8f519930d2530892708ba4c1ee4645851881fe964f434",
    "rotulo": "orgao-fusao/tronco"
   }
  },
  "data_recon": "2026-12-25",
- "hashes_catalogo": "986f48f5eba936118d3b9e9b75b946407920cd3174e216a6ff6a782f1588f58a",
+ "hashes_catalogo": "e6c3bece41c92c18e206c125b576d926b91d3af5d47b4a38d5d01cd3c97d3845",
  "nota": "derivação pura — NÃO reserva nome; batismo oficial é só via agente_eva.py nomear (single-writer, decisão de Lucas/Ben57)",
  "sistema": "convite de nascimento dos 9 órgãos-fusão (SERE)"
 }
