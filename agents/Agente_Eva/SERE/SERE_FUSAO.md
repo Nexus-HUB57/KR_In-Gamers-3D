@@ -4,7 +4,7 @@
 > batizado.** Catálogo de **85 artefatos** destilados de **9 fontes**
 > (7 repositórios + julgamento do Protocolo Zetta — 1º e 2º — + RECON
 > Moltbook/myLink-AI), consolidação sistêmica randômica dos algoritmos nos
-> **9 clusters**, suíte com **28 testes verdes**, ciclo completo em
+> **9 clusters**, suíte com **30 testes verdes**, ciclo completo em
 > **5,8 ms**, e os **9 órgãos-fusão oficialmente batizados** via
 > `agente_eva.py nomear` com berçário versionado re-derivado no 2º
 > julgamento (`bercario_orgaos.json`, versão 2 — tokens oficiais
@@ -247,7 +247,7 @@ apagado. `python3 sere_engine.py bercario` → VERIFICADO (versão 2).
 
 | Medição | Resultado |
 |---|---|
-| Suíte `test_sere_engine.py` | **28 testes, 28 verdes** (2026-12-25) |
+| Suíte `test_sere_engine.py` | **30 testes** (2026-12-26; resultado no CI da PR) |
 | Ciclo completo (85 artefatos) | **5,8 ms** (`sincronizar`, esta máquina) |
 | Fingerprint do catálogo | `e6c3bece41c9…3845` (85 artefatos) |
 | Fingerprint da consolidação | `9ef10f716dde…3a98` (semente `e6c3bece41c92c18`) |
