@@ -1,6 +1,6 @@
 {
   "tick": "forgenet-tick",
-  "at": "2026-12-27T09:19:12.126Z",
+  "at": "2026-12-27T13:57:22.993Z",
   "loop": "perpetuo",
   "height": 7,
   "blocksMined": 6,
@@ -8,7 +8,7 @@
   "valid": true,
   "lastBlock": {
     "index": 6,
-    "hash": "0000412ef30b1694",
+    "hash": "0000c7a854cb4c5d",
     "reward": 5
   },
   "ftok": {
