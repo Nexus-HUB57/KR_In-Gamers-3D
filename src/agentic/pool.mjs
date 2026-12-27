@@ -65,10 +65,12 @@ export function materializePool() {
 
 export const POOL_FULLNODE_IDS = ['fullnode-01', 'fullnode-02', 'fullnode-03'];
 
-export function spinFullnodes({ difficulty = 4 } = {}) {
+export function spinFullnodes({ difficulty = 4, replayWindow = null } = {}) {
   const specs = expansionNodes().filter((n) => POOL_FULLNODE_IDS.includes(n.id));
   if (specs.length !== 3) throw new Error(`trio de fullnodes incompleto no aporte: ${specs.length}`);
-  const trio = specs.map((s) => new ForgeFullNode({ id: s.id, onion: onionFor(s.id), flops: s.flops, difficulty }));
+  // O7: replayWindow compartilhado por referência entre os 3 nós — id pago por
+  // um fullnode do pool não re-minera nos outros (default null = pós-O1 intacto)
+  const trio = specs.map((s) => new ForgeFullNode({ id: s.id, onion: onionFor(s.id), flops: s.flops, difficulty, replayWindow }));
   for (const n of trio) {
     if (!isValidOnion(n.onion)) throw new Error(`onion inválido para ${n.id}`);
     for (const peer of trio) if (peer !== n) n.addPeer(peer); // self-peer é rejeitado pelo próprio fullnode

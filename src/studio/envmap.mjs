@@ -9,21 +9,46 @@
 // declarada: LTASG exato usa espaço tangente por texel; para a receita de
 // lighting da Studio o blur separável por face preserva o contrato (energia,
 // monotonia da roughness) sem dependências externas.
+//
+// Otimizações ForgeOpt O6 (saída BYTE A BYTE idêntica — gates comprovam):
+//   · cache do kernel gaussiano por (radius|sigma) — um cubemap de 6 faces
+//     reusa o mesmo σ, então 6 cálculos viram 1 (+5 cache hits);
+//   · índices com wrap pré-computados por pixel de borda — o interior da face
+//     (caso dominante) nem entra no módulo; acumulação na MESMA ordem k
+//     ascendente preserva a aritmética de ponto flutuante bit a bit.
 
 // 6 faces do cubemap, ordem glTF/DDS: PX, NX, PY, NY, PZ, NZ.
 export const CUBE_FACES = ['px', 'nx', 'py', 'ny', 'pz', 'nz'];
+
+// Cache do kernel: chave `radius|sigma` (sigma entra por toFixed(12) para
+// chave estável). O array em cache é TRATADO COMO SOMENTE LEITURA pelos
+// passes de blur (nenhum call site muta o kernel — contrato documentado).
+const __kernelCache = new Map();
+const __kernelCacheStats = { hits: 0, misses: 0 };
+
+export function kernelCacheStats() {
+  return { size: __kernelCache.size, hits: __kernelCacheStats.hits, misses: __kernelCacheStats.misses };
+}
 
 // Kernel gaussiano — MESMA fórmula de ltasgblur.rs (linha 23):
 // v[i] = exp(-0.5 · (i / σ)²), normalizado pela soma.
 export function gaussianKernel(radius, sigma) {
   if (!Number.isInteger(radius) || radius < 0) throw new TypeError('radius precisa ser inteiro >= 0');
   if (!(sigma > 0)) throw new TypeError('sigma precisa ser > 0');
+  const key = `${radius}|${sigma.toFixed(12)}`;
+  const cached = __kernelCache.get(key);
+  if (cached) {
+    __kernelCacheStats.hits += 1;
+    return cached;
+  }
+  __kernelCacheStats.misses += 1;
   const v = [];
   for (let i = -radius; i <= radius; i++) {
     v.push(Math.exp(-0.5 * (i / sigma) ** 2));
   }
   const sum = v.reduce((a, b) => a + b, 0);
   for (let i = 0; i < v.length; i++) v[i] /= sum;
+  __kernelCache.set(key, v);
   return v;
 }
 
@@ -42,20 +67,43 @@ export function roughnessToSigma(roughness, { maxSigma = 8 } = {}) {
   return Math.max(0.5, r * maxSigma); // piso 0.5: kernel mínimo útil
 }
 
+// Pass 1D com wrap nas bordas. Otimização: para pixels INTERIORES (caso
+// dominante) os índices são contíguos (base + k·step), sem módulo por tap;
+// só pixels de borda usam o caminho com wrap. A ordem de acumulação por
+// (pixel, canal) permanece k ascendente → aritmética idêntica à versão
+// ingênua (mesmos bytes de saída, provado nos gates).
 function blurPass1D(src, dst, size, channels, kernel, horizontal) {
   const r = (kernel.length - 1) / 2;
+  const rowBytes = size * channels;
+  const step = horizontal ? channels : rowBytes; // avanço por tap (x ou y)
   for (let y = 0; y < size; y++) {
+    const row = y * rowBytes;
     for (let x = 0; x < size; x++) {
-      for (let c = 0; c < channels; c++) {
-        let acc = 0;
-        for (let k = -r; k <= r; k++) {
-          let sx = x;
-          let sy = y;
-          if (horizontal) sx = (x + k + size) % size; // wrap nas bordas da face
-          else sy = (y + k + size) % size;
-          acc += src[(sy * size + sx) * channels + c] * kernel[k + r];
+      const pixel = row + x * channels;
+      const edge = horizontal ? (x < r || x + r >= size) : (y < r || y + r >= size);
+      if (!edge) {
+        // interior: taps contíguos base + k·step, ordem k ascendente preservada
+        const base = pixel - r * step;
+        for (let c = 0; c < channels; c++) {
+          let acc = 0;
+          for (let k = 0; k < kernel.length; k++) {
+            acc += src[base + k * step + c] * kernel[k];
+          }
+          dst[pixel + c] = Math.min(255, Math.max(0, Math.round(acc)));
         }
-        dst[(y * size + x) * channels + c] = Math.min(255, Math.max(0, Math.round(acc)));
+      } else {
+        // borda: taps caem fora da face → wrap com módulo (comportamento original)
+        for (let c = 0; c < channels; c++) {
+          let acc = 0;
+          for (let k = -r; k <= r; k++) {
+            let sx = x;
+            let sy = y;
+            if (horizontal) sx = (x + k + size) % size; // wrap nas bordas da face
+            else sy = (y + k + size) % size;
+            acc += src[(sy * size + sx) * channels + c] * kernel[k + r];
+          }
+          dst[pixel + c] = Math.min(255, Math.max(0, Math.round(acc)));
+        }
       }
     }
   }

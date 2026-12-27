@@ -2,7 +2,7 @@
   "schema_version": 1,
   "studio": "forge3d-studio",
   "all_green": true,
-  "generated_at": "2026-12-24T23:01:54.788Z",
+  "generated_at": "2026-12-26T23:56:48.205Z",
   "gates": [
     {
       "name": "skills_lint",
@@ -12,7 +12,7 @@
     {
       "name": "glb_audit",
       "ok": true,
-      "detail": "4/4 GLBs no contrato, 1 WARN honesto — SM_Hummer_CIGKV.glb: pivô a 0.027 m do chão — tolerância 0.02 m (regra 02)"
+      "detail": "9/9 GLBs no contrato, 1 WARN honesto — SM_Hummer_CIGKV.glb: pivô a 0.027 m do chão — tolerância 0.02 m (regra 02)"
     },
     {
       "name": "envmap_determinism",

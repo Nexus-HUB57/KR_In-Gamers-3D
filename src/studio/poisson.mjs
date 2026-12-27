@@ -79,8 +79,89 @@ export function poissonDisk({ width, height, radius, seed = 0, k = 30, maxPoints
   return { points, seed, radius, width, height };
 }
 
-// Distância mínima real entre amostras (prova do contrato no teste).
+// ── Distância mínima entre amostras ──────────────────────────────────────────
+// O5 (ForgeOpt): grade espacial adaptativa — exata e determinística, mesma
+// resposta bit a bit da referência O(n²) (below), típica O(n·k) em vez de O(n²).
+// Corretude: um passo com célula c encontra TODO par com |Δ| ≤ c (vizinhança
+// 3×3); quando c ≥ d* (par mais próximo), esse par é comparado e o resultado
+// é d*. Loop: refinamento c = √melhor ≥ d* → passo seguinte é exato; parada
+// quando célula ≥ melhor distância (melhor = d* comprovado). Sem aleatoriedade.
 export function minDistance(points) {
+  const n = points.length;
+  if (n < 2) return Infinity;
+
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const p = points[i];
+    if (p.x < minX) minX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y > maxY) maxY = p.y;
+  }
+  const spanX = maxX - minX;
+  const spanY = maxY - minY;
+  const diagSq = spanX * spanX + spanY * spanY;
+  if (!(diagSq > 0)) return 0; // todos os pontos coincidem (caixa degenerada)
+  const diag = Math.sqrt(diagSq);
+
+  let bestSq = Infinity;
+  let cell = diag / 16; // célula inicial pequena (≤ 4 alargamentos até diag)
+  let grid = null;
+  let gw = 0;
+  let gh = 0;
+
+  const build = () => {
+    gw = Math.max(1, Math.floor(spanX / cell) + 1);
+    gh = Math.max(1, Math.floor(spanY / cell) + 1);
+    grid = new Array(gw * gh);
+    for (let i = 0; i < grid.length; i++) grid[i] = [];
+  };
+
+  // Um passo: varre os pontos na ordem, confere vizinhança 3×3 de células
+  // (apenas pontos já inseridos — cada par no máximo uma vez) e insere.
+  const pass = () => {
+    build();
+    for (let i = 0; i < n; i++) {
+      const p = points[i];
+      let gx = Math.floor((p.x - minX) / cell);
+      let gy = Math.floor((p.y - minY) / cell);
+      gx = Math.max(0, Math.min(gw - 1, gx));
+      gy = Math.max(0, Math.min(gh - 1, gy));
+      const x0 = Math.max(0, gx - 1), x1 = Math.min(gw - 1, gx + 1);
+      const y0 = Math.max(0, gy - 1), y1 = Math.min(gh - 1, gy + 1);
+      for (let yy = y0; yy <= y1; yy++) {
+        const row = yy * gw;
+        for (let xx = x0; xx <= x1; xx++) {
+          const bucket = grid[row + xx];
+          for (let b = 0; b < bucket.length; b++) {
+            const q = points[bucket[b]];
+            const dx = q.x - p.x;
+            const dy = q.y - p.y;
+            const dSq = dx * dx + dy * dy;
+            if (dSq < bestSq) bestSq = dSq;
+          }
+        }
+      }
+      grid[gy * gw + gx].push(i);
+    }
+  };
+
+  for (;;) {
+    pass();
+    if (bestSq === 0) return 0; // pontos coincidentes: não há menor
+    if (bestSq === Infinity) {
+      cell *= 2; // nenhum par dentro do alcance: alarga (≤ 4× até diag)
+      continue;
+    }
+    if (cell >= Math.sqrt(bestSq)) break; // célula ≥ melhor ≥ d* → resultado exato
+    cell = Math.sqrt(bestSq); // refine: próximo passo é exato (célula ≥ d*)
+  }
+  return Math.sqrt(bestSq);
+}
+
+// Referência O(n²) original — mantida como ORÁCULO de equivalência para os
+// gates do ForgeOpt (mesma resposta bit a bit da versão com grade espacial).
+export function minDistanceNaive(points) {
   let min = Infinity;
   for (let i = 0; i < points.length; i++) {
     for (let j = i + 1; j < points.length; j++) {

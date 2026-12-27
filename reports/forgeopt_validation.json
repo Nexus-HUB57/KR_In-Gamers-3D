@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "plan": "forgeopt-forge3d-forgenet",
+  "ok": true,
+  "gates": {
+    "total": 10,
+    "passed": 9
+  },
+  "optimizations": {
+    "O1_mempool_replay_dedupe": "entregue — id determinístico, replay não re-minera trabalho (item R3 do roadmap)",
+    "O2_pow_hotpath": "entregue — 1 JSON.stringify por bloco vs 1 por nonce; hash/nonce byte a byte idênticos ao legacy",
+    "O3_weighted_lpt": "entregue — LPT canônico (default, contrato remoto intocado) + baseline weighted-count preservada",
+    "O4_anti_sybil_reputation": "entregue — teto de entrada, promoção por bloco válido, slash verificável (item R3 do roadmap)",
+    "O5_mindistance_grid": "entregue — grade espacial exata, bit a bit igual ao oráculo O(n²) (typ. O(n·k))",
+    "O6_envmap_prefilter": "entregue — kernel em cache + interior sem módulo; bytes idênticos às referências"
+  },
+  "metrics": {
+    "pow_tries_in_proof": 10679,
+    "pow_stringifies_legacy": 10679,
+    "pow_stringifies_optimized": 1,
+    "suite_tests_pass": 248,
+    "advisory_wallclock": "hash+nonce byte a byte idênticos ao legacy (tries=10679) · otimizado 15.1ms vs legacy 16.3ms (medição local, informativa) · cadeia válida"
+  },
+  "at": "2026-12-26T23:57:25.046Z"
+}
