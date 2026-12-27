@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T13:57:38.743Z",
+  "generatedAt": "2026-12-27T15:24:58.842Z",
   "baseTick": 42,
   "loop": "perpetuo",
   "workflowsScanned": [
@@ -12,7 +12,9 @@
     "ci",
     "fabric-rebalance",
     "forgenet-e2e",
+    "forgenet-replay",
     "forgenet-tick",
+    "forgeopt-validate",
     "lora-tor-sync"
   ],
   "plan": [],
