@@ -1,6 +1,6 @@
 {
   "tick": "fabric-rebalance",
-  "at": "2026-12-27T19:08:23.579Z",
+  "at": "2026-12-27T20:47:07.837Z",
   "loop": "perpetuo",
   "nodes": [
     "gpu-local",
