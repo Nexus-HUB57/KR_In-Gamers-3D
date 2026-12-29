@@ -2,7 +2,7 @@
   "schema_version": 1,
   "tick": "btc-fallback",
   "loop": "perpetuo",
-  "validated_at": "2026-12-29T09:24:44.623Z",
+  "validated_at": "2026-12-29T14:00:01.838Z",
   "ok": true,
   "gates": {
     "total": 8,
@@ -43,7 +43,7 @@
     {
       "name": "mainnet_snapshot",
       "ok": true,
-      "detail": "mainnet live: chain_height 115766 · chain_valid true · versão 0.8.0-live"
+      "detail": "mainnet live: chain_height 115876 · chain_valid true · versão 0.8.0-live"
     },
     {
       "name": "no_invented_rate",
@@ -87,7 +87,7 @@
   },
   "mainnet": {
     "reachable": true,
-    "chain_height": 115766,
+    "chain_height": 115876,
     "chain_valid": true,
     "bait_price": 0.00111071,
     "agents_registered": 5,
@@ -100,8 +100,8 @@
     "FALLBACK_BACKING_ID": "fundo-btc/reserva-operacional"
   },
   "ledger_head": {
-    "records": 52,
-    "head_hash": "965388e44003cb07bed31e8210def43971b3d61a54307e9ffda967ebc6849084"
+    "records": 53,
+    "head_hash": "c96a8782fddfbbe906b2e2379a873dce4b3c0bc352fedd726a647c4ea4758cf7"
   },
   "mirror": "mesmo espírito de scripts/investment-validate.mjs (exit 0/1 + artefato de prova)"
 }
