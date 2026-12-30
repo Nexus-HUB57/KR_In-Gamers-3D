@@ -47,12 +47,12 @@ test('real-genuino: abertura do README classifica provado x simulação', () => 
   }
 });
 
-test('real-genuino: medição datada existe e cobre os 9 assets GLB', () => {
+test('real-genuino: medição datada existe e cobre os 10 assets GLB', () => {
   assert.ok(existsSync(join(root, 'panel/measured-status.json')),
     'panel/measured-status.json ausente — rodar npm run measure');
   const m = JSON.parse(read('panel/measured-status.json'));
   assert.ok(m.generated_at, 'medição sem data não é medição');
-  assert.equal(m.assets_glb.length, 9, 'barril, tanque, Hummer, Apache e 5 ossadas de Arukheea medidos');
+  assert.equal(m.assets_glb.length, 10, 'barril, tanque, Hummer, Apache, 5 ossadas e Higgins de Arukheea medidos');
   for (const a of m.assets_glb) {
     assert.ok(a.vertices > 0 && a.triangulos > 0, `${a.arquivo} sem geometria medida`);
     assert.match(a.sha256, /^[0-9a-f]{64}$/, `${a.arquivo} sem hash`);
