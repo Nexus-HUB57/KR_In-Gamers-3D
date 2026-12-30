@@ -7,6 +7,14 @@
 // tipo=job por job do Studio feed (asset.measure, asset.budget,
 // eva.name; hash = SHA-256 de "<hashDoAsset>:<tipoDoJob>").
 //
+// Ordem de alocação = ordem do registro versionado para assets já
+// nomeados, depois os novos em ordem alfabética: nome oficial nunca
+// muda porque um arquivo novo ordenaria no meio da lista (o Higgins
+// SM_LanchaDesembarque_Arukheea, nascido via Ponte SERE com hash =
+// fingerprint do convite, entra no fim sem reescrever Ossadas/Tanque).
+// Asset já registrado reusa rótulo+hash do registro (é o que torna o
+// nascimento via Ponte reproduzível por este script).
+//
 // A alocação é single-writer no berçário SQLite da EVA, FORA do git
 // (--db, padrão $EVA_BERCARIO_DB ou .eva-bercario.db na raiz, no
 // .gitignore). O que entra no git é a exportação auditável
@@ -48,19 +56,40 @@ function nomear(tipo, rotulo, hash) {
   };
 }
 
-const glbs = existsSync(assetsDir)
+const glbsDisco = existsSync(assetsDir)
   ? readdirSync(assetsDir).filter((f) => f.endsWith('.glb')).sort() : [];
-if (glbs.length === 0) {
+if (glbsDisco.length === 0) {
   console.error(`eva-primeiro-uso: nenhum .glb em ${assetsDir}`);
   process.exit(1);
 }
+// Registro versionado manda na ordem e nos rótulos/hashes já alocados.
+const registroPath = join(root, 'panel', 'eva-registro.json');
+const conhecido = new Map(); // file -> { asset, jobs: Map }
+if (existsSync(registroPath)) {
+  const versionado = JSON.parse(readFileSync(registroPath, 'utf8'));
+  for (const a of versionado.registro ?? []) {
+    if (!conhecido.has(a.file)) conhecido.set(a.file, { asset: null, jobs: new Map() });
+    if (a.tipo === 'asset') conhecido.get(a.file).asset = a;
+    if (a.tipo === 'job') conhecido.get(a.file).jobs.set(a.jobType, a);
+  }
+}
+const glbs = [
+  ...[...conhecido.keys()].filter((f) => glbsDisco.includes(f)),
+  ...glbsDisco.filter((f) => !conhecido.has(f)),
+];
 mkdirSync(dirname(db), { recursive: true });
 const alocacoes = [];
 for (const file of glbs) {
   const hash = sha256(readFileSync(join(assetsDir, file)));
-  alocacoes.push({ file, ...nomear('asset', file.replace(/\.glb$/, ''), hash) });
+  const previo = conhecido.get(file);
+  const assetAlloc = previo?.asset
+    ? { file, ...nomear('asset', previo.asset.rotulo, previo.asset.hash),
+        ...(previo.asset.via ? { via: previo.asset.via, blobSha: previo.asset.blobSha } : {}) }
+    : { file, ...nomear('asset', file.replace(/\.glb$/, ''), hash) };
+  alocacoes.push(assetAlloc);
   for (const type of JOB_TYPES_STUDIO) {
-    const jobHash = sha256(Buffer.from(`${hash}:${type}`));
+    const jobPrevio = previo?.jobs.get(type);
+    const jobHash = jobPrevio?.hash ?? sha256(Buffer.from(`${hash}:${type}`));
     alocacoes.push({ file, jobType: type, ...nomear('job', `${file}:${type}`, jobHash) });
   }
 }

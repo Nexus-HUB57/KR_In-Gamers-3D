@@ -46,6 +46,13 @@ export const ASSET_BUDGET_OVERRIDES = {
   // cortar para 2.000 tris apagaria pares de costelas/processos e
   // voltaria ao "ossada do Roblox" reprovado por Lucas em 2026-12-25.
   SM_Ossada_Toracica_Arukheea: { trisLod0: 3500 },
+  // SM_LanchaDesembarque_Arukheea: transporte hero do desembarque de
+  // Arukheea (Higgins, primeiro artefato da Ponte SERE, nome EVA
+  // RUGEBALEPOKABIMIPA), teto 3.500 do convite da ponte; LOD0 medido
+  // 2.066 tris (casco 1.712 + rampa articulada 354), frota de 10
+  // instâncias em 2 draws instanciados no jogo — cortar para 2.000
+  // apagaria nervuras/fenda da rampa que Lucas cobra na leitura G100.
+  SM_LanchaDesembarque_Arukheea: { trisLod0: 3500 },
 };
 
 export function budgetsFor(name, budgets = G100_BUDGETS) {
@@ -161,16 +168,20 @@ export function auditGlb(buffer, { name = 'asset', budgets = G100_BUDGETS } = {}
     // regra 09: prefixo SM_ (malha estática)
     const base = lodNodes[0].name.replace(/_LOD\d+$/, '');
     if (!base.startsWith('SM_')) warns.push(`nome '${base}' sem prefixo SM_ (regra 09)`);
-    // regra 10: sequência contígua LOD0..N e monotônica
-    lodNodes.forEach((n, i) => {
-      if (Number(n.name.match(/_LOD(\d+)$/)[1]) !== i) errors.push(`LOD fora de sequência: ${n.name}`);
+    // regra 10: sequência contígua LOD0..N e monotônica. Asset
+    // multipartes (ex.: Higgins casco+rampa por LOD) tem vários nodes
+    // com mesh por índice de LOD — a cadeia é por índice, somando as
+    // partes; node de grupo sem mesh não entra na soma.
+    const lodIndices = [...new Set(lodNodes.map((n) => Number(n.name.match(/_LOD(\d+)$/)[1])))].sort((a, b) => a - b);
+    lodIndices.forEach((lod, i) => {
+      if (lod !== i) errors.push(`LOD fora de sequência: LOD${lod}`);
     });
-    if (lodNodes.length !== budgets.lodCount) {
-      warns.push(`${lodNodes.length} LODs — convenção nominal é ${budgets.lodCount} (LOD0..3)`);
+    if (lodIndices.length !== budgets.lodCount) {
+      warns.push(`${lodIndices.length} LODs — convenção nominal é ${budgets.lodCount} (LOD0..3)`);
     }
   }
 
-  const trisByLod = (lodNodes.length ? lodNodes : [{ mesh: 0, name: 'LOD0' }]).map((n) => {
+  const trisPorNode = (lodNodes.length ? lodNodes : [{ mesh: 0, name: 'LOD0' }]).map((n) => {
     const mesh = doc.meshes?.[n.mesh];
     if (!mesh) return -1;
     let tris = 0;
@@ -188,6 +199,13 @@ export function auditGlb(buffer, { name = 'asset', budgets = G100_BUDGETS } = {}
       tris += Math.floor(idxCount / 3);
     }
     return tris;
+  });
+  // Soma multipartes por índice de LOD (grupo sem mesh = -1, fora da soma).
+  const trisByLod = [];
+  (lodNodes.length ? lodNodes : [{ mesh: 0, name: 'LOD0' }]).forEach((n, i) => {
+    if (trisPorNode[i] < 0) return;
+    const lod = Number(n.name.match(/_LOD(\d+)$/)?.[1] ?? 0);
+    trisByLod[lod] = (trisByLod[lod] ?? 0) + trisPorNode[i];
   });
 
   if (trisByLod[0] > budgets.trisLod0) {

@@ -133,7 +133,14 @@ export function measureGlb(bytes) {
   const lodNodes = (gltf.nodes ?? [])
     .filter((n) => /_LOD\d+$/.test(n.name ?? '') && Number.isInteger(n.mesh))
     .sort((a, b) => Number(a.name.match(/_LOD(\d+)$/)[1]) - Number(b.name.match(/_LOD(\d+)$/)[1]));
-  const trisByLod = lodNodes.length ? lodNodes.map((n) => meshTris[n.mesh] ?? 0) : [triangles];
+  // Multipartes por LOD (ex.: Higgins casco+rampa): soma por índice.
+  const trisByLod = [];
+  if (lodNodes.length) {
+    for (const n of lodNodes) {
+      const lod = Number(n.name.match(/_LOD(\d+)$/)[1]);
+      trisByLod[lod] = (trisByLod[lod] ?? 0) + (meshTris[n.mesh] ?? 0);
+    }
+  } else trisByLod.push(triangles);
   return {
     format: 'glb', version: 2, bytes: buf.length, declaredLength: buf.readUInt32LE(8),
     meshes: meshes.length, primitives, vertices, triangles,
