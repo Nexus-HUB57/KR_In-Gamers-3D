@@ -43,9 +43,11 @@ jobs:
       # gate 10 W1 Node — apps/zforge_node/tests/ ESTÁ versionado:
       # 123 testes, ~3,6 s medidos localmente em 2026-12-25; a justificativa
       # antiga de pular o gate 10 venceu e ele volta ao CI).
-      # Declarado NÃO viável no CI hoje:
-      #   gate 11 (workspace_full/viewport_wgpu): exige libs gráficas de
-      #     janela (eframe/wgpu) ausentes no runner; prova local.
+      # Gate 11 (workspace_full/viewport_wgpu) NÃO roda neste job: exige
+      # libs gráficas de janela (eframe/wgpu). O skip aqui é declarado e o
+      # panel/status.json marca o gate como pulado — este job verde NÃO
+      # prova o viewport. A prova do gate 11 é o job separado
+      # gate11-viewport abaixo (apt + xvfb, sem continue-on-error).
       #   gate 12 é a escrita do panel/status.json pelo próprio harness.
       - name: Harness gates 1-10 (status real do painel)
         run: python3 tools/e2e_harness.py --out panel/status.json --skip 11
@@ -68,3 +70,39 @@ jobs:
         run: python3 agents/Agente_Eva/SERE/test_sere_bridge.py
       - name: ForgeNet E2E consolidado (cadeia nativa completa + parâmetros sistêmicos)
         run: npm run forgenet:e2e
+
+  # Gate 11 de verdade (Frente C, 2026-12-30): compila o workspace inteiro,
+  # incluindo crates/viewport_wgpu (eframe 0.38 + wgpu 30, features x11 +
+  # wayland + clipboard + links). O runner ubuntu-latest não traz as libs
+  # de janela; elas são instaladas via apt e o build roda sob xvfb (display
+  # virtual) para qualquer etapa que exija DISPLAY. Sem continue-on-error:
+  # vermelho aqui = gate 11 vermelho, mesmo com o job gates verde.
+  gate11-viewport:
+    name: gate 11 viewport_wgpu (workspace completo, xvfb)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-gate11-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-gate11-
+            ${{ runner.os }}-cargo-
+      - name: Libs gráficas de janela (x11/wayland/clipboard/GL) + xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xvfb pkg-config \
+            libx11-dev libxcursor-dev libxrandr-dev libxi-dev \
+            libxkbcommon-dev libwayland-dev \
+            libgl1-mesa-dev libegl1-mesa-dev
+      - name: Gate 11 — cargo build --workspace --all (viewport compila)
+        run: xvfb-run -a cargo build --workspace --all
