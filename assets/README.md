@@ -96,3 +96,34 @@ Destino: atravessam para o Khaaos_Run só após o giro/veredito F1 de
 Lucas no moto g(100) (`panel/preview.html`) — forjado e medido não é
 aprovado, e a correção do mundo (densidade, posicionamento, tsunami,
 palmeiras, navios, caminhões) é frente separada já mapeada.
+
+## SM_LanchaDesembarque_Arukheea — Higgins, primeiro artefato da Ponte SERE (2026-12-29)
+
+Lancha de desembarque Higgins/LCVP de Arukheea, receita
+`tools/forge_lancha_desembarque.py` (Python determinístico, seed 57,
+dupla forja byte-idêntica provada), primeiro artefato a nascer pela
+Ponte SERE (`PONTE_SERE.md`): procedência por SHA-256 recalculado dos
+bytes, nascimento oficial via `nomear` da EVA —
+**RUGEBALEPOKABIMIPA** (índice 36, convite em
+`agents/Agente_Eva/SERE/convite_lancha_desembarque.json`, registro em
+`panel/eva-registro.json`).
+
+- Casco fundo chato 3,56 × 2,46 × 11,05 m medidos, proa quadrada em
+  −Z, poço nervurado, caixa de motor, cuba do timoneiro, numeração
+  própria KR-57, pivô na base (y=0, linha d'água ref. y=0,45)
+- Rampa de proa articulada como nó separado (pivô [0, 0.18, −5.32],
+  fenda de visada, animação `rampa_abre_15s_protocolo` 0→98°)
+- Atlas baseColor 512² aço naval/sal/ferrugem embutido, 1 material
+  PBR (metallic 0,35, roughness 0,82), cena só com o grupo LOD0
+  (contrato do loader do jogo, regra 10)
+- LODs (casco+rampa somados): 2.066 / 1.430 / 1.250 / 454 tris —
+  teto 3.500 do convite da ponte, override nomeado em
+  `src/studio/audit.mjs`; GLB 534.908 bytes, SHA-256
+  `b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86`
+- Previews 3 ângulos em `assets/previews/` (principal ao lado do GLB)
+
+Destino: `game-runtime/public/assets/models/higgins.glb` no
+Khaaos_Run, frota instanciada do desembarque naval substituindo o
+fallback procedural só quando o GLB pousa. Travessia como entregue
+só fecha com o veredito de Lucas no G100 (trava 3 da ponte) —
+forjado, nomeado e medido não é aprovado.
