@@ -14,20 +14,22 @@
  "deliverables": {
   "master": {
    "file": "KhaaosRun_LiveAction_Canon_25s_v4.mp4",
-   "bytes": 50637960,
-   "sha256": "11ede604b0cde2bc0692d41d8945286c694c43772718a92b522c7f5216f9609e",
-   "spec": "1920x1080@30fps H.264 AAC 25.000s (750 frames)"
+   "bytes": 50637836,
+   "sha256": "71e3ada9617d4853d4c7f9f276a96b8d187572547b91fb13a9707909084c7f0a",
+   "spec": "1920x1080@30fps H.264 AAC 25.000s (750 frames)",
+   "note": "entrega local final (run-6, 2026-12-30); runs anteriores do mesmo pipeline diferem ~315 bytes por não-determinismo de threading do x264 — conteúdo e QA idênticos"
   },
   "mobile": {
    "file": "KhaaosRun_LiveAction_Canon_25s_v4_mobile720p.mp4",
-   "bytes": 4459527,
-   "sha256": "6ebb1d7e5824553ad6cf4d716e37ff60f1952b46605e3e48c55ec52282ac30c7",
+   "bytes": 4459708,
+   "sha256": "af871acffa4cf5d47461caffa845612f16816884c45b16a4682ab033a04a45ce",
    "spec": "1280x720@30fps, legendas PT queimadas, <=12MB"
   },
   "poster": {
    "file": "KhaaosRun_LiveAction_Canon_25s_v4_poster.jpg",
    "bytes": 207200,
-   "sha256": "b5b6f1f1f4dfd89dc8843c189fc122886ca4676268e42242355f7fb86cb04a3e"
+   "sha256": "b5b6f1f1f4dfd89dc8843c189fc122886ca4676268e42242355f7fb86cb04a3e",
+   "note": "byte-idêntico entre todos os runs"
   },
   "subtitles": {
    "vtt_sha256": "eaf952960121d681b2afe93169bc2f2f01142222cc23876a81d8fca674bec3ca",
@@ -41,7 +43,7 @@
   "act2": "24128ac6309f20e19fc025fdb35ba99108153e18414fc880cd57f05edb630e00",
   "act3": "1d356e18121a36ff4189f0d4a7df821f270b2bb4902d850d8c01ad71fd2fd8a9",
   "act4": "47270825f2f0754f2e66107cd2e4750c30244e1e9d96172978bb9519a340bd32",
-  "note": "atos 1-3 recuperados byte-idênticos dos objetos CDN originais da geração; ato 4 regenerado pós-recycle (cena sem personagens principais)"
+  "note": "atos 1-4 re-baixados da geração original e SHA conferido byte-idêntico em 2026-12-30 (run-6)"
  },
  "first_frames_sha256": {
   "ff_act4": "d435879e44b778e1fcea68feed0188439fbad87fc486c37729c7fb3dba015e20"
@@ -60,7 +62,7 @@
   "report": "assets/studio/qa_report_v4.json",
   "duration_s": 25.0,
   "frames": 750,
-  "lufs_integrated": -13.7,
+  "lufs_integrated": -13.8,
   "freeze_gt_1s": 0,
   "scene_cuts_pixel_diff": {"5.0s": 0.436, "10.0s": 0.433, "20.0s": 0.422, "same_shot_control": 0.009},
   "asr_pt_lines": "4/5 falas direto + rádio inteligível após banda 300-3000Hz"

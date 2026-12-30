@@ -10,6 +10,7 @@
     "forgeopt:validate": "node scripts/forgeopt-validate.mjs",
     "forgenet:validate": "node scripts/forgenet-validate.mjs",
     "test:studio": "node --test test/studio.test.mjs",
+    "test:studio-editor": "node --test test/studio-editor.test.mjs",
     "test:agents": "node --test test/hyper3d-agents.test.mjs",
     "studio": "node scripts/studio-validate.mjs",
     "audit": "node src/studio/audit.mjs assets/ --out reports/audit_report.json",

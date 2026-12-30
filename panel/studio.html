@@ -38,6 +38,25 @@
   .fn-card h3 { font-size: 12px; color: var(--dim); font-weight: 600; margin-bottom: 6px; }
   .fn-big { font-size: clamp(1.1rem, 5vw, 1.5rem); color: var(--fg); }
   @media (max-width: 640px) { table { min-width: 0; } nav button { flex: 1 1 40%; } }
+  /* editor mínimo (auditoria 2026-12-30): viewport próprio, sem CDN */
+  .ed-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; align-items: start; }
+  .ed-stage { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  #edCanvas { display: block; width: 100%; aspect-ratio: 4 / 3; touch-action: none; cursor: grab; }
+  #edCanvas:active { cursor: grabbing; }
+  .ed-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--line); font-size: 12px; }
+  .ed-bar button, .ed-actions button, .ed-actions a { min-height: 44px; }
+  .ed-panel label { margin-top: 12px; }
+  .ed-panel input[type="color"] { height: 44px; padding: 4px; }
+  .ed-panel input[type="range"] { min-height: 44px; }
+  .ed-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .ed-actions a.go { background: var(--acc); color: #04121f; border-radius: 8px; padding: 10px 16px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; }
+  .ed-actions button { background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; cursor: pointer; font: inherit; font-size: 13px; }
+  #edHash { word-break: break-all; font-size: 11.5px; }
+  @media (max-width: 640px) {
+    .ed-wrap { grid-template-columns: minmax(0, 1fr); }
+    #edCanvas { aspect-ratio: 1 / 1; }
+    .ed-actions a.go, .ed-actions button { flex: 1 1 100%; justify-content: center; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -45,12 +64,22 @@
 <p class="sub">KR In-Gamers 3D · camada R4 — skills · MCP · auditor G100 · engenharia reversa Hyper3D/Rodin — zero vendor, zero rede
 <br><span class="badge warn" id="scopeSeal">local · 0 nós externos medidos</span> <span class="dim" id="panelDate">painel: carregando data…</span></p>
 
+<!-- DATAS DAS FONTES: data/idade de cada fonte em destaque; stale = mais de 48h
+     (ou sem data no arquivo). Número velho sem aviso é narrativa, não prova. -->
+<div class="datas-grid" id="datasFontes" aria-label="datas das fontes do painel">
+  <div class="data-card" id="cardDataStatus"><h3>status · panel/studio_status.json</h3><div class="quando" id="dataStatus">carregando…</div></div>
+  <div class="data-card" id="cardDataFeed"><h3>feed · panel/forgenet-studio-feed.json</h3><div class="quando" id="dataFeed">carregando…</div></div>
+  <div class="data-card" id="cardDataMeasured"><h3>measured · panel/measured-status.json</h3><div class="quando" id="dataMeasured">carregando…</div></div>
+  <div class="data-card" id="cardDataAudit"><h3>audit · reports/audit_report.json</h3><div class="quando" id="dataAudit">carregando…</div></div>
+</div>
+
 <nav role="tablist">
   <button role="tab" aria-selected="true" data-tab="status">status</button>
   <button role="tab" aria-selected="false" data-tab="blueprint">/blueprint</button>
   <button role="tab" aria-selected="false" data-tab="handwritten">/handwritten</button>
   <button role="tab" aria-selected="false" data-tab="auditoria">auditoria</button>
   <button role="tab" aria-selected="false" data-tab="forgenet">ForgeNet</button>
+  <button role="tab" aria-selected="false" data-tab="editor">editor</button>
 </nav>
 
 <!-- STATUS -->
@@ -100,6 +129,44 @@
   <p class="foot">Fonte: <code>panel/forgenet-studio-feed.json</code> (gerado por <code>node scripts/forgenet-studio-feed.mjs</code>). Bench: <code>node scripts/forgenet-bench.mjs</code>. Nomes oficiais vêm de <code>panel/eva-registro.json</code> (<code>node scripts/eva-primeiro-uso.mjs</code>, alocação single-writer no berçário fora do git); a sugestão derivada do hash não é alocação. Token = nome/identificador, sem relação com BAIT/KRC.</p>
 </section>
 
+<!-- EDITOR MÍNIMO -->
+<section class="card" id="tab-editor">
+  <p class="dim">Editor <strong>mínimo</strong> do Studio: viewport próprio (WebGL, com fallback canvas2d), órbita por toque/mouse, seleção de asset + LOD e troca visual de material. <strong>Não esculpe malha</strong> e a cor/roughness são só prévia visual — o export baixa o GLB versionado, sem alteração, com hash conferível.</p>
+  <div class="ed-wrap">
+    <div class="ed-stage">
+      <canvas id="edCanvas" aria-label="viewport 3D do asset selecionado — arraste para orbitar, pinça ou roda do mouse para zoom"></canvas>
+      <div class="ed-bar">
+        <span class="badge dim" id="edMode">viewport: aguardando abertura da aba</span>
+        <span class="dim" id="edStatus">arraste para orbitar · pinça/roda = zoom</span>
+        <button type="button" id="edResetView">resetar câmera</button>
+      </div>
+    </div>
+    <div class="ed-panel">
+      <label for="edAsset">asset (de <code>panel/measured-status.json</code>)</label>
+      <select id="edAsset"></select>
+      <label for="edLod">LOD (malhas <code>*_LOD0..3</code> dentro do GLB)</label>
+      <select id="edLod"></select>
+      <label for="edColor">material · cor (prévia visual)</label>
+      <input type="color" id="edColor" value="#b8c0cc">
+      <label for="edRough">material · roughness visual <span id="edRoughVal">0.60</span></label>
+      <input type="range" id="edRough" min="0" max="1" step="0.01" value="0.6">
+      <div class="ed-actions">
+        <button type="button" id="edResetMat">resetar material</button>
+      </div>
+      <label>export GLB auditado (asset versionado, sem alteração)</label>
+      <pre id="edAudit">carregando manifesto medido…</pre>
+      <p class="dim">SHA-256 (measured-status):</p>
+      <p id="edHash" class="dim">—</p>
+      <p><span class="badge dim" id="edVerifyBadge">hash ainda não conferido nesta sessão</span></p>
+      <div class="ed-actions">
+        <a class="go" id="edExport" href="#" download>baixar GLB versionado</a>
+        <button type="button" id="edVerify">conferir hash do GLB</button>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Fonte dos assets e hashes: <code>panel/measured-status.json</code> (parse GLB real + SHA-256, gerado por <code>scripts/measure-real.mjs</code>); auditoria complementar de <code>reports/audit_report.json</code> quando o asset consta lá. Servir via http a partir da raiz do repo (ex.: <code>python3 -m http.server</code> e abrir <code>/panel/studio.html?tab=editor</code>) para os <code>fetch</code> relativos resolverem.</p>
+</section>
+
 <p class="foot">Forge3D Studio · regra nativa genuína: <code>fetch</code> proibido no caminho crítico do grafo — esta página só lê artefatos versionados gerados pelo harness.</p>
 
 <script>
@@ -118,6 +185,35 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 async function readJson(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
 async function readText(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }
 
+// [idadeFonte:inicio] stale = fonte com mais de 48h (ou sem data parseável).
+const STALE_MS = 48 * 60 * 60 * 1000;
+function idadeFonte(iso, agoraMs) {
+  const t = Date.parse(iso ?? '');
+  if (!Number.isFinite(t)) return { stale: true, semData: true, idadeMs: null, rotulo: 'sem data no arquivo' };
+  const idadeMs = (agoraMs ?? Date.now()) - t;
+  const abs = Math.abs(idadeMs);
+  const h = Math.floor(abs / 3600000);
+  const d = Math.floor(h / 24);
+  const idade = d >= 1 ? d + 'd ' + (h % 24) + 'h'
+    : h >= 1 ? h + 'h ' + Math.floor((abs % 3600000) / 60000) + 'min'
+    : Math.max(0, Math.floor(abs / 60000)) + 'min';
+  return { stale: idadeMs > STALE_MS, semData: false, idadeMs, rotulo: (idadeMs < 0 ? 'no futuro há ' : 'há ') + idade };
+}
+// [idadeFonte:fim]
+
+function pintarDataFonte(id, iso) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const info = idadeFonte(iso);
+  const card = el.closest('.data-card');
+  if (card) card.classList.toggle('stale', info.stale);
+  el.textContent = info.semData
+    ? 'sem data no arquivo · ⚠ STALE — sem prova de frescor, regenerar a fonte'
+    : new Date(iso).toLocaleString('pt-BR') + ' · ' + info.rotulo
+      + (info.stale ? ' · ⚠ STALE >48h — regenerar a fonte' : ' · fresco (≤48h)');
+  el.className = 'quando ' + (info.stale ? 'warn' : 'ok');
+}
+
 // status
 readJson('studio_status.json').then((st) => {
   const badge = document.getElementById('allGreen');
@@ -125,13 +221,15 @@ readJson('studio_status.json').then((st) => {
   badge.className = 'badge ' + (st.all_green ? 'ok' : 'bad');
   document.getElementById('statusMeta').textContent = 'gerado em ' + st.generated_at;
   document.getElementById('panelDate').textContent = 'status gerado em ' + st.generated_at;
+  pintarDataFonte('dataStatus', st.generated_at);
   const tb = document.querySelector('#gatesTable tbody');
   tb.innerHTML = st.gates.map((g) =>
     `<tr><td>${esc(g.name)}</td><td class="${esc(g.ok ? 'ok' : 'bad')}">${esc(g.ok ? '✔ ok' : '✘ vermelho')}</td><td>${esc(g.detail)}</td></tr>`).join('');
-}).catch(() => { document.getElementById('allGreen').textContent = 'status.json ausente — rode npm run studio'; });
+}).catch(() => { document.getElementById('allGreen').textContent = 'status.json ausente — rode npm run studio'; pintarDataFonte('dataStatus', null); });
 
 // auditoria
 readJson('../reports/audit_report.json').then((rep) => {
+  pintarDataFonte('dataAudit', rep.generated_at ?? rep.generatedAt ?? null);
   const tb = document.querySelector('#auditTable tbody');
   tb.innerHTML = rep.results.map((r) => {
     const s = r.stats ?? {};
@@ -139,7 +237,7 @@ readJson('../reports/audit_report.json').then((rep) => {
     const status = r.ok ? (r.warns.length ? 'pass · WARN' : 'pass') : 'FAIL';
     return `<tr><td>${esc(r.name)}</td><td>${esc(status)}</td><td>${esc((s.trisByLod ?? []).join(' → '))}</td><td>${esc(s.texture ? s.texture.width + '²' : '—')}</td><td>${esc(piv)}</td></tr>`;
   }).join('');
-}).catch(() => { document.querySelector('#auditTable tbody').innerHTML = '<tr><td colspan="5" class="dim">relatório ausente — rode npm run audit</td></tr>'; });
+}).catch(() => { pintarDataFonte('dataAudit', null); document.querySelector('#auditTable tbody').innerHTML = '<tr><td colspan="5" class="dim">relatório ausente — rode npm run audit</td></tr>'; });
 
 // /handwritten
 readText('../hardwriten/conventions.md').then((t) => { document.getElementById('hwOut').textContent = t; })
@@ -154,6 +252,7 @@ readJson('forgenet-studio-feed.json').then((feed) => {
   document.getElementById('fnSeal').textContent = seal;
   document.getElementById('scopeSeal').textContent = seal;
   document.getElementById('fnDate').textContent = 'feed gerado em ' + (feed.generatedAt ?? 'data ausente no feed');
+  pintarDataFonte('dataFeed', feed.generatedAt ?? null);
   document.getElementById('fnGrid').innerHTML =
     `<div class="fn-card"><h3>jobs concluídos</h3><div class="fn-big ok">${esc(done)}</div></div>` +
     `<div class="fn-card"><h3>nós registrados (neste processo)</h3><div class="fn-big">${esc(nodes.length)}</div></div>` +
@@ -179,12 +278,18 @@ readJson('forgenet-studio-feed.json').then((feed) => {
     || '<tr><td colspan="5" class="dim">nenhum nome oficial alocado ainda</td></tr>';
 }).catch(() => {
   // Estado vazio honesto: sem feed, nada de número inventado.
+  pintarDataFonte('dataFeed', null);
   document.getElementById('fnDate').textContent = 'feed ausente — nenhum número para mostrar';
   document.getElementById('fnGrid').innerHTML = '<div class="fn-card"><h3>estado</h3><div class="warn">feed ausente — gere com: node scripts/forgenet-studio-feed.mjs (execução local, 0 nós externos)</div></div>';
   document.querySelector('#fnTable tbody').innerHTML = '<tr><td colspan="7" class="dim">sem feed — aba vazia por honestidade, não por erro silencioso</td></tr>';
   document.getElementById('evaDate').textContent = 'registro EVA indisponível sem feed';
   document.querySelector('#evaTable tbody').innerHTML = '<tr><td colspan="5" class="dim">sem feed — nenhum nome oficial para mostrar</td></tr>';
 });
+
+// measured — só a data/idade da medição em destaque (números no próprio JSON)
+readJson('measured-status.json')
+  .then((m) => pintarDataFonte('dataMeasured', m.generated_at ?? m.generatedAt ?? null))
+  .catch(() => pintarDataFonte('dataMeasured', null));
 
 // /blueprint — monta o contrato declarativo (determinismo é garantido pelo executor nativo)
 document.getElementById('bpGo').addEventListener('click', () => {
@@ -199,6 +304,398 @@ document.getElementById('bpGo').addEventListener('click', () => {
   if (!bp.name.startsWith('SM_')) bp._aviso = 'regra 09: prefixo SM_ obrigatório para malha estática';
   document.getElementById('bpOut').textContent = JSON.stringify(bp, null, 2);
 });
+
+// ── editor mínimo (auditoria 2026-12-30) ────────────────────────────────────
+// Viewport próprio sem CDN: parse GLB no navegador, WebGL com fallback
+// canvas2d, órbita por toque/mouse (Pointer Events + pinça), seleção de
+// asset+LOD, cor/roughness só como prévia visual. Não esculpe malha e não
+// altera o GLB: o export baixa o asset versionado e o hash exibido vem de
+// panel/measured-status.json, conferível aqui via SHA-256 (crypto.subtle).
+const ed = {
+  started: false, entries: [], auditByName: {}, entry: null, buffer: null,
+  lods: [], lod: 0, yaw: 0.7, pitch: 0.45, dist: 6, center: [0, 0, 0], radius: 1,
+  color: [0.72, 0.75, 0.8], rough: 0.6, matDefault: null, gl: null, prog: null,
+  buffers: [], loadToken: 0,
+};
+const edEl = (id) => document.getElementById(id);
+const edStatus = (t) => { edEl('edStatus').textContent = t; };
+
+// matrizes 4x4 column-major (convenção WebGL), só o necessário p/ órbita
+const mIdent = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+function mMul(a, b) {
+  const o = new Array(16).fill(0);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++)
+    for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k];
+  return o;
+}
+const mTrans = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+const mRotX = (a) => { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; };
+const mRotY = (a) => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; };
+function mPersp(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2), d = 1 / (near - far);
+  return [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * d, -1, 0, 0, 2 * far * near * d, 0];
+}
+function mFromNode(n) {
+  if (n.matrix) return n.matrix.slice();
+  const [tx, ty, tz] = n.translation ?? [0, 0, 0];
+  const [sx, sy, sz] = n.scale ?? [1, 1, 1];
+  const [x, y, z, w] = n.rotation ?? [0, 0, 0, 1];
+  const r = [
+    1 - 2 * (y * y + z * z), 2 * (x * y + z * w), 2 * (x * z - y * w), 0,
+    2 * (x * y - z * w), 1 - 2 * (x * x + z * z), 2 * (y * z + x * w), 0,
+    2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y), 0,
+    0, 0, 0, 1,
+  ];
+  return mMul(mTrans(tx, ty, tz), mMul(r, [sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, sz, 0, 0, 0, 0, 1]));
+}
+const mPoint = (m, p) => [
+  m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12],
+  m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13],
+  m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14],
+];
+const mDir = (m, p) => {
+  const v = [m[0] * p[0] + m[4] * p[1] + m[8] * p[2], m[1] * p[0] + m[5] * p[1] + m[9] * p[2], m[2] * p[0] + m[6] * p[1] + m[10] * p[2]];
+  const l = Math.hypot(...v) || 1;
+  return v.map((c) => c / l);
+};
+
+// parse GLB (container binário glTF 2.0): chunks JSON + BIN, accessors
+function edParseGlb(buf) {
+  const dv = new DataView(buf);
+  if (dv.getUint32(0, true) !== 0x46546c67) throw new Error('magic glTF ausente — não é um GLB');
+  if (dv.getUint32(4, true) !== 2) throw new Error('versão GLB diferente de 2');
+  let doc = null, bin = null, off = 12;
+  while (off + 8 <= buf.byteLength) {
+    const len = dv.getUint32(off, true), type = dv.getUint32(off + 4, true);
+    const chunk = buf.slice(off + 8, off + 8 + len);
+    if (type === 0x4e4f534a) doc = JSON.parse(new TextDecoder().decode(chunk));
+    else if (type === 0x004e4942) bin = chunk;
+    off += 8 + len;
+  }
+  if (!doc || !bin) throw new Error('GLB sem chunk JSON ou BIN');
+  const CT = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
+  const NC = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
+  const accessor = (i) => {
+    const acc = doc.accessors[i], view = doc.bufferViews[acc.bufferView];
+    const Arr = CT[acc.componentType], n = NC[acc.type];
+    const start = (view.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+    const stride = view.byteStride ?? Arr.BYTES_PER_ELEMENT * n;
+    if (stride === Arr.BYTES_PER_ELEMENT * n) return new Arr(bin, start, acc.count * n);
+    const out = new Arr(acc.count * n), src = new Uint8Array(bin);
+    for (let v = 0; v < acc.count; v++) {
+      const tmp = new Arr(src.slice(start + v * stride, start + v * stride + Arr.BYTES_PER_ELEMENT * n).buffer);
+      out.set(tmp, v * n);
+    }
+    return out;
+  };
+  // nós da cena com transform acumulado → malhas LOD em espaço do mundo
+  const found = [];
+  const walk = (nodeIdx, parent) => {
+    const node = doc.nodes[nodeIdx];
+    const world = mMul(parent, mFromNode(node));
+    if (node.mesh != null) found.push({ mesh: doc.meshes[node.mesh], world });
+    (node.children ?? []).forEach((c) => walk(c, world));
+  };
+  (doc.scenes[doc.scene ?? 0].nodes ?? []).forEach((n) => walk(n, mIdent()));
+  if (!found.length) (doc.meshes ?? []).forEach((mesh) => found.push({ mesh, world: mIdent() }));
+  const lods = found.map(({ mesh, world }, i) => {
+    const prim = mesh.primitives[0];
+    const rawPos = accessor(prim.attributes.POSITION);
+    const rawNorm = prim.attributes.NORMAL != null ? accessor(prim.attributes.NORMAL) : null;
+    const pos = new Float32Array(rawPos.length), norm = new Float32Array(rawPos.length);
+    for (let v = 0; v < rawPos.length; v += 3) {
+      pos.set(mPoint(world, [rawPos[v], rawPos[v + 1], rawPos[v + 2]]), v);
+      norm.set(rawNorm ? mDir(world, [rawNorm[v], rawNorm[v + 1], rawNorm[v + 2]]) : [0, 1, 0], v);
+    }
+    const idx = prim.indices != null ? Uint32Array.from(accessor(prim.indices))
+      : Uint32Array.from({ length: rawPos.length / 3 }, (_, k) => k);
+    const m = /_LOD(\d+)$/.exec(mesh.name ?? '');
+    return { name: mesh.name ?? `mesh${i}`, lod: m ? Number(m[1]) : i, pos, norm, idx, tris: idx.length / 3 };
+  }).sort((a, b) => a.lod - b.lod);
+  const pbr = doc.materials?.[0]?.pbrMetallicRoughness ?? {};
+  return { lods, baseColor: (pbr.baseColorFactor ?? [0.72, 0.75, 0.8, 1]).slice(0, 3), roughness: pbr.roughnessFactor ?? 0.6 };
+}
+
+function edFitCamera() {
+  const lod0 = ed.lods[0];
+  if (!lod0) return;
+  const min = [1e9, 1e9, 1e9], max = [-1e9, -1e9, -1e9];
+  for (let v = 0; v < lod0.pos.length; v += 3)
+    for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], lod0.pos[v + a]); max[a] = Math.max(max[a], lod0.pos[v + a]); }
+  ed.center = min.map((c, a) => (c + max[a]) / 2);
+  ed.radius = Math.max(0.001, Math.hypot(...max.map((c, a) => c - ed.center[a])) / 2);
+  ed.yaw = 0.7; ed.pitch = 0.45; ed.dist = ed.radius * 3.2;
+}
+function edMatrices(aspect) {
+  const view = mMul(mTrans(0, 0, -ed.dist), mMul(mRotX(ed.pitch), mMul(mRotY(ed.yaw), mTrans(-ed.center[0], -ed.center[1], -ed.center[2]))));
+  const proj = mPersp(0.8, aspect, Math.max(0.001, ed.dist / 100), ed.dist * 20 + 10);
+  return { view, mvp: mMul(proj, view) };
+}
+
+function edInitGl(canvas) {
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return false;
+  const vs = 'attribute vec3 aPos; attribute vec3 aNorm; uniform mat4 uMvp; uniform mat4 uView;' +
+    'varying vec3 vNorm; varying vec3 vView;' +
+    'void main(){ vec4 mv = uView * vec4(aPos, 1.0); vNorm = mat3(uView) * aNorm; vView = -mv.xyz;' +
+    ' gl_Position = uMvp * vec4(aPos, 1.0); }';
+  const fs = 'precision mediump float; uniform vec3 uColor; uniform float uRoughness;' +
+    'varying vec3 vNorm; varying vec3 vView;' +
+    'void main(){ vec3 n = normalize(vNorm); vec3 l = normalize(vec3(0.5, 0.8, 0.6));' +
+    ' vec3 v = normalize(vView); vec3 h = normalize(l + v);' +
+    ' float diff = max(dot(n, l), 0.0);' +
+    ' float spec = pow(max(dot(n, h), 0.0), mix(128.0, 4.0, uRoughness)) * (1.0 - uRoughness) * 0.6;' +
+    ' vec3 col = uColor * (0.25 + 0.75 * diff) + spec;' +
+    ' gl_FragColor = vec4(col, 1.0); }';
+  const sh = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+  ed.gl = gl; ed.prog = prog;
+  ed.uintExt = gl.getExtension('OES_element_index_uint');
+  return true;
+}
+function edUploadBuffers() {
+  const gl = ed.gl;
+  ed.buffers.forEach((b) => { gl.deleteBuffer(b.pos); gl.deleteBuffer(b.norm); gl.deleteBuffer(b.idx); });
+  ed.buffers = ed.lods.map((l) => {
+    const mk = (target, data) => {
+      const b = gl.createBuffer();
+      gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW);
+      return b;
+    };
+    const use32 = ed.uintExt && l.pos.length / 3 > 65535;
+    return {
+      pos: mk(gl.ARRAY_BUFFER, l.pos), norm: mk(gl.ARRAY_BUFFER, l.norm),
+      idx: mk(gl.ELEMENT_ARRAY_BUFFER, use32 ? l.idx : Uint16Array.from(l.idx)),
+      type: use32 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, count: l.idx.length,
+    };
+  });
+}
+function edDraw() {
+  const canvas = edEl('edCanvas');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(50, Math.round(canvas.clientWidth * dpr));
+  const h = Math.max(50, Math.round(canvas.clientHeight * dpr));
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const { view, mvp } = edMatrices(w / h);
+  const cur = ed.lods.find((l) => l.lod === ed.lod) ?? ed.lods[0];
+  if (!cur) return;
+  if (ed.gl) {
+    const gl = ed.gl, buf = ed.buffers[ed.lods.indexOf(cur)];
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0.05, 0.07, 0.09, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.useProgram(ed.prog);
+    const bind = (name, buffer) => {
+      const loc = gl.getAttribLocation(ed.prog, name);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+    };
+    bind('aPos', buf.pos); bind('aNorm', buf.norm);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.idx);
+    gl.uniformMatrix4fv(gl.getUniformLocation(ed.prog, 'uMvp'), false, mvp);
+    gl.uniformMatrix4fv(gl.getUniformLocation(ed.prog, 'uView'), false, view);
+    gl.uniform3fv(gl.getUniformLocation(ed.prog, 'uColor'), ed.color);
+    gl.uniform1f(gl.getUniformLocation(ed.prog, 'uRoughness'), ed.rough);
+    gl.drawElements(gl.TRIANGLES, buf.count, buf.type, 0);
+  } else {
+    // fallback canvas2d: wireframe projetado na CPU (mesma órbita)
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#0d1117'; ctx.fillRect(0, 0, w, h);
+    const hex = '#' + ed.color.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('');
+    ctx.strokeStyle = hex; ctx.globalAlpha = 0.75; ctx.lineWidth = 1;
+    const step = Math.max(1, Math.floor(cur.tris / 3000));
+    const proj = (i) => {
+      const p = [cur.pos[i * 3], cur.pos[i * 3 + 1], cur.pos[i * 3 + 2]];
+      const cx = mvp[0] * p[0] + mvp[4] * p[1] + mvp[8] * p[2] + mvp[12];
+      const cy = mvp[1] * p[0] + mvp[5] * p[1] + mvp[9] * p[2] + mvp[13];
+      const cw = mvp[3] * p[0] + mvp[7] * p[1] + mvp[11] * p[2] + mvp[15];
+      return [(cx / cw * 0.5 + 0.5) * w, (0.5 - cy / cw * 0.5) * h, cw];
+    };
+    ctx.beginPath();
+    for (let t = 0; t < cur.tris; t += step) {
+      const a = proj(cur.idx[t * 3]), b = proj(cur.idx[t * 3 + 1]), c = proj(cur.idx[t * 3 + 2]);
+      if (a[2] <= 0 || b[2] <= 0 || c[2] <= 0) continue;
+      ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
+    }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+}
+const edRedraw = () => requestAnimationFrame(edDraw);
+
+function edShowAudit() {
+  const e = ed.entry;
+  if (!e) return;
+  const base = e.arquivo.split('/').pop();
+  const rep = ed.auditByName[base];
+  const lines = [
+    `arquivo: ${e.arquivo}`,
+    `bytes: ${e.bytes.toLocaleString('pt-BR')} · meshes: ${e.meshes} · vértices: ${e.vertices.toLocaleString('pt-BR')} · triângulos (soma LODs): ${e.triangulos.toLocaleString('pt-BR')}`,
+    `determinístico: ${e.deterministico ? 'sim' : 'não'} · materiais: ${e.materiais} · imagens: ${e.imagens} · animações: ${e.animacoes}`,
+    rep
+      ? `audit_report: ${rep.ok ? 'pass' : 'FAIL'}${rep.warns.length ? ' · WARN: ' + rep.warns.join('; ') : ''} · tris LOD0..3: ${(rep.stats.trisByLod ?? []).join(' → ')}`
+      : 'audit_report: sem entrada versionada p/ este asset — vale o hash do measured-status',
+    'material/cor/roughness acima são prévia visual; o download é o GLB versionado, sem alteração.',
+  ];
+  edEl('edAudit').textContent = lines.join('\n');
+  edEl('edHash').textContent = e.sha256;
+  const link = edEl('edExport');
+  link.href = '../' + e.arquivo;
+  link.setAttribute('download', base);
+  const badge = edEl('edVerifyBadge');
+  badge.textContent = 'hash ainda não conferido nesta sessão';
+  badge.className = 'badge dim';
+}
+
+async function edLoadAsset(entry) {
+  const token = ++ed.loadToken;
+  ed.entry = entry; ed.buffer = null;
+  edStatus('carregando ' + entry.arquivo + '…');
+  try {
+    const r = await fetch('../' + entry.arquivo);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const buf = await r.arrayBuffer();
+    if (token !== ed.loadToken) return;
+    const parsed = edParseGlb(buf);
+    ed.buffer = buf; ed.lods = parsed.lods; ed.lod = parsed.lods[0]?.lod ?? 0;
+    ed.matDefault = { color: parsed.baseColor, rough: parsed.roughness };
+    edApplyMaterial(parsed.baseColor, parsed.roughness);
+    const sel = edEl('edLod');
+    sel.innerHTML = parsed.lods.map((l) =>
+      `<option value="${esc(l.lod)}">LOD${esc(l.lod)} · ${esc(l.tris.toLocaleString('pt-BR'))} tris (${esc(l.name)})</option>`).join('');
+    sel.value = String(ed.lod);
+    edFitCamera();
+    if (ed.gl) edUploadBuffers();
+    edShowAudit();
+    edStatus(entry.arquivo + ' · LOD' + ed.lod + ' — arraste para orbitar');
+    edRedraw();
+  } catch (err) {
+    if (token === ed.loadToken) edStatus('falha ao carregar asset: ' + err.message + ' (sirva via http a partir da raiz do repo)');
+  }
+}
+function edApplyMaterial(color, rough) {
+  ed.color = color.slice(); ed.rough = rough;
+  edEl('edColor').value = '#' + color.map((c) => Math.round(Math.min(1, Math.max(0, c)) * 255).toString(16).padStart(2, '0')).join('');
+  edEl('edRough').value = String(rough);
+  edEl('edRoughVal').textContent = Number(rough).toFixed(2);
+  edRedraw();
+}
+
+async function edInit() {
+  if (ed.started) { edRedraw(); return; }
+  ed.started = true;
+  const canvas = edEl('edCanvas');
+  let glOk = false;
+  try { glOk = edInitGl(canvas); } catch { glOk = false; }
+  edEl('edMode').textContent = glOk ? 'viewport: WebGL próprio (sem CDN)' : 'viewport: canvas2d wireframe (WebGL indisponível)';
+  // órbita: Pointer Events cobrem toque e mouse; 2 ponteiros = pinça (zoom)
+  const pointers = new Map();
+  let pinchDist = 0;
+  canvas.addEventListener('pointerdown', (ev) => {
+    pointers.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    canvas.setPointerCapture(ev.pointerId);
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchDist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    }
+  });
+  canvas.addEventListener('pointermove', (ev) => {
+    if (!pointers.has(ev.pointerId)) return;
+    const [px, py] = pointers.get(ev.pointerId);
+    pointers.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    if (pointers.size === 1) {
+      ed.yaw += (ev.clientX - px) * 0.01;
+      ed.pitch = Math.max(-1.45, Math.min(1.45, ed.pitch + (ev.clientY - py) * 0.01));
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinchDist > 0 && d > 0) ed.dist = Math.max(ed.radius * 0.8, Math.min(ed.radius * 12, ed.dist * pinchDist / d));
+      pinchDist = d;
+    }
+    edRedraw();
+  });
+  const release = (ev) => { pointers.delete(ev.pointerId); pinchDist = 0; };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    ed.dist = Math.max(ed.radius * 0.8, Math.min(ed.radius * 12, ed.dist * (ev.deltaY > 0 ? 1.1 : 0.9)));
+    edRedraw();
+  }, { passive: false });
+  window.addEventListener('resize', edRedraw);
+  edEl('edResetView').addEventListener('click', () => { edFitCamera(); edRedraw(); });
+  edEl('edAsset').addEventListener('change', (ev) => {
+    const entry = ed.entries.find((e) => e.arquivo === ev.target.value);
+    if (entry) edLoadAsset(entry);
+  });
+  edEl('edLod').addEventListener('change', (ev) => {
+    ed.lod = Number(ev.target.value);
+    edStatus((ed.entry?.arquivo ?? '') + ' · LOD' + ed.lod);
+    edRedraw();
+  });
+  edEl('edColor').addEventListener('input', (ev) => {
+    const v = ev.target.value;
+    ed.color = [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16) / 255);
+    edRedraw();
+  });
+  edEl('edRough').addEventListener('input', (ev) => {
+    ed.rough = Number(ev.target.value);
+    edEl('edRoughVal').textContent = ed.rough.toFixed(2);
+    edRedraw();
+  });
+  edEl('edResetMat').addEventListener('click', () => {
+    if (ed.matDefault) edApplyMaterial(ed.matDefault.color, ed.matDefault.rough);
+  });
+  edEl('edVerify').addEventListener('click', async () => {
+    const badge = edEl('edVerifyBadge');
+    if (!ed.entry) return;
+    if (!crypto?.subtle) {
+      badge.textContent = 'crypto.subtle indisponível (contexto não seguro) — hash não conferido';
+      badge.className = 'badge warn';
+      return;
+    }
+    badge.textContent = 'conferindo SHA-256…'; badge.className = 'badge dim';
+    try {
+      const buf = ed.buffer ?? await (await fetch('../' + ed.entry.arquivo)).arrayBuffer();
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+      const ok = hex === ed.entry.sha256;
+      badge.textContent = ok ? '✔ SHA-256 confere com o measured-status' : '✘ SHA-256 DIVERGE do measured-status: ' + hex;
+      badge.className = 'badge ' + (ok ? 'ok' : 'bad');
+    } catch (err) {
+      badge.textContent = 'falha ao conferir hash: ' + err.message;
+      badge.className = 'badge warn';
+    }
+  });
+  try {
+    const [measured, audit] = await Promise.all([
+      readJson('measured-status.json'),
+      readJson('../reports/audit_report.json').catch(() => null),
+    ]);
+    ed.entries = measured.assets_glb ?? [];
+    ed.auditByName = Object.fromEntries((audit?.results ?? []).map((r) => [r.name, r]));
+    edEl('edAsset').innerHTML = ed.entries.map((e) =>
+      `<option value="${esc(e.arquivo)}">${esc(e.arquivo.replace('assets/', ''))} · ${esc(e.triangulos.toLocaleString('pt-BR'))} tris</option>`).join('');
+    if (ed.entries.length) await edLoadAsset(ed.entries[0]);
+    else edStatus('measured-status sem assets_glb — nada para editar');
+  } catch (err) {
+    edStatus('manifesto medido indisponível: ' + err.message + ' (sirva via http a partir da raiz do repo)');
+    edEl('edAudit').textContent = 'sem measured-status.json acessível — nenhum hash para mostrar';
+  }
+}
+document.querySelector('nav [data-tab="editor"]')?.addEventListener('click', edInit);
+if (document.getElementById('tab-editor')?.classList.contains('active')) edInit();
+
 </script>
 </body>
 </html>
