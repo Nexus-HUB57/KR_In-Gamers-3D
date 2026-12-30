@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T14:42:21.570Z",
+  "generatedAt": "2026-12-30T01:59:04.652Z",
   "source": "forgenet-studio-feed",
   "scope": "local",
   "externalNodes": 0,
@@ -7,8 +7,8 @@
   "budgetTriangles": 3500,
   "budgetBasis": "LOD0 (trianglesLod0), não a soma dos LODs",
   "evaRegistro": {
-    "generatedAt": "2026-12-25T14:42:21.279Z",
-    "alocacoes": 36,
+    "generatedAt": "2026-12-30T01:59:04.357556Z",
+    "alocacoes": 40,
     "registro": [
       {
         "file": "SM_Apache.glb",
@@ -468,51 +468,104 @@
         "indice": 35,
         "fingerprint": "7521ab0b524709e5503c14b3cddbba34732cf392dcc643f6d6091b0f4ecee79c",
         "jaExistia": false
+      },
+      {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "asset/lancha-desembarque-arukheea",
+        "hash": "a7f1350c111b545c3a0cfc33b21ecf7ab68e5895515883a65d4057c37159033e",
+        "nome": "RUGEBALEPOKABIMIPA",
+        "dia": 0,
+        "slot": 36,
+        "indice": 36,
+        "fingerprint": "34437c0854929cdaf47c9987c790162aa486e510b40a07b7f1e395e0a2dcf780",
+        "jaExistia": false,
+        "via": "ponte_sere",
+        "blobSha": "b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86"
+      },
+      {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_LanchaDesembarque_Arukheea.glb:asset.measure",
+        "hash": "cfd43d6c70cd94ccf1f971901fb2b5948084859c0db0d7c2cd4d03abec3c57d8",
+        "nome": "tikiBaleTeGojicAvi",
+        "dia": 0,
+        "slot": 37,
+        "indice": 37,
+        "fingerprint": "747fa877bb1ae2b0e563af3c91a1660d5cc87708be8fe72e065fd2fae20eedcb",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_LanchaDesembarque_Arukheea.glb:asset.budget",
+        "hash": "ca419c77af8f9b071a3cf48507a902c70dc69edacb7bf3b437dbb883d803e582",
+        "nome": "JOVO_NUDI_ZO_KOTIM_UDE",
+        "dia": 0,
+        "slot": 38,
+        "indice": 38,
+        "fingerprint": "a12e4f2a267aa1144c6ccfd89c706ff952e061a656995802bcded614331a8e2a",
+        "jaExistia": false
+      },
+      {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_LanchaDesembarque_Arukheea.glb:eva.name",
+        "hash": "6048a1044999aaeef2f955135fdf611bfc0e40d96ac36d8f549a90d685b6cf5f",
+        "nome": "jukaSuviSoJegedUba",
+        "dia": 0,
+        "slot": 39,
+        "indice": 39,
+        "fingerprint": "2f09c75add2710d7312681d5d693fd70a551eda583373dad391817cba50c9610",
+        "jaExistia": false
       }
     ]
   },
-  "assets": 9,
-  "jobs": 27,
+  "assets": 10,
+  "jobs": 30,
   "stats": {
     "jobs": {
       "queued": 0,
       "claimed": 0,
-      "done": 27,
+      "done": 30,
       "failed": 0
     },
     "nodes": [
       {
-        "nodeId": "node-a3ccaf4fc696e7a9",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-c88232c4592c42ea",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 213581
+          "hashPerSec": 151874
         },
-        "jobsDone": 9,
+        "jobsDone": 10,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798209741569
+        "lastSeen": 1798595944651
       },
       {
-        "nodeId": "node-4b673ee1c1895a98",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-e4b4d34165d2d2d5",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 217217
+          "hashPerSec": 214776
         },
-        "jobsDone": 9,
+        "jobsDone": 10,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798209741569
+        "lastSeen": 1798595944652
       },
       {
-        "nodeId": "node-5aeee82a592f9ac8",
-        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+        "nodeId": "node-330afd5eb61fd007",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
         "capacity": {
-          "hashPerSec": 215674
+          "hashPerSec": 221081
         },
-        "jobsDone": 9,
+        "jobsDone": 10,
         "jobsRejected": 0,
         "jobsFailed": 0,
-        "lastSeen": 1798209741569
+        "lastSeen": 1798595944652
       }
     ]
   },
@@ -553,8 +606,8 @@
         "fingerprint": "d09bd0d59fbcf33eedb13fae395a7083013db914d4936ff3f698ff81ce3a1aed",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
-      "execMs": 0.64,
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.63,
       "resultHash": "048328c2715cbf0d1616050a8a5c023b8cb7a652e90fc96519d209780c4cbde6",
       "result": {
         "format": "glb",
@@ -578,16 +631,16 @@
         "animations": 0,
         "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d"
       },
-      "signature": "/VzKJF/geUhMeHJitTlOAY+xe5oVrRqRaQ3mlM6jgyTeLdowV+mx3gEYsaxOOeWQAcXxdO8EWz91rc1GJAjTCw==",
+      "signature": "P0WY7Ir9ANbwuz86HGFOOwrWkeEPO3bqi+DA/vJ0ffBnJStzsmtmd+jDNxeM3UZQ38FHBifiA/T/NQlMKTD/Cg==",
       "receipt": {
         "jobId": "job-ba20a952b1bb4ef5",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "048328c2715cbf0d1616050a8a5c023b8cb7a652e90fc96519d209780c4cbde6",
-        "execMs": 0.64,
-        "timestamp": 1798209741537,
-        "nonce": "8adb8b12478aec5825f241d979351031"
+        "execMs": 0.63,
+        "timestamp": 1798595944619,
+        "nonce": "793d806e69be2d39ca1e3f4506557ed2"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -626,8 +679,8 @@
         "fingerprint": "69835dfcbce41e2401bf9e1503d5fbb9eb4d8cf72ee41cbee8dcbb16a62afc1d",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
-      "execMs": 0.59,
+      "nodeId": "node-e4b4d34165d2d2d5",
+      "execMs": 0.68,
       "resultHash": "90f0ac5eceed72f31dcb730e0400a9041f8e1435b3a8af1294185465c3d3f55a",
       "result": {
         "trianglesLod0": 3454,
@@ -643,16 +696,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "518c5821f78b3dae414c42a6bde6e65c5ee872448907ebb4835e989c1633ad8d"
       },
-      "signature": "RtQOJTrcpCrdPiC9MA8VawmS+MLGYXjR5v5oNXZf5DKL26yVpTrMmv3VtEWbbk6o6Wmmtbn3jDI30XaufkoPDA==",
+      "signature": "QXjYo8ENMa5OY9jlrjmvBGU14AVVq4ZPndphQD3bTGwb+c58wZ5Fh1Yt80jj24T/6pxWbEi50hR8bMrpOnplCw==",
       "receipt": {
         "jobId": "job-2560d623d69ebc02",
-        "nodeId": "node-4b673ee1c1895a98",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "90f0ac5eceed72f31dcb730e0400a9041f8e1435b3a8af1294185465c3d3f55a",
-        "execMs": 0.59,
-        "timestamp": 1798209741539,
-        "nonce": "e590920d89b5c61ddf59b78f76482cb6"
+        "execMs": 0.68,
+        "timestamp": 1798595944621,
+        "nonce": "647313f1dd484733976205b4b4d7964b"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -691,8 +744,8 @@
         "fingerprint": "14c368d134b58126976a209b75d2d148e2d4218e21daa4ee4f4d9044b2896d1b",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
-      "execMs": 0.18,
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.2,
       "resultHash": "bbb02dac4777d6e4b76a5575cefe0959f351b7055a3f6cb683d48d2091404e2e",
       "result": {
         "nome": "negutusizadojecaro",
@@ -753,16 +806,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "QjwHUdzWxAVWqbR25EAHQdWQ6k7pi5ae8BIVT7NpJqvvypnFKj8PFXXUbQpSHe78fvcoVqY7BQM06Rw2BTxyDQ==",
+      "signature": "y5yM8AFJjrieI18ZPwAJck6qZNmL8uwuHtqzkWLbZNZc1KP+wlArA2Yapmn06hHXgL8IWv/8JmBHMXzFdcZgBQ==",
       "receipt": {
         "jobId": "job-1a64e188e0562ae1",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "bbb02dac4777d6e4b76a5575cefe0959f351b7055a3f6cb683d48d2091404e2e",
-        "execMs": 0.18,
-        "timestamp": 1798209741540,
-        "nonce": "5ce8e3ba48f80a56b03d68b805ee89dc"
+        "execMs": 0.2,
+        "timestamp": 1798595944622,
+        "nonce": "7b67fd939dec0dc95c71009c54099db7"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -801,7 +854,7 @@
         "fingerprint": "eaf8e26ef0744af2875ff92f20a2e0500c5c4a07f0f46c067af4e65df99ce2c2",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
+      "nodeId": "node-c88232c4592c42ea",
       "execMs": 0.35,
       "resultHash": "d676c0807deca60b5919bd972bf05ac85527c45346cf37eac3f1378e863f3f22",
       "result": {
@@ -826,16 +879,16 @@
         "animations": 0,
         "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4"
       },
-      "signature": "TIlZAWSc0U+hAsIzRqVU6qugYdgcv/c0BHhDFuf6No/kxpKIQt5QIpCj5poKodPa43q0dV3RYfTcJiozpfHNAA==",
+      "signature": "u6J74cXCNWWtZZ23mdf7l+22alJVmOG4LazczB98Qf6uywOvGNkYeOQSdfZLimu8aZ1uCTfhmDP19bsEckS/Aw==",
       "receipt": {
         "jobId": "job-b9089299ae449111",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "d676c0807deca60b5919bd972bf05ac85527c45346cf37eac3f1378e863f3f22",
         "execMs": 0.35,
-        "timestamp": 1798209741541,
-        "nonce": "ca9efff49316778ed3b26b09e81e3fc2"
+        "timestamp": 1798595944624,
+        "nonce": "605a2250500d1ccaa89bfbda27bf90b3"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -874,8 +927,8 @@
         "fingerprint": "181340ad054901adbd05c216ed3facfeba45f55b9faaa95549aee71bb94f2600",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
-      "execMs": 0.67,
+      "nodeId": "node-e4b4d34165d2d2d5",
+      "execMs": 0.31,
       "resultHash": "e03597ae5dfd2109a8fd738dfe7a55462d72e6a2c6e2e9cc07b8e2b506cdc2d4",
       "result": {
         "trianglesLod0": 1592,
@@ -891,16 +944,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "58675eae2877862b319cd62414f417cf90a0df34c5a6917583fe8da9d94268e4"
       },
-      "signature": "CMDVsthpzjsCrVzZLCKFMLFFFpYfkoFCdou1gUDbAqNLsKc9Fq6b1E+RrTtYRqOsuCK85xS8bwEHJedUeeQWBQ==",
+      "signature": "0ru0qBpVv1TxUHvUV4hRMj8MvYr+EoklT2GEYn0VVG+dhHTxTY0B2AU3YbAr8mV1Dcy4DDB1RhGBUvZkr40bBg==",
       "receipt": {
         "jobId": "job-00c18a341a638196",
-        "nodeId": "node-4b673ee1c1895a98",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "e03597ae5dfd2109a8fd738dfe7a55462d72e6a2c6e2e9cc07b8e2b506cdc2d4",
-        "execMs": 0.67,
-        "timestamp": 1798209741543,
-        "nonce": "093f6734a415704928a0ab35a21d6080"
+        "execMs": 0.31,
+        "timestamp": 1798595944625,
+        "nonce": "109ff812889ffb3a8b2bab39f5a8157d"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -939,8 +992,8 @@
         "fingerprint": "e3c25233273a0b13ee9119553766fec08e1212b95c694f9cd2c905d2d5d8f042",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
-      "execMs": 0.06,
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.08,
       "resultHash": "bf533734eff7dec47ebcb23024f161837bcbffaa6e305c984289dcb07e1ea0c5",
       "result": {
         "nome": "SUDOLEMEBEKAVIKESI",
@@ -1001,16 +1054,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "aO+uOD7/RvRwXTXKra3xj2TqF8xpTEE4+kVLArUtSwnBqjZUYTSDPYs4PqqjkHDFBRAh9IMrcBS8/5nKIqSeBw==",
+      "signature": "n+JwhLt+Oh71no+yseiIivq7XHBPZab+lnfi74ZZp03jyQNVntEMfRBMbrh5J4c+JuAW2ue48lFACPjfckyvBA==",
       "receipt": {
         "jobId": "job-a3db823d80c41225",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "bf533734eff7dec47ebcb23024f161837bcbffaa6e305c984289dcb07e1ea0c5",
-        "execMs": 0.06,
-        "timestamp": 1798209741544,
-        "nonce": "dfe3f242bc99fe49419b5f2ae9e5882e"
+        "execMs": 0.08,
+        "timestamp": 1798595944626,
+        "nonce": "6126ed5804d25b0cf895bdb01140fed0"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1049,8 +1102,8 @@
         "fingerprint": "611c879497385b7a9b8f27e393ff44e256d138194cdf9ce9290e5ed13bf423ce",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
-      "execMs": 0.38,
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.46,
       "resultHash": "3505926b21b17cdec336be2a31bdfb39fa43c15d9c52a916e8c5be2e440e4c95",
       "result": {
         "format": "glb",
@@ -1074,16 +1127,16 @@
         "animations": 0,
         "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e"
       },
-      "signature": "9ZkJ2BAKZnpV8SN9nN0/G8WZeW34LRIRyURgKRb8vrAnIngxzR/XDwF+ZhjSEospkIvvgUgiYD/vhXpI/u87AA==",
+      "signature": "rqHwLdC36IrbskOZxcE7yfhhN0Ygn/DC5tbw9jh2JbqP9UizQu9dBPIe9sZCkCLNceL+Vmb9u4jm+ODitBEODg==",
       "receipt": {
         "jobId": "job-91cbd16f2e9f4439",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "3505926b21b17cdec336be2a31bdfb39fa43c15d9c52a916e8c5be2e440e4c95",
-        "execMs": 0.38,
-        "timestamp": 1798209741545,
-        "nonce": "b900e71c01e141cd44bd27fd82699689"
+        "execMs": 0.46,
+        "timestamp": 1798595944627,
+        "nonce": "93bbe60a9a21d3210af98dd8dcdee9d9"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1122,7 +1175,7 @@
         "fingerprint": "07f439fbddb0d1fd18aa4f3f7f609c145f50c3a17b12bf466610fadf810a2aca",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
+      "nodeId": "node-e4b4d34165d2d2d5",
       "execMs": 0.38,
       "resultHash": "97ca788a9f52dac5181118736f7cf40c384eb3e378e7c96a702c402be0a3bedd",
       "result": {
@@ -1139,16 +1192,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e"
       },
-      "signature": "F0sxy6hTTiItCz4kUEy9r1sFYQxGeXePY8ron1CpMyUhzclpuxBmEboOGHq3AsP+2t/vSXboF1QutjqXbnjaBg==",
+      "signature": "rnmMhVbamgDx5dDKkOlLpQCymR1297U5vJzSyj0s2Xu1klXHN5s8zEtazviSw4gOVfd6ERgZ4WWk2B3OOhRLAg==",
       "receipt": {
         "jobId": "job-9b8aec0731c8ece0",
-        "nodeId": "node-4b673ee1c1895a98",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "97ca788a9f52dac5181118736f7cf40c384eb3e378e7c96a702c402be0a3bedd",
         "execMs": 0.38,
-        "timestamp": 1798209741546,
-        "nonce": "d29aaaf566edb044dd69df27a383398b"
+        "timestamp": 1798595944628,
+        "nonce": "19bf368368bfa868318087362593f1e4"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1187,8 +1240,8 @@
         "fingerprint": "2321bf4c2c78fc5235ba6cc7cddc4b9fb0fa51b830e10ac25ba88992408d1747",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
-      "execMs": 0.1,
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.07,
       "resultHash": "e30f4ab9e28ccf97d54bdabcdaf2ba4e79972bc866e3242e15676e55e228b6f9",
       "result": {
         "nome": "KIBE_VEZA_FI_NEZOL_URE",
@@ -1249,16 +1302,270 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "SDYSAIGCv2Kz8qgV/dPO6DFxzufXhIf3Nsd+wVnddlsovT4E72vVLOVbdLWQcxuauSloow3czcl0rZAR4WQMAw==",
+      "signature": "7zuKTBs0ccdmYQP84j8DB0BbgfD6hjO0XUsA4q+C2u3kFY8aeOpZno8QI2IP3ZQHE8w0/KwPm8hbLzLAB68OCg==",
       "receipt": {
         "jobId": "job-f5e60e3d24a76666",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "e30f4ab9e28ccf97d54bdabcdaf2ba4e79972bc866e3242e15676e55e228b6f9",
-        "execMs": 0.1,
-        "timestamp": 1798209741547,
-        "nonce": "80728e296f32164d94008b86fa309df0"
+        "execMs": 0.07,
+        "timestamp": 1798595944629,
+        "nonce": "8ad7caa7f3d9ed71ff0e3d128984836c"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_LanchaDesembarque_Arukheea.glb",
+      "type": "asset.measure",
+      "status": "done",
+      "eva": {
+        "nome": "comaGesePaVedogOto",
+        "dia": 478,
+        "slot": 94210640,
+        "fingerprint": "a2271b7690f335183a375bcbec77339c298eebc4f2bcbf0db58f138208b83442",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "asset/lancha-desembarque-arukheea",
+        "hash": "a7f1350c111b545c3a0cfc33b21ecf7ab68e5895515883a65d4057c37159033e",
+        "nome": "RUGEBALEPOKABIMIPA",
+        "dia": 0,
+        "slot": 36,
+        "indice": 36,
+        "fingerprint": "34437c0854929cdaf47c9987c790162aa486e510b40a07b7f1e395e0a2dcf780",
+        "jaExistia": false,
+        "via": "ponte_sere",
+        "blobSha": "b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86"
+      },
+      "evaOficialJob": {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "jobType": "asset.measure",
+        "tipo": "job",
+        "rotulo": "SM_LanchaDesembarque_Arukheea.glb:asset.measure",
+        "hash": "cfd43d6c70cd94ccf1f971901fb2b5948084859c0db0d7c2cd4d03abec3c57d8",
+        "nome": "tikiBaleTeGojicAvi",
+        "dia": 0,
+        "slot": 37,
+        "indice": 37,
+        "fingerprint": "747fa877bb1ae2b0e563af3c91a1660d5cc87708be8fe72e065fd2fae20eedcb",
+        "jaExistia": false
+      },
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.86,
+      "resultHash": "cf4ec3911a4af466fcb5646a1e84b4295c19e9c70b7d55cfdd1d134895db6502",
+      "result": {
+        "format": "glb",
+        "version": 2,
+        "bytes": 534908,
+        "declaredLength": 534908,
+        "meshes": 8,
+        "primitives": 8,
+        "vertices": 12968,
+        "triangles": 5200,
+        "trianglesLod0": 2066,
+        "trisByLod": [
+          2066,
+          1430,
+          1250,
+          454
+        ],
+        "lodSource": "lod-nodes",
+        "materials": 1,
+        "textures": 1,
+        "animations": 1,
+        "sha256": "b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86"
+      },
+      "signature": "jC11XsStx8J1LiDo43Et7IBATfpNCp24KebR11AglHeqSW5aKySane0zsF1IwC4QVkz/IkdtOa+aub6+AFf6AQ==",
+      "receipt": {
+        "jobId": "job-5aacc3eb388547cb",
+        "nodeId": "node-c88232c4592c42ea",
+        "resultHash": "cf4ec3911a4af466fcb5646a1e84b4295c19e9c70b7d55cfdd1d134895db6502",
+        "execMs": 0.86,
+        "timestamp": 1798595944631,
+        "nonce": "9d4cd0f36d33cd15ced244366166eb26"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_LanchaDesembarque_Arukheea.glb",
+      "type": "asset.budget",
+      "status": "done",
+      "eva": {
+        "nome": "comaGesePaVedogOto",
+        "dia": 478,
+        "slot": 94210640,
+        "fingerprint": "a2271b7690f335183a375bcbec77339c298eebc4f2bcbf0db58f138208b83442",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "asset/lancha-desembarque-arukheea",
+        "hash": "a7f1350c111b545c3a0cfc33b21ecf7ab68e5895515883a65d4057c37159033e",
+        "nome": "RUGEBALEPOKABIMIPA",
+        "dia": 0,
+        "slot": 36,
+        "indice": 36,
+        "fingerprint": "34437c0854929cdaf47c9987c790162aa486e510b40a07b7f1e395e0a2dcf780",
+        "jaExistia": false,
+        "via": "ponte_sere",
+        "blobSha": "b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86"
+      },
+      "evaOficialJob": {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "jobType": "asset.budget",
+        "tipo": "job",
+        "rotulo": "SM_LanchaDesembarque_Arukheea.glb:asset.budget",
+        "hash": "ca419c77af8f9b071a3cf48507a902c70dc69edacb7bf3b437dbb883d803e582",
+        "nome": "JOVO_NUDI_ZO_KOTIM_UDE",
+        "dia": 0,
+        "slot": 38,
+        "indice": 38,
+        "fingerprint": "a12e4f2a267aa1144c6ccfd89c706ff952e061a656995802bcded614331a8e2a",
+        "jaExistia": false
+      },
+      "nodeId": "node-e4b4d34165d2d2d5",
+      "execMs": 0.73,
+      "resultHash": "7a3eb5118c65e6329f55a8fcbadd6f14dd9e2e265a23f6f945b518be72623944",
+      "result": {
+        "trianglesLod0": 2066,
+        "trianglesTotalLods": 5200,
+        "trisByLod": [
+          2066,
+          1430,
+          1250,
+          454
+        ],
+        "budgetTriangles": 3500,
+        "withinBudget": true,
+        "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
+        "sha256": "b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86"
+      },
+      "signature": "P6fzBt0iqtblU5z0u1AogddWB1GmGzTwFOFoA+mNmIEz2yx3zhl3WKWAyNBlPr6WNaOFk6yk1mtUTLtiaSJCAw==",
+      "receipt": {
+        "jobId": "job-e6cd7c0d4f5e97ea",
+        "nodeId": "node-e4b4d34165d2d2d5",
+        "resultHash": "7a3eb5118c65e6329f55a8fcbadd6f14dd9e2e265a23f6f945b518be72623944",
+        "execMs": 0.73,
+        "timestamp": 1798595944633,
+        "nonce": "1ea438339ca79e8894053eef1b012dbd"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
+      "verifiedBy": "re-execution"
+    },
+    {
+      "file": "SM_LanchaDesembarque_Arukheea.glb",
+      "type": "eva.name",
+      "status": "done",
+      "eva": {
+        "nome": "comaGesePaVedogOto",
+        "dia": 478,
+        "slot": 94210640,
+        "fingerprint": "a2271b7690f335183a375bcbec77339c298eebc4f2bcbf0db58f138208b83442",
+        "nota": "sugestão determinística derivada do SHA-256 do asset; alocação oficial é só via registro EVA (nomear)"
+      },
+      "evaOficialAsset": {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "tipo": "asset",
+        "rotulo": "asset/lancha-desembarque-arukheea",
+        "hash": "a7f1350c111b545c3a0cfc33b21ecf7ab68e5895515883a65d4057c37159033e",
+        "nome": "RUGEBALEPOKABIMIPA",
+        "dia": 0,
+        "slot": 36,
+        "indice": 36,
+        "fingerprint": "34437c0854929cdaf47c9987c790162aa486e510b40a07b7f1e395e0a2dcf780",
+        "jaExistia": false,
+        "via": "ponte_sere",
+        "blobSha": "b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86"
+      },
+      "evaOficialJob": {
+        "file": "SM_LanchaDesembarque_Arukheea.glb",
+        "jobType": "eva.name",
+        "tipo": "job",
+        "rotulo": "SM_LanchaDesembarque_Arukheea.glb:eva.name",
+        "hash": "6048a1044999aaeef2f955135fdf611bfc0e40d96ac36d8f549a90d685b6cf5f",
+        "nome": "jukaSuviSoJegedUba",
+        "dia": 0,
+        "slot": 39,
+        "indice": 39,
+        "fingerprint": "2f09c75add2710d7312681d5d693fd70a551eda583373dad391817cba50c9610",
+        "jaExistia": false
+      },
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.09,
+      "resultHash": "62ed56c52817dc698325fdcc98d5a19b0f2b2d3f590d3551cc0f2f960ba0c4df",
+      "result": {
+        "nome": "comaGesePaVedogOto",
+        "dia": 478,
+        "slot": 94210640,
+        "slotSolicitado": 94210640,
+        "correcoes": 0,
+        "era": 0,
+        "forma": 4,
+        "forma_nome": "camelCase",
+        "hibrido": true,
+        "fingerprint": "a2271b7690f335183a375bcbec77339c298eebc4f2bcbf0db58f138208b83442",
+        "certidao": {
+          "token": "comaGesePaVedogOto",
+          "dia": 478,
+          "slot": 94210640,
+          "indice": 480484210640,
+          "era": 0,
+          "forma": 4,
+          "forma_nome": "camelCase",
+          "genoma": {
+            "prefixo": "coma",
+            "tema": "gese",
+            "ligacao": "pa",
+            "radical": "vedog",
+            "sufixo": "oto",
+            "forma": 4
+          },
+          "digitos": {
+            "prefixo": 244,
+            "tema": 34,
+            "radical": 849,
+            "sufixo": 157,
+            "ligacao": 31,
+            "forma": 4
+          },
+          "familias": {
+            "prefixo": "dev",
+            "tema": "dev",
+            "ligacao": "uni",
+            "radical": "uni",
+            "sufixo": "dev"
+          },
+          "hibrido": true,
+          "universal": true,
+          "selos": {
+            "ascii": true,
+            "comprimento": true,
+            "fonotatica": true,
+            "identificador": true,
+            "inofensivo": true,
+            "inedito": true,
+            "reproduzivel": true
+          },
+          "fingerprint": "a2271b7690f335183a375bcbec77339c298eebc4f2bcbf0db58f138208b83442",
+          "slot_solicitado": 94210640,
+          "correcoes": 0
+        },
+        "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
+      },
+      "signature": "cQt87EyCj9atDcb/BiztXLXlEip3BMot5DKpGmQXlXawlkT08JMxGBA72QpkTh2XdH5LQRrXJit9vQdGHvIuDQ==",
+      "receipt": {
+        "jobId": "job-f3d82b09ac223710",
+        "nodeId": "node-330afd5eb61fd007",
+        "resultHash": "62ed56c52817dc698325fdcc98d5a19b0f2b2d3f590d3551cc0f2f960ba0c4df",
+        "execMs": 0.09,
+        "timestamp": 1798595944634,
+        "nonce": "5df18c43f942bb67bcf572cdb3c29a85"
+      },
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1297,8 +1604,8 @@
         "fingerprint": "b0d8329009fa323af8dc304ff5274b9726c4419b9a5a494364a300e745779a61",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
-      "execMs": 0.27,
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.3,
       "resultHash": "873c9e47fbe99b451f2a09dc6a3199d34a47dac290bc9257f1a9f76fccf5ade8",
       "result": {
         "format": "glb",
@@ -1322,16 +1629,16 @@
         "animations": 0,
         "sha256": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb"
       },
-      "signature": "oqFsmyd1JIHEroxR7GiTBmdhpZxTyb8MPqH6c4459A8JNuGfxWIH6jHwhSDed5+cRy8192w1Pa71841Xlh5MDQ==",
+      "signature": "pqeiwVs+Yaxgph3iTuhvAx+hyV+MSG12495srGxIPuH1j70esUuDVgBl2HfTNkq4QiJezLjkflEZyeO1Hca6Aw==",
       "receipt": {
-        "jobId": "job-5b18b1cfa45435d0",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "jobId": "job-c3d18f9bb2f99350",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "873c9e47fbe99b451f2a09dc6a3199d34a47dac290bc9257f1a9f76fccf5ade8",
-        "execMs": 0.27,
-        "timestamp": 1798209741548,
-        "nonce": "31f3db7058ede09699344831b2a04ed9"
+        "execMs": 0.3,
+        "timestamp": 1798595944635,
+        "nonce": "3fd45012ebe7090f6153f096e8cee0f0"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1370,8 +1677,8 @@
         "fingerprint": "4cf0c6736bb15de66d71c3c85c45998ba9e36c7b1532a35fa764f2f2b7579596",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
-      "execMs": 0.18,
+      "nodeId": "node-e4b4d34165d2d2d5",
+      "execMs": 0.24,
       "resultHash": "17c376a7c3a76494945a6ba75ee3b1065dc7fb63d0a0458ec5b03654bd9ea8a2",
       "result": {
         "trianglesLod0": 1408,
@@ -1387,16 +1694,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "d233a788c4a488eac99d6548a067a92f68b81c5e60ab4efba81870e8c1e8aabb"
       },
-      "signature": "qTrKfFNdQqrNDTMxAnUWIHl1ycU/BQjXqQ9ex0lEOgIvxhwxwnqFzoYMflFXSofEO5nczpwHMmhRRNjuSz/GCw==",
+      "signature": "fEtFXDQNXwI9Ot5mHTvqqcjwzPVBIa8VMhNmPke835oV6CuBbDDxKPcxNReiZUBUlnxtV9YS85IpPb2TV3ymCA==",
       "receipt": {
-        "jobId": "job-348882a41984b2ba",
-        "nodeId": "node-4b673ee1c1895a98",
+        "jobId": "job-8c446fbfcf1e0060",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "17c376a7c3a76494945a6ba75ee3b1065dc7fb63d0a0458ec5b03654bd9ea8a2",
-        "execMs": 0.18,
-        "timestamp": 1798209741554,
-        "nonce": "d91788ba3c4b3b69acdf59a9f3ee8b1c"
+        "execMs": 0.24,
+        "timestamp": 1798595944636,
+        "nonce": "22b9d16eaad18e2cc2aa1402370ae428"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1435,8 +1742,8 @@
         "fingerprint": "ce20b5249bd9f97e87463062042d1a9e1b75cb8929cfcc469139ada61f211514",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
-      "execMs": 0.08,
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.06,
       "resultHash": "5188a43839f6a7f059976ab564a0e5543b6e25d0119e181dd96ea4866af6cd82",
       "result": {
         "nome": "jivi-jego-ri-nubek-isu",
@@ -1497,16 +1804,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "Ve2930mmLCfKdDrckQqTggtI8YUiT99amelX+WydDWp99MgjwmRbwqHmg5oG8Ljb2aL+4pEYzPS0P6+cIO81CA==",
+      "signature": "WppbDGWqYd7bEz57S5gLB9F60Eg9BLkYF20XQxCXsE24jUpYzff9ybSUuYG9Rkuq9J2+hzi27hzzD7MyQDsVDw==",
       "receipt": {
-        "jobId": "job-e97fa4f2b4fc8eb9",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "jobId": "job-19b4e0f67e169596",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "5188a43839f6a7f059976ab564a0e5543b6e25d0119e181dd96ea4866af6cd82",
-        "execMs": 0.08,
-        "timestamp": 1798209741555,
-        "nonce": "d8337959912a0436dedf95ab51af89c2"
+        "execMs": 0.06,
+        "timestamp": 1798595944637,
+        "nonce": "f165b634ac24fe5730c0bee1d80736b8"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1545,8 +1852,8 @@
         "fingerprint": "fc34d4931ed241f7bee4119af46e926a606a9c6262f84aa388de224dba3bc1d7",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
-      "execMs": 0.19,
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.28,
       "resultHash": "85585b9f325bdb271cb9120004064f4003d816bf67a1279e3ecbabec88a1917d",
       "result": {
         "format": "glb",
@@ -1570,16 +1877,16 @@
         "animations": 0,
         "sha256": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b"
       },
-      "signature": "7tp4LuN07EG5Vc2keCq28k71gWSk59+vL0xdc3ALgSL/fHmV4nwD3/6ClWtLBVw6flMLY/rxcU0CMwCbrIU+Cg==",
+      "signature": "2jxxoz4kae8WrgPGgB8KgoSdV/Pu4+h1kdyaP5fJnZg+ajs55dW57cYtdXn4FHeMsQwhqQS8xE8SxeQztUIuBQ==",
       "receipt": {
-        "jobId": "job-f528e531505cd3a5",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "jobId": "job-236886f129ce7820",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "85585b9f325bdb271cb9120004064f4003d816bf67a1279e3ecbabec88a1917d",
-        "execMs": 0.19,
-        "timestamp": 1798209741556,
-        "nonce": "ada3d0b8cd819721ac60795a41fa2cfa"
+        "execMs": 0.28,
+        "timestamp": 1798595944638,
+        "nonce": "09f7e1b4da537bc216d5f20da1465882"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1618,8 +1925,8 @@
         "fingerprint": "7f2f66d3a6062425c5e83952e3831bad595cf670eef54fe803a39908803b7be7",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
-      "execMs": 0.15,
+      "nodeId": "node-e4b4d34165d2d2d5",
+      "execMs": 0.31,
       "resultHash": "38b971f5b520ea1e2dd46d9dcd039270b0365d167144b0f3350bbd1c9cf9ab97",
       "result": {
         "trianglesLod0": 1198,
@@ -1635,16 +1942,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "45470298f9662d965dc0324ddc5e5f9ab0cb02de8b26373410faf7280e8f6d7b"
       },
-      "signature": "WcyI9cC/gRd4M64Msl8e13+FvNT9UfzARy1IsNvn6RpUYzhRlczdCetAVmOycfu9JUe3uYYIK3d9UC4tADMHBw==",
+      "signature": "jS8jT7ZFi7q1oItBi7iuAqRG96puFzzznWLGubeTgpuWZB12NSRw8fY0vtpMSlO0eXwIDkfjBJfeqMeyNfjXAQ==",
       "receipt": {
-        "jobId": "job-d7d9fffb6f07022e",
-        "nodeId": "node-4b673ee1c1895a98",
+        "jobId": "job-87a624b3c9d4a4a9",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "38b971f5b520ea1e2dd46d9dcd039270b0365d167144b0f3350bbd1c9cf9ab97",
-        "execMs": 0.15,
-        "timestamp": 1798209741557,
-        "nonce": "f7a6e230a2842364d6651227d617210e"
+        "execMs": 0.31,
+        "timestamp": 1798595944639,
+        "nonce": "1cb747556b289e6b045493e22d73d4ed"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1683,7 +1990,7 @@
         "fingerprint": "27fbd65a1a44726407d564478513a69ae87a08b965027dfae67f483d67506790",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
+      "nodeId": "node-330afd5eb61fd007",
       "execMs": 0.06,
       "resultHash": "69d130d162d1585b62a00d0e0c0c481e0b30d6dbc07e9b92c4df47affa473a34",
       "result": {
@@ -1745,16 +2052,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "5n6zdzG9KHPhE4OSRDnsMAP8s2bpSThXtmXBY4xWFXuRD/QHuxgazZDxtiP+N3qQMdg6H1AZyUu2/y/jXuv8Bg==",
+      "signature": "ILGzO4660QN+Z4TLgPPZdcSgA15cgpEEjCN1ThElCV4mQVOEkH+71FWXgrs4n4TWYhvsh6asjEehaH+K4sOzCw==",
       "receipt": {
-        "jobId": "job-c3ecaa771f8bfd48",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "jobId": "job-74551a7400886549",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "69d130d162d1585b62a00d0e0c0c481e0b30d6dbc07e9b92c4df47affa473a34",
         "execMs": 0.06,
-        "timestamp": 1798209741557,
-        "nonce": "1682e1299e3ffb1836f4fa98f629e4ff"
+        "timestamp": 1798595944639,
+        "nonce": "cd872c8a82f75a1a94aad317d80f3e3a"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1793,8 +2100,8 @@
         "fingerprint": "7cf0e535d6357ac75e272ed67632d7162a5a013189c2c4e615899ffb0a50bf5f",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
-      "execMs": 0.17,
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.26,
       "resultHash": "89716114d83880535c85a7ce65dada5bb9206bc81ac93b2129d4843831e7c578",
       "result": {
         "format": "glb",
@@ -1818,16 +2125,16 @@
         "animations": 0,
         "sha256": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241"
       },
-      "signature": "dsYtyoC9MTPZFZNhGSYBao5YnGDlYpwiuP80dwdlXLIf0rOmhNIg4xRWBssKq9BR+EMiDdbn/L6qU0VmIoBZDg==",
+      "signature": "4EY2VajWAPLzu32HlEg3HQEzISIlPOYho+GeWin97Z/2oAC/9vTNGs42ojBoTb3A9DGfSeYYbykjyaTtY+wuCw==",
       "receipt": {
-        "jobId": "job-b71af5a56c539808",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "jobId": "job-ce9de1d2cd24e10e",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "89716114d83880535c85a7ce65dada5bb9206bc81ac93b2129d4843831e7c578",
-        "execMs": 0.17,
-        "timestamp": 1798209741558,
-        "nonce": "3ab5f7112ce3228523944daed6d13b23"
+        "execMs": 0.26,
+        "timestamp": 1798595944640,
+        "nonce": "252793d5c99a0652d070b77fece7bf2d"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1866,8 +2173,8 @@
         "fingerprint": "c5cba26834af6fa8db59b93e382d0e9673d73a6578c0fbcfb58cb892b96fabe2",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
-      "execMs": 0.17,
+      "nodeId": "node-e4b4d34165d2d2d5",
+      "execMs": 0.24,
       "resultHash": "0135edb69a734ac5d636a3fc6329a71392b1c79868c82e742cf38d2f06b25bcb",
       "result": {
         "trianglesLod0": 1482,
@@ -1883,16 +2190,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "d0c99b3ebb44ae5e60021d0e490be61ff1495ccaa5280ba65869f4f8c446b241"
       },
-      "signature": "7BqOL9HLp4mEabAwyq2LTibJ3ptJHstdSvTWNOEkzOOHqAMzY5iLvIDCh6XPEVLqTos/yhTWWAT+4Dt+EgV3DQ==",
+      "signature": "xG31AcA6Lzl1m0EmTB3N3dK8P3CuttWCA1ccrWM5BzXofr84IIP3myqMCTSXwn5sPtp7Y4MUdcwbv/+u0i3YAg==",
       "receipt": {
-        "jobId": "job-314c18a4fc5e8eaa",
-        "nodeId": "node-4b673ee1c1895a98",
+        "jobId": "job-f9bbde573163a3d9",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "0135edb69a734ac5d636a3fc6329a71392b1c79868c82e742cf38d2f06b25bcb",
-        "execMs": 0.17,
-        "timestamp": 1798209741559,
-        "nonce": "695b872ddd05b95af3f4ff934be0a6c9"
+        "execMs": 0.24,
+        "timestamp": 1798595944641,
+        "nonce": "45e238067159e1b041ba4fe13c178ffc"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -1931,8 +2238,8 @@
         "fingerprint": "767d4bd798024d55de8fa3af1597a04b5bb3788b569a3ada95b0df150b5ba499",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
-      "execMs": 0.05,
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.04,
       "resultHash": "3eefd685e42ca21cb5f9419e5b472e4a2b819e136aa954e1e03a6d0d90586284",
       "result": {
         "nome": "colotekolegojegeco",
@@ -1993,16 +2300,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "iubiKHuEl+aTRlGufLB8l/EirrjrbDiZ3XhVwpuogsfbdqm1sD/Wi2f/UZGtaj2tsDANgEslIuQA+CMHAKOmAA==",
+      "signature": "VHVdmE3r8FLac7cqvJs9O3MnsWd+fkjXnq4vw+BKIidMTm0eLsWPAn1GqHadYVHmHreM0+fZNDufPE1P4K1OAA==",
       "receipt": {
-        "jobId": "job-5ab7ce323a4ce6fb",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "jobId": "job-3ea13253ea5a0c71",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "3eefd685e42ca21cb5f9419e5b472e4a2b819e136aa954e1e03a6d0d90586284",
-        "execMs": 0.05,
-        "timestamp": 1798209741560,
-        "nonce": "aad94cde21a62b626f5c225556f6c0ff"
+        "execMs": 0.04,
+        "timestamp": 1798595944642,
+        "nonce": "a4eae6728ef220b7e19c81b942a023de"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2041,8 +2348,8 @@
         "fingerprint": "a69d894a6e1194003c5d23087a7831749d1edb3f89151f6e137000dd67c24273",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
-      "execMs": 0.28,
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.37,
       "resultHash": "252d6fddf9a3346b1d48dad95cb3eb03dd22be4c3575e1c438dbbff6024bd327",
       "result": {
         "format": "glb",
@@ -2066,16 +2373,16 @@
         "animations": 0,
         "sha256": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df"
       },
-      "signature": "vM2lBPLhng8PziD+3O2koucfgvejDv2UpxhpYU4jNmuD3Q1Fmt8stKGti3tOIW5E7x3WOxfUnWihkaEyUL3LAQ==",
+      "signature": "ajliqof79SOGZcBsxcjpa10FHXXW5Zz+2QtX3PhspsIRYslc0gixbWxdukBD/plYAeF3z14Jv0gT9Q06hg2FDg==",
       "receipt": {
-        "jobId": "job-5fb2efd3d76c2a10",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "jobId": "job-352db1ed6c85213f",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "252d6fddf9a3346b1d48dad95cb3eb03dd22be4c3575e1c438dbbff6024bd327",
-        "execMs": 0.28,
-        "timestamp": 1798209741561,
-        "nonce": "2282f50334b06260521e08462400f169"
+        "execMs": 0.37,
+        "timestamp": 1798595944642,
+        "nonce": "b75820bcb1236fa4a311f736fdcf2b6f"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2114,8 +2421,8 @@
         "fingerprint": "405ac92576923a52217f3a165ef34a90dc2598c66ec7bb71a6b44770b7b7571a",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
-      "execMs": 0.26,
+      "nodeId": "node-e4b4d34165d2d2d5",
+      "execMs": 0.34,
       "resultHash": "57b61921012153d3959059f5af04749cc2b671259d9fd9e7026909a42bc4fa50",
       "result": {
         "trianglesLod0": 3168,
@@ -2131,16 +2438,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "b0d91689a7c4d28dc00c4b2d19da312d3643c53534e85e6ef7fc95073528a0df"
       },
-      "signature": "MjOGijcdpl6IMu1ghp9wkBf1qfs95hGyFi2HHwlYGQvvHQx6NXk00mbiCBGjXB2/AmnyRUqDt892VMnK7pelDg==",
+      "signature": "DSja9AJqJpXd7UQSKqUjLhB3vCCFqkyq3TadJnam7P9022LBYLhLtjWx/RWdTLIEQN4qgsvxGEQgd0ZvUjZ+Aw==",
       "receipt": {
-        "jobId": "job-7e975ad73161c7e9",
-        "nodeId": "node-4b673ee1c1895a98",
+        "jobId": "job-daa7c054b19aaacd",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "57b61921012153d3959059f5af04749cc2b671259d9fd9e7026909a42bc4fa50",
-        "execMs": 0.26,
-        "timestamp": 1798209741562,
-        "nonce": "a9b21df193b342ad0c472d247927f3c8"
+        "execMs": 0.34,
+        "timestamp": 1798595944644,
+        "nonce": "bf0e0fcd0c259ecec84e5e935a3898d2"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2179,8 +2486,8 @@
         "fingerprint": "586b47ebb9ee8b59b0ae8ea5589c79aa18ee7c8bc404e5b658021223eed4519c",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
-      "execMs": 0.05,
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.04,
       "resultHash": "3ac95bfa9345193fce4c10f029b10c2bf56495144f373aaf7e51eb2e116933fc",
       "result": {
         "nome": "zumu_meki_go_suses_eji",
@@ -2241,16 +2548,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "Et5FV0AcVlYNl4wO2AG9Ud9mgR9fYNpsUUKaCiondtFPR3LK6S+7cg/Vd/mdHqokCK0z8oPxxq2zkAdlSJu9Cg==",
+      "signature": "FlfcHGp9jUEKhoZY+MOgqy/uA4XBKdK3sNsNa0bYzfEdo7ggGh1KniYQ3g5ZIsRjX4+zS3AmL6H+mM5x+jAhBg==",
       "receipt": {
-        "jobId": "job-951a24c71c2c4614",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "jobId": "job-c74fb3df1aacaae0",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "3ac95bfa9345193fce4c10f029b10c2bf56495144f373aaf7e51eb2e116933fc",
-        "execMs": 0.05,
-        "timestamp": 1798209741563,
-        "nonce": "3b1367991aaf33fcbb53ca06bac43c4e"
+        "execMs": 0.04,
+        "timestamp": 1798595944644,
+        "nonce": "d444e6a799a2eae01d0a607d22d6decd"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2289,8 +2596,8 @@
         "fingerprint": "6f58ef6946e5fee16cd98df300d7e484ec4815ab06fb12bca176c6270a499742",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
-      "execMs": 0.17,
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.33,
       "resultHash": "c8b8440b951668720c1eb9591732b97f9e3e72dcc52bce6ef076e7de36150f3d",
       "result": {
         "format": "glb",
@@ -2314,16 +2621,16 @@
         "animations": 0,
         "sha256": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8"
       },
-      "signature": "Ka4WtYsb54WMkAAdT7z3nNi0kzPG56oJWM0ur47UFh05BWTBpxpL8dNA+QKyn9USZlwArYajiDdNizegyR0FDw==",
+      "signature": "ym5RRpQD8sWH8MgZ4uhV3mJMaObX4129OgbvUdZql+amDQBMdJuq/Fa1gBYkTlWmqi/Yo1bsFUfvrVQ8Mk3kCg==",
       "receipt": {
-        "jobId": "job-152bd5ff938e1e0f",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "jobId": "job-2762ee6ff5216c90",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "c8b8440b951668720c1eb9591732b97f9e3e72dcc52bce6ef076e7de36150f3d",
-        "execMs": 0.17,
-        "timestamp": 1798209741563,
-        "nonce": "53be94631b95f0fa622ab381c255118a"
+        "execMs": 0.33,
+        "timestamp": 1798595944645,
+        "nonce": "998b315684600f86c705a8929e632359"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2362,8 +2669,8 @@
         "fingerprint": "9feceb1db1471ccf57e1bf189a2d9ebb03770552c7f186ad6b399ed629b9ac78",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
-      "execMs": 0.14,
+      "nodeId": "node-e4b4d34165d2d2d5",
+      "execMs": 0.3,
       "resultHash": "fa3fe36c5e48dd09ea8eb1381f9c2b3beb67d96c8be1377e3084353fbf4947b3",
       "result": {
         "trianglesLod0": 1140,
@@ -2379,16 +2686,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "8cff28b6e39b5f1b02d58a809594de0e5390dc83d7969da391eb291ae610d1c8"
       },
-      "signature": "f9U1+WcD4Fenxr0r/Qq+SLVUiyDGMcNNdRJBDc9fPp2Xnp0DOnuuUgz3BsqWQ4K/7+aa8XQ3envTDc9Wltt1Bw==",
+      "signature": "kC8te2+63BKVxkq19hKPJMEHHLwM1HPbpxbSDlqgakoNTV7j2K1g6+Xlj218Tmg8g86a4p7B2u/7YguRMAP0Cw==",
       "receipt": {
-        "jobId": "job-1a0595f4b4954217",
-        "nodeId": "node-4b673ee1c1895a98",
+        "jobId": "job-dfa37e7b549c5a6c",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "fa3fe36c5e48dd09ea8eb1381f9c2b3beb67d96c8be1377e3084353fbf4947b3",
-        "execMs": 0.14,
-        "timestamp": 1798209741564,
-        "nonce": "e3a4c802f9bdbd9528eb66eb7c618543"
+        "execMs": 0.3,
+        "timestamp": 1798595944647,
+        "nonce": "7dbd20bfbd42345cd5f107c8f1aadc50"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2427,8 +2734,8 @@
         "fingerprint": "c3474e71b8faab2a4b7d2e3764524e041cbe32f2acc1dfb4c4cbb2f505965c80",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
-      "execMs": 0.03,
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.05,
       "resultHash": "55ce8d930af6d02e57c8c06293dc68383cb87735ba5e8b71875cc9a811be21c2",
       "result": {
         "nome": "pokodokokotekicozi",
@@ -2489,16 +2796,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "9MbBWhIKWdA/r7eXyJZpGL76MGFWsi1yIRpPDkWHe3owsN/r2RySyOb8vILmt7Weo1hYSesGYeTbEANA2gNKBA==",
+      "signature": "EZZ5Mwux1GaTAXnuToDwSBWjraY2hXvLtVvMv0G/bz8q74jGL5HxEBBHQfATFHllcwat86IEZXKjZFoxG3O2BA==",
       "receipt": {
-        "jobId": "job-2f0f128c70484350",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "jobId": "job-544bc681085e78b2",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "55ce8d930af6d02e57c8c06293dc68383cb87735ba5e8b71875cc9a811be21c2",
-        "execMs": 0.03,
-        "timestamp": 1798209741565,
-        "nonce": "219bda1d231c7992cc70e47db0a352de"
+        "execMs": 0.05,
+        "timestamp": 1798595944647,
+        "nonce": "4289be37eaa3c12a14d2bd8da77cd3ba"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2537,8 +2844,8 @@
         "fingerprint": "e06eb5adc3917cb56ce1bde9da2c1affd33a46df2dc84b3d483d948678742ee2",
         "jaExistia": false
       },
-      "nodeId": "node-a3ccaf4fc696e7a9",
-      "execMs": 0.46,
+      "nodeId": "node-c88232c4592c42ea",
+      "execMs": 0.59,
       "resultHash": "89c83e2221394cd58451b22f68c312b3cb7705bb8de852672d770e5909fdaa61",
       "result": {
         "format": "glb",
@@ -2562,16 +2869,16 @@
         "animations": 0,
         "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6"
       },
-      "signature": "ThbyLiphl7y4svdL0vxEYqAu+FOYUg7gLPm4vhWaxa71+Otd0KXeVGpec4CtPP2dyb8N/ktkdFq0wWh7wbseAA==",
+      "signature": "BHwUgfUqTLg7O9ALWp8mSvYnKvU/0OnCve+w8dvJcWshSUQPNxaqCnVNEyHysRKNfJTAK8GokdAvCC0AP+A4CQ==",
       "receipt": {
-        "jobId": "job-137beff0f8d2c83c",
-        "nodeId": "node-a3ccaf4fc696e7a9",
+        "jobId": "job-79521f338e847691",
+        "nodeId": "node-c88232c4592c42ea",
         "resultHash": "89c83e2221394cd58451b22f68c312b3cb7705bb8de852672d770e5909fdaa61",
-        "execMs": 0.46,
-        "timestamp": 1798209741566,
-        "nonce": "f3cc5251c6a3cfca536ecbc7cb18497a"
+        "execMs": 0.59,
+        "timestamp": 1798595944649,
+        "nonce": "0b4002cd7fbe51dd61458a678a9815d9"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAX3bqCxYAgzhfkO0SHMlVqFBXBxsoSYVAyvecbsk0XCU=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVevDcfz7iYz+u9Tm4t/iJs4+fplJ6WHjnU4ZOP5f7Eo=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2610,7 +2917,7 @@
         "fingerprint": "05f77b22a71572e89f1bf08b5bd2a2202a8c8e88b80867d450331cb3888b9133",
         "jaExistia": false
       },
-      "nodeId": "node-4b673ee1c1895a98",
+      "nodeId": "node-e4b4d34165d2d2d5",
       "execMs": 0.43,
       "resultHash": "09aabcd2c44f59127b3b52a99e009934875fa1b9ebcb6848e20e2bf230c36465",
       "result": {
@@ -2627,16 +2934,16 @@
         "note": "teto comparado ao LOD0; trianglesTotalLods soma todos os LODs do GLB",
         "sha256": "426a0dd188ee2110b9b3ad3eab2433b624bde715f6817c0bb179e59825a8b2f6"
       },
-      "signature": "m5AqA2EtmdgXQYxYbuqWnF8jlxNxnpujOKZgGLSBwUkQLtPh1Qw4jrjtY1zZdiGNOLPX5dnVWxkB3+zmcfS8DA==",
+      "signature": "MmYkTger81iP1pWDMQf4YMfp2BNi6h28GhqNQYLGkNoLduABCyL1OXhrm+xbh+vWJz8VfZedSvdVp1ifXGCgCA==",
       "receipt": {
-        "jobId": "job-861e04a19707cd31",
-        "nodeId": "node-4b673ee1c1895a98",
+        "jobId": "job-4b6ff1b58a358835",
+        "nodeId": "node-e4b4d34165d2d2d5",
         "resultHash": "09aabcd2c44f59127b3b52a99e009934875fa1b9ebcb6848e20e2bf230c36465",
         "execMs": 0.43,
-        "timestamp": 1798209741567,
-        "nonce": "bd171d85066607071d229c697e9d8234"
+        "timestamp": 1798595944650,
+        "nonce": "cf4777ffe09e5041517538cc5cbeb7e3"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAJ3NpIOpDrgsCEYt8K5uTveLP+sZb7E0CuZy91Q/soNw=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAoRCx4pTvxycvn6QSoK0/XGeasV1u//qHt/8ZPK3efi8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     },
     {
@@ -2675,8 +2982,8 @@
         "fingerprint": "7521ab0b524709e5503c14b3cddbba34732cf392dcc643f6d6091b0f4ecee79c",
         "jaExistia": false
       },
-      "nodeId": "node-5aeee82a592f9ac8",
-      "execMs": 0.07,
+      "nodeId": "node-330afd5eb61fd007",
+      "execMs": 0.1,
       "resultHash": "c7c09d2314736f0fd4f9b47d2b9bbc996aabdb17e93c2b02880856cdce75dc26",
       "result": {
         "nome": "sima.loku.ka.vomez.imu",
@@ -2737,16 +3044,16 @@
         },
         "nota": "derivação determinística; alocação oficial é só via registro EVA (nomear)"
       },
-      "signature": "IISqYAVVqLvioylLVrK2ofJ4nvUeVF1xmg4Z2ybiJ1R8Qi2JmCwhBdaiuq3DQ1wz6D/YrYTs0GAF9b2cSVXEBA==",
+      "signature": "UiCQ/u7ZKTKP7ZW0FWyxm3LLDN/viyYnvaqtS2mDsm5S6UQJB+BVi+RWbOisgu3gXlVPFXDai+HZbqMqRCD5DQ==",
       "receipt": {
-        "jobId": "job-f46e26d40907e380",
-        "nodeId": "node-5aeee82a592f9ac8",
+        "jobId": "job-2d8139191eb82c9c",
+        "nodeId": "node-330afd5eb61fd007",
         "resultHash": "c7c09d2314736f0fd4f9b47d2b9bbc996aabdb17e93c2b02880856cdce75dc26",
-        "execMs": 0.07,
-        "timestamp": 1798209741568,
-        "nonce": "87ed3de4b8941c9fc9781b0fa6708048"
+        "execMs": 0.1,
+        "timestamp": 1798595944651,
+        "nonce": "5bdb33812b2cf6b2fa81d3da4634d3ec"
       },
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAybcYHModXDP2LQYDCzJFdUPB0gagmQo5Ft4lqPZ2d/Y=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAtlqUjrJ5FSjnpOkImgnxtT0zaENsc2fBh1Ml7Vl02E8=\n-----END PUBLIC KEY-----\n",
       "verifiedBy": "re-execution"
     }
   ]
