@@ -1,15 +1,17 @@
 {
- "generated_at": "2026-12-30T02:20:00Z (rebuild run-4 pós-recycle; revalidado)",
- "master": {"duration_s": 25.0, "frames": 750, "resolution": "1920x1080@30", "lufs_integrated": -13.7, "size_bytes": 50637960, "sha256": "11ede604b0cde2bc0692d41d8945286c694c43772718a92b522c7f5216f9609e"},
- "mobile": {"duration_s": 25.0, "resolution": "1280x720@30", "subs_burned_pt": true, "size_bytes": 4459527, "sha256": "6ebb1d7e5824553ad6cf4d716e37ff60f1952b46605e3e48c55ec52282ac30c7"},
+ "generated_at": "2026-12-30T04:30:00Z (rebuild run-6 pós-recycle; entrega local final)",
+ "master": {"duration_s": 25.0, "frames": 750, "resolution": "1920x1080@30", "lufs_integrated": -13.8, "size_bytes": 50637836, "sha256": "71e3ada9617d4853d4c7f9f276a96b8d187572547b91fb13a9707909084c7f0a"},
+ "mobile": {"duration_s": 25.0, "resolution": "1280x720@30", "subs_burned_pt": true, "size_bytes": 4459708, "sha256": "af871acffa4cf5d47461caffa845612f16816884c45b16a4682ab033a04a45ce"},
  "poster": {"size_bytes": 207200, "sha256": "b5b6f1f1f4dfd89dc8843c189fc122886ca4676268e42242355f7fb86cb04a3e"},
  "checks": {
   "duration_25s": true, "audio_aac": true, "lufs_target_-14±0.5": true,
   "freeze_gt_1s": 0,
   "scene_cuts_pixel_diff": {"5.0s": 0.436, "10.0s": 0.433, "20.0s": 0.422, "same_shot_control": 0.009},
   "radio_asr_intelligible": "…da classe especial, repitam o [QG] caiu (ASR multilíngue; fala PT confirmada)",
-  "asr_4of5_lines_confirmed": true
+  "asr_4of5_lines_confirmed": true,
+  "acts_byte_identical_to_manifest_lineage": true
  },
+ "encoder_variance_note": "x264 com threading não-determinístico: entre execuções do MESMO pipeline o conteúdo/QA são idênticos (25.000 s, LUFS ±0,1, mesmos cortes por diferença de pixels) mas o container varia ~315 bytes (0,0006%). Poster e legendas byte-idênticos entre runs.",
  "dialogue_pt_official": [
   {"t": "0.5-4.9s", "role": "Marechal (Henricks Hunterheads III)", "line": "O Khaaos Run vai começar. Entra no ring."},
   {"t": "5.4-7.7s", "role": "Embaixadora (Uryan Horks)", "line": "King, os Rings estão em posição."},
