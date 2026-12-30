@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T14:42:21.809Z",
+  "generated_at": "2026-12-30T01:59:13.537909Z",
   "metodo": "scripts/measure-real.mjs — parse GLB real, SHA-256, contagem de código versionado; sem estimativas",
   "assets_glb": [
     {
@@ -44,6 +44,20 @@
       "sha256": "b39cb2de011e579bbad222d105d095f83a77dfbd95282d1a7d1d074f3a73349e",
       "deterministico": true,
       "parse_ms_mediana": 0.022
+    },
+    {
+      "arquivo": "assets/SM_LanchaDesembarque_Arukheea.glb",
+      "bytes": 534908,
+      "meshes": 8,
+      "primitivas": 8,
+      "vertices": 12968,
+      "triangulos": 5200,
+      "materiais": 1,
+      "imagens": 1,
+      "animacoes": 1,
+      "sha256": "b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86",
+      "deterministico": true,
+      "parse_ms_mediana": 0.074
     },
     {
       "arquivo": "assets/SM_Ossada_Coluna_Arukheea.glb",
