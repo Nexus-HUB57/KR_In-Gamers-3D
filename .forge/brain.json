@@ -1,20 +1,20 @@
 {
   "tick": "brain-reexplora",
   "bot": "orx-brain",
-  "at": "2026-12-29T15:16:30.439Z",
+  "at": "2026-12-30T14:35:12.889Z",
   "loop": "perpetuo",
-  "cycle": 22,
-  "dayIndex": 20816,
-  "nextReexploreAt": "2026-12-30T00:00:00.000Z",
+  "cycle": 23,
+  "dayIndex": 20817,
+  "nextReexploreAt": "2026-12-31T00:00:00.000Z",
   "explore": {
     "ingested": 92,
     "extracted": 81
   },
   "reexplore": {
-    "at": "2026-12-29T15:16:30.439Z",
-    "cycle": 22,
-    "day": 20816,
-    "facet": "f5",
+    "at": "2026-12-30T14:35:12.889Z",
+    "cycle": 23,
+    "day": 20817,
+    "facet": "f6",
     "explored": 37,
     "confirmed": 37,
     "weakened": 0,
@@ -27,35 +27,35 @@
     "top": [
       {
         "id": "poisson-reconstruction",
-        "score": 22.3317
+        "score": 23.7247
       },
       {
         "id": "pbr-metal-rough",
-        "score": 18.0043
+        "score": 18.5159
       },
       {
         "id": "nerf-gaussian-splatting",
-        "score": 13.12
+        "score": 13.7623
       },
       {
         "id": "bake-texture-transfer",
-        "score": 11.5148
+        "score": 12.4059
       },
       {
         "id": "collision-convex-decomp",
-        "score": 10.2398
+        "score": 10.6078
       },
       {
         "id": "skinning-rig",
-        "score": 10.1203
+        "score": 10.4513
       },
       {
         "id": "uv-atlas-packing",
-        "score": 8.0403
+        "score": 8.2098
       },
       {
         "id": "retarget-animation",
-        "score": 5.8513
+        "score": 6.0074
       }
     ]
   },
@@ -103,19 +103,19 @@
         "cells": 64,
         "budgetMB": 256
       },
-      "decimate-lowpoly": {
-        "targetTris": 12000
-      },
       "trim-sheet-texturing": {
         "tiles": 8
       },
-      "lod-chain": {
-        "levels": 3,
-        "ratio": 0.5
+      "decimate-lowpoly": {
+        "targetTris": 12000
       },
       "terrain-sculpt-erosion": {
         "resolution": 1024,
         "erosionIters": 40
+      },
+      "hdri-lighting": {
+        "intensity": 1,
+        "rotYDeg": 180
       }
     }
   },
@@ -124,9 +124,9 @@
     "algos": 15,
     "edges": 81,
     "consolidated": 14,
-    "journal": 9,
-    "cycle": 22,
-    "ticks": 22,
+    "journal": 10,
+    "cycle": 23,
+    "ticks": 23,
     "fitness": 0.842857,
     "brFit": 1,
     "genre": "battle-royale"
@@ -134,7 +134,7 @@
   "graph": {
     "id": "forge-agentic-e2e",
     "levels": 6,
-    "durationMs": 87,
+    "durationMs": 18,
     "provenance": "local-native-e2e"
   },
   "compute": {
