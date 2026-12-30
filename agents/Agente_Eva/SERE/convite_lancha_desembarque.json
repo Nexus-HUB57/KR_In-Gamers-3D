@@ -1,0 +1,52 @@
+{
+  "artefato": "SM_LanchaDesembarque_Arukheea",
+  "blob_sha": "b4c636bcf539df50ba9208ae571c410f0b793fbd18022872fe4b1b66ec7bca86",
+  "especie": "lancha_desembarque_higgins",
+  "estado": "nomeado",
+  "execucao": {
+    "daemon": false,
+    "economia": false,
+    "gpu": false,
+    "llm_chamada": false,
+    "rede": false,
+    "runtime": "stdlib Python 3, uma máquina",
+    "segredo": false,
+    "supercomputador": false
+  },
+  "fingerprint": "a7f1350c111b545c3a0cfc33b21ecf7ab68e5895515883a65d4057c37159033e",
+  "nascimento": {
+    "dia": 0,
+    "fingerprint_certidao": "34437c0854929cdaf47c9987c790162aa486e510b40a07b7f1e395e0a2dcf780",
+    "indice": 36,
+    "ja_existia": false,
+    "nome_oficial": "RUGEBALEPOKABIMIPA",
+    "rotulo": "asset/lancha-desembarque-arukheea",
+    "slot": 36,
+    "tipo": "asset",
+    "via_nomear": true
+  },
+  "origem_path": "assets/SM_LanchaDesembarque_Arukheea.glb",
+  "parametros": {
+    "teto_tris_lod0": 3500
+  },
+  "proibido": [
+    "economia",
+    "btc",
+    "bitcoin",
+    "bait",
+    "ftok",
+    "wif",
+    "psbt",
+    "wallet",
+    "custodia",
+    "custódia",
+    "daemon",
+    "cron",
+    "schedule",
+    "socket",
+    "http://",
+    "https://"
+  ],
+  "sistema": "PONTE_SERE",
+  "versao_ponte": "1.0.0"
+}
