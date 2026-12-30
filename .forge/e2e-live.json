@@ -1,6 +1,6 @@
 {
   "tick": "sdk-e2e-live",
-  "at": "2026-12-30T03:21:41.159Z",
+  "at": "2026-12-30T09:52:08.862Z",
   "loop": "perpetuo",
   "mode": "native-forge",
   "vendor": "local-native",
@@ -27,7 +27,7 @@
         "triangles",
         "vertices"
       ],
-      "elapsed_ms": 5
+      "elapsed_ms": 3
     },
     {
       "case": "text_to_image",
@@ -96,7 +96,7 @@
         "model_url",
         "rig_type"
       ],
-      "elapsed_ms": 3
+      "elapsed_ms": 1
     },
     {
       "case": "retarget_animation",
@@ -154,7 +154,7 @@
         "triangles",
         "vertices"
       ],
-      "elapsed_ms": 1
+      "elapsed_ms": 0
     },
     {
       "case": "mesh_uv",
@@ -208,7 +208,7 @@
         "holes",
         "note"
       ],
-      "elapsed_ms": 1
+      "elapsed_ms": 0
     },
     {
       "case": "import_model",
@@ -332,7 +332,7 @@
       ],
       "block": {
         "index": 1,
-        "hash": "0000f2fb8eb1",
+        "hash": "0000f21108ec",
         "reward": 10
       },
       "gate": "miner"
