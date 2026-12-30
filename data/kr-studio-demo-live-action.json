@@ -1,0 +1,86 @@
+{
+ "canon": {
+  "characters_official": {
+   "marechal": "Henricks Hunterheads III (Khaaos_Run/docs/ARCHITECTURE_WORLDS_AND_SPECIAL_AGENTS.md)",
+   "king": "King Krapulla (Centralizador do Mercado Negro)",
+   "embaixadora": "Uryan Horks (diplomacia)"
+  },
+  "dialogue_language": "pt-BR (decisao de Lucas para a demo Studio; frente Arukheea permanece EN)",
+  "marechal_voice_canon": "grave + distorcida (MarechalVoiceCue, Docs/CIGKV_Barburhen/SISTEMA_DO_KHAAOS_INDEX.md)",
+  "player_is_protagonist": false,
+  "qg": "QG da Classe Especial (atos 1-3); ato 4 = invasao apos evacuacao",
+  "story": "convite do Khaaos Run -> conspiracao dos Rings -> extracao por drones -> queda do QG para soldados e milicianos"
+ },
+ "deliverables": {
+  "master": {
+   "file": "KhaaosRun_LiveAction_Canon_25s_v4.mp4",
+   "bytes": 50637960,
+   "sha256": "11ede604b0cde2bc0692d41d8945286c694c43772718a92b522c7f5216f9609e",
+   "spec": "1920x1080@30fps H.264 AAC 25.000s (750 frames)"
+  },
+  "mobile": {
+   "file": "KhaaosRun_LiveAction_Canon_25s_v4_mobile720p.mp4",
+   "bytes": 4459527,
+   "sha256": "6ebb1d7e5824553ad6cf4d716e37ff60f1952b46605e3e48c55ec52282ac30c7",
+   "spec": "1280x720@30fps, legendas PT queimadas, <=12MB"
+  },
+  "poster": {
+   "file": "KhaaosRun_LiveAction_Canon_25s_v4_poster.jpg",
+   "bytes": 207200,
+   "sha256": "b5b6f1f1f4dfd89dc8843c189fc122886ca4676268e42242355f7fb86cb04a3e"
+  },
+  "subtitles": {
+   "vtt_sha256": "eaf952960121d681b2afe93169bc2f2f01142222cc23876a81d8fca674bec3ca",
+   "ass_sha256": "97c81838b82e2fa6d35a2eec03192b58afb35de78cbd784a9914121470e66bce",
+   "language": "pt-BR",
+   "note": "subs.ass/subs.vtt já merged no main pelo PR #272"
+  }
+ },
+ "act_clips_sha256": {
+  "act1": "00184f508a95bd0fc1f52061829d339144c7329ccc4189c15dee2e8e5bfdf372",
+  "act2": "24128ac6309f20e19fc025fdb35ba99108153e18414fc880cd57f05edb630e00",
+  "act3": "1d356e18121a36ff4189f0d4a7df821f270b2bb4902d850d8c01ad71fd2fd8a9",
+  "act4": "47270825f2f0754f2e66107cd2e4750c30244e1e9d96172978bb9519a340bd32",
+  "note": "atos 1-3 recuperados byte-idênticos dos objetos CDN originais da geração; ato 4 regenerado pós-recycle (cena sem personagens principais)"
+ },
+ "first_frames_sha256": {
+  "ff_act4": "d435879e44b778e1fcea68feed0188439fbad87fc486c37729c7fb3dba015e20"
+ },
+ "generation_lineage": {
+  "model": "cogvideox-3 (image-to-video, quality, 1920x1080@30)",
+  "clip_sources": {
+   "act1": "https://aigc-files.bigmodel.cn/api/cogvideo/74359f4c-0391-11f2-bb72-de7717131f77_0.mp4",
+   "act2": "https://aigc-files.bigmodel.cn/api/cogvideo/3971941e-0392-11f2-bb72-de7717131f77_0.mp4",
+   "act3": "https://aigc-files.bigmodel.cn/api/cogvideo/0416589e-0393-11f2-af6d-c63af340a664_0.mp4",
+   "act4": "https://aigc-files.bigmodel.cn/api/cogvideo/adef6652-03f3-11f2-8ddf-cae92c29e309_0.mp4"
+  },
+  "anti_artifact_guard": "prompts com cláusula de fundo travado do primeiro quadro (corrige o warp azul do v3)"
+ },
+ "qa": {
+  "report": "assets/studio/qa_report_v4.json",
+  "duration_s": 25.0,
+  "frames": 750,
+  "lufs_integrated": -13.7,
+  "freeze_gt_1s": 0,
+  "scene_cuts_pixel_diff": {"5.0s": 0.436, "10.0s": 0.433, "20.0s": 0.422, "same_shot_control": 0.009},
+  "asr_pt_lines": "4/5 falas direto + rádio inteligível após banda 300-3000Hz"
+ },
+ "rights_and_consents": "Nenhuma pessoa real: rota B gerada + placas ficcionais de personagens originais; sem consentimento pendente",
+ "schema_version": 1,
+ "script": {
+  "duration_s": 25,
+  "shots": [
+   {"n": 1, "t": "0-5s", "shot": "close camera lenta, sala de guerra", "action": "Marechal (Henricks) convoca o Khaaos Run", "audio": "Marechal grave pt-BR"},
+   {"n": 2, "t": "5-10s", "shot": "dois-planos, mesa tatica", "action": "Embaixadora (Uryan) e King (Krapulla) conspiram os Rings", "audio": "Uryan + Krapulla pt-BR"},
+   {"n": 3, "t": "10-20s", "shot": "plano-sequencia, heliponto do QG", "action": "drone militar pronto; os tres reagem ao rotor", "audio": "Marechal pt-BR (extracao)"},
+   {"n": 4, "t": "20-25s", "shot": "camera na mao, portao rompido", "action": "soldados e milicianos invadem o QG vazio", "audio": "radio milicia pt-BR"}
+  ]
+ },
+ "spec_doc": "docs/KR_STUDIO_DEMO_LIVE_ACTION.md",
+ "status": "video_present",
+ "video_present": true,
+ "production_route": "B_generated",
+ "production_route_note": "cogvideox-3 image-to-video (quality, 1080p30), revisão humana quadro a quadro; NÃO filmado (rota A) e NÃO cinemático in-engine (rota C); reconstrução honesta pós-recycle documentada na linhagem",
+ "title": "Khaaos Run — demo Studio live-action 25s (v4)",
+ "version": 4
+}

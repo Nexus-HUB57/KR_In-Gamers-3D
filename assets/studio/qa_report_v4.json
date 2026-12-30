@@ -1,0 +1,20 @@
+{
+ "generated_at": "2026-12-30T02:20:00Z (rebuild run-4 pós-recycle; revalidado)",
+ "master": {"duration_s": 25.0, "frames": 750, "resolution": "1920x1080@30", "lufs_integrated": -13.7, "size_bytes": 50637960, "sha256": "11ede604b0cde2bc0692d41d8945286c694c43772718a92b522c7f5216f9609e"},
+ "mobile": {"duration_s": 25.0, "resolution": "1280x720@30", "subs_burned_pt": true, "size_bytes": 4459527, "sha256": "6ebb1d7e5824553ad6cf4d716e37ff60f1952b46605e3e48c55ec52282ac30c7"},
+ "poster": {"size_bytes": 207200, "sha256": "b5b6f1f1f4dfd89dc8843c189fc122886ca4676268e42242355f7fb86cb04a3e"},
+ "checks": {
+  "duration_25s": true, "audio_aac": true, "lufs_target_-14±0.5": true,
+  "freeze_gt_1s": 0,
+  "scene_cuts_pixel_diff": {"5.0s": 0.436, "10.0s": 0.433, "20.0s": 0.422, "same_shot_control": 0.009},
+  "radio_asr_intelligible": "…da classe especial, repitam o [QG] caiu (ASR multilíngue; fala PT confirmada)",
+  "asr_4of5_lines_confirmed": true
+ },
+ "dialogue_pt_official": [
+  {"t": "0.5-4.9s", "role": "Marechal (Henricks Hunterheads III)", "line": "O Khaaos Run vai começar. Entra no ring."},
+  {"t": "5.4-7.7s", "role": "Embaixadora (Uryan Horks)", "line": "King, os Rings estão em posição."},
+  {"t": "7.9-10.5s", "role": "King Krapulla", "line": "Ninguém pode saber. O mercado é nosso."},
+  {"t": "10.9-15.1s", "role": "Marechal (Henricks Hunterheads III)", "line": "Extração! Ao drone, agora!"},
+  {"t": "20.6-25.0s", "role": "Rádio milícia", "line": "Milícia no QG da Classe Especial. Repitam: o QG caiu."}
+ ]
+}
