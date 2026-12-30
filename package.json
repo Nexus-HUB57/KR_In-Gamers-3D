@@ -41,7 +41,8 @@
     "forgenet:feed": "node scripts/forgenet-studio-feed.mjs",
     "forgenet:node": "node scripts/forgenet-node.mjs",
     "eva:test": "python3 agents/Agente_Eva/test_agente_eva.py",
-    "eva:nomear": "node scripts/eva-primeiro-uso.mjs"
+    "eva:nomear": "node scripts/eva-primeiro-uso.mjs",
+    "forgenet:primeiro-no": "node scripts/forgenet-primeiro-no.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
