@@ -1,54 +1,44 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "schema": "kr.avatar-sync/adan-eva/v1",
-  "status": "contract_only_source_pending",
+  "schema": "kr.3d-agent-sync/adan-eva/v1",
+  "status": "agent_contract_ready_source_jobs_pending",
   "source_repository": "Nexus-HUB57/KR_In-Gamers-3D",
-  "runtime_repository": "Nexus-HUB57/Khaaos_Run",
-  "engine": "UE5.8",
-  "units": "centimeters",
-  "forward_axis": "+X",
-  "ground_axis": "Z",
-  "canonical_skeleton": "SK_Manny",
-  "retarget_profile": "RTG_Mixamo_To_SK_Manny",
-  "avatars": [
+  "consumer_repository": "Nexus-HUB57/Khaaos_Run",
+  "agents": [
     {
-      "id": "KR_AVATAR_ADAN",
+      "id": "KR_AGENT_ADAN",
       "display_name": "Adan",
-      "entity_kind": "playable_avatar",
-      "slot": "KR_ADAN_HUMAN_M01",
+      "entity_kind": "ai_3d_development_agent",
+      "specializations": ["modelagem_3d", "retopologia", "rigging", "animacao", "otimizacao"],
       "source_asset": null,
       "source_sha256": null,
-      "status": "source_pending",
-      "provenance": {
-        "license_status": "unverified_until_source_delivery",
-        "commercial_use": false,
-        "identity_review": "pending",
-        "source_path_required": true
-      },
-      "animation_contract": "humanized_locomotion_v1",
-      "material_instance": "MI_CIGKV_Human_Skin"
+      "status": "agent_contract_ready_source_jobs_pending",
+      "outputs": ["mesh", "rig", "animation_clips", "lod_package", "provenance_manifest"]
     },
     {
-      "id": "KR_AVATAR_EVA",
+      "id": "KR_AGENT_EVA",
       "display_name": "Eva",
-      "entity_kind": "playable_avatar",
-      "slot": "KR_EVA_HUMAN_F01",
+      "entity_kind": "ai_3d_development_agent",
+      "specializations": ["texturas_pbr", "materiais", "shaders", "catalogacao", "qa_visual", "proveniencia"],
       "source_asset": null,
       "source_sha256": null,
-      "status": "source_pending",
-      "provenance": {
-        "license_status": "unverified_until_source_delivery",
-        "commercial_use": false,
-        "identity_review": "pending",
-        "source_path_required": true,
-        "name_collision_note": "Agente Eva é catalogador; não constitui mesh, rig ou identidade visual."
-      },
-      "animation_contract": "humanized_locomotion_v1",
-      "material_instance": "MI_CIGKV_Human_Skin"
+      "status": "agent_contract_ready_source_jobs_pending",
+      "outputs": ["basecolor", "normal", "orm", "detail_maps", "material_instances", "qa_report", "provenance_manifest"],
+      "name_collision_note": "Eva neste contrato é agente de produção 3D; a Agente Eva de nomeação/catálogo continua sendo uma capacidade de proveniência, não um avatar."
     }
   ],
-  "locomotion": {
-    "implementation": "KhaaosLocomotionCore",
+  "output_contract": {
+    "engine": "UE5.8",
+    "units": "centimeters",
+    "forward_axis": "+X",
+    "ground_axis": "Z",
+    "canonical_skeleton": "SK_Manny",
+    "retarget_profile": "RTG_Mixamo_To_SK_Manny",
+    "required_provenance": ["source_path", "source_sha256", "license_status", "generator_version", "parameters"],
+    "required_validation": ["gltf_structure", "lod_monotonicity", "material_slot_budget", "texture_dimensions", "skin_influences", "deterministic_rebuild"]
+  },
+  "runtime_consumer_contract": {
+    "locomotion_implementation": "KhaaosLocomotionCore",
     "profile": "humanized_locomotion_v1",
     "required_states": ["idle", "walk", "run", "sprint", "crouch", "slide", "jump", "land", "turn_in_place", "ads", "reload", "hit_react"],
     "secondary_motion": ["acceleration_lean", "breath", "head_look", "foot_ik", "land_recovery", "distance_matching", "network_smoothing"],
@@ -56,33 +46,30 @@
       "max_foot_slide_cm": 2.0,
       "weapon_socket_alignment_cm": 0.5,
       "root_drift": false,
-      "non_uniform_scale": false,
-      "missing_target_chain": false
+      "non_uniform_scale": false
     }
   },
   "optimization": {
     "profile": "khaaos.avatar-optimization-profile/v1",
-    "gameplay_lod0_triangles_max": 20000,
-    "gameplay_lod1_triangles_max": 11000,
-    "gameplay_lod2_triangles_max": 6000,
-    "gameplay_lod3_triangles_max": 2500,
+    "gameplay_lod_triangles_max": {"LOD0": 20000, "LOD1": 11000, "LOD2": 6000, "LOD3": 2500},
     "max_material_slots_lod0": 4,
     "max_skin_influences": 8,
     "texture_streaming": true,
     "compression": ["KTX2", "meshopt"]
   },
   "acceptance_gates": {
-    "source_mesh_present": false,
+    "agent_output_present": false,
     "source_sha256_verified": false,
-    "uht_ubt_passed": false,
-    "ue5_automation_passed": false,
+    "deterministic_rebuild_verified": false,
+    "ue5_intake_passed": false,
     "visual_acceptance_passed": false,
     "release_ready": false
   },
   "prohibited_shortcuts": [
+    "confundir_agente_AI_com_avatar_jogavel",
     "inventar_mesh_ou_hash_de_fonte_ausente",
     "declarar_aceite_visual_sem_runner_ue5_8",
-    "duplicar_a_politica_de_locomocao_em_blueprint_ou_no_catalogador",
-    "usar_o_agente_Eva_como_prova_de_existencia_do_avatar_Eva"
+    "duplicar_a_politica_de_locomocao_no_agente_de_producao",
+    "usar_o_nome_Eva_como_prova_de_existencia_de_um_personagem"
   ]
 }
