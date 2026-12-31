@@ -24,6 +24,20 @@ Cada núcleo ou sistema entregue deve ser auditável e reproduzível. O pacote m
 
 Núcleos não podem depender silenciosamente de rede, memória ilimitada, estado global ou aleatoriedade não registrada. Falhas de schema, proveniência, replay ou orçamento devem ser fail-closed.
 
+## Orquestração conjunta no Sandbox Forge3D
+
+Adan e Eva trabalham como uma dupla cooperativa no Sandbox Ubuntu da plataforma `gcodegames.top/forge3d`. O workspace compartilhado contém contratos, inputs, seeds, resultados intermediários, testes e manifests de proveniência. O coordenador executável é `agent_core::JointOrchestration`.
+
+O fluxo mínimo é:
+
+1. Adan recebe o input de design e produz o resultado geométrico determinístico.
+2. Eva recebe o mesmo `workspace_id`, seed e input de design para produzir materiais/texturas.
+3. Eva executa QA e devolve um veredito/revisão para Adan quando houver divergência.
+4. O gate conjunto compara replay tokens, proveniência, orçamento e estado do workspace.
+5. Somente o resultado aprovado atravessa para o consumidor UE5.8.
+
+O núcleo conjunto recusa workspace vazio, input inválido, dependência de rede e orçamento excedido. A referência à plataforma externa é contratual; a conectividade real com `gcodegames.top` não foi declarada como validada neste sandbox.
+
 ## Estado atual
 
 A sincronização está em `agent_contract_ready_source_jobs_pending`. O contrato está presente, mas a auditoria não encontrou um job ou output final Adan/Eva versionado para promover. Os campos de fonte, hash e execução permanecem pendentes.

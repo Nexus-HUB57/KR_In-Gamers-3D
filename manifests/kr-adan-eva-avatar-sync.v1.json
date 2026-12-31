@@ -30,6 +30,17 @@
       "name_collision_note": "Eva neste contrato é agente de sistemas e produção 3D; a capacidade de nomeação/catálogo continua sendo uma função de proveniência, não um avatar."
     }
   ],
+  "joint_orchestration": {
+    "mode": "cooperative_shared_workspace",
+    "platform": "gcodegames.top/forge3d",
+    "execution_environment": "Ubuntu Sandbox",
+    "workspace_scope": "shared_contracts_and_replayable_jobs",
+    "coordinator": "agent_core::JointOrchestration",
+    "shared_inputs": ["workspace_id", "seed", "steps", "design_input"],
+    "handoff": ["Adan.geometry_to_Eva.materials", "Eva.qa_to_Adan.revision", "joint_gate_to_runtime"],
+    "consensus_gates": ["same_workspace", "same_seed", "network_disabled", "replay_equal", "provenance_present"],
+    "external_connectivity_status": "not_verified_in_this_sandbox"
+  },
   "engineering_contract": {
     "principles": ["determinismo", "reprodutibilidade", "proveniencia_hash_first", "fail_closed", "testes_executaveis", "medicao_honesta"],
     "required_system_artifacts": ["architecture_note", "public_contract", "implementation", "unit_tests", "e2e_or_smoke_gate", "benchmark_or_budget", "provenance_manifest"],

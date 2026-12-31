@@ -43,13 +43,65 @@ pub struct ProcessingReport {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+pub struct JointOrchestration {
+    pub workspace_id: String,
+    pub seed: u64,
+    pub steps: u32,
+    pub input: Vec<u8>,
+    pub allow_network: bool,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct JointReport {
+    pub workspace_id: String,
+    pub adan: ProcessingReport,
+    pub eva: ProcessingReport,
+    pub joint_replay_token: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub enum JobError {
+    EmptyWorkspace,
     EmptyJobId,
     EmptyInput,
     InputTooLarge { actual: usize, maximum: usize },
     StepsOutOfRange { actual: u32, maximum: u32 },
     NetworkDependencyForbidden,
     AgentKindMismatch,
+}
+
+impl JointOrchestration {
+    pub fn execute(&self) -> Result<JointReport, JobError> {
+        if self.workspace_id.trim().is_empty() {
+            return Err(JobError::EmptyWorkspace);
+        }
+        let adan = JobSpec {
+            agent: Agent::Adan,
+            kind: ProcessingKind::Geometry,
+            job_id: format!("{}.adan.geometry", self.workspace_id),
+            seed: self.seed,
+            steps: self.steps,
+            input: self.input.clone(),
+            allow_network: self.allow_network,
+        }
+        .execute()?;
+        let eva = JobSpec {
+            agent: Agent::Eva,
+            kind: ProcessingKind::Texture,
+            job_id: format!("{}.eva.texture", self.workspace_id),
+            seed: self.seed,
+            steps: self.steps,
+            input: self.input.clone(),
+            allow_network: self.allow_network,
+        }
+        .execute()?;
+        Ok(JointReport {
+            workspace_id: self.workspace_id.clone(),
+            joint_replay_token: adan.replay_token.rotate_left(17) ^ eva.replay_token,
+            adan,
+            eva,
+        })
+    }
 }
 
 impl JobSpec {
@@ -181,5 +233,32 @@ mod tests {
         let report = job.execute().expect("valid Eva job");
         assert_eq!(report.output_kind, ProcessingKind::Texture);
         assert!(report.bounded_memory_bytes >= job.input.len());
+    }
+
+    #[test]
+    fn joint_orchestration_is_deterministic() {
+        let plan = JointOrchestration {
+            workspace_id: "forge3d.sandbox.001".into(),
+            seed: 57,
+            steps: 16,
+            input: b"shared-design-input".to_vec(),
+            allow_network: false,
+        };
+        assert_eq!(plan.execute(), plan.execute());
+        let report = plan.execute().expect("valid joint orchestration");
+        assert_eq!(report.workspace_id, "forge3d.sandbox.001");
+        assert_ne!(report.adan.replay_token, report.eva.replay_token);
+    }
+
+    #[test]
+    fn joint_orchestration_rejects_empty_workspace() {
+        let plan = JointOrchestration {
+            workspace_id: " ".into(),
+            seed: 57,
+            steps: 16,
+            input: b"shared-design-input".to_vec(),
+            allow_network: false,
+        };
+        assert_eq!(plan.execute(), Err(JobError::EmptyWorkspace));
     }
 }
