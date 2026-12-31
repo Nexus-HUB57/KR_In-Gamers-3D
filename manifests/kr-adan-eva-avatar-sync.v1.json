@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema": "kr.avatar-sync/adan-eva/v1",
+  "status": "contract_only_source_pending",
+  "source_repository": "Nexus-HUB57/KR_In-Gamers-3D",
+  "runtime_repository": "Nexus-HUB57/Khaaos_Run",
+  "engine": "UE5.8",
+  "units": "centimeters",
+  "forward_axis": "+X",
+  "ground_axis": "Z",
+  "canonical_skeleton": "SK_Manny",
+  "retarget_profile": "RTG_Mixamo_To_SK_Manny",
+  "avatars": [
+    {
+      "id": "KR_AVATAR_ADAN",
+      "display_name": "Adan",
+      "entity_kind": "playable_avatar",
+      "slot": "KR_ADAN_HUMAN_M01",
+      "source_asset": null,
+      "source_sha256": null,
+      "status": "source_pending",
+      "provenance": {
+        "license_status": "unverified_until_source_delivery",
+        "commercial_use": false,
+        "identity_review": "pending",
+        "source_path_required": true
+      },
+      "animation_contract": "humanized_locomotion_v1",
+      "material_instance": "MI_CIGKV_Human_Skin"
+    },
+    {
+      "id": "KR_AVATAR_EVA",
+      "display_name": "Eva",
+      "entity_kind": "playable_avatar",
+      "slot": "KR_EVA_HUMAN_F01",
+      "source_asset": null,
+      "source_sha256": null,
+      "status": "source_pending",
+      "provenance": {
+        "license_status": "unverified_until_source_delivery",
+        "commercial_use": false,
+        "identity_review": "pending",
+        "source_path_required": true,
+        "name_collision_note": "Agente Eva é catalogador; não constitui mesh, rig ou identidade visual."
+      },
+      "animation_contract": "humanized_locomotion_v1",
+      "material_instance": "MI_CIGKV_Human_Skin"
+    }
+  ],
+  "locomotion": {
+    "implementation": "KhaaosLocomotionCore",
+    "profile": "humanized_locomotion_v1",
+    "required_states": ["idle", "walk", "run", "sprint", "crouch", "slide", "jump", "land", "turn_in_place", "ads", "reload", "hit_react"],
+    "secondary_motion": ["acceleration_lean", "breath", "head_look", "foot_ik", "land_recovery", "distance_matching", "network_smoothing"],
+    "acceptance": {
+      "max_foot_slide_cm": 2.0,
+      "weapon_socket_alignment_cm": 0.5,
+      "root_drift": false,
+      "non_uniform_scale": false,
+      "missing_target_chain": false
+    }
+  },
+  "optimization": {
+    "profile": "khaaos.avatar-optimization-profile/v1",
+    "gameplay_lod0_triangles_max": 20000,
+    "gameplay_lod1_triangles_max": 11000,
+    "gameplay_lod2_triangles_max": 6000,
+    "gameplay_lod3_triangles_max": 2500,
+    "max_material_slots_lod0": 4,
+    "max_skin_influences": 8,
+    "texture_streaming": true,
+    "compression": ["KTX2", "meshopt"]
+  },
+  "acceptance_gates": {
+    "source_mesh_present": false,
+    "source_sha256_verified": false,
+    "uht_ubt_passed": false,
+    "ue5_automation_passed": false,
+    "visual_acceptance_passed": false,
+    "release_ready": false
+  },
+  "prohibited_shortcuts": [
+    "inventar_mesh_ou_hash_de_fonte_ausente",
+    "declarar_aceite_visual_sem_runner_ue5_8",
+    "duplicar_a_politica_de_locomocao_em_blueprint_ou_no_catalogador",
+    "usar_o_agente_Eva_como_prova_de_existencia_do_avatar_Eva"
+  ]
+}
