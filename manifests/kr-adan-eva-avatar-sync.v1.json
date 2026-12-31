@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema": "kr.3d-agent-sync/adan-eva/v1",
+  "status": "agent_contract_ready_source_jobs_pending",
+  "quality_tier": "devs_phd",
+  "source_repository": "Nexus-HUB57/KR_In-Gamers-3D",
+  "consumer_repository": "Nexus-HUB57/Khaaos_Run",
+  "agents": [
+    {
+      "id": "KR_AGENT_ADAN",
+      "display_name": "Adan",
+      "entity_kind": "ai_3d_systems_development_agent",
+      "mission": "projetar e implementar sistemas e núcleos de processamento para geometria, animação e otimização 3D",
+      "specializations": ["arquitetura_de_sistemas", "nucleos_de_processamento", "modelagem_3d", "retopologia", "rigging", "animacao", "otimizacao"],
+      "source_asset": null,
+      "source_sha256": null,
+      "status": "agent_contract_ready_source_jobs_pending",
+      "outputs": ["deterministic_geometry_kernels", "mesh", "rig", "animation_clips", "lod_package", "processing_pipeline", "tests", "provenance_manifest"]
+    },
+    {
+      "id": "KR_AGENT_EVA",
+      "display_name": "Eva",
+      "entity_kind": "ai_3d_systems_development_agent",
+      "mission": "projetar e implementar sistemas e núcleos de processamento para materiais, texturas, shaders, catalogação e validação visual",
+      "specializations": ["arquitetura_de_sistemas", "nucleos_de_processamento", "texturas_pbr", "materiais", "shaders", "catalogacao", "qa_visual", "proveniencia"],
+      "source_asset": null,
+      "source_sha256": null,
+      "status": "agent_contract_ready_source_jobs_pending",
+      "outputs": ["texture_processing_kernels", "basecolor", "normal", "orm", "detail_maps", "material_instances", "shader_pipelines", "qa_report", "tests", "provenance_manifest"],
+      "name_collision_note": "Eva neste contrato é agente de sistemas e produção 3D; a capacidade de nomeação/catálogo continua sendo uma função de proveniência, não um avatar."
+    }
+  ],
+  "joint_orchestration": {
+    "mode": "cooperative_shared_workspace",
+    "platform": "gcodegames.top/forge3d",
+    "execution_environment": "Ubuntu Sandbox",
+    "workspace_scope": "shared_contracts_and_replayable_jobs",
+    "coordinator": "agent_core::JointOrchestration",
+    "shared_inputs": ["workspace_id", "seed", "steps", "design_input"],
+    "handoff": ["Adan.geometry_to_Eva.materials", "Eva.qa_to_Adan.revision", "joint_gate_to_runtime"],
+    "consensus_gates": ["same_workspace", "same_seed", "network_disabled", "replay_equal", "provenance_present"],
+    "external_connectivity_status": "not_verified_in_this_sandbox"
+  },
+  "engineering_contract": {
+    "principles": ["determinismo", "reprodutibilidade", "proveniencia_hash_first", "fail_closed", "testes_executaveis", "medicao_honesta"],
+    "required_system_artifacts": ["architecture_note", "public_contract", "implementation", "unit_tests", "e2e_or_smoke_gate", "benchmark_or_budget", "provenance_manifest"],
+    "processing_core_requirements": ["pure_kernel_when_possible", "bounded_memory", "explicit_units", "stable_seed_or_input_stream", "no_hidden_network_dependency", "deterministic_replay"],
+    "quality_gate": "devs_phd_reviewable"
+  },
+  "output_contract": {
+    "engine": "UE5.8",
+    "units": "centimeters",
+    "forward_axis": "+X",
+    "ground_axis": "Z",
+    "canonical_skeleton": "SK_Manny",
+    "retarget_profile": "RTG_Mixamo_To_SK_Manny",
+    "required_provenance": ["source_path", "source_sha256", "license_status", "generator_version", "parameters"],
+    "required_validation": ["gltf_structure", "lod_monotonicity", "material_slot_budget", "texture_dimensions", "skin_influences", "deterministic_rebuild", "kernel_replay"]
+  },
+  "runtime_consumer_contract": {
+    "locomotion_implementation": "KhaaosLocomotionCore",
+    "profile": "humanized_locomotion_v1",
+    "required_states": ["idle", "walk", "run", "sprint", "crouch", "slide", "jump", "land", "turn_in_place", "ads", "reload", "hit_react"],
+    "secondary_motion": ["acceleration_lean", "breath", "head_look", "foot_ik", "land_recovery", "distance_matching", "network_smoothing"],
+    "acceptance": {"max_foot_slide_cm": 2.0, "weapon_socket_alignment_cm": 0.5, "root_drift": false, "non_uniform_scale": false}
+  },
+  "optimization": {
+    "profile": "khaaos.avatar-optimization-profile/v1",
+    "gameplay_lod_triangles_max": {"LOD0": 20000, "LOD1": 11000, "LOD2": 6000, "LOD3": 2500},
+    "max_material_slots_lod0": 4,
+    "max_skin_influences": 8,
+    "texture_streaming": true,
+    "compression": ["KTX2", "meshopt"]
+  },
+  "acceptance_gates": {
+    "system_contract_present": true,
+    "agent_output_present": false,
+    "source_sha256_verified": false,
+    "deterministic_rebuild_verified": false,
+    "kernel_replay_verified": false,
+    "ue5_intake_passed": false,
+    "visual_acceptance_passed": false,
+    "release_ready": false
+  },
+  "prohibited_shortcuts": ["confundir_agente_AI_com_avatar_jogavel", "inventar_mesh_ou_hash_de_fonte_ausente", "declarar_aceite_visual_sem_runner_ue5_8", "duplicar_a_politica_de_locomocao_no_agente_de_producao", "aceitar_nucleo_sem_replay_ou_teste_executavel", "usar_o_nome_Eva_como_prova_de_existencia_de_um_personagem"]
+}

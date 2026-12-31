@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/dag_core",
+    "crates/agent_core",
     "crates/glb_export",
     "crates/shader_gate",
     "crates/viewport_wgpu",
@@ -12,6 +13,7 @@ members = [
 # Pipeline completo (CI e release): `cargo test --workspace --all`
 default-members = [
     "crates/dag_core",
+    "crates/agent_core",
     "crates/glb_export",
     "crates/shader_gate",
     "crates/rag_kernel",
