@@ -9,7 +9,9 @@ dedos-duros) e mascotes rivais. Em Arukheea são recolhidos pela
 Embaixadora sob comando do Marechal. O protocolo de níveis AH vive no
 jogo (PR #768 do Khaaos_Run); aqui nasce o corpo forjado de cada um.
 
-Referências reais de proporção/pelagem (princípios, sem copiar asset):
+Referências de Lucas 2026-12-31 18:36 BRT (águia em voo, gorila
+silverback, pastor em perfil) + referências reais de proporção/pelagem
+(princípios, sem copiar asset):
 - Pastor Alemão: perfil lateral em estação, manto preto sobre dorso,
   tan em pernas/peito/face, orelhas eretas pontudas, focinho longo,
   linha superior levemente inclinada, cauda peluda caída.
@@ -22,7 +24,7 @@ Referências reais de proporção/pelagem (princípios, sem copiar asset):
   Ref.: https://adventuresafrica.com/safari-lodges/buhoma-lodge/
 
 Contrato Forge3D/G100: LOD0 <= 2.000 tris, cadeia LOD0..LOD3
-monotônica, 1 material PBR, textura baseColor 512² embutida, pivô na
+monotônica, 1 material PBR, textura baseColor 1024² embutida, pivô na
 base (y=0), escala real em metros, determinístico (seed 57, stdlib
 pura — mesmo input, mesmos bytes). Assets em assets/mascotes-guilda/
 aguardando nomeação oficial da EVA (single-writer) e medição do painel
@@ -42,7 +44,7 @@ import zlib
 from pathlib import Path
 
 SEED = 57
-TEX = 512
+TEX = 1024
 BUDGET_TRIS = 2000
 
 # ---------------------------------------------------------------- ruído
@@ -107,7 +109,7 @@ class Builder:
     def quad(self, a, b, c, d):
         self.tri(a, b, c); self.tri(a, c, d)
 
-    def ellipsoid(self, center, radii, zone, seg=8, rings=6, yaw=0.0, pitch=0.0):
+    def ellipsoid(self, center, radii, zone, seg=9, rings=6, yaw=0.0, pitch=0.0):
         start = len(self.pos)
         cy, sy = math.cos(yaw), math.sin(yaw)
         cp, sp = math.cos(pitch), math.sin(pitch)
@@ -164,7 +166,7 @@ class Builder:
                     else:
                         self.tri(a, a + 1, c)
 
-    def cone(self, base, direction, length, r0, zone, radial=7, r1=0.004):
+    def cone(self, base, direction, length, r0, zone, radial=8, r1=0.004):
         d = norm(direction)
         mid = add(base, scale(d, length * 0.55))
         tip = add(base, scale(d, length))
@@ -179,7 +181,7 @@ class Builder:
         if dot(side, side) < 0.5:
             side = [1.0, 0.0, 0.0]
         up = norm(cross(side, norm(axis)))
-        steps = 4
+        steps = 5
         rows = []
         for i in range(steps + 1):
             t = i / steps
@@ -268,6 +270,16 @@ def build_pastor():
     # Cauda peluda caída com curva
     b.tube([[0, 0.58, -0.40], [0, 0.42, -0.52], [0, 0.24, -0.55], [0, 0.13, -0.50]],
            [(0.045, 0.05), (0.055, 0.06), (0.05, 0.055), (0.028, 0.032)], 0)
+    # Realismo ref. Lucas: juba do pescoço, mandíbula, interior da orelha,
+    # sobrancelha tan e franja das pernas traseiras
+    b.ellipsoid([0, 0.62, 0.34], [0.115, 0.14, 0.13], 1, seg=8, rings=5)
+    b.tube([[0, 0.665, 0.52], [0, 0.655, 0.68]], [(0.045, 0.035), (0.028, 0.024)], 2)
+    for s in (-1, 1):
+        b.blade([s * 0.045, 0.81, 0.445], [s * 0.06, 0.93, 0.41], 0.026, 5,
+                camber=0.008, thick_dir=[0, 0, 1])
+        b.ellipsoid([s * 0.05, 0.785, 0.535], [0.02, 0.012, 0.02], 1, seg=6, rings=4)
+        b.blade([s * 0.10, 0.42, -0.36], [s * 0.105, 0.16, -0.40], 0.035, 0,
+                camber=0.01, thick_dir=[1, 0, 0])
     return b.finish()
 
 def build_aguia():
@@ -311,17 +323,23 @@ def build_aguia():
             b.cone([s * 0.08 + math.sin(a) * 0.035, 0.10, 0.05],
                    [math.sin(a) * 0.6, -1, 0.55], 0.11, 0.013, 3, radial=5)
         b.cone([s * 0.08, 0.10, -0.02], [0, -1, -0.6], 0.10, 0.013, 3, radial=5)
+    # Realismo ref. Lucas: arco superciliar branco, gola de penas do
+    # pescoço e coberturas em camadas sobre as asas
+    for s in (-1, 1):
+        b.ellipsoid([s * 0.055, 0.545, 0.41], [0.028, 0.014, 0.035], 1, seg=6, rings=4)
+        b.ellipsoid([s * 0.34, 0.565, 0.06], [0.22, 0.028, 0.13], 4, seg=8, rings=4)
+    b.tube([[0, 0.47, 0.24], [0, 0.50, 0.33]], [(0.095, 0.10), (0.082, 0.088)], 1)
     return b.finish()
 
 def build_gorila():
     b = Builder()
     # Marcha sobre nós dos dedos: costas inclinadas, braços longos ao chão
-    b.ellipsoid([0, 0.78, 0.02], [0.30, 0.30, 0.42], 0, pitch=0.35)   # tronco maciço
-    b.ellipsoid([0, 0.88, -0.18], [0.28, 0.24, 0.30], 1, pitch=0.35)  # dorso prateado
-    b.ellipsoid([0, 0.62, 0.18], [0.26, 0.26, 0.28], 0)               # barriga
-    b.ellipsoid([0, 0.80, 0.34], [0.24, 0.16, 0.10], 2)               # peitoral pele
+    b.ellipsoid([0, 0.78, 0.02], [0.30, 0.30, 0.42], 0, pitch=0.35, seg=8, rings=5)   # tronco maciço
+    b.ellipsoid([0, 0.88, -0.18], [0.28, 0.24, 0.30], 1, pitch=0.35, seg=8, rings=5)  # dorso prateado
+    b.ellipsoid([0, 0.62, 0.18], [0.26, 0.26, 0.28], 0, seg=8, rings=5)               # barriga
+    b.ellipsoid([0, 0.80, 0.34], [0.24, 0.16, 0.10], 2, seg=8, rings=5)               # peitoral pele
     # Cabeça com crista sagital e arco superciliar
-    b.ellipsoid([0, 1.02, 0.42], [0.155, 0.17, 0.17], 0)
+    b.ellipsoid([0, 1.02, 0.42], [0.155, 0.17, 0.17], 0, seg=8, rings=6)
     b.ellipsoid([0, 1.16, 0.36], [0.045, 0.11, 0.15], 0, seg=7, rings=6)  # crista
     b.ellipsoid([0, 1.06, 0.55], [0.13, 0.055, 0.06], 2, seg=8, rings=6)  # arco superciliar
     b.ellipsoid([0, 0.92, 0.56], [0.11, 0.09, 0.09], 2)               # focinho
@@ -335,16 +353,25 @@ def build_gorila():
         x = s * 0.34
         b.tube([[x, 0.92, 0.26], [x * 1.06, 0.55, 0.34], [x, 0.16, 0.42]],
                [(0.125, 0.14), (0.095, 0.105), (0.065, 0.07)], 0)
-        b.ellipsoid([x, 0.07, 0.46], [0.075, 0.065, 0.10], 2, seg=8, rings=6)  # mão/nós
+        b.ellipsoid([x, 0.07, 0.46], [0.075, 0.065, 0.10], 2, seg=7, rings=5)  # mão/nós
         for t in (-0.045, -0.015, 0.015, 0.045):
             b.tube([[x + t, 0.09, 0.52], [x + t, 0.035, 0.58]],
-                   [(0.02, 0.02), (0.017, 0.017)], 2, radial=5)
+                   [(0.02, 0.02), (0.017, 0.017)], 2, radial=4)
     # Pernas curtas e fortes, pés plantígrados
     for s in (-1, 1):
         x = s * 0.20
         b.tube([[x, 0.58, -0.28], [x * 1.1, 0.32, -0.20], [x, 0.12, -0.30]],
                [(0.14, 0.16), (0.10, 0.11), (0.07, 0.075)], 0)
-        b.ellipsoid([x, 0.045, -0.22], [0.075, 0.045, 0.13], 2, seg=8, rings=6)
+        b.ellipsoid([x, 0.045, -0.22], [0.075, 0.045, 0.13], 2, seg=7, rings=5)
+        for t in (-0.04, -0.013, 0.013, 0.04):
+            b.tube([[x + t, 0.04, -0.12], [x + t, 0.03, -0.06]],
+                   [(0.018, 0.018), (0.015, 0.015)], 2, radial=4)
+    # Realismo ref. Lucas: narinas largas, lábios e ombros maciços
+    for s in (-1, 1):
+        b.ellipsoid([s * 0.028, 0.97, 0.66], [0.016, 0.012, 0.014], 3, seg=5, rings=3)
+        b.ellipsoid([s * 0.32, 0.94, 0.24], [0.13, 0.15, 0.15], 0, seg=7, rings=5)
+    b.tube([[-0.055, 0.885, 0.625], [0, 0.875, 0.645], [0.055, 0.885, 0.625]],
+           [(0.018, 0.014), (0.02, 0.015), (0.018, 0.014)], 2, radial=5)
     return b.finish()
 
 SPECIES = [
@@ -367,12 +394,12 @@ def paint_texture(species):
             ang = u * math.tau
             cx, cy = math.cos(ang) * 2.2 + 5, math.sin(ang) * 2.2 + 5
             big = fbm(cx + v * 3, cy + v * 4, SEED + zone * 37)
-            strand = fbm(u * 180, v * 14, SEED + 900 + zone * 53)
+            strand = fbm(u * 360, v * 22, SEED + 900 + zone * 53)
             t = min(max(big * 0.75 + strand * 0.55 - 0.18, 0.0), 1.0)
             i = (y * TEX + x) * 3
             for c in range(3):
                 val = dark[c] + (light[c] - dark[c]) * t
-                px[i + c] = int(round(min(max(val, 0), 255) / 5) * 5)
+                px[i + c] = int(round(min(max(val, 0), 255) / 3) * 3)
     return bytes(px)
 
 def encode_png(px, w, h):

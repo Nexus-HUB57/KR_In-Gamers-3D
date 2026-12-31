@@ -1,0 +1,374 @@
+{
+  "schema": "forge3d.mascot-blueprint/1",
+  "canon": "Lucas 2026-12-31",
+  "export": {
+    "format": "glb",
+    "unitMeters": 1,
+    "upAxis": "Y",
+    "bindPose": "clean",
+    "lods": [
+      "LOD0",
+      "LOD1",
+      "LOD2",
+      "LOD3"
+    ],
+    "pbrMapsTarget": [
+      "baseColor",
+      "normal",
+      "roughness",
+      "ao"
+    ],
+    "textureTarget": {
+      "mobile": "2K",
+      "desktop": "4K"
+    }
+  },
+  "gates": {
+    "rigSkinAnimation": "not-yet-proved",
+    "cloudRelay": "not-proved",
+    "rustRhai": "not-proved",
+    "subsurfaceTranslucency": "not-supported-declared",
+    "g100Verdict": "pending Lucas"
+  },
+  "species": {
+    "pastor_alemao": {
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine_01",
+        "Spine_02",
+        "Spine_03",
+        "Chest",
+        "Neck_01",
+        "Neck_02",
+        "Head",
+        "Jaw",
+        "Eyes_L",
+        "Eyes_R",
+        "Shoulder_L",
+        "Arm_L",
+        "Forearm_L",
+        "Paw_L",
+        "Shoulder_R",
+        "Arm_R",
+        "Forearm_R",
+        "Paw_R",
+        "Thigh_L",
+        "Leg_L",
+        "Calf_L",
+        "Foot_L",
+        "PawBack_L",
+        "Thigh_R",
+        "Leg_R",
+        "Calf_R",
+        "Foot_R",
+        "PawBack_R",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Tail_End"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "loop": true,
+          "markers": [
+            "respiracao"
+          ]
+        },
+        {
+          "name": "walk",
+          "loop": true,
+          "markers": [
+            "passo_esquerdo",
+            "passo_direito"
+          ]
+        },
+        {
+          "name": "run",
+          "loop": true,
+          "markers": [
+            "passo_rapido"
+          ]
+        },
+        {
+          "name": "sit",
+          "loop": false,
+          "markers": [
+            "sentar_inicio",
+            "sentar_fim"
+          ]
+        },
+        {
+          "name": "bark",
+          "loop": false,
+          "markers": [
+            "latido"
+          ]
+        },
+        {
+          "name": "attack_bite",
+          "loop": false,
+          "markers": [
+            "mordida"
+          ]
+        },
+        {
+          "name": "damaged",
+          "loop": false,
+          "markers": [
+            "dano"
+          ]
+        },
+        {
+          "name": "death",
+          "loop": false,
+          "markers": [
+            "morte"
+          ]
+        }
+      ],
+      "collision": [
+        "capsule:body",
+        "box:pawBack_L",
+        "box:pawBack_R",
+        "hitbox:head_mouth"
+      ],
+      "triangleBudgetBlueprint": 18000,
+      "massKg": 25
+    },
+    "gorila_costas_brancas": {
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine_01",
+        "Spine_02",
+        "Chest",
+        "UpperChest",
+        "Neck",
+        "Head",
+        "Jaw",
+        "Eyes_L",
+        "Eyes_R",
+        "Shoulder_L",
+        "Arm_L",
+        "Forearm_L",
+        "Hand_L",
+        "Finger_Index_L",
+        "Finger_Middle_L",
+        "Finger_Ring_L",
+        "Finger_Pinky_L",
+        "Thumb_L",
+        "Shoulder_R",
+        "Arm_R",
+        "Forearm_R",
+        "Hand_R",
+        "Finger_Index_R",
+        "Finger_Middle_R",
+        "Finger_Ring_R",
+        "Finger_Pinky_R",
+        "Thumb_R",
+        "Thigh_L",
+        "Leg_L",
+        "Calf_L",
+        "Foot_L",
+        "Toes_L",
+        "Thigh_R",
+        "Leg_R",
+        "Calf_R",
+        "Foot_R",
+        "Toes_R"
+      ],
+      "clips": [
+        {
+          "name": "idle",
+          "loop": true,
+          "markers": [
+            "respiracao_profunda"
+          ]
+        },
+        {
+          "name": "walk_knuckle",
+          "loop": true,
+          "markers": [
+            "passo_nos_nos"
+          ]
+        },
+        {
+          "name": "run",
+          "loop": true,
+          "markers": [
+            "corrida"
+          ]
+        },
+        {
+          "name": "chest_beat",
+          "loop": false,
+          "markers": [
+            "bater_peito"
+          ]
+        },
+        {
+          "name": "roar",
+          "loop": false,
+          "markers": [
+            "rugido"
+          ]
+        },
+        {
+          "name": "attack_punch",
+          "loop": false,
+          "markers": [
+            "soco"
+          ]
+        },
+        {
+          "name": "ground_slam",
+          "loop": false,
+          "markers": [
+            "pancada_solo"
+          ]
+        },
+        {
+          "name": "damaged",
+          "loop": false,
+          "markers": [
+            "dano"
+          ]
+        },
+        {
+          "name": "death",
+          "loop": false,
+          "markers": [
+            "morte"
+          ]
+        }
+      ],
+      "collision": [
+        "capsule:body",
+        "hitbox:hand_L",
+        "hitbox:hand_R",
+        "box:foot_L",
+        "box:foot_R"
+      ],
+      "triangleBudgetBlueprint": 22000,
+      "massKg": 150
+    },
+    "aguia_americana": {
+      "bones": [
+        "Root",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Beak_Upper",
+        "Beak_Lower",
+        "Eyes_L",
+        "Eyes_R",
+        "WingRoot_L",
+        "Wing_L",
+        "WingArm_L",
+        "WingTip_L",
+        "Feathers_Primary_L",
+        "Feathers_Secondary_L",
+        "WingRoot_R",
+        "Wing_R",
+        "WingArm_R",
+        "WingTip_R",
+        "Feathers_Primary_R",
+        "Feathers_Secondary_R",
+        "Leg_L",
+        "Knee_L",
+        "Foot_L",
+        "Talons_L",
+        "Leg_R",
+        "Knee_R",
+        "Foot_R",
+        "Talons_R",
+        "Tail_Base",
+        "Tail"
+      ],
+      "clips": [
+        {
+          "name": "idle_ground",
+          "loop": true,
+          "markers": [
+            "parado_solo"
+          ]
+        },
+        {
+          "name": "glide",
+          "loop": true,
+          "markers": [
+            "planando"
+          ]
+        },
+        {
+          "name": "flap",
+          "loop": true,
+          "markers": [
+            "bater_asas"
+          ]
+        },
+        {
+          "name": "walk",
+          "loop": true,
+          "markers": [
+            "caminhar_solo"
+          ]
+        },
+        {
+          "name": "diving",
+          "loop": false,
+          "markers": [
+            "mergulho_ataque"
+          ]
+        },
+        {
+          "name": "landing",
+          "loop": false,
+          "markers": [
+            "aterrissagem"
+          ]
+        },
+        {
+          "name": "take_off",
+          "loop": false,
+          "markers": [
+            "decolagem"
+          ]
+        },
+        {
+          "name": "screech",
+          "loop": false,
+          "markers": [
+            "grito"
+          ]
+        },
+        {
+          "name": "damaged",
+          "loop": false,
+          "markers": [
+            "dano"
+          ]
+        },
+        {
+          "name": "death",
+          "loop": false,
+          "markers": [
+            "queda"
+          ]
+        }
+      ],
+      "collision": [
+        "capsule:body",
+        "hitbox:talons",
+        "light:wing_L",
+        "light:wing_R"
+      ],
+      "triangleBudgetBlueprint": 15000,
+      "massKg": 8
+    }
+  }
+}
