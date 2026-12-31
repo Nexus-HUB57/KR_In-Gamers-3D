@@ -1,55 +1,55 @@
-# Adan/Eva — agentes AI de produção 3D e ponte UE5.8 `v1`
+# Adan/Eva — agentes AI de sistemas 3D e ponte UE5.8 `v1`
 
-## Escopo
+## Missão
 
-Este documento define a fronteira entre `KR_In-Gamers-3D` e `Khaaos_Run` para os **Agentes AI Adan e Eva**. Eles não são avatares jogáveis: são agentes de desenvolvimento responsáveis por modelagem 3D, materiais, texturas, rigging, animação, otimização, catalogação e QA visual.
+Adan e Eva são **Agentes AI de desenvolvimento em nível Devs Ph.D.**. Eles criam sistemas, pipelines e núcleos de processamento para o ecossistema 3D, além dos assets que esses sistemas produzem. Não são avatares jogáveis.
 
-- **Adan**: mesh, retopologia, rigging, animação, LOD e otimização.
-- **Eva**: texturas PBR, materiais, shaders, catalogação, QA visual e proveniência.
+- **Adan**: arquitetura de sistemas, núcleos de geometria e animação, modelagem, retopologia, rigging, LOD, otimização e pipelines determinísticos.
+- **Eva**: arquitetura de sistemas, núcleos de texturas/materiais/shaders, processamento PBR, catalogação, QA visual, proveniência e validação.
 
-O runtime UE5.8 é consumidor dos artefatos produzidos pelos agentes. O `KhaaosLocomotionCore` permanece a política única de movimento dos personagens que eventualmente consumirem esses outputs.
+O runtime UE5.8 é consumidor dos outputs. O `KhaaosLocomotionCore` permanece a política única de movimento dos personagens que eventualmente consumirem esses outputs.
+
+## O que caracteriza nível Devs Ph.D.
+
+Cada núcleo ou sistema entregue deve ser auditável e reproduzível. O pacote mínimo é:
+
+1. nota de arquitetura e contrato público;
+2. implementação executável;
+3. núcleo puro e determinístico quando possível;
+4. testes unitários e gate E2E/smoke;
+5. benchmark ou orçamento explícito;
+6. replay determinístico ou seed/input stream estável;
+7. proveniência hash-first e licença;
+8. documentação das limitações e do que ainda não foi medido.
+
+Núcleos não podem depender silenciosamente de rede, memória ilimitada, estado global ou aleatoriedade não registrada. Falhas de schema, proveniência, replay ou orçamento devem ser fail-closed.
 
 ## Estado atual
 
-A sincronização está em `agent_contract_ready_source_jobs_pending`. O manifesto define os inputs, outputs, procedência e gates, mas a auditoria não encontrou um job/asset final Adan ou Eva versionado para promover. Por isso os campos de fonte e hash permanecem pendentes.
+A sincronização está em `agent_contract_ready_source_jobs_pending`. O contrato está presente, mas a auditoria não encontrou um job ou output final Adan/Eva versionado para promover. Os campos de fonte, hash e execução permanecem pendentes.
 
-A Agente Eva de nomeação/catálogo e a Eva agente de produção compartilham governança de proveniência, mas nenhuma delas constitui um avatar. O nome não é evidência de mesh, rig ou personagem.
+A Eva de sistemas/produção e a capacidade Eva de nomeação/catálogo compartilham governança de proveniência, mas não são personagens. O nome não é evidência de mesh, rig ou núcleo executado.
 
-## Contrato de saída
+## Núcleos e outputs esperados
 
-Cada entrega deve possuir:
+Adan deve poder produzir kernels de geometria, pipelines de mesh/LOD, rigging, retarget e animação. Eva deve poder produzir kernels de textura, materiais, shaders, QA e catalogação. Cada output deve incluir caminho relativo, SHA-256, licença, versão do gerador, parâmetros, testes e relatório.
 
-- `source_path` relativo e confinado ao repositório;
-- `source_sha256` recalculado;
-- `license_status` explícito;
-- versão do gerador e parâmetros reprodutíveis;
-- mesh/GLB, rig e clipes quando aplicável;
-- materiais e mapas PBR quando aplicável;
-- LODs monotônicos;
-- limites de slots de material e influências de skin;
-- relatório de QA determinístico.
-
-O alvo UE5.8 usa centímetros, frente `+X`, chão `Z`, `SK_Manny` e `RTG_Mixamo_To_SK_Manny` quando o output for um personagem animado.
+Para outputs destinados ao UE5.8, o contrato usa centímetros, frente `+X`, chão `Z`, `SK_Manny` e `RTG_Mixamo_To_SK_Manny` quando houver personagem animado.
 
 ## Movimento humanizado como contrato downstream
 
-Adan não implementa uma política de locomoção alternativa, e Eva não decide movimento. Quando um artefato de personagem entrar no runtime, ele deverá consumir `KhaaosLocomotionCore`, que fornece suavização de velocidade/direção, lean por aceleração, passada, aterrissagem, turn-in-place, respiração, head look, foot IK, distance matching e network smoothing.
-
-Os estados downstream são `idle`, `walk`, `run`, `sprint`, `crouch`, `slide`, `jump`, `land`, `turn_in_place`, `ads`, `reload` e `hit_react`. A aceitação rejeita foot sliding acima de 2 cm, root drift, escala não uniforme e desalinhamento de socket acima de 0,5 cm.
-
-## Orçamento visual
-
-O output de gameplay observa 20.000 / 11.000 / 6.000 / 2.500 triângulos em LOD0–LOD3, até quatro slots de material no LOD0, no máximo oito influências de skin, texture streaming e KTX2/meshopt. Materiais hero usam o perfil PBR/pele do runtime e exigem aceite separado.
+Os agentes não implementam uma política paralela de locomoção. Quando um personagem consumir os outputs, ele usará `KhaaosLocomotionCore`: suavização, lean por aceleração, passada, aterrissagem, turn-in-place, respiração, head look, foot IK, distance matching e network smoothing.
 
 ## Gates de promoção
 
-1. Job de agente e artefato de saída presentes.
-2. Proveniência, licença e SHA-256 verificados.
-3. Rebuild determinístico reproduzindo o output esperado.
-4. Estrutura GLB/FBX, UV, materiais, skinning e LOD válidos.
-5. Intake UE5.8 e retarget válidos quando aplicável.
-6. Automation Tests do runtime e locomoção aprovados quando aplicável.
-7. QA visual e performance medidos em runner UE5.8 licenciado.
-8. `release_ready=true` somente após todos os gates.
+1. Contrato e nota de arquitetura presentes.
+2. Implementação do sistema/núcleo presente.
+3. Testes executáveis e replay determinístico aprovados.
+4. Benchmark, limites de memória e orçamento medidos.
+5. Proveniência, licença e SHA-256 verificados.
+6. Outputs GLB/PBR/rig válidos quando aplicável.
+7. Intake UE5.8 e retarget válidos quando aplicável.
+8. QA visual/performance em runner licenciado.
+9. `release_ready=true` somente após todos os gates.
 
 Até lá, o estado oficial é `agent_contract_ready_source_jobs_pending`.
