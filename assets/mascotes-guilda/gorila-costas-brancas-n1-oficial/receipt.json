@@ -1,0 +1,80 @@
+{
+  "arquivo": "Gorila_Costas_Brancas_N1_32_kjy9.glb",
+  "origem_declarada_por_lucas": "orquestracao Gemini Google AI Pro (mesmo roteiro do Pastor N1)",
+  "generator_no_arquivo": "https://tripo3d.ai",
+  "proveniencia": "DIVERGENCIA A CONFIRMAR: metadado declara Tripo3D, nao Gemini nativo; licenca/plano nao provados. Tripo gratuito auditado como publico/nao comercial; nao assumir comercial.",
+  "sha256": "b7b345bfc3cb197283aef296e5714a514e65848d7802fdf443011bcd92decfbd",
+  "bytes": 5506956,
+  "magic": "glTF",
+  "versao": "2.0",
+  "meshes": 1,
+  "primitivas": 1,
+  "vertices": 3452,
+  "triangulos": 4905,
+  "materiais": 1,
+  "draws_estimados": 1,
+  "texturas": [
+    {
+      "tipo": "baseColor JPEG",
+      "resolucao": "2048x2048",
+      "bytes": 1194024
+    },
+    {
+      "tipo": "ORM JPEG metallicRoughness",
+      "resolucao": "2048x2048",
+      "bytes": 692061
+    },
+    {
+      "tipo": "normal PNG",
+      "resolucao": "2048x2048",
+      "bytes": 3449364
+    }
+  ],
+  "uv": true,
+  "normal_map": true,
+  "orm": true,
+  "rig_skins": 0,
+  "animacoes": 0,
+  "bbox_transformada_metros": {
+    "x_largura": 0.9123,
+    "y_altura_knuckle": 1.4,
+    "z_comprimento": 1.1973
+  },
+  "pivo_y_min": 0.0,
+  "cabeca_eixo": "-Z",
+  "topologia_soldada": {
+    "vertices_soldados": 2455,
+    "componentes": 3,
+    "arestas_fronteira": 2,
+    "arestas_nao_manifold": 8,
+    "triangulos_degenerados": 0
+  },
+  "orcamento_g100": {
+    "tris_vs_lod0_gorila_15_22k": "abaixo do teto (22-33%)",
+    "tris_vs_lod1_8k": "dentro",
+    "textura_vram_sem_mips_mb_aprox": 50.3,
+    "download_mb": 5.51
+  },
+  "veredito_silhueta": "PASS candidato hero estatico para julgamento de Lucas: knuckle-walking, costas prateadas, crista sagital, sem armadura/presas",
+  "veredito_asset_integravel": "PARCIAL: exige proveniencia/licenca, otimizacao textura, rig/clipes e sockets; topologia quase limpa",
+  "integracao_jogo": false,
+  "registro": "oficial N1 (base gated refino), padrao Pastor PR #403, 2027-01-01",
+  "arquivo_oficial": "SM_Mascote_GorilaCostasBrancas_N1_Oficial.glb",
+  "copia": "byte a byte do original de Lucas, sem re-encode",
+  "gate_licenca": "confirmar plano/licenca Tripo antes de uso publico/comercial; nao bloqueia refino interno",
+  "gate_integracao": "refino orcamento/rig + prova G100 + novo veredito de Lucas; nada ligado a sim/UI",
+  "provas": [
+    "prova/gorila-n1-retrato.png",
+    "prova/gorila-n1-paisagem.png",
+    "prova/frente.png",
+    "prova/tras.png"
+  ],
+  "backlog_refino": [
+    "normalizar transform/nomes base_gorilla/teeth_gorilla/attach_*",
+    "limpeza topologica localizada",
+    "texturas 2K/1K/1K + compressao provada",
+    "rig quadrupede knuckle-walking + clipes foot lock",
+    "LOD2 se necessario",
+    "prova G100 + veredito Lucas"
+  ]
+}
