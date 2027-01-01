@@ -1,6 +1,6 @@
 {
   "tick": "sdk-e2e-live",
-  "at": "2026-12-31T22:32:56.773Z",
+  "at": "2027-01-01T02:07:04.947Z",
   "loop": "perpetuo",
   "mode": "native-forge",
   "vendor": "local-native",
@@ -27,7 +27,7 @@
         "triangles",
         "vertices"
       ],
-      "elapsed_ms": 4
+      "elapsed_ms": 5
     },
     {
       "case": "text_to_image",
@@ -59,7 +59,7 @@
         "model_url",
         "textured"
       ],
-      "elapsed_ms": 1
+      "elapsed_ms": 0
     },
     {
       "case": "check_riggable",
@@ -73,7 +73,7 @@
         "rig_type",
         "riggable"
       ],
-      "elapsed_ms": 0
+      "elapsed_ms": 1
     },
     {
       "case": "rig_check.rig_type",
@@ -96,7 +96,7 @@
         "model_url",
         "rig_type"
       ],
-      "elapsed_ms": 2
+      "elapsed_ms": 1
     },
     {
       "case": "retarget_animation",
@@ -173,7 +173,7 @@
         "note",
         "resolution"
       ],
-      "elapsed_ms": 0
+      "elapsed_ms": 1
     },
     {
       "case": "mesh_segmentation",
@@ -332,7 +332,7 @@
       ],
       "block": {
         "index": 1,
-        "hash": "00003be30314",
+        "hash": "00004c772079",
         "reward": 10
       },
       "gate": "miner"
