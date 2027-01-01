@@ -359,3 +359,30 @@ sua própria PR de artefato).
 *Redigido em 2027-01-01 a partir de auditoria somente-leitura (§1).
 Próximo passo único: Lucas aprova/ajusta este plano → PR canônica (§9)
 → Gate 0.1 em D0+1.*
+
+---
+
+## 11. Módulo de skills: pipeline de assets dos mascotes (2027-01-01)
+
+Lucas ditou os parâmetros e skills que a EVA precisa ter e
+apresentar após a reprovação visual da Fatia 1 procedural
+("muito Roblox", #777 do jogo fechada sem merge). O contrato completo
+vive em `docs/EVA_SKILLS_MASCOTES_PIPELINE.md`:
+
+- separação arte × código (GLB externo; código não constrói vértices;
+  placeholder procedural nunca é mascote);
+- naming obrigatório `base_*`, `attach_*`, `teeth_*`/`beak_*`/`claws_*`;
+  águia sem braços humanoides em nenhum nível;
+- sockets e peças rígidas por articulação, ascensão por troca de
+  conjunto de peças, material swap natural → prata → ouro;
+- orçamento G100: PBR 2K web (4K só master), LODs medidos, Draco;
+- rig por espécie e clipes com foot lock e eventos de contato;
+- pipeline Blender corrigido (limpeza/retopo/UV/bake/export, nunca
+  escultura por script);
+- validação visual em tamanho de telefone contra a referência
+  oficial, receipt com hash a cada apresentação.
+
+Currículo do módulo: Gate de Leitura deste módulo → Pastor N1
+silhueta/proporção → UV/PBR → rig/trote → peças socketadas →
+orçamento G100 → PR de jogo atrás de flag. Um artefato por vez,
+veredito de Lucas fecha cada gate, sem promessa de PhD antes da prova.
