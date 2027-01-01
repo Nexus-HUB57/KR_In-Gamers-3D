@@ -1,6 +1,6 @@
 {
   "tick": "sdk-e2e-live",
-  "at": "2027-01-01T10:12:12.537Z",
+  "at": "2027-01-01T12:24:16.780Z",
   "loop": "perpetuo",
   "mode": "native-forge",
   "vendor": "local-native",
@@ -190,7 +190,7 @@
         "granularity",
         "segments"
       ],
-      "elapsed_ms": 0
+      "elapsed_ms": 1
     },
     {
       "case": "mesh_completion",
@@ -208,7 +208,7 @@
         "holes",
         "note"
       ],
-      "elapsed_ms": 1
+      "elapsed_ms": 0
     },
     {
       "case": "import_model",
@@ -332,7 +332,7 @@
       ],
       "block": {
         "index": 1,
-        "hash": "000008cea642",
+        "hash": "000049f6999d",
         "reward": 10
       },
       "gate": "miner"
