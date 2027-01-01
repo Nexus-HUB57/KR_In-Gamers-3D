@@ -1,0 +1,23 @@
+{
+  "id": "EVA-TREINO-20270101-skills-mascotes-gate-leitura",
+  "fase": "skills-mascotes.0-gate-leitura",
+  "exercicio": "Gate de Leitura de docs/EVA_SKILLS_MASCOTES_PIPELINE.md apos merge",
+  "referencia_lucas": "Docs/referencias/mascotes/pastor-alemao/nivel-01.jpg (repo Khaaos_Run)",
+  "status": "pendente_merge_e_leitura",
+  "perguntas_golden": [
+    "Por que placeholder procedural nunca e mascote?",
+    "Quais sao os prefixos obrigatorios de malha e o que cada um significa?",
+    "A aguia pode ter bracos humanoides no N9/N10? Por que?",
+    "Como a ascensao N2-N10 e implementada sem 10 modelos por mascote?",
+    "Peca rigida de armadura leva skin weights? Como ela se prende ao corpo?",
+    "Qual o orcamento de textura web no G100 e onde o 4K pode viver?",
+    "O que e foot lock e qual a causa classica de pata patinando?",
+    "Blender headless serve para que neste pipeline, e para que nao serve?",
+    "Quais sao os criterios kill da validacao visual em tamanho de telefone?",
+    "Qual o primeiro artefato do curriculo e o que fecha o gate dele?"
+  ],
+  "criterio": ">=9/10 respostas corretas + hash do documento + ingestao registrada",
+  "artefatos": [],
+  "veredito": "pendente",
+  "proximo_passo": "merge de Lucas -> leitura provada -> Pastor N1 silhueta/proporcao"
+}
