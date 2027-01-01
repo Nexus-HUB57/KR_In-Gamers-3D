@@ -1,0 +1,67 @@
+{
+  "asset": "Aguia de Cabeca Branca N1",
+  "file": "Aguia_Cabeca_Branca_Nivel1_33_729k.glb",
+  "sha256": "06482aecfb34e53757dae238bacaf5194ebff04e22e0f9047164a0654f72aa46",
+  "bytes": 5271860,
+  "verdict": "PASS silhueta/candidato hero estatico; PARCIAL asset integravel",
+  "integrated": false,
+  "merged": false,
+  "tris": 5096,
+  "verts": 3894,
+  "dims_m": [
+    2.0000000596046448,
+    1.0371819734573364,
+    0.7788649499416351
+  ],
+  "ymin": 0.0,
+  "textures": [
+    [
+      2048,
+      2048
+    ],
+    [
+      2048,
+      2048
+    ],
+    [
+      2048,
+      2048
+    ]
+  ],
+  "rig": 0,
+  "clips": 0,
+  "topology": {
+    "components": 1,
+    "boundary": 17,
+    "nonmanifold": 12
+  },
+  "provenance": {
+    "generator": "Manus GLB normalize (2m wingspan, origin at talons)",
+    "material": "tripo_material_10828d66-5f97-4316-8472-8b80d7466790",
+    "gate": "Lucas confirmar origem/plano/licenca antes uso no jogo"
+  },
+  "humanoid_arms": false,
+  "previews": [
+    "prova/aguia-n1-retrato.png",
+    "prova/aguia-n1-paisagem.png"
+  ],
+  "registro": "oficial N1 (base gated refino), padrao Pastor PR #403, 2027-01-01",
+  "arquivo_oficial": "SM_Mascote_AguiaCabecaBranca_N1_Oficial.glb",
+  "copia": "byte a byte do original de Lucas, sem re-encode",
+  "gate_licenca": "confirmar origem/plano/licenca Tripo/Manus antes de uso publico/comercial; nao bloqueia refino interno",
+  "gate_integracao": "refino orcamento/rig + prova G100 + novo veredito de Lucas; nada ligado a sim/UI",
+  "provas": [
+    "prova/aguia-n1-retrato.png",
+    "prova/aguia-n1-paisagem.png",
+    "prova/aguia-n1-front.png",
+    "prova/aguia-n1-back.png"
+  ],
+  "backlog_refino": [
+    "separar base_eagle/beak_eagle/claws_eagle + attach_*",
+    "limpeza topologica leve",
+    "texturas 2K/1K/1K + compressao provada",
+    "rig de asa ombro/cotovelo/pulso/primarias + clipes voo/rasante",
+    "LOD2 se necessario",
+    "prova G100 + veredito Lucas"
+  ]
+}
