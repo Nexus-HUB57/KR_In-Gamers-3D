@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "tick": "lora-tor-sync",
-  "at": "2026-12-31T23:00:40.986Z",
+  "at": "2027-01-01T14:18:45.161Z",
   "loop": "perpetuo",
   "router": {
     "lanes": 9,
