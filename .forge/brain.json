@@ -1,20 +1,20 @@
 {
   "tick": "brain-reexplora",
   "bot": "orx-brain",
-  "at": "2026-12-31T14:45:56.808Z",
+  "at": "2027-01-01T15:13:44.363Z",
   "loop": "perpetuo",
-  "cycle": 24,
-  "dayIndex": 20818,
-  "nextReexploreAt": "2027-01-01T00:00:00.000Z",
+  "cycle": 25,
+  "dayIndex": 20819,
+  "nextReexploreAt": "2027-01-02T00:00:00.000Z",
   "explore": {
     "ingested": 92,
     "extracted": 81
   },
   "reexplore": {
-    "at": "2026-12-31T14:45:56.808Z",
-    "cycle": 24,
-    "day": 20818,
-    "facet": "f0",
+    "at": "2027-01-01T15:13:44.363Z",
+    "cycle": 25,
+    "day": 20819,
+    "facet": "f1",
     "explored": 37,
     "confirmed": 37,
     "weakened": 0,
@@ -27,35 +27,35 @@
     "top": [
       {
         "id": "poisson-reconstruction",
-        "score": 24.3543
+        "score": 25.6944
       },
       {
         "id": "pbr-metal-rough",
-        "score": 19.3527
+        "score": 19.9219
       },
       {
         "id": "nerf-gaussian-splatting",
-        "score": 14.055
+        "score": 14.9801
       },
       {
         "id": "bake-texture-transfer",
-        "score": 13.1495
+        "score": 13.3436
       },
       {
         "id": "collision-convex-decomp",
-        "score": 11.1929
+        "score": 11.5833
       },
       {
         "id": "skinning-rig",
-        "score": 10.5934
+        "score": 11.3569
       },
       {
         "id": "uv-atlas-packing",
-        "score": 8.8296
+        "score": 9.036
       },
       {
         "id": "retarget-animation",
-        "score": 6.3866
+        "score": 6.794
       }
     ]
   },
@@ -106,16 +106,16 @@
       "trim-sheet-texturing": {
         "tiles": 8
       },
+      "terrain-sculpt-erosion": {
+        "resolution": 1024,
+        "erosionIters": 40
+      },
       "decimate-lowpoly": {
         "targetTris": 12000
       },
       "lod-chain": {
         "levels": 3,
         "ratio": 0.5
-      },
-      "terrain-sculpt-erosion": {
-        "resolution": 1024,
-        "erosionIters": 40
       }
     }
   },
@@ -124,9 +124,9 @@
     "algos": 15,
     "edges": 81,
     "consolidated": 14,
-    "journal": 11,
-    "cycle": 24,
-    "ticks": 24,
+    "journal": 12,
+    "cycle": 25,
+    "ticks": 25,
     "fitness": 0.842857,
     "brFit": 1,
     "genre": "battle-royale"
@@ -134,7 +134,7 @@
   "graph": {
     "id": "forge-agentic-e2e",
     "levels": 6,
-    "durationMs": 27,
+    "durationMs": 217,
     "provenance": "local-native-e2e"
   },
   "compute": {
