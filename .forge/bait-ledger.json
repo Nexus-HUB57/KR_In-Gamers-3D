@@ -670,9 +670,17 @@
       "payload_sha256": "8bf0a7027f47e8aa9d7cd4fb92bc706adc1e0bd0aedaa6a37214be9776f90aed",
       "prev_record_hash": "7123e42c06523c247027b829cf7112775334e783ef114e52fa49518647429ddc",
       "record_hash": "2844a1ff9160f2f696bd4df46f6c3a8c36a57d2df805dfd2de83f3964609c425"
+    },
+    {
+      "record_index": 73,
+      "timestamp": "2027-01-02T00:03:26.855Z",
+      "payload": "{\"kind\":\"forge3d-state-anchor\",\"ecosystem_sha256\":\"7ec0c676e736c30622f9c10b1abb3876cd4463e12b401001eed6718314912f23\",\"files\":{\"ledger-state.json\":\"1a217034d00a997f4e754d6fc1953221dc84e0ae7d20342b4b80d50f3a9a39f0\",\"brain.json\":\"60630bb59ff09c888d0e9c402e25c57bfe8bbd60cacd49417a2d8f07ffcf94b0\",\"heartbeat.json\":\"eb698d48a186b04b34283d605c95ead7bcb212864fc4a1a9a51dac869ad7717e\",\"relay-plan.json\":\"94f6d73b6cdfd4d0fb6172a2bc50eebbd6795fab2c672055d79dad66ecf88ec5\",\"fabric.json\":\"0c1edbcb6759fec3259c1073edc0391b71a0de619547cfded0bf9b3de7909e5c\",\"e2e-live.json\":\"a9865838682f11ecea3627e0df91cddd35b8701adfb3cf17d176f4e24001668d\"},\"chain_height\":117891,\"bait_price\":0.00111071,\"payroll_txids\":[{\"agent_id\":\"forge3d:orx-brain\",\"txid\":\"0aec660c5c429b4950b240c7e98011a2ed04a5b22aec164cd6b352e76d3dabcd\"},{\"agent_id\":\"forge3d:chain-perpetuo\",\"txid\":\"a657508987b9ba1dfc4fe314f9d29c3fdcc0c251978aed0e988f13dc5f9e123c\"},{\"agent_id\":\"forge3d:forgenet\",\"txid\":\"fb45a63ce86ee510f457a51d0a20f599a924218e392c88ee0ea4a7ab0bf695b1\"},{\"agent_id\":\"forge3d:heartbeat\",\"txid\":\"81116f8c7d3b801bbf3762c7bdfb2019db0b30af31f44221fdcb0f6b691281e7\"},{\"agent_id\":\"forge3d:relay\",\"txid\":\"45ca211cd9d78005abac4f21dd818cea941cfa1eb8332c47b91f65b39a2f6cac\"},{\"agent_id\":\"forge3d:fabric\",\"txid\":\"97ba948d046c864fa4000bc4ffd90d14736d486d790810b08d61e90a8852d18c\"},{\"agent_id\":\"forge3d:sdk-e2e\",\"txid\":\"9171ff59188be5f85bda1be4d36d1447558a85e2463d9eaa58a592b187662bbb\"},{\"agent_id\":\"forge3d:brain-reexplora\",\"txid\":\"3da40e51da9c11e201d25ce9061e32fc5bd30c84cec67825d6b91ddfce415742\"}],\"fallback\":{\"state\":\"standby\",\"reserve_btc\":0.1,\"queued_obligations\":0,\"max_covered_obligations\":8,\"covered\":true,\"backing\":\"fundo-btc/reserva-operacional\"}}",
+      "payload_sha256": "fac5482f79dffea7ef81495a663ebb6b082c26cd26ee4c8cf6274fa2bb684142",
+      "prev_record_hash": "2844a1ff9160f2f696bd4df46f6c3a8c36a57d2df805dfd2de83f3964609c425",
+      "record_hash": "07dd4e72568ccc5e0cb4fec471e9ca7344ca8803f05ef884163560946992b9f5"
     }
   ],
-  "head_hash": "2844a1ff9160f2f696bd4df46f6c3a8c36a57d2df805dfd2de83f3964609c425",
+  "head_hash": "07dd4e72568ccc5e0cb4fec471e9ca7344ca8803f05ef884163560946992b9f5",
   "created_at": "2026-12-22T12:13:17.122Z",
-  "updated_at": "2027-01-01T18:28:17.460Z"
+  "updated_at": "2027-01-02T00:03:26.855Z"
 }
