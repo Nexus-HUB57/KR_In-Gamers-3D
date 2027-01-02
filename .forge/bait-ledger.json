@@ -11,10 +11,10 @@
       "tier": 1,
       "role": "cérebro agêntico fulltime — algoritmos, parâmetros, fitness",
       "daily_rate_bait": 10,
-      "balance_bait": 100,
-      "last_claim": 1798798319,
-      "last_txid": "0aec660c5c429b4950b240c7e98011a2ed04a5b22aec164cd6b352e76d3dabcd",
-      "last_status": "mined"
+      "balance_bait": 110,
+      "last_claim": 1798896569,
+      "last_txid": "1d2892d9e39c59e5a494bc8a7ed1c603924845a385bec945b708e5bd401f0b33",
+      "last_status": "queued_broadcast"
     },
     "forge3d:chain-perpetuo": {
       "address": "b'/t32oeF1NYNjA2stY2CG1r8cxWpuBVZvoRR6d6",
@@ -22,10 +22,10 @@
       "tier": 1,
       "role": "despachante-meta do loop perpétuo de 8 ticks",
       "daily_rate_bait": 10,
-      "balance_bait": 100,
-      "last_claim": 1798798319,
-      "last_txid": "a657508987b9ba1dfc4fe314f9d29c3fdcc0c251978aed0e988f13dc5f9e123c",
-      "last_status": "mined"
+      "balance_bait": 110,
+      "last_claim": 1798896569,
+      "last_txid": "8fa37b6c00ac8111d499028ccbdd4c0f3854c3bd9718d988ac851948345df7a6",
+      "last_status": "queued_broadcast"
     },
     "forge3d:forgenet": {
       "address": "b'/t32oVtwSCVys8mWQ9Si1pVzqYjrh4GcQe7BRs",
@@ -33,10 +33,10 @@
       "tier": 1,
       "role": "minerador PoW FTOK do ForgeNet",
       "daily_rate_bait": 10,
-      "balance_bait": 100,
-      "last_claim": 1798798319,
-      "last_txid": "fb45a63ce86ee510f457a51d0a20f599a924218e392c88ee0ea4a7ab0bf695b1",
-      "last_status": "mined"
+      "balance_bait": 110,
+      "last_claim": 1798896569,
+      "last_txid": "2d5ae61d86654092c268d37b997e30ecebb62254d2d570bfd02f0f6817ff8056",
+      "last_status": "queued_broadcast"
     },
     "forge3d:heartbeat": {
       "address": "b'/t32oXGTGHFdgy6fxCmTST8C9DDWtoNWhkkSEf",
@@ -44,10 +44,10 @@
       "tier": 2,
       "role": "pulso de vida do ecossistema",
       "daily_rate_bait": 10,
-      "balance_bait": 100,
-      "last_claim": 1798798319,
-      "last_txid": "81116f8c7d3b801bbf3762c7bdfb2019db0b30af31f44221fdcb0f6b691281e7",
-      "last_status": "mined"
+      "balance_bait": 110,
+      "last_claim": 1798896569,
+      "last_txid": "41c3eb68613ce1b1d00d7084eabbe9622e67c9ac93b753a9c2007227161e58f1",
+      "last_status": "queued_broadcast"
     },
     "forge3d:relay": {
       "address": "b'/t32oo4CExZ9HFdd9sSAn5vUbowyW6uSUg7uuk",
@@ -55,10 +55,10 @@
       "tier": 2,
       "role": "retransmissão de estado entre componentes",
       "daily_rate_bait": 10,
-      "balance_bait": 100,
-      "last_claim": 1798798319,
-      "last_txid": "45ca211cd9d78005abac4f21dd818cea941cfa1eb8332c47b91f65b39a2f6cac",
-      "last_status": "mined"
+      "balance_bait": 110,
+      "last_claim": 1798896569,
+      "last_txid": "f75081586611ec7734f5329e026a128e1076dc72c2d687ea1cdee3dc2c0c4fe3",
+      "last_status": "queued_broadcast"
     },
     "forge3d:fabric": {
       "address": "b'/t32oWnZ6nWvVTPbASsfrV3DGemozdpWiz4dbj",
@@ -66,10 +66,10 @@
       "tier": 2,
       "role": "pipeline de fabricação de assets/texturas",
       "daily_rate_bait": 10,
-      "balance_bait": 100,
-      "last_claim": 1798798319,
-      "last_txid": "97ba948d046c864fa4000bc4ffd90d14736d486d790810b08d61e90a8852d18c",
-      "last_status": "mined"
+      "balance_bait": 110,
+      "last_claim": 1798896569,
+      "last_txid": "465607f543062e87e180aa4efdf1bb498e2cc2214ff5f0020827445f4eff76d6",
+      "last_status": "queued_broadcast"
     },
     "forge3d:sdk-e2e": {
       "address": "b'/t32oVdhFx6n7sceZzcXDNEybbKXgJ2haUzEbk",
@@ -77,10 +77,10 @@
       "tier": 3,
       "role": "validação E2E do SDK agentic (Tripo opt-in)",
       "daily_rate_bait": 10,
-      "balance_bait": 100,
-      "last_claim": 1798798319,
-      "last_txid": "9171ff59188be5f85bda1be4d36d1447558a85e2463d9eaa58a592b187662bbb",
-      "last_status": "mined"
+      "balance_bait": 110,
+      "last_claim": 1798896569,
+      "last_txid": "9434827012ce97c1fa653c01c7f8f650b83645508cfac572e819ad456e4aa8bd",
+      "last_status": "queued_broadcast"
     },
     "forge3d:brain-reexplora": {
       "address": "b'/t32ogmdqbZo2SyZ3rdCytCk9UMgRN9N8hv7nR",
@@ -88,10 +88,10 @@
       "tier": 3,
       "role": "re-exploração empírica global a cada 24h (TICK 7)",
       "daily_rate_bait": 10,
-      "balance_bait": 100,
-      "last_claim": 1798798319,
-      "last_txid": "3da40e51da9c11e201d25ce9061e32fc5bd30c84cec67825d6b91ddfce415742",
-      "last_status": "mined"
+      "balance_bait": 110,
+      "last_claim": 1798896569,
+      "last_txid": "c9d9f2140dfa3a5551976690d9e523536e2cad03d6d58ea947d7e9910dec0449",
+      "last_status": "queued_broadcast"
     }
   },
   "records": [
@@ -686,9 +686,17 @@
       "payload_sha256": "74cbdec36af64656ea3197af161be663697c740a17e71acbcd14453da32f9e54",
       "prev_record_hash": "07dd4e72568ccc5e0cb4fec471e9ca7344ca8803f05ef884163560946992b9f5",
       "record_hash": "71c2de475515419567709b9098abcb71de78a5782f37326d529337f58739454f"
+    },
+    {
+      "record_index": 75,
+      "timestamp": "2027-01-02T13:29:33.162Z",
+      "payload": "{\"kind\":\"forge3d-state-anchor\",\"ecosystem_sha256\":\"67bf0fce902008a5cae2dc0e5ce81d894df52826f5eebfe6c12865f159467527\",\"files\":{\"ledger-state.json\":\"6d0be6cf24b4c9df9decc6ac458ef4efcb468516398e44b47aca6c1373ff3796\",\"brain.json\":\"60630bb59ff09c888d0e9c402e25c57bfe8bbd60cacd49417a2d8f07ffcf94b0\",\"heartbeat.json\":\"ca1d0a01450f9654773c961a40abe640a68c221a6848e48267d69f6fe5dfe796\",\"relay-plan.json\":\"cc187593e600e5348918626a6b22c99f6a70fb68adca1cc9962e24ceb7df51ee\",\"fabric.json\":\"f2e17069945c10866dca45516afd128d1ca82bbb7cb2fbb70a4b64ab1e1a47a2\",\"e2e-live.json\":\"3048c178f28b47a6aa50a7e5ed2b2cf9f5a74f74212863eddf4b2c568f7e3892\"},\"chain_height\":118222,\"bait_price\":0.00111071,\"payroll_txids\":[{\"agent_id\":\"forge3d:orx-brain\",\"txid\":\"1d2892d9e39c59e5a494bc8a7ed1c603924845a385bec945b708e5bd401f0b33\"},{\"agent_id\":\"forge3d:chain-perpetuo\",\"txid\":\"8fa37b6c00ac8111d499028ccbdd4c0f3854c3bd9718d988ac851948345df7a6\"},{\"agent_id\":\"forge3d:forgenet\",\"txid\":\"2d5ae61d86654092c268d37b997e30ecebb62254d2d570bfd02f0f6817ff8056\"},{\"agent_id\":\"forge3d:heartbeat\",\"txid\":\"41c3eb68613ce1b1d00d7084eabbe9622e67c9ac93b753a9c2007227161e58f1\"},{\"agent_id\":\"forge3d:relay\",\"txid\":\"f75081586611ec7734f5329e026a128e1076dc72c2d687ea1cdee3dc2c0c4fe3\"},{\"agent_id\":\"forge3d:fabric\",\"txid\":\"465607f543062e87e180aa4efdf1bb498e2cc2214ff5f0020827445f4eff76d6\"},{\"agent_id\":\"forge3d:sdk-e2e\",\"txid\":\"9434827012ce97c1fa653c01c7f8f650b83645508cfac572e819ad456e4aa8bd\"},{\"agent_id\":\"forge3d:brain-reexplora\",\"txid\":\"c9d9f2140dfa3a5551976690d9e523536e2cad03d6d58ea947d7e9910dec0449\"}],\"fallback\":{\"state\":\"standby\",\"reserve_btc\":0.1,\"queued_obligations\":0,\"max_covered_obligations\":8,\"covered\":true,\"backing\":\"fundo-btc/reserva-operacional\"}}",
+      "payload_sha256": "724a7492599ea2e93603593e4e3495baefe68cb6836b804cece7debd16416d4e",
+      "prev_record_hash": "71c2de475515419567709b9098abcb71de78a5782f37326d529337f58739454f",
+      "record_hash": "61d98c37e971100614f43b51a715c9c4de58fd17049d842385838cb0880fedaf"
     }
   ],
-  "head_hash": "71c2de475515419567709b9098abcb71de78a5782f37326d529337f58739454f",
+  "head_hash": "61d98c37e971100614f43b51a715c9c4de58fd17049d842385838cb0880fedaf",
   "created_at": "2026-12-22T12:13:17.122Z",
-  "updated_at": "2027-01-02T05:54:05.640Z"
+  "updated_at": "2027-01-02T13:29:33.162Z"
 }
